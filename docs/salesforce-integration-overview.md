@@ -306,6 +306,10 @@ Salesforce processes the upsert by placing the external ID value directly in the
 
 -   **Handling a fallback key:** The cleanest approach is to enrich blank domains before your upsert runs — use Clay's enrichment columns (for example, find domain from LinkedIn URL or company name) so every row has a domain value before the action fires. If enrichment isn't possible for all rows, a two-step approach works: use a **Lookup record** column to find the account by domain, fall back to a second **Lookup record** by LinkedIn URL (with the URL sanitized per the format above), then use conditional **Create record** or **Update record** columns based on which lookup succeeded.
 
+-   If your upsert depends on upstream enrichment, use **Run settings → Only run if** to check that the values you need are ready. Use **Run immediately** to write as soon as the condition is met. Use **Run after delay** if an external system needs more time after the row is ready. See [Delay run](enrichments.md#delay-run).
+
+-   With **Run in batches** enabled, Clay groups rows that share the same Salesforce object type and external ID field. See [Batch processing](#batch-processing) for batch size and error handling.
+
 **Inputs:**
 
 -   **Salesforce object:** The object type to look for in your Salesforce.
