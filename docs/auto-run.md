@@ -20,7 +20,7 @@ Every time a source runs or re-runs, Clay walks through a short decision tree be
 
 **Step 1 — Table-level auto-run**
 
--   If the table's **Auto-run toggle is off** (shows "Manual"): the cell is marked stale and skipped. It will only run on a manual click.
+-   If the table's **Auto-run toggle is off** (shows "Manual"): the cell is marked stale and skipped for this source run.
 -   If the table's **Auto-run toggle is on** (shows "Auto-run"): Clay checks the **"Keep existing results"** setting.
     -   **"Keep existing results" on (default for new tables)**: only cells that are new, empty, or errored are eligible to run. Cells with an existing successful result are preserved and skipped.
     -   **"Keep existing results" off**: all cells are eligible; Clay proceeds to step 2.
@@ -41,12 +41,16 @@ Table-level auto-run acts as the master switch that controls automatic enrichmen
 -   When **enabled**: Enrichments run automatically whenever rows are added or edited.
     -   New tables use **"Keep existing results" on** by default — only errored, empty, or new cells run automatically. Cells that already have existing data **will not** run automatically unless you turn off Keep existing results.
     -   **Filtered views do not limit auto-run.** Auto-run applies to every row in the table, not just those visible in the current filtered view. If you import a large dataset into a table that has auto-run on and no run conditions set, enrichments fire on all imported rows — even if you are only viewing a filtered subset. To prevent this, turn off auto-run before importing, or add [run conditions](conditional-runs.md) to your enrichment columns to gate which rows they execute on.
--   When **disabled**: You must manually click cells to trigger enrichments. **Auto-run only controls enrichment columns — it does not affect your data sources.** Scheduled source imports (such as a Salesforce SOQL query or any source with an auto-update schedule) continue to add new rows to the table on their normal schedule even when Auto-run is off. To also pause row ingestion, disable the source's auto-update schedule separately in the source column settings.
+-   When **disabled**: You can still run enrichment cells or columns manually. Scheduled source imports (such as a Salesforce SOQL query or any source with an auto-update schedule) continue to add new rows on their normal schedule. To pause future imports, switch the source to **Manually** and save its [schedule settings](scheduled-sources.md#scheduling-source-runs).
+
+    Turn off Auto-run before the next scheduled import to prevent that import from triggering automatic enrichments. Requests already sent to a provider can still finish and use credits. See [Stopping a run](run-progress.md#stopping-a-run).
 -   **Default setting**: Enabled by default — Clay is designed to automatically enrich data as soon as it arrives.
+
+Columns with an active [scheduled re-run](scheduled-columns.md#scheduling-column-runs) can still run on their schedule when table-level Auto-run is off.
 
 **Note:** There is no workspace-wide setting to disable auto-run across all tables at once. Auto-run must be configured individually for each table.
 
-**Note:** Clay does not automatically switch a table from auto-run to manual when enrichments finish running. The Auto-run toggle is always a manual setting — there is no column completion event or rule that flips it automatically. To prevent completed rows from being re-enriched while auto-run stays on, use **Keep existing results** (on by default): only new, empty, or errored cells run automatically, and cells that already have successful results are skipped. To stop enrichments entirely, toggle Auto-run off manually via the `⛭` icon → **Run Settings**.
+**Note:** Clay does not automatically switch a table from auto-run to manual when enrichments finish running. The Auto-run toggle is always a manual setting — there is no column completion event or rule that flips it automatically. To prevent completed rows from being re-enriched while auto-run stays on, use **Keep existing results** (on by default): only new, empty, or errored cells run automatically, and cells that already have successful results are skipped. To pause automatic runs triggered by row changes, toggle Auto-run off manually via the `⛭` icon → **Run Settings**.
 
 **To enable or disable table-level auto-run:**
 
@@ -164,7 +168,7 @@ Column-level auto-run controls whether a specific enrichment runs automatically.
 
 **Important:** Table-level auto-run acts as the parent setting:
 
--   If table-run is **OFF**: No columns will run automatically, regardless of column settings.
+-   If table-level Auto-run is **OFF**: New rows and input changes do not trigger columns automatically, regardless of column settings.
 -   If table-level is **ON** + column-level is **OFF**: That specific column won't run automatically.
 -   If table-level is **ON** + column-level is **ON**: Column runs automatically. ✅
 
@@ -240,7 +244,7 @@ The **Update existing rows** toggle in your source column settings controls whet
 
 -   Table-level: ❌ OFF (Manual mode)
 -   Source auto-update schedule: ✅ ON (source schedule is independent of Auto-run)
--   **Result**: Scheduled source imports continue adding new rows to the table; enrichment columns are paused. When ready to process, turn Auto-run back on and choose `Update cells` to queue enrichments for all rows added during the pause — or choose `Continue without running` to leave those rows unprocessed for now. Review the table before choosing `Update cells` if a large batch of rows has accumulated, since this will queue all empty or out-of-date enrichment cells including any downstream write-backs. Either way, **rows that already have successful enrichment results will not be re-run** — "Keep existing results" is on by default, so only empty, errored, or new cells are queued. After re-enabling, future new rows added by source syncs are enriched automatically; rows that were added during the Manual-mode pause are not retroactively queued on future syncs — use `Update cells` or manually trigger the enrichment columns to process them.
+-   **Result**: Scheduled source imports continue adding new rows to the table without triggering Auto-run. When ready to process, turn Auto-run back on and choose `Update cells` to queue enrichments for all rows added during the pause — or choose `Continue without running` to leave those rows unprocessed for now. Review the table before choosing `Update cells` if a large batch of rows has accumulated, since this will queue all empty or out-of-date enrichment cells including any downstream write-backs. Either way, **rows that already have successful enrichment results will not be re-run** — "Keep existing results" is on by default, so only empty, errored, or new cells are queued. After re-enabling, future new rows added by source syncs are enriched automatically; rows that were added during the Manual-mode pause are not retroactively queued on future syncs — use `Update cells` or manually trigger the enrichment columns to process them.
 
 **Conditional execution:**
 

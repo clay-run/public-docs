@@ -14,6 +14,8 @@ This keeps your data current without manual updates (e.g., keeping enrichment da
 
 ## Scheduling column runs
 
+An active column schedule can run eligible columns even when table-level [Auto-run](auto-run.md#table-level-auto-run-master-control) is off. Other columns that depend on the results still follow the table and column Auto-run settings.
+
 1.  While in a table, click the `⛭` icon in the top toolbar.
 2.  Under `Run Settings`, select Re-run columns `on a schedule`.
 3.  Choose the frequency to run:
@@ -25,6 +27,8 @@ This keeps your data current without manual updates (e.g., keeping enrichment da
 4.  Decide whether you want to run `All columns` (the whole table) or `Only selected columns`.
 
 **Note:** If the Hour option is not visible in your Run Settings, your current plan does not include hourly scheduling. On non-Enterprise plans, Day is the most frequent schedule available.
+
+If the column's **Run settings** show **Scheduled to run?**, check the frequency there or select **Manage schedules** to open the table's schedule settings.
 
 **Note:** When using **Only selected columns**, formula columns are not available in the column picker — only enrichment and action columns can be selected. If you need a date value (such as today's date) to update reliably on a schedule, use an enrichment column instead of a formula column. See [Formula column date value didn't update after a scheduled run](#formula-column-date-value-didnt-update-after-a-scheduled-run) for the recommended approach.
 
