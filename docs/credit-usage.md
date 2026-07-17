@@ -86,6 +86,8 @@ All views allow you to download the data as a CSV for further analysis.
 
 ### Understanding workflow-specific credit usage
 
+On the **Workflows** tab, use **When**, **Integrations**, or **Owner**, then select **Apply filters** to narrow the workspace’s workflow spend.
+
 For a detailed breakdown of credit spend within a specific workflow, access the workflow credit usage dashboard from two places:
 
 _From the workspace credit dashboard:_
