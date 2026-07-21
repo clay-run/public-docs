@@ -12,6 +12,8 @@ Manage account and workspace settings, integration accounts, and billing.
 
 Your account settings allow you to keep your personal data up to date and ensure your account remains secure. Below are the steps for updating key details like your profile picture, name, and password.
 
+If Google shows `Access blocked` while you connect a sender mailbox, see [Connect with Google OAuth in Sequencer](./connect-your-own-email-accounts.md#connect-with-google-oauth).
+
 ## **Update your profile picture**
 
 To update your profile picture:

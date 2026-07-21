@@ -50,6 +50,8 @@ Before the first mailbox on a domain can connect, a Google Workspace admin autho
     -   `No, I need to configure it now` — reveals the admin steps below. You'll need Workspace admin access, and the modal also includes a video walkthrough.
 3.  In the `Search for Clay Sequencer` step, copy the Clay Sequencer Client ID with the copy button next to it. Your admin needs it to find the app.
 
+If Google shows `Access blocked: clay.com has not completed the Google verification process` or `Error 403: access_denied` while you're connecting a sender, ask your Google Workspace admin to check the Clay Sequencer app's access for the mailbox's organizational unit. Follow the authorization steps below, or see [Connect via SMTP](#connect-via-smtp) for manual setup.
+
 ### Authorize the Clay Sequencer app in Google Workspace
 
 1.  Open your Google Workspace Admin panel — the modal links directly to it — and go to `Security` → `API Controls` → `App Access Control`.
