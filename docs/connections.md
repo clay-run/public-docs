@@ -48,6 +48,10 @@ In the `Status` column, click `Verify` to re-check a connection's credentials. T
 
 ## FAQs
 
+### What if my provider isn't listed?
+
+Use `Create` to search for available providers. The search on the Connections page only filters connections already in your workspace. If Clay has no native integration for your provider, use the [HTTP API enrichment](https://university.clay.com/docs/http-api-integration-overview) to call the provider's API from a table. On current paid plans, HTTP API is available on Growth and Enterprise.
+
 ### What's the difference between a user-added and a Clay-provided connection?
 
 A user-added connection is one that someone in your workspace added with their own credentials, and its owner is that user. A Clay-provided connection is provided by Clay and shared with anyone in the workspace. Use the `Account type` filter to see each.
