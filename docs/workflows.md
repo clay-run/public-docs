@@ -192,6 +192,8 @@ Parts of the standard library are unavailable too — anything that needs networ
 
 `context` holds the step's inputs, and only the fields listed under `Inputs` reach it — to use another node's output, add it as an input first. Read one with `context.get_input('field_name')`, passing `default=` or `type=` to mark it optional or typed. `context` is a dict, so `context.get('field_name', default)` and `context['field_name']` work too.
 
+A mapped object, such as a company record returned by a HubSpot lookup, reaches Python as a dictionary. For example, map the object to `hubspot_company` under `Inputs` and use `context['hubspot_company'].get('name', '')` in the handler. You can read the dictionary directly without parsing JSON. A mapped array arrives as a Python list.
+
 Return a dictionary with string keys, like `{'score': 42}`, and that dictionary becomes the step's output for the nodes downstream. Imports and constants outside `handler` are fine, and anything you `print()` is captured in the run's logs — the quickest way to see what the step actually received.
 
 ### `Run function`
