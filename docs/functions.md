@@ -69,7 +69,7 @@ To install a prebuilt function maintained by Clay, see [Adding a managed functio
 
 1.  On your Clay homepage, go to `Functions` and select the function you want to edit.
 2.  Select `Edit function` in the top of the function's settings panel.
-3.  While your function is in edit mode, you can safely modify and test your function.
+3.  While your function is in edit mode, you can safely modify and test your function. This is where users with edit access can save column **Run settings**, including **Auto-run**.
     -   You can click `Add test inputs` to:
         1.  Manually enter test data.
         2.  Select recent inputs to replay inputs received by your live function.
