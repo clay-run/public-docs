@@ -120,7 +120,7 @@ Use this step for the parts of a play that need judgment rather than a fixed loo
 
 Branches the graph. Each branch gets its own outgoing connection point, and you pick how the decision is made from three tabs:
 
--   `Rules` — a filter builder over field values, evaluated top to bottom with the first match winning. Free. Use it for clear-cut routing, like a personal email address against a work one. `End run when no rule matches` decides what happens to a record that satisfies none of them.
+-   `Rules` — a filter builder over field values, evaluated top to bottom with the first match winning. Free. Use it for clear-cut routing, like a personal email address against a work one. When no rule matches, the node follows its `Otherwise` connection if one is present. `Otherwise` is a built-in branch label. If you leave it unconnected, select `End run when no rule matches` to end the run successfully. With no connection and the option cleared, the run fails.
 -   `Code` — a Python handler that calls `context.transition_to()` to pick the branch, for logic the filter builder can't express, like a combined recency-and-status gate. Free. See **Routing to several branches in code** below.
 -   `AI` — a prompt plus named routes, for a call that needs reasoning, like whether an account is a strategic fit. Costs about one action.
 
@@ -138,7 +138,7 @@ A `Code` conditional takes its branches from the code itself: Clay reads the `co
 
 Write both arguments out as text in the call rather than building them from a variable, since Clay reads them from the code without running it. If two nodes share a name, Clay asks you to use a unique name or the node's ID instead.
 
-Branches are keyed on the label, so two calls sharing one label collapse into a single branch — vary the label when you want separate paths. A code conditional has no `Otherwise` branch once its script has branches of its own, so a run whose code chooses nothing fails rather than falling through. Route to a name that isn't connected and the run fails too, naming the steps it could have continued to.
+Branches are keyed on the label, so two calls sharing one label collapse into a single branch — vary the label when you want separate paths. Once its script defines branches, a code conditional follows only an explicit route. If the code chooses none, the run fails. Route to a name that isn't connected and the run fails too, naming the steps it could have continued to.
 
 ### `Classify`
 
