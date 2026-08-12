@@ -182,6 +182,10 @@ Yes — when Claude or ChatGPT chains a Find Contacts result into a Function cal
 
 ### **Data and Audiences**
 
+**How far back can I ask about account activity?**
+
+The reps connector can use activity data from the past 365 days for accounts you can query. It can also include associated signal events, subject to result limits. For a configurable lookback in a table, see **Get Audiences Activity** in [Audiences](https://university.clay.com/docs/audiences).
+
 **What does "ask questions about accounts" actually see?**  
 It runs a read-only query against your Audiences data layer. It can only see fields you've synced and exposed to Audiences — nothing outside that. It doesn't write back to records, which is why Audiences activity triggered through MCP won't appear in the Audiences Activity UI. Querying Audiences this way uses actions, not credits.
 
