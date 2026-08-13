@@ -69,7 +69,9 @@ To get the best results when using Clay in Claude:
 
 -   Include the company domain (e.g., "[rippling.com](http://rippling.com)"), not just the company name
 -   Limit your search to one company at a time for more accurate results
--   Be specific with criteria: job titles, locations, seniority, keywords
+-   Specify location and seniority. Give related job titles and any exclusions, such as compliance managers, fraud leads, and payments risk managers, excluding sales and support roles.
+-   For current employees, say so explicitly. If you’re looking for several unrelated teams, search for each team separately.
+-   Specify the number of results and the fields you want. For example, ask for up to 10 people with their name, title, profile URL, and location.
 -   If you aren't sure what job title you're looking for, try asking "who manages X at company"
 -   Avoid broad queries or general web searches
 
