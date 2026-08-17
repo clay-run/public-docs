@@ -156,6 +156,16 @@ To remove a member from your workspace:
 -   You cannot remove the last admin from a workspace — at least one admin must remain at all times.
 -   Access is revoked immediately. If the removed member has an active browser session open, they are not logged out of the current page right away — but their workspace permissions are invalidated instantly, so any new action, page refresh, or navigation will return an access-denied error.
 
+## Move your team to a new email domain
+
+Plan the move while teammates can still access their old inboxes. Keep at least one active admin on the original workspace throughout the move.
+
+1.  Have an admin [change their Clay login email](./workspace-administration-documentation.md#change-your-account-email-address) and confirm they can still open `Settings` > `Team` in the original workspace. For an organization that uses SSO or SCIM, coordinate the change with your identity provider admin and Clay support. See [Account emails in SCIM provisioning](./scim-provisioning.md#account-emails).
+2.  Have teammates with eligible accounts use the same sign-in change while they can verify both addresses. If someone signs in with the new email and lands in a personal workspace, a workspace admin can [invite the new address](#add-workspace-members) to the original workspace if they need access from that account. Assign the intended role and have them accept the invite while signed in with the invited address.
+3.  If you added a separate account, verify its workspace access and review any resources or integrations tied to the old account before [removing the old membership](#remove-a-team-member).
+
+If no admin can get into the original workspace, [contact Clay support](https://www.clay.com/contact) for help recovering access or managing the original workspace's [subscription](./plans-and-billing.md#cancel-your-plan). Include the original workspace name or ID if you know it.
+
 ## Transfer ownership of a workbook or standalone table
 
 In an Enterprise workspace with `Access permissions` available, workspace admins can transfer ownership of any workbook or standalone table. The current owner can also transfer it. The new owner must already be a workspace member.
