@@ -306,6 +306,12 @@ To manage multiple sorts:
 3.  **Drag** sort items up or down to change their priority — the topmost item always has the highest priority.
 4.  Click the **×** on a sort item to remove it.
 
+## Table views
+
+A table view saves its own filters, sorts, and column visibility. Clay saves changes to the view as you make them. Switching views changes what you see while keeping the same underlying rows.
+
+To make a copy of a view, right-click its tab and select **Duplicate view**. Adjust the copy's [filters](#filter-rows), [sorts](#sort-columns), or [visible columns](#hiding-columns) without changing the original. To export the visible rows and columns, see [Download as a CSV](https://university.clay.com/lessons/download-as-a-csv-clay-101).
+
 ## Filter rows
 
 You can filter your table to show only rows that match specific criteria. Filters are view-specific — each view of a table can have its own independent filter configuration.
