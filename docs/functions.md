@@ -34,8 +34,8 @@ Functions are built for workflows you'd otherwise rebuild from scratch in every 
     -   **Define your inputs** — the values that will change from table to table (e.g., `Domain`). Everything else is fixed logic that stays the same.
     -   **Define your outputs** — the value that you will return from the function.
     -   Note: You can change all the above settings after you create the function as well.
-5.  (Optional) Check `Replace columns with function` to swap out the original columns in your table with the new function
-    1.  Clay will copy over all the existing data so nothing is lost. **This can take a few minutes for larger tables**.
+5.  `Replace columns with function` is checked by default. Uncheck it before creating the function if you want to keep the original columns in your table.
+    1.  If you leave it checked, Clay copies existing values for the outputs you selected into the new function column. This can take a few minutes for larger tables. See [How do I find my original columns and data?](#what-happened-to-my-original-columns-and-prompts-after-i-used-replace-columns-with-function).
 6.  Click `Create` → `Create`. Your function now appears in the left-hand column of your table.
     1.  You can also click `Create + Open in Function Editor` to view/edit the new functions immediately (See "Editing a function" for more details).
 7.  The function is now ready to be used in your workflow and will also appear under the `Functions` tab on your Clay homepage.
@@ -286,6 +286,8 @@ When you check **Replace columns with function** during function creation, Clay 
 1.  In your table, click the function column's header (for example, "Enrich with all columns for…").
 2.  Select **Edit function** to open the function editor.
 3.  Your original columns appear inside the function exactly as they were — click any column header to see its full configuration, prompt text, and settings. From here you can copy any prompt out to reuse elsewhere.
+
+To see the copied output values for a row, click its cell in the new function column and open **Cell details**. The values appear under their output field names.
 
 **To restore the original separate columns:**
 
