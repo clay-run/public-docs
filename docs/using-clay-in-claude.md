@@ -143,6 +143,10 @@ Go to `Settings` → `Usage` → `MCP` tab. Your usage appears there, broken dow
 
 Claude will automatically activate Clay based on context when you ask about finding people, researching accounts, or enriching contacts. You don't need to explicitly mention Clay in your prompt—just describe what you need.
 
+**Why does Claude keep asking for permission to use Clay?**
+
+Claude manages approvals for connector tools. If prompted, `Allow once` approves the current call. When available, `Always allow` lets Claude use that tool again without asking. Your organization’s Claude settings can require approval on each call. See [Claude’s connector permissions](https://support.claude.com/en/articles/11176164-use-connectors-to-extend-claude-s-capabilities).
+
 **Can I ask which Functions are available to me?**
 
 Yes. Ask _"What functions do you have?"_ or _"What workflows has RevOps built for me?"_ and Claude will list any Functions your ops team has enabled for your account.
