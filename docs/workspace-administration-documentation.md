@@ -72,12 +72,11 @@ In `Settings` > `Account` > `Security`, click `Change sign-in` and select `Switc
 
 ## **Clay API key access**
 
-Your Clay API key enables Clay-specific integrations and external connections. To manage your API key:
+Some older integrations, such as Zapier, use your legacy personal Clay API key. To manage it, go to **Settings** → **Account** → **API key (legacy)**.
 
--   Go to `Settings` >`Your profile` > `API key`.
--   Use the following options:
-    -   `Copy` the key for application use.
-    -   `Regenerate` the key if compromised.
+Clay shows the full key only when you create or regenerate it. Copy it to a secure location before closing the dialog. After you close it, Clay shows a masked value. If you need the full key again, use a copy you already saved. If you have no saved copy, select **Regenerate key** and confirm.
+
+Regenerating the key immediately invalidates the previous one. Before you regenerate, identify any integrations or API requests that use the old key. Update them with the new key afterward. If a connection in **Settings** → **Connections** uses the old key, use **Reconnect** on that connection.
 
 ## **Delete your account**
 
