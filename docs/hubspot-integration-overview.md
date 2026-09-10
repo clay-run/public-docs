@@ -94,7 +94,7 @@ Use this action to create an association between two objects in HubSpot.
 -   **From Object ID:** The ID of the source object.
 -   **To Object ID:** The ID of the target object.
 
-### `Action` Retrieve associated objects
+### `Action` Get associated objects
 
 Use this action to retrieve associations between two objects in HubSpot.
 
@@ -598,11 +598,17 @@ Clay's HubSpot integration does not include a native action for creating Notes. 
 
 If a note you created does not appear in HubSpot, confirm that your HubSpot role has permission to view unassigned notes and that your HubSpot view filter includes notes.
 
-### Why does "Retrieve associated objects" return at most 20 results, even when HubSpot shows more?
+### How do I update a HubSpot contact from a company row?
 
-The "Retrieve associated objects" action has a maximum result count of 20 per run, enforced in Clay's code. The **Limit** field accepts values between 1 and 20 — entering a higher value is not possible. The action also performs a single API call and does not paginate automatically: if an object has more than 20 associated records in HubSpot, only up to 20 are returned in a single run. There is no built-in way to retrieve more than 20 associated objects through this action in a single run.
+Add **Get associated objects**, set **From Object Type** to **Company** and **To Object Type** to **Contact**, then map **From Object ID** to the company record ID. Select one contact ID from the results and map it to **HubSpot Object ID** in an **Update object** action with **Object Type** set to **Contact**.
 
-### Why does "Retrieve associated objects" return No data even though the association exists in HubSpot?
+Each **Update object** run takes one record ID. To update multiple contacts from a result, use [Send table data](send-table-data.md) to send each contact to its own row, then map that row's ID to **Update object**. **Get associated objects** returns up to 20 results per run.
+
+### Why does "Get associated objects" return at most 20 results, even when HubSpot shows more?
+
+The "Get associated objects" action has a maximum result count of 20 per run, enforced in Clay's code. The **Limit** field accepts values between 1 and 20 — entering a higher value is not possible. The action does not paginate the association results: if an object has more than 20 associated records in HubSpot, only up to 20 are returned in a single run. There is no built-in way to retrieve more than 20 associated objects through this action in a single run.
+
+### Why does "Get associated objects" return No data even though the association exists in HubSpot?
 
 The most common cause is a mismatch between **From Object Type** and the actual type of the record whose ID you pass as **From Object ID**. Clay passes both values directly to HubSpot's API without checking that they match — if they don't, HubSpot queries the wrong path and returns `{"results":[],"totalFound":0}`, which Clay renders as **No data**.
 
@@ -626,11 +632,11 @@ HubSpot Activities — including calls, emails, meetings, notes, and tasks — a
 
 ### Should I use Lookup in Audiences or a live HubSpot lookup to pull CRM context into a workflow?
 
-If HubSpot is connected to [Clay Audiences](audiences.md#importing-from-hubspot), you can pull HubSpot context into a table or workflow in two ways: `Lookup in Audiences`, which reads the HubSpot records Clay has already synced into Audiences, or a native HubSpot action such as **Lookup object** or **Retrieve associated objects**, which reads from your HubSpot account when the step runs.
+If HubSpot is connected to [Clay Audiences](audiences.md#importing-from-hubspot), you can pull HubSpot context into a table or workflow in two ways: `Lookup in Audiences`, which reads the HubSpot records Clay has already synced into Audiences, or a native HubSpot action such as **Lookup object** or **Get associated objects**, which reads from your HubSpot account when the step runs.
 
 The following table compares `Lookup in Audiences` with live HubSpot actions for pulling CRM context:
 
-| | `Lookup in Audiences` | Live HubSpot action (**Lookup object**, **Retrieve associated objects**) |
+| | `Lookup in Audiences` | Live HubSpot action (**Lookup object**, **Get associated objects**) |
 |---|---|---|
 | Where the data comes from | HubSpot records already synced into Audiences | Your HubSpot account, at the time the step runs |
 | HubSpot API calls | None — reads Clay's Audiences data | Calls HubSpot's API each time the step runs |
@@ -638,7 +644,7 @@ The following table compares `Lookup in Audiences` with live HubSpot actions for
 | HubSpot objects available | Contacts, Companies, and Deals | Company, Contact, Deal, Lead, and custom objects |
 | HubSpot activities (calls, emails, meetings, notes) | Not available | Not available |
 
-**HubSpot activities aren't available through either option.** The Audiences HubSpot source imports Contacts, Companies, and Deals only — unlike the Salesforce source in Audiences, it has no option to import activities. Clay's native HubSpot actions don't read calls, emails, meetings, or notes either; **Retrieve associated objects** returns associated Company, Contact, Deal, Lead, and custom object records, not activities. To reference HubSpot activity history in downstream steps or messaging, use one of the workarounds in [Why can't I import HubSpot Activities (calls, emails, meetings, notes, or tasks) into Clay?](#why-cant-i-import-hubspot-activities-calls-emails-meetings-notes-or-tasks-into-clay):
+**HubSpot activities aren't available through either option.** The Audiences HubSpot source imports Contacts, Companies, and Deals only — unlike the Salesforce source in Audiences, it has no option to import activities. Clay's native HubSpot actions don't read calls, emails, meetings, or notes either; **Get associated objects** returns associated Company, Contact, Deal, Lead, and custom object records, not activities. To reference HubSpot activity history in downstream steps or messaging, use one of the workarounds in [Why can't I import HubSpot Activities (calls, emails, meetings, notes, or tasks) into Clay?](#why-cant-i-import-hubspot-activities-calls-emails-meetings-notes-or-tasks-into-clay):
 
 -   **Rollup properties:** Store the activity data you need in HubSpot rollup properties on the Contact or Company. A live **Lookup object** action reads them like any other property, and `Lookup in Audiences` reads them once you add them to your Audiences HubSpot import field mapping.
 -   **HTTP API:** Call HubSpot's Engagements endpoints directly with Clay's **HTTP API** integration and a HubSpot Private App token.
