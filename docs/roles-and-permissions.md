@@ -10,7 +10,7 @@ Understand roles and permissions in Clay.
 
 ## Roles in Clay
 
-Clay offers three user roles with different permission levels to help manage your workspace effectively.
+Clay workspace roles determine which features and resources each team member can access.
 
 ### Admins
 
@@ -72,7 +72,7 @@ In both cases, credits come from your workspace's shared credit balance. To keep
 
 ## Sales rep
 
-The sales rep role is designed for team members who need to set up email accounts for the Clay Sequencer and/or access Clay through AI tools (Claude, ChatGPT, or Microsoft Copilot) via the Clay MCP integration. Users with this role **cannot access the standard Clay workspace** — they have no access to tables, workbooks, or other workspace resources. When a Sales Rep user logs in, they see a setup page prompting them to connect an AI platform (Claude, ChatGPT, or Microsoft Copilot) and manage their email accounts for the Sequencer. This is the expected experience — the page does not include navigation to the standard Clay interface.
+The sales rep role is designed for team members who need to set up email accounts for the Clay Sequencer and/or access Clay through AI tools (Claude, ChatGPT, or Microsoft Copilot) via the Clay MCP integration. Users with this role **cannot access the standard Clay workspace** — they have no access to tables, workbooks, or other workspace resources. Sales reps open a dedicated experience when they sign in to the workspace. They may see a setup screen, and the available options depend on the workspace.
 
 **Sales reps can:**
 
@@ -88,9 +88,10 @@ The sales rep role is designed for team members who need to set up email account
 -   Open the workspace [Usage dashboard](https://university.clay.com/docs/credit-usage)
 
 Admins control which Functions reps can access (via the Functions settings page) and can set per-user credit limits. See [MCP settings](https://university.clay.com/docs/mcp-settings) for details.
-**If you were assigned the Sales Rep role but need access to the standard Clay workspace**, contact your workspace admin and ask them to change your role. Admins can update roles at `Settings` → `Team`.
 
-**Note:** Currently, we do not support table-level view restriction. Members can view all tables/workbooks once invited to a workspace.
+**If you land on a Sales Rep screen and need access to tables or workbooks**, ask a workspace admin to check your role in `Settings` → `Team` and assign the role you need. If your role is [managed by SCIM](./scim-provisioning.md#manage-members-and-roles), the role change goes through your identity provider.
+
+**Note:** Currently, we do not support table-level view restriction. Members with standard workspace access can view all tables and workbooks in the workspace.
 
 ## Add workspace members
 
@@ -193,7 +194,7 @@ Workspace admins and workbook owners can manage who can edit a workbook.
 
 If someone has yet to join the workspace, [invite them to the workspace](#add-workspace-members) first.
 
-**These settings control edit access only, not visibility.** All workspace members can see every workbook once they are invited to the workspace — there is no way to hide specific workbooks from specific users. If your goal is to prevent certain users from seeing a workbook entirely, that is not currently supported in Clay.
+**These settings control edit access only, not visibility.** Members with standard workspace access can see every workbook — there is no way to hide specific workbooks from specific users. If your goal is to prevent certain users from seeing a workbook entirely, that is not currently supported in Clay.
 
 ### Manage workbook edit access for teams or folders
 
