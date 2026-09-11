@@ -95,6 +95,10 @@ MCP is used by interactive AI assistants (such as Claude Desktop and ChatGPT) us
 
 No. The CLI builds logic via Workflows, not tables. The [structured table query endpoint](https://developers.clay.com/tables) reads data from known, API-synced Clay tables. There are no current plans to support table building via the developer platform.
 
+### Can I query a table function with structured table queries?
+
+Table functions do not support API table sync, which is required for structured table queries. If a query includes a function table, remove it from the query. To retrieve outputs for calls you start via the API, use the [Routines API results endpoint](https://developers.clay.com/routines/api#read-the-results).
+
 ### Can I build Workflows with the API or CLI?
 
 Yes. You can build workflows from the CLI and the Plugin, and they run like any other workflow in your workspace.

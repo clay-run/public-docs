@@ -621,6 +621,8 @@ Clay returns a run ID immediately — poll `GET /routines/run/{run_id}/results` 
 
 To allow a field to have no value, make the input optional — see [How do I make a function input optional?](#how-do-i-make-a-function-input-optional).
 
+To query records in regular Clay tables, see [structured table queries](clay-api-cli.md#can-i-query-a-table-function-with-structured-table-queries).
+
 For rate limits, batch sizes, and concurrency limits, see [What are the concurrency and rate limits when calling a function via the API?](#what-are-the-concurrency-and-rate-limits-when-calling-a-function-via-the-api).
 
 ### What are the concurrency and rate limits when calling a function via the API?
