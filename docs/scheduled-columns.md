@@ -45,6 +45,12 @@ To control this:
 
 Scheduled columns are best suited for data enrichment columns where refreshing values over time is the goal — for example, headcount, funding data, or job titles.
 
+### Retry a lookup on a schedule
+
+If a lookup sometimes runs before an external system has created the record, select just that lookup under **Only selected columns** and set the schedule for when you expect the record to be available. The schedule considers every row in the table, including rows outside the current view and rows with a prior match. Eligible runs can consume Actions and Data Credits at the lookup's usual rates.
+
+For a targeted retry, use the [manual run option under Delay run](enrichments.md#delay-run).
+
 ## Downstream columns after a scheduled run
 
 Scheduled column runs force-run **only the selected columns**. After the scheduled column completes and its output updates, downstream columns that reference it follow Clay's normal auto-run rules:
