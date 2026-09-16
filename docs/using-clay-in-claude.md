@@ -159,9 +159,15 @@ In Claude chat (claude.ai), Clay shows enrichment results in Clay's interactive 
     -   `Use Clay to enrich these two people: [Name] at [company.com] and [Name] at [company.com]. Return work email, phone, title, and social profile URL. After the widget loads, also write the results as a plain markdown table (one row per person) and as a CSV code block so I can copy them.`
     -   If the widget has already loaded, follow up in the same chat with `Put that in a CSV code block` and Claude will reformat the results.
 2.  **Click `Open in Clay`.** This creates a table in your Clay workspace with the results. From that table, you can export to CSV or push the data to your CRM.
-3.  **Use Claude Code if you do this often.** Claude Code doesn't display the Clay widget. Clay returns the results as text in the conversation instead, so everything can be copied by default. It's the same Clay connector and the same data.
+3.  **Use Claude Code in a terminal.** The terminal client shows Clay results as text, which you can copy.
 
 For better results with any of these options, include the company domain (e.g., `acme.com`), not just the company name, and say exactly which fields you want back.
+
+**Troubleshooting: The Clay widget or `Open in Clay` is missing**
+
+In Claude chat, try a people or company search and ask Claude to use the Clay connector. Confirm Clay is enabled for the conversation and connected to the intended workspace. If the connection looks stale, disconnect Clay and reconnect from the [Claude connector page](https://claude.com/connectors/clay).
+
+If you use Claude through Team or Enterprise, ask your Claude admin to check the connector and tool permissions. If you use Claude Code in a terminal, results appear as text. You can ask Claude for a table or CSV as described above.
 
 **Troubleshooting: "SDK auth failed: Client name must not impersonate a known platform"**
 
