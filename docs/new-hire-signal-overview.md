@@ -91,3 +91,9 @@ The **Job title** filter lets you specify job title keywords and how they're mat
 The **Job titles to exclude** field removes hires whose title contains any of your listed keywords as a whole word. For example, adding "Analyst" will exclude "Data Analyst", "Financial Analyst", and "Business Analyst" — any title where "Analyst" appears as a complete word.
 
 Note that the match is word-level, not character-level: adding "Engineer" will exclude "Software Engineer" and "Senior Engineer", but will **not** exclude "Engineering Manager" or "Engineering Tech" (because "engineering" is a different word from "engineer"). To exclude titles containing "engineering", add "engineering" as a separate keyword.
+
+### Why did my New hire signal return fewer people than expected?
+
+When you apply both a job title filter and a seniority filter, a hire must match both. If your title list already identifies the roles you need, try removing the seniority filter or including common title variations, such as “Chief Human Resources Officer” and “CHRO.”
+
+If you're also filtering by location, **Search raw location field** includes free-text locations in the search. This can help when a hire's location is missing from the structured location fields.

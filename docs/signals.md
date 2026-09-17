@@ -137,6 +137,8 @@ Under the hood, Clay creates a separate signal event for each individual new hir
 
 The workflow fires each time your signal runs and finds matching hires — its cadence follows the frequency you set for the signal (daily, weekly, etc.).
 
+If the signal is finding fewer hires than expected, review the [New hire filters](new-hire-signal-overview.md#why-did-my-new-hire-signal-return-fewer-people-than-expected).
+
 ### How do I update or replace my master source table without breaking my signal workflows?
 
 Signal columns reference their source table by its internal ID, not its name. Renaming a table won't break any connected signals — but replacing it with a different table will disconnect them unless you update each signal to point to the new one.
