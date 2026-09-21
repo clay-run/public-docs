@@ -40,6 +40,24 @@ To change your account password:
     -   _Note: This option is available only if you signed in using a password and not via an authentication service such as Google or SSO._
 -   Follow the instructions in the email to securely update your password.
 
+## Change your account email address
+
+The email field in `Your details` is read-only. To update it, go to `Settings` > `Account` > `Security` and click `Change sign-in`.
+
+-   **Email and password:** Select `Change your login email`, then verify the code sent to your current inbox. Enter your new email address and verify the code sent there. Select `Also change your password` if you want to set a new password at the same time. Review the change and click `Continue to sign in`.
+-   **Google:** Select `Change your Google account` and verify the code sent to your current inbox. Click `Continue with Google` and choose the Google account you want to use.
+
+Your workspace data stays with your account. Clay signs you out of your current sessions. Sign back in with your updated credentials.
+
+If you see `This email can't be used.`, try a different address or [contact Clay support](https://www.clay.com/contact). If you lose access to your current inbox, contact Clay support. If your organization manages your sign-in, contact your organization admin.
+
+## Switch how you sign in
+
+In `Settings` > `Account` > `Security`, click `Change sign-in` and select `Switch to email and password` or `Switch to Google sign-in`, depending on how you currently sign in. Verify the code sent to your current inbox.
+
+-   To switch to email and password, keep your current email or enter a new one, then set a password. If you enter a new email, verify that inbox too. Click `Continue to sign in` and sign in with your email and password.
+-   To switch to Google, click `Continue with Google` and choose the Google account you want to use. When the change is complete, sign in with that Google account.
+
 ## **Clay API key access**
 
 Your Clay API key enables Clay-specific integrations and external connections. To manage your API key:
