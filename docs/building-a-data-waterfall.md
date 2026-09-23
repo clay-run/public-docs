@@ -384,56 +384,10 @@ See [HG Insights integration](hg-insights-integration-overview.md) for more deta
 
 ## Personal Email waterfall
 
-The **Personal Email** waterfall finds a person's personal (non-work) email address by querying multiple data providers in sequence — stopping as soon as one returns a result for that contact.
+The **Personal Email** waterfall tries a sequence of providers to find a person's personal email address. In your table, click **Add enrichment**, search for **Personal Email**, and select the waterfall. Map your inputs and click **Save**.
 
-You won't be charged by most providers that don't return a result for a row, making the Personal Email waterfall one of the most credit-efficient ways to build personal email coverage at scale.
+Several providers can search with a professional profile URL alone. Other input combinations vary by provider. Check the inputs for the providers you plan to use in **Full configuration**, where you can also choose a validator.
 
-### Setting up the Personal Email waterfall
+The recommended order prioritizes email quality and coverage. To test a different order, [edit the waterfall](#editing-an-existing-waterfall), compare the prices in **Waterfall sequence**, and run a small sample. The average credit cost shown in the editor is an estimate. See [How waterfall credits are charged per provider](#how-waterfall-credits-are-charged-per-provider).
 
-Available on all plans, including Trial.
-
-1.  In your table, click **Tools** in the top right corner, then select the **Enrich** tab.
-2.  Search for `Personal Email` and select the **Personal Email** waterfall.
-3.  Choose between **Quick setup** and **Full configuration**.
-4.  Map your input columns and click **Save**.
-
-**Inputs**
-
-The stronger the identifiers you provide, the higher your match rate:
-
--   **LinkedIn profile URL** — the single most accurate identifier; include it whenever available.
--   **Full name + company domain** (or company name) — a reliable fallback when no LinkedIn URL is available.
-
-Map whichever columns you have. Providing both a LinkedIn URL and a name/company combination gives more providers enough data to attempt a match.
-
-**Output:** Personal email address
-
-### How credit cost works
-
-Each provider in the **Waterfall sequence** shows its per-row credit cost. Most providers charge credits only when they return a result for a row — if the first provider finds a match, only that provider's cost applies and no further providers are called. A small number of providers charge per row regardless of whether they return a result.
-
-The average expected cost shown next to the waterfall in the Tools panel reflects historical coverage across providers — it is not a guaranteed per-row price. Your actual cost per row depends on which provider finds a match first, which varies based on your list.
-
-### Provider order: quality vs. cost
-
-The default provider sequence is optimized for **data quality** (the "Outreach with personal email" preset), not lowest cost. Providers are ordered to maximize coverage and accuracy, which means a higher-cost provider may appear early in the sequence.
-
-To reduce average credit spend, reorder providers so lower-cost options appear earlier:
-
-1.  Click the waterfall tab to open the waterfall menu and select **Edit group**.
-2.  In the **Full configuration** tab, go to the **Waterfall sequence** section.
-3.  Drag providers up or down to reorder them. The credit cost per row is shown next to each provider.
-4.  Toggle off any providers you want to skip without removing from the sequence.
-5.  Click **Save**.
-
-**Tip:** Moving a lower-cost provider earlier reduces average spend when it finds a match — but if that provider has lower coverage for your specific audience, the waterfall may fall through to higher-cost providers anyway, resulting in similar or higher spend overall. Test on a small sample before reordering at scale.
-
-### Avoiding duplicate enrichment
-
-If some contacts already have a personal email in another column or from a previous run, use a run condition to skip those rows:
-
-1.  In the waterfall's **Run settings**, click **Only run if**.
-2.  Enter a condition such as `[Personal Email column] is empty`.
-3.  Click **Save**.
-
-Clay skips the waterfall for any row where the output column already contains a value, preventing duplicate enrichment and unnecessary credit spend.
+If some rows already have a personal email in another column, use an **Only run if** condition to run the waterfall when that column is empty.
