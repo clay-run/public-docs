@@ -73,6 +73,8 @@ Scheduled sources are not available on the Free plan. For paid plans, the limit 
 
 If your workspace has reached its limit, you can remove schedules from sources you no longer need, or contact Clay support to request a higher limit.
 
+Signals use a separate schedule and do not count toward the scheduled sources limit. Scheduled enrichment columns have their own [scheduled tables limit](scheduled-columns.md).
+
 There is no in-app counter showing your current scheduled source count against the plan limit. To review which sources are on a recurring schedule, open **Settings → Credit Usage**, select the **Workspace** tab, and filter by **Recurring**. This view includes scheduled columns and signals in addition to scheduled sources, so it captures more than just sources — but it is the most direct way to find recurring schedules across all your tables when you are approaching the limit.
 
 ## Troubleshooting

@@ -283,11 +283,17 @@ To stop a signal from consuming credits, you must pause or disable it directly f
 
 You can review all active signals and their individual credit spend in the `Signals` tab of the [credit usage dashboard](/docs/credit-usage) (`Settings` → `Usage`).
 
+### What happens when my Signal's results table is full?
+
+When a results table reaches its row limit, the signal cannot add more rows. Check the table's row count to see the limit for that table. To make space, archive a copy of results you need and delete older rows. You can also enable a [row count alert](table-alerts.md), which has a default threshold of 45,000 rows. For compatible signal sources, use [auto-delete](table-management-settings.md#auto-delete-passthrough-tables) to clear processed rows.
+
+If you want to stop scheduled checks, pause the signal itself in **Edit signal**. Signals have a separate schedule from [scheduled sources](scheduled-sources.md#usage-limits). To change settings for several table-based signals, open **Edit signal** on each one.
+
 ### Why does my signal keep writing results to a new table instead of my existing one?
 
-Signals always write their matching events to a **new dedicated results table** — one row per event. Whether you start signal setup from the workbook's **Create** panel (select **Signals**, then the signal type) or from the global **Signals** sidebar, the existing table you select is used as the **input source** that supplies the companies or contacts to monitor; it is not the destination for the events. Clay creates a fresh output table to capture matching events.
+Table-based signals write their matching events to a **new dedicated results table** — one row per event. Whether you start signal setup from the workbook's **Create** panel (select **Signals**, then the signal type) or from the global **Signals** sidebar, the existing table you select is used as the **input source** that supplies the companies or contacts to monitor; it is not the destination for the events. Clay creates a fresh output table to capture matching events.
 
-Signals always add **new rows** for each matching event — one row per event, not a new column on existing rows. If your goal is to see signal data (such as a recent funding round) alongside your existing contacts, see the next FAQ.
+Table-based signals add **new rows** for each matching event — one row per event, not a new column on existing rows. If your goal is to see signal data (such as a recent funding round) alongside your existing contacts, see the next FAQ.
 
 ### My table has contacts (people). How do I bring company-level signal data into it?
 
