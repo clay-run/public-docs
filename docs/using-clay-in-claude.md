@@ -102,6 +102,8 @@ Clay in Claude pulls from a subset of its 150+ third-party data providers to pro
 
 If you need additional data points or more advanced workflows, access the full Clay platform at [app.clay.com](http://app.clay.com) with your same account to unlock more powerful enrichment and workflow capabilities.
 
+If a custom research data point returns an answer without sources, review the claims before relying on them. Include a source requirement and a fallback in your request. For example, `Include a source URL for each claim. If you can’t verify a claim, leave it out. If you can’t verify any claims, return “No information found.”`
+
 **Can I search for companies?**
 
 Company search is not currently supported. However, you can research companies by asking Clay questions about target accounts—tech stack, funding, hiring trends, leadership changes, and more. Clay surfaces information that's otherwise hard to find: org charts, job changes, funding history, social context, and tech stack signals.
