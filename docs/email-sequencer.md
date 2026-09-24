@@ -136,7 +136,7 @@ Once all your settings are saved, you can launch your campaign. Launching a camp
 -   Your campaign becomes live, which means:
     -   Any new leads routed into the campaign will automatically be sequenced, enabling "always-on" campaigns for inbound routing.
     -   All campaign settings become locked, except custom `Webhooks` in Sequencer v1 campaigns, which you can still add or delete.
--   Campaign events are captured in the global campaign events table shared across your workspace (see [Campaign events table](#campaign-events-table)). In Sequencer v1 campaigns, event types you've sent to a custom webhook in `Advanced settings` go to that webhook instead and don't appear in the campaign events table.
+-   In Sequencer v2, campaign events are captured in the workspace-wide [campaign events table](#campaign-events-table). In table-based Sequencer v1 campaigns, events are captured in the campaign's own events table. If you route an event type to a custom webhook, those events go to the webhook instead of the table.
 
 At any point, you can pause or complete a campaign:
 
@@ -213,7 +213,7 @@ The `Lead status` column is populated by the sequencing provider behind the camp
 
 You can view and manage all campaigns from the **Sequencer** tab in the left sidebar, under **Orchestration**. If you're looking for a "Campaigns" tab and can't find it, it was renamed to **Sequencer** — your campaigns are all still there. This view summarizes every campaign in your workspace and shows you the workbook it belongs to.
 
-In the Sequencer homepage, you can access the `Global inbox` which centralizes replies across all campaigns, giving you one place to review and manage every response. `Global analytics` shows you how all of your campaigns are performing.
+In the Sequencer homepage, you can access the `Global inbox` which centralizes replies across all campaigns, giving you one place to review and manage every response. `Global analytics` shows you how all of your campaigns are performing. On Launch, Growth, and Enterprise plans, the **Events** button opens the workspace-wide [campaign events table](#campaign-events-table) for Audiences-powered sequences. Filter by **Campaign ID** to view events or build automations for a specific campaign.
 
 Check out the `Email accounts` tab to manage your fleet of sender accounts and the `Blocklist` tab to add or remove entries on your workspace's global blocklist.
 
@@ -1061,11 +1061,13 @@ To check this from your leads table, add a **Lookup rows in other table** column
 
 The Campaign Analytics dashboard — which shows aggregated engagement metrics such as open rates, click-through rates, and reply rates — is not accessible via Clay's public API. There is no API endpoint that returns the data shown on that page.
 
-To access campaign activity data for reporting, use the **Campaign Events table**. It is automatically created when a campaign launches (see [Campaign events table](#campaign-events-table)) and records sends, bounces, replies, and other activity as individual rows. Because it is a standard Clay table, you can export it or build automations on top of it.
+To access campaign activity data for reporting, use the **Campaign Events table**. It records sends, bounces, replies, and other activity as individual rows. Because it is a standard Clay table, you can export it or build automations on top of it.
 
 **For batch reporting across campaigns:** Open each campaign's events table, click `Tools` → `Export` → `Download CSV`. The export includes all rows visible in the current view and does not consume credits. Combine the exports from multiple campaigns in a reporting tool (Google Sheets, Excel, or a BI tool) for aggregated analysis.
 
-**For automated, real-time reporting:** Configure a webhook in the campaign's `Advanced settings` to stream events directly to your data warehouse or reporting system as they happen. In your campaign, go to `Settings` → `Advanced settings` → `Webhooks` and add your endpoint URL. See step 7 in [Create a new email sequence](#create-a-new-email-sequence) for full configuration details.
+**For automated reporting on Audiences-powered sequences:** On Growth and Enterprise plans, add an `HTTP API` action column to the workspace-wide events table and turn on `Auto-run` to send each event row to your reporting endpoint. See [How do I send Sequencer campaign data to Snowflake or another data warehouse?](#how-do-i-send-sequencer-campaign-data-to-snowflake-or-another-data-warehouse).
+
+**For automated reporting on table-based Sequencer v1 campaigns:** Configure a custom webhook under `Advanced settings`.
 
 ### I ran Pause lead in campaign, but my table still shows the lead as INPROGRESS. Did the pause work?
 
