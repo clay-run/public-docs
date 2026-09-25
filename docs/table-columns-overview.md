@@ -256,6 +256,12 @@ To get separate street address, city, state, country, and zip code columns from 
 
 Each address part, such as city or zip code, now appears in its own column and fills in for every row the Use AI column has run on. See [Use AI](use-ai-integration-overview.md) for more on prompts, models, and output fields.
 
+### Duplicate an enrichment with child output columns
+
+From the enrichment column’s menu, select **Duplicate**. The copy appears immediately to the right of the original in your current view. Existing child output columns stay linked to the original. To check the link, open a child column’s menu and select **Go to parent column**, or **Show parent column** if it is hidden.
+
+To create separate child columns for the copy, open one of its populated cells and use **Add to column** on each output you want to extract. See [Create child columns from a parent column](#create-child-columns-from-a-parent-column).
+
 ### Circular dependency error
 
 If Clay blocks the save with a **Circular dependency error**, or you see a **"Dag is cyclical"** error (status 400) while a column is updating, it means two or more columns reference each other — directly or indirectly — creating a loop. Clay blocks the update or save to prevent an infinite dependency cycle.
