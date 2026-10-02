@@ -25,7 +25,8 @@ The Clay connector in Claude lets you find people, enrich contacts, and draft pe
     -   Add filters (e.g., only people in the US or people who have been there for less than 6 months)
     -   Enrich contacts with additional data points (email address, work history summary, thought leadership)
     -   Draft personalized emails based on the research
-5.  At any time, you can open your results directly in Clay at [app.clay.com](http://app.clay.com) to access more powerful enrichment and workflow capabilities.
+5.  In the interactive widget, people and company searches show up to 20 results per page. If more results are available, click `Load more`.
+6.  At any time, you can open your results directly in Clay at [app.clay.com](http://app.clay.com) to access more powerful enrichment and workflow capabilities.
 
 ## Use cases for Clay in Claude
 
@@ -104,7 +105,17 @@ If you need additional data points or more advanced workflows, access the full C
 
 **Can I search for companies?**
 
-Company search is not currently supported. However, you can research companies by asking Clay questions about target accounts—tech stack, funding, hiring trends, leadership changes, and more. Clay surfaces information that's otherwise hard to find: org charts, job changes, funding history, social context, and tech stack signals.
+Yes. Ask Claude to find companies by criteria like location, headcount, and industry. For example, `Find B2B SaaS companies in New York with 200–500 employees`. You can also ask about a specific company’s tech stack, funding, or hiring trends.
+
+If Advanced Search is available in your workspace, ask Claude to filter for headquarters specifically. In [Advanced Search](https://developers.clay.com/searches/advanced), use `locations.any(...)` with `is_headquarters = true` to match the headquarters and put the country and state filters in the same location clause. Use full names such as `United States` and `Texas`.
+
+```text
+select from companies
+where locations.any(
+  is_headquarters = true and country_name = "United States"
+  and state_or_province in ("Texas", "Nevada")
+)
+```
 
 **Can I query my Audiences data or run analytical queries like "group by seller"?**
 
