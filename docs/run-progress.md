@@ -251,6 +251,8 @@ The column header has the following run options:
 -   **Run [N] empty or out-of-date rows** (column header menu → **Run column**): runs every empty, errored, or out-of-date row in the view.
 -   **Force run all [N] rows** (column header menu → **Run column**): re-runs every row in the view, including rows that already have results.
 
+When saving an edited enrichment column, **Save and run [N] rows in this view** also uses the current view. Check the visible row count before you run. Automatic runs can reach rows outside the view when [auto-run](auto-run.md#table-level-auto-run-master-control) is enabled. To investigate a completed run, check its cell count in the [Run view](credit-usage.md#understanding-table-specific-credit-usage). A run can process multiple cells per row.
+
 To run a column only on the rows you've highlighted:
 
 1.  Select the cells in that column for the rows you want.
