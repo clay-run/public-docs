@@ -154,7 +154,7 @@ You can't use a Companies audience segment to limit which companies a Find Compa
 
 ### Why does my table show fewer rows than the preview count?
 
-**The import may still be in progress.** Find Companies imports process asynchronously — rows are added in batches. If you check right after clicking Import, the row count will be lower than the final total. Wait a minute and refresh to see the complete count.
+**The import may still be in progress.** After you choose **Save to new table**, rows are added in batches. Check the row count again after the import finishes.
 
 If the count still doesn't match after the import finishes, the **preview count** (e.g., "Showing 50 of ~39,869 results") is an approximate figure — the `~` tilde prefix in the UI indicates the total is estimated using a fast approximate count, not an exact query. The actual import can return a slightly different total, and this is normal.
 
