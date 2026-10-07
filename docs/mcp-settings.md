@@ -68,7 +68,7 @@ MCP credit usage also appears at `Settings` → `Usage`, on the `MCP` tab. Spend
 If your workspace uses Clay Audiences, two additional workspace-level toggles appear on the `MCP` page:
 
 -   **Sync user IDs from audiences** — continuously syncs audience data to match MCP users to the Salesforce accounts they own. Updates run incrementally every 15 minutes, with a full sync once a week.
--   **Restrict account querying by Salesforce owner** — when enabled (the default when Salesforce is connected), reps can only query accounts they own in Salesforce. When disabled, reps can query any account in the synced audience.
+-   **Restrict account querying by Salesforce owner** — requires a Salesforce audience connection and is on by default when Salesforce is connected. When on, users with the Sales Rep role can query only the accounts they own in Salesforce. Turning it off lets those users query accounts across the synced audience.
 
 **Troubleshooting — error: "Contact queries are not available in this workspace":** If a rep using Clay through Claude or ChatGPT sees the error `Contact queries are not available when account ownership restriction is enabled. Disable "Restrict account querying by Salesforce owner" in workspace MCP settings to use contact queries`, the **Restrict account querying by Salesforce owner** toggle is on. Click `MCP` under **Orchestration** in the left sidebar and disable it. The MCP page is only visible to workspace admins — if you don't see it in the sidebar, ask your workspace admin to make the change.
 
