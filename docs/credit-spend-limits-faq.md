@@ -12,6 +12,8 @@ Answering questions about the credit spend limits feature.
 
 **Note:** This feature is only available for Enterprise Plan.
 
+For a monthly credit error in Claude or ChatGPT, check the [Agent users credit limit](https://university.clay.com/docs/mcp-settings#which-credit-limit-blocked-a-request).
+
 ## Who can set and manage credit limits?
 
 **Who can create and modify credit spend limits?**
