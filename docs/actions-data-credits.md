@@ -380,6 +380,8 @@ Actions reset each billing cycle and don't roll over, since they reflect the pla
 
 Data Credits work more like a currency and do roll over. The billing interval determines the standard rule, including for legacy Starter, Explorer, and Pro plans. Monthly paid plans have a total balance cap of 2× the monthly allotment, including the new grant. Annual plans can carry unused credits up to 15% of the annual allotment at an eligible renewal. A plan name such as Launch, Growth, or Pro does not establish the billing interval. See [Rollover Data Credits](#rollover-data-credits) for examples and eligibility.
 
+**Free plan:** When you upgrade to a paid plan, your remaining Free plan Data Credits expire and your balance is set to your new plan's Data Credit allotment.
+
 **Trial plans:** Trial Data Credits are handled differently — see the [*I have a trial, when do the Data Credits expire?*](#i-have-a-trial-when-do-the-data-credits-expire) section below for details.
 
 ### Why do I see a warning that credits are "over the rollover limit" when my current balance is below the 2× cap?
