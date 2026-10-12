@@ -83,3 +83,7 @@ Add a filter at the **results table level** using one of these approaches:
 -   **More accurate option:** Add an AI column with a prompt such as "Is this article primarily about [Company Name]? Answer yes or no." Then filter the table to only pass through "yes" rows before alerting or acting on the results.
 
 The AI column approach gives the most reliable results when precision matters.
+
+### Can I filter News & fundraising articles by country?
+
+The signal's news filters cover topics, result limits, and the earliest publication date. To narrow results by geography, classify the returned articles in the results table, then filter that table on the country mentioned or described in the article. Keep ambiguous articles in a separate view for review. The monitored company's location can differ from the country an article covers.
