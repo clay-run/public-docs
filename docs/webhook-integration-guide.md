@@ -44,7 +44,7 @@ The following defaults apply to Monitor webhook table sources:
 
 **Payload size:** Each HTTP POST to Clay's webhook endpoint must be 100 KB or smaller.
 
-**Record limit:** The default cap is 50,000 records currently held by each table webhook source. Deleting table rows that came from that source frees capacity. Filtering rows changes what you see in the table and keeps those records in the source.
+**Record limit:** The default cap is 50,000 records currently held by each table webhook source. Deleting table rows that came from that source frees capacity. Filtering rows changes what you see in the table and keeps those records in the source. If you need a higher record limit for an existing webhook source, ask Clay support whether a higher cap is available for that source.
 
 **What happens at the limit:** Clay rejects new requests with `403 Forbidden` and the message `Record limit reached for webhook`. Set an alert on that response in your sending system’s delivery logs. To resume, delete matching rows, use a new webhook URL, or enable auto-delete on an eligible intake table. Re-send rejected payloads after you restore capacity.
 
