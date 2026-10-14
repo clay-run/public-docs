@@ -76,6 +76,10 @@ The Clay CLI and Clay's Agent have the same workflow budget controls as the Clay
 -   **Create a workflow with a budget:** `clay workflows create --budget-id <budget-id>`
 -   **Change an existing workflow's budget:** `clay workflows update <workflow-id> --budget-id <budget-id>`
 
+## Assigning a budget to MCP usage
+
+Workspace admins can route a member's MCP spend to a named budget from the [Agent users page](https://university.clay.com/docs/mcp-settings#assigning-an-agent-user-to-a-credit-budget). A user's personal credit limit is managed on that same page.
+
 ## Tracking spend by resource on the Budgets page
 
 Open a budget from `Settings` → `Budgets` to see its spend over time. Use the **Breakdown** option to see that budget's spend split by resource — **Workflows** and **Workbooks** — so you can tell how much of a budget's credits went to workflows versus workbooks.
