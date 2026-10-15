@@ -130,7 +130,7 @@ When you want to work only with contacts that are **not** already in a reference
 -   Count related records (e.g., how many people map to each company)
 -   Detect interest/volume (e.g., multiple inbound form submissions tied to one company)
 -   Trigger follow-ups based on count (e.g., 0 → run a "find people" search; 3+ → prioritize outreach)
--   Use lookup results as input for an AI column — pull matching records from another table with Lookup Multiple Rows (e.g., your existing clients matched by a shared attribute like industry), then reference those results in a Use AI column prompt to compare, rank, or identify the best match (e.g., find the most similar existing client to use as social proof in outreach)
+-   Use lookup results as input for an AI column. Reference matching records in your Use AI prompt to compare or rank them, or to identify the best match. For example, [match case studies to accounts and draft an outreach line with Use AI](use-ai-integration-overview.md#tailor-an-outreach-line-with-a-case-study-lookup).
 
 **Best practices**
 

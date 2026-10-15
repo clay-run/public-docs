@@ -101,6 +101,15 @@ The **Templates** dropdown at the top of the Use AI panel lets you explore pre-c
 
 **Tip — testing prompt changes on a sample:** To iterate on a prompt without running your entire table, select a few rows, right-click, and choose **Run [N] rows** (or select specific cells and choose **Run [N] cells**). This lets you validate results before spending credits on every row. Note that when an AI column produces new output, any downstream columns that reference it will automatically re-run — this is expected behavior. To prevent downstream columns from triggering while you refine a prompt, use [Sandbox mode](sandbox-mode.md), which isolates your changes to a test copy of the table. See [Run progress and row management](run-progress.md) for full details on running specific rows.
 
+## Tailor an outreach line with a case-study lookup
+
+Store one case study per row in a reference table. Include its industry, company size, use case or topic, and the approved customer facts and results you want to use in outreach.
+
+1.  In your accounts table, add [Lookup Multiple Rows in Other Table](lookup-rows.md). Select the case-study table, set its industry column as the **Target column**, choose **Equals**, and insert the current account's industry into **Row value** using `/`. Use consistent industry labels in both tables.
+2.  Add a **Use AI** column and select **Create or modify content**. Use `/` to insert the lookup results and the account's company size. Include the event topic if it matters to the message. Set the lookup reference to optional if you want the prompt to run on rows with no matches.
+3.  Ask for one outreach sentence using the most relevant case study for the account's size and topic. Instruct the model to use only the supplied customer facts and results and return `No suitable match` if it cannot find a suitable case study.
+4.  Run the AI column on a few rows and check the selected case study and quoted results before running it across the table.
+
 ## Classifying rows with Use AI
 
 Classify is a `Use case` in Use AI that sorts each row into one of the categories you define — `Yes` or `No`, say, or SMB, Mid-market, and Enterprise. It doesn't research or write free text, so it fits best when the answer is already in your table and comes from a fixed list, like an ICP fit check or a persona tag. For anything that needs web research, use `Web research (Claygent)` instead.
