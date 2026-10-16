@@ -324,7 +324,9 @@ Open one to see its `Inputs` and `Outputs`, its step-by-step trace with per-step
 
 Select several runs to act on them together with `Pause`, `Resume`, `Stop`, or `Re-run`. `Stop` cancels the runs for good, so Clay asks you to confirm first.
 
-**Alerts.** `Alerts` in the `Runs` view tells you when a workflow needs attention, like when too many runs fail or no runs arrive during a timeframe, and can send to Slack or email. A workflow is watched only while it has a live automatic trigger.
+**Alerts.** In Enterprise workspaces where workflow alerts are enabled, `Alerts` in the `Runs` view tells you when a workflow needs attention, like when too many runs fail or no runs arrive during a timeframe, and can send to Slack or email. A workflow is watched only while it has a live automatic trigger.
+
+For scripted monitoring, use `clay workflows runs list <workflowId> --status failed` to list failed runs. See [Clay API & CLI](clay-api-cli.md) for setup.
 
 **Inspecting a waterfall result.** In the runs table, open a waterfall result cell to see the **Inputs** and **Outputs** tabs. In **Outputs**, review each provider’s result or error and its credit usage. Choose **View run trace** to inspect the waterfall step in the full run.
 
