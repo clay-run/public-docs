@@ -138,6 +138,16 @@ Clay MCP exposes several distinct actions to ChatGPT. In some enterprise account
 
 **Fix:** Your OpenAI workspace admin needs to review the Clay connector's action list in ChatGPT's admin settings and ensure all actions are enabled, not just the connector itself. This is an OpenAI-side access control, not a Clay configuration issue.
 
+### **Salesforce account queries return no results**
+
+Clay’s built-in MCP account and contact queries read the records synced to Audiences. A Salesforce connection used in Clay tables does not make those records available to the built-in queries.
+
+1.  Confirm that the AI client is connected to the intended Clay workspace and that the workspace has MCP access to Audiences.
+2.  Check that the Salesforce Accounts import has synced records to Audiences. Include any fields you want to filter by in the import mapping, such as a custom CSM owner field. See [Importing from Salesforce](https://university.clay.com/docs/audiences#importing-from-salesforce).
+3.  If the records are present, check [Audiences controls](https://university.clay.com/docs/mcp-settings#audiences-controls). When Salesforce owner restrictions are enabled, Sales Reps see only accounts they own, and their Salesforce user ID must be mapped.
+
+If your workspace does not use Audiences, you can still [look up or import Salesforce records in a Clay table](https://university.clay.com/docs/salesforce-integration-faqs).
+
 ### **Salesforce User sync is not configured for this workspace**
 
 If an account query shows this error, check **Sync user IDs from audiences** on `Agent users`. The toggle requires a Salesforce audience import in **Companies**. Once the sync matches the rep, the rep’s Salesforce ID appears in the users table.
