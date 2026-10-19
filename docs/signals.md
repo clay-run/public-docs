@@ -201,7 +201,7 @@ No — deleting a View that a Signal references will break the Signal. Each Sign
 
 No. Signals monitor changes at companies or contacts already in your data source (new hires joining, contacts getting promoted, contacts changing jobs, etc.). They are not a way to search for job postings from scratch.
 
-To search for open job postings by location, job title, or other criteria, use the **Find Jobs** source when creating a new table. You can also [schedule it to run on a recurring basis](https://www.clay.com/university/guide/scheduled-sources) (daily, weekly, etc.) so your table stays up to date with the latest postings.
+To search for open job postings by location, job title, or other criteria, use the **Find Jobs** source when creating a new table. You can also [schedule it to run on a recurring basis](https://www.clay.com/university/guide/scheduled-sources) (daily, weekly, etc.) so your table stays up to date with the latest postings. See [Find Jobs close dates and title filters](search.md#how-do-close-dates-and-title-filters-work-in-the-classic-find-jobs-source).
 
 ### What data does the Find Jobs source pull from?
 

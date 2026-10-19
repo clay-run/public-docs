@@ -43,3 +43,9 @@ Yes — both People and Companies searches can be saved as an Audience for alway
 Yes. Add the `Hierarchy status` filter to a Companies search and set it to `Ultimate parent` to return only top-level parents, or `Subsidiary` to return only companies that sit beneath one. You can select both.
 
 This means you can carve a list down to just the parent entities you sell into, without enriching every row first to work out how the companies are related.
+
+### How do close dates and title filters work in the classic Find Jobs source?
+
+If you need individual job postings, use the classic **Find Jobs** source in a workbook. In the Clay jobs dataset, **Closed At** (`closed_at`) comes from the provider. The default search includes postings without a close date or with a date after the search day. A future date is the provider's recorded close date. The employer may take the post down sooner.
+
+**Job title keywords** and **Job title keywords to exclude** use the same matching logic. A title that matches an excluded keyword is filtered out even when it also matches an included keyword. If you're splitting a search into several lists, test titles that match more than one group before adding reciprocal excludes.
