@@ -11,37 +11,52 @@ Protect your domain reputation while scaling cold outreach — buy alternative d
 
 Cold outbound often requires sending a high volume of emails to inboxes that may not engage — and over time, that can damage the reputation of the domain you're sending from. Buying email accounts in Clay lets you scale your sending capacity by purchasing alternative domains and email accounts directly with Clay credits, without sacrificing deliverability.
 
-**Available on Growth and Enterprise plans — currently in beta.** Free plan workspaces cannot purchase domains or email accounts in Clay. To request access, contact Clay support.
+**Available on Growth and Enterprise plans.** In the `Add email accounts` modal, workspaces without purchase access see `Available on Growth+` and can select `Explore upgrade options`.
 
 ## ‍**Buying email accounts**
 
-From the `Sequencer` homepage, go to the `Email Accounts` tab and click `Add Email Accounts`. Select `Buy email accounts` to open the purchase flow.
+Open `Sequencer`, go to `Email accounts`, and click `Add email account`. Select `Buy managed accounts`, then click `Continue`.
 
-1.  **Search for alt domains.** Clay automatically loads your workspace's company domain as a starting point. Search for available alternative domains and select the ones you want to add to your order.
-    -   Each domain supports up to 5 email accounts.
-    -   The preview panel on the right shows your current order, including per-domain pricing (yearly) and per-account pricing (monthly).
-2.  **Add personas.** Personas map directly to the reps who will manage replies coming into these inboxes.
-    -   Each persona requires a first name, last name, and profile picture to appear as realistic as possible. Clay fills in the linked user’s Clay profile picture when one is available. Upload a different picture before checkout if needed. You can’t change it in Clay after purchase.
-    -   Each persona must be linked to a user in your Clay workspace. The email accounts created for that persona are assigned to that user, who receives the replies. You can change the assigned user after purchase — see [Can I reassign a purchased email account to a different rep?](#can-i-reassign-a-purchased-email-account-to-a-different-rep)
-    -   **Auto-balance personas** is enabled by default and distributes email accounts evenly across personas. Turn it off to assign accounts manually per domain or to customize email prefixes.
-    -   Each email prefix must be unique within a domain. For example, you can't have two `partners@` email accounts on the same domain — use a different prefix for the second one (such as `partnerships@`).
-3.  **Add contact details.** Enter the contact details that will be attached to the generated Google Workspace.
-    -   Set your **forwarding domain** — this is the domain where purchased domains will redirect. Clay recommends using your company's primary domain (e.g., `clay.com`).
-4.  **Review your order summary.** The summary shows the total credits you can expect to be charged annually and monthly. Confirm your purchase when you're ready.
+1.  **Choose a provider and search for domains.** Select `Gmail` for Google Workspace mailboxes or `Outlook` for Microsoft 365 mailboxes. Clay starts the search with your workspace's company domain. Enter a brand term or domain variation to search for available `.com` domains, then select domains from the results. You can include up to 50 domains in one order, with up to 5 inboxes per domain.
+    -   Open `How many domains do I need?` and enter `Weekly sends` to estimate how many domains to buy, or enter `Domains` to estimate weekly sends. The estimate uses the default sending schedule and the inbox count shown in the calculator tooltip, with a 5% availability buffer. Changing the inbox count in the order preview doesn't change the calculation.
+    -   The order preview shows the selected domains, inbox counts, yearly domain prices, and monthly inbox prices.
+2.  **Add personas.** Use `Assign user` to link each persona to an existing Clay workspace user. Clay pulls in their first name, last name, and profile picture when available. You can edit the names and upload a different picture before checkout. Every persona needs a name and picture before you can order. The linked user receives replies for those accounts. You can [reassign the accounts](#can-i-reassign-a-purchased-email-account-to-a-different-rep) after purchase.
+    -   `Auto-balance personas` is on by default. Turn it off to assign accounts manually per domain or customize email prefixes. Each prefix must be unique within a domain.
+3.  **Add contact details.** Enter the email, first and last name, company name, mailing address, and phone number for the order. Set `Forwarding domain` to the website where purchased domains should redirect, usually your company's primary domain.
+4.  **Review your order summary.** Check the yearly and monthly charges in Clay credits, then confirm the purchase.
 
 ![](https://cdn.prod.website-files.com/687e604972375496b891fe58/69c6b5ea48b4f4c966867201_Buying%20Email%20Accounts%20in%20Clay%20\(1\).png)
 
-**Note:** After confirming your purchase, your order appears in the `Account orders` tab (`Sequencer → Account orders`) with a **Pending fulfillment** status — this is expected and means the order is being processed. Email accounts typically arrive within a few hours but may take up to 72 hours to be provisioned. Once they appear in your `Email Accounts` tab, warmup is automatically enabled — allow 3 weeks for the warmup process to complete before using the accounts in campaigns.
+After you confirm the order, you can track provisioning in `Account orders`. When the order is `Active`, the inboxes appear in `Email accounts` and warmup starts automatically.
+
+## **Ramping up new accounts**
+
+When Clay manages the send limit, you can start sending when a new inbox arrives, at a reduced daily limit. Clay gradually raises the limit to 20 sends per day. Day 1 is the UTC calendar day the order is fulfilled.
+
+| Inbox age | Daily send limit |
+| --- | --- |
+| Days 1 to 3 | 3 |
+| Days 4 to 6 | 4 |
+| Days 7 to 9 | 6 |
+| Days 10 to 12 | 9 |
+| Days 13 to 15 | 12 |
+| Days 16 to 18 | 15 |
+| Days 19 to 20 | 18 |
+| Day 21 onward | 20 |
+
+A managed account below 20 sends per day shows `Warming`. Its `Update send limit` control is disabled. If you select purchased and connected accounts together and update their send limits, Clay skips the accounts whose limits it manages.
+
+## **Managing your orders**
+
+In `Sequencer → Account orders`, each row tracks one domain's order. `Placing order` and `Pending fulfillment` mean that the inboxes are being set up. `Active` means the inboxes are ready in `Email accounts`. Expand a row to see its `Status history` and `Payment history`, including any failure details. The row shows `Next billing` when another charge is scheduled and `Lifetime payments` for charges so far.
+
+If you have permission to manage the order, `Cancel order` in an active order's menu removes its email accounts and stops recurring charges. The order then shows `Canceled`. In workspaces with credit budgets enabled, use `Change budget` on an order with an upcoming charge to choose which budget will cover future payments.
 
 ## **FAQs**
 
-### **What does "Pending fulfillment" mean?**
-
-After placing an order, you can track its progress in the `Account orders` tab (`Sequencer → Account orders`). **Pending fulfillment** is the expected status shown while your accounts are being provisioned — it means your payment was processed and Clay is working to set up your accounts. Once complete, the status changes to **Active** and the accounts appear in your `Email Accounts` tab.
-
 ### **Can I add more email accounts to a domain after I've purchased it?**
 
-No. Once a domain is purchased, you cannot add additional email accounts to it. Select your desired number of accounts (up to 5 per domain) before confirming your order.
+The `Buy managed accounts` purchase flow only shows new domains, even if you bought fewer than 5 inboxes on an existing Clay domain. Choose how many inboxes you need on each new domain before checkout. To increase capacity later, buy another domain or [connect a mailbox you already own](connect-your-own-email-accounts.md).
 
 ### **What happens if I cancel a domain before the year is up? Will I get a refund?**
 
@@ -49,7 +64,13 @@ Clay does not offer partial refunds for domains cancelled before the end of thei
 
 ### **What happens if I delete one email account within a domain?**
 
-Deleting a single email account from a domain will delete **all** email accounts in that domain. Proceed with caution.
+If your workspace offers individual mailbox deletion, check the confirmation dialog before proceeding. Deleting a purchased mailbox is permanent. To remove the entire domain's order, use `Cancel order` in `Account orders`. That removes all mailboxes on the order.
+
+If someone leaves your team, consider [reassigning their mailbox](#can-i-reassign-a-purchased-email-account-to-a-different-rep) so the new assignee can receive replies.
+
+### **Can I transfer a domain I bought through Clay?**
+
+Clay manages DNS for purchased domains. Contact Clay support before canceling the order or deleting mailboxes to confirm whether the domain is eligible for a manual transfer and how to proceed.
 
 ### **How are credit costs calculated?**
 
@@ -79,9 +100,9 @@ Buying email accounts requires a Growth or Enterprise plan, but what happens to 
 -   **Downgrading to Launch (or another plan that includes Sequencer):** Your purchased email accounts and domains stay active and keep renewing in credits. You can keep using them in campaigns and receiving replies. You just can't buy new email accounts until you upgrade back to Growth or Enterprise. Make sure your new plan gives you enough credits to cover the renewals.
 -   **Downgrading to the Free plan:** The Free plan doesn't include Sequencer. All campaigns are paused, warmup is turned off, and your purchased email accounts are cancelled and deleted permanently. Their recurring charges stop and there's no prorated refund. Upgrading again later doesn't bring the deleted email accounts back.
 
-### **Are purchased domains pre-warmed?**
+### **Do I need to warm up purchased accounts myself?**
 
-No. Purchased accounts are not pre-warmed when they arrive. Warmup is automatically enabled during provisioning, but the warmup process takes approximately 3 weeks to complete — plan to wait before using purchased accounts in campaigns.
+Clay starts warmup when it provisions your purchased accounts and manages their warmup settings. See [Ramping up new accounts](#ramping-up-new-accounts) for the managed daily send limits and [Email warmup](email-warmup.md) for the settings on accounts you connect yourself.
 
 ### **What does Clay manage for purchased email accounts?**
 
@@ -118,7 +139,7 @@ Yes. If a rep leaves or a new rep joins, a workspace Admin can change which work
 
 Only users with the **Admin** workspace role can reassign purchased email accounts. The user you assign must already be a member of your Clay workspace — invite a new hire to the workspace first, then assign the email account to them.
 
-Reassigning a purchased email account changes only who it's assigned to. It doesn't change the email address, **From name**, or profile picture, so a rep's email account (for example, `kyle@`) can't be renamed for a new rep (for example, `newrep@`). To send under a new rep's own name and address, buy new email accounts with a persona for that rep — new accounts typically arrive within a few hours (up to 72 hours) and need about 3 weeks of warmup before you use them in campaigns.
+Reassigning a purchased email account changes only who it's assigned to. It doesn't change the email address, **From name**, or profile picture, so a rep's email account (for example, `kyle@`) can't be renamed for a new rep (for example, `newrep@`). To send under a new rep's own name and address, buy new email accounts with a persona for that rep. See [Ramping up new accounts](#ramping-up-new-accounts) for the sending limits after provisioning.
 
 ### **Where are the purchased email accounts from?**
 
@@ -154,12 +175,12 @@ To ensure the sender name appears as expected across all inboxes, use a first na
 
 ### **Can I provision Clay inboxes on a domain I already own?**
 
-No. The **Buy email accounts** flow can only provision inboxes on new domains purchased through Clay — it cannot attach inboxes to a domain you already own.
+No. The `Buy managed accounts` flow can only provision inboxes on new domains purchased through Clay — it cannot attach inboxes to a domain you already own.
 
-If you want to send from an existing domain, create the mailbox through Google Workspace or Microsoft 365 and connect it to Clay under **Sequencer → Email Accounts** using Google OAuth, Microsoft Outlook OAuth, or SMTP. See the [Email sequencer guide](email-sequencer.md) for connection instructions.
+If you want to send from an existing domain, create the mailbox through Google Workspace or Microsoft 365 and connect it to Clay under **Sequencer → Email Accounts** using Google OAuth, Microsoft Outlook OAuth, or SMTP. See the [Connect your own email accounts](connect-your-own-email-accounts.md) for connection instructions.
 
 ### **Can I use email aliases (like name+eventname@example.com) to scale my sending?**
 
 No. An alias such as `name+eventname@example.com` routes to the same underlying mailbox as your primary address — it is not a separate mailbox. Because aliases share the same inbox, they do not provide independent sending reputation, daily send capacity, or warmup. Using multiple aliases does not increase your total daily throughput or protect your primary domain's reputation the way separate mailboxes do.
 
-To scale your campaign sending capacity, buy additional email accounts directly in Clay using the **Buy email accounts** flow described above, or connect additional mailboxes via Google OAuth, Microsoft Outlook OAuth, or SMTP. Each connected account has its own independent daily sending budget and sender reputation. See the [Email sequencer guide](email-sequencer.md) for connection options.
+To scale your campaign sending capacity, buy additional email accounts directly in Clay using the `Buy managed accounts` flow described above, or connect additional mailboxes via Google OAuth, Microsoft Outlook OAuth, or SMTP. Each connected account has its own independent daily sending budget and sender reputation. See the [Connect your own email accounts](connect-your-own-email-accounts.md) for connection options.
