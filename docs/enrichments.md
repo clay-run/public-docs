@@ -159,6 +159,18 @@ To enrich one person:
 
 The `Enrich person` column returns the person's full profile data — for example, job title, current company, and experience history — in that row.
 
+### "How do I get a Job Level (seniority) field?"
+
+Clay's built-in **Enrich person** action returns job titles and experience. For a provider's seniority classification, use [Apollo Enrich Person](apollo-io-integration-overview.md), which returns **Seniority**, or [ZoomInfo Enrich contact](zoominfo-integration.md), which returns **Management Level**. Connect an account with access to the corresponding provider action.
+
+If you already have a **Job Title** column, you can derive a level with a formula:
+
+1.  Click **Add column** → **Formula**. Type `/` in the formula generator to insert the **Job Title** column.
+2.  Ask Clay to classify the title into your categories, for example **Individual contributor**, **Manager**, **Director**, **VP**, or **C-level**.
+3.  Click **Generate**, check the preview, and click **Save column**.
+
+A [Formula column](formula-generator.md#generate-formula-with-ai) applies the same rules to each title with no per-row credit cost. For titles that need more interpretation, see [Classifying rows with Use AI](use-ai-integration-overview.md#classifying-rows-with-use-ai).
+
 ### "What accuracy or match rate can I expect from data enrichment in Clay?"
 
 Clay does not publish a single universal accuracy percentage because match rates vary based on several factors:
