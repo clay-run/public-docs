@@ -82,6 +82,10 @@ If your workspace uses Clay Audiences, two additional workspace-level toggles ap
 
 ## FAQ
 
+### How do I hide Clay’s default Functions and enrichments?
+
+On the `Agent users` page, turn on **Hide default functions from agents**. This hides Clay-managed Functions and preset enrichment data points from the reps connector, and Clay refuses requests for those hidden items. Contact and company search remain available, along with workspace Functions you’ve enabled for reps. This control applies across the workspace. The `Sales rep` role setting controls access to individual Functions and Workflows. To manage an individual managed Function, see [Functions](https://university.clay.com/docs/functions).
+
 ### Can I manage Audiences segments or fields through MCP for Reps?
 
 Use the Clay app or the Clay CLI to create and edit segments and fields. MCP for Reps can query accounts and related data within the workspace's access controls. For the CLI commands and workspace requirements, see [Audiences for agents and the CLI](audiences-for-agents.md).
@@ -163,7 +167,7 @@ To apply the same ICP check every time a rep uses Clay from Claude, put your ICP
 4.  Have reps run the ICP Function first, and only go on to enrichment or outreach when `is_icp` is true.
 5.  For reps who only use Clay through AI tools, assign the **Sales Rep** role (currently in beta — contact support to request access for your workspace). This role gives them MCP access without access to tables, workbooks, or other workspace resources (see [What role should I assign to team members who will only use Clay through MCP?](#what-role-should-i-assign-to-team-members-who-will-only-use-clay-through-mcp)).
 
-**Limitation:** Turning on `MCP for reps` adds the Function alongside Clay's built-in MCP tools. It doesn't replace them. Reps can still search for people and add contact or company data points straight from Claude, without going through your ICP Function. Clay has no setting that turns off the built-in tools or limits a rep to specific Functions. To cap what a rep can spend, set their credit limit in the `Agent users` table. A credit limit of `0` blocks enrichments and Functions through AI tools. Searches that don't add paid data points still run.
+**Limitation:** Reps can still search for people and companies directly through MCP. Workspace admins can turn on **Hide default functions from agents** to hide Clay-managed Functions and preset enrichment data points. Set a credit limit in `Agent users` to cap a rep’s spend. Searches that don’t add paid data points can still run at a credit limit of `0`.
 
 ### When do credits reset?
 
