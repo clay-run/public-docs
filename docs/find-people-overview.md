@@ -130,6 +130,8 @@ Also check your **Limit results** setting: the import won't exceed whatever limi
 
 Use **all** when every condition in the group must match (AND). Use **any** when one condition is enough (OR). For example, to find library directors, use **all** with a library-related job title and a director seniority filter. With **any**, a director from an unrelated field can qualify through seniority alone.
 
+If the title filter still returns unrelated roles, use **contains** with a distinctive keyword such as `library`. If you know which organizations you want to search, add them under **Target companies**.
+
 Filters inside a single experience group apply to the same role. For example, use one **current experience** group with **all** to require both the job title and the company industry on the same job. Separate experience groups can match different roles. If you need to exclude people with any current role containing a title, set an experience group to **no** current experiences and use a positive title condition such as `Job title contains "Project Manager"`.
 
 To find people at a target company size while excluding people with past jobs at larger companies, add a separate **no past experiences** group for the larger sizes. Combine that group with the current-role group using **all**.
