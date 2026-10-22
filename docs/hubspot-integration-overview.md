@@ -571,7 +571,9 @@ This is different from the case where some mapped fields have values: when at le
 
 ### Why do HubSpot property fields not appear in the Update Object mapping section?
 
-When you open an **Update Object** column and select an **Object type**, the available HubSpot properties are fetched from your HubSpot account in real time. If the field picker is empty or the mapping section shows no properties, check the following:
+When you open an **Update Object** column and select an **Object type**, the available HubSpot properties are fetched from your HubSpot account in real time. Both **Create object** and **Update object** show only writable HubSpot properties for the selected object type. If a particular property is missing, check whether HubSpot marks it as read-only. To write a contact’s name, map **First Name** and **Last Name** separately. To store one combined value, map a formula that joins the names to a writable single-line text property.
+
+If the field picker is empty or the mapping section shows no properties, check the following:
 
 **The fields may still be loading.** Property lists are retrieved from HubSpot's API asynchronously — wait a few seconds after selecting the Object type before assuming something is wrong. If nothing appears after waiting, close and reopen the column settings to trigger a fresh fetch.
 
