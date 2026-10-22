@@ -96,6 +96,8 @@ _From within the workflow editor (workspace admins only):_
 
 -   Click the workflow name in the topbar to open its dropdown menu, then select **Credit usage**.
 
+If a workflow starts from a web intent signal, find visitor identification spend in **Settings → Usage → Signals**. See [Web intent pricing](website-tracking.md#how-does-pricing-work).
+
 **Dashboard views:**
 
 The workflow credit usage dashboard offers three ways to analyze your spend:
