@@ -146,6 +146,10 @@ To get a missing field into Clay, use one of these approaches:
 
 ### `Source` Import records from a Salesforce report
 
+To use an existing Salesforce report, open **All sources** from your workbook's **Create** panel and select **Import records from a Salesforce report**. Select your Salesforce connection, then pick the report. The **Import from CRM** shortcut opens the Salesforce list view source. If a report is missing, see [Salesforce report picker troubleshooting](salesforce-integration-faqs.md#why-doesnt-my-salesforce-report-show-up-in-the-list-view-dropdown).
+
+To use the same criteria in Audiences, import the underlying Salesforce objects and recreate the criteria as segment filters. If the criteria can be expressed in SOQL and the object supports it, use a **Record subset** import. See [Importing from Salesforce in Audiences](audiences.md#importing-from-salesforce).
+
 **Inputs:**
 
 -   **Report to run:** The report to run in your Salesforce instance.
