@@ -73,6 +73,10 @@ Treat a Meer **Do Not Call = true** result as a compliance signal, not a final d
 
 Federal DNC rules are separate from other rules that can apply to mobile numbers, such as rules on autodialed calls, prerecorded or artificial voice messages, and text messages. State-specific rules and your own internal opt-out list may also be stricter than federal B2B treatment. Clay's Meer integration helps with screening and suppression, but it isn't a legal determination or a guarantee of compliance — confirm how you handle DNC-flagged mobile numbers with your legal or compliance team.
 
+## Do I need a different DNC screening vendor for each region?
+
+With the Clay-provided account, you can use the same Meer action across the countries listed above. If you connect your own Meer API key, coverage depends on your Meer plan. For countries outside your coverage, see [DNC compliance best practices](https://university.clay.com/docs/dnc-compliance) for screening options and guidance on internal opt-out lists.
+
 ## Compliance notes
 
 -   You are responsible for your own compliance. Do Not Call Suppression is a risk-mitigation tool. It does not ensure compliance. It's always your job to assess your compliance obligations and ensure you meet them. For more guidance, see our [DNC compliance best practices](https://university.clay.com/docs/dnc-compliance) and [direct marketing best practices](https://university.clay.com/docs/direct-marketing-best-practices).
