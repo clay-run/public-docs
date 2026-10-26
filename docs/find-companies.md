@@ -115,6 +115,8 @@ Clay returns location data at two levels of detail — choose based on what you 
 **For city/state/country-level headquarters identification (most reliable):**
 Use **Structured Locations** in the cell details. A company can have several entries, one for each known office. Look for **Is Headquarters** set to `true` to identify the headquarters. These fields give you a normalized city, state, and country. If you searched with **Office**, a company can match through a branch while its primary location is in a different country.
 
+The imported **Country** column is based on the company’s primary location. To narrow an existing table by primary location, filter **Country** to the countries you want.
+
 **For a raw street-level address:**
 Each company record also includes a **Locations** section in the cell details with a raw **Address** string per office (for example, "Brooklyn, NY 11222, US") and an **Is Primary** flag. When **Is Primary** is `true`, that entry is the designated primary office — the closest native field to a full street address. Two caveats:
 -   **Is Primary does not always equal HQ** — in some records, the primary flag doesn't perfectly map to the headquarters location.
