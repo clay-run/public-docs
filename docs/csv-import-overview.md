@@ -55,6 +55,8 @@ You can include any subset of these — only the fields relevant to the enrichme
 
 ## Exporting (downloading) your Clay table as CSV
 
+Each **Download CSV** export covers one Clay table. For segment exports, see the [Audiences CSV guide](audiences.md#how-do-i-export-an-audience-segment-to-csv-or-excel).
+
 To download the data in a Clay table as a CSV file:
 
 1.  Open the table you want to download.
@@ -65,6 +67,10 @@ To download the data in a Clay table as a CSV file:
 A modal appears while your export is processing. Once it is ready, the CSV file downloads automatically to your browser's default download location. If the automatic download does not start, you can retrieve the file from the **Exports** tab in your workspace homepage (accessible from the profile icon in the top bar). Exports are available in the Exports tab for up to 24 hours after they complete — after that they are no longer accessible and you will need to re-run the export from the table.
 
 The exported CSV includes only the columns and rows visible in your current view. Columns hidden in the view and rows filtered out by active view filters are not included. To export your full table, make sure no view filters are active and all columns are visible before starting the download.
+
+A table CSV contains column names and cell values as plain text. Multi-select cells export as comma-separated option names. Formula columns export their results. Column settings such as formula definitions, enrichment settings, and waterfall steps are excluded.
+
+If you need field IDs, names, or types from a table with API access, see the [Tables API guide](https://developers.clay.com/tables) for the query response’s `fields` object.
 
 Downloading a table as CSV does not consume any Actions or Data Credits.
 
