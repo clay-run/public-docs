@@ -151,6 +151,10 @@ Use this action to enroll a HubSpot contact in an automated follow-up sequence.
 -   **Sender email:** The email address of the user who will send the sequence emails.
 -   **Sender alias address (Optional):** An alternate address from which the sequence emails will appear to be sent. Alternate email addresses must be set up in HubSpot.
 
+### `Action` Get enrollment status of a contact
+
+Use this action to check whether a contact is currently enrolled in a HubSpot sequence. Set **Contact ID** to the HubSpot record ID. If your connection is missing sequence permissions, see [Why is the Sequence dropdown empty?](#why-is-the-sequence-dropdown-empty-when-i-set-up-enroll-a-contact-in-a-sequence).
+
 ## OAuth scopes
 
 When connecting your HubSpot account, Clay uses optional OAuth scopes to give you fine-grained control over permissions.
@@ -500,15 +504,13 @@ Each HubSpot column stores a reference to the specific connection it was configu
 
 ### Why is the Sequence dropdown empty when I set up "Enroll a contact in a sequence"?
 
-The Sequence field populates dynamically from your HubSpot account, but it requires the `automation.sequences.read` OAuth scope — which is **disabled by default** in Clay's HubSpot connection. If no sequences appear in the dropdown, this scope was not enabled when you first connected.
+If the Sequence dropdown is empty or shows **No options found**, check that your Clay connection requested the HubSpot sequence permissions. Approving permissions in HubSpot alone does not add scopes to an existing Clay connection.
 
-**To fix:**
+1.  In Clay, go to **Settings → Connections**. Open the `···` menu on the HubSpot connection your column uses and select **Reconnect**.
+2.  Under **Optional scopes**, select **View details about sequences** (`automation.sequences.read`) and **Enroll contacts in a sequence** (`automation.sequences.enrollments.write`). Reconnecting preselects the scopes your connection already had.
+3.  Complete HubSpot authorization, then reopen the Sequence dropdown or rerun the rows that failed because the connection lacked these permissions.
 
-1.  Go to **Settings → Connections**.
-2.  Find your HubSpot connection and click **Reconnect**.
-3.  On the scopes screen, check both **`automation.sequences.read`** and **`automation.sequences.enrollments.write`**.
-4.  Complete the reconnection flow.
-5.  Return to your "Enroll a contact in a sequence" column — the Sequence dropdown will now show your available HubSpot sequences.
+If some sequences are still missing, check which HubSpot user authorized the connection. Clay requests the list from HubSpot using that user's ID. Check access with that user in HubSpot.
 
 **Note:** If after enabling these scopes you see an "Authorization failed" error, check the wording. "Your account lacks access to the required scopes" means your HubSpot plan may not include the Sequences feature — see [Why do I get "Authorization failed because your account lacks access to the required scopes"?](#why-do-i-get-authorization-failed-because-your-account-lacks-access-to-the-required-scopes-automationsequencesenrollmentswrite-automationsequencesread) below. "This app hasn't been approved to access the required scopes" means HubSpot App Governance is blocking the scopes — see [Why do I get "Authorization failed because this app hasn't been approved to access the required scopes"?](#why-do-i-get-authorization-failed-because-this-app-hasnt-been-approved-to-access-the-required-scopes-for-example-crmexport-or-automationsequencesenrollmentswrite-crmlistswrite-automationsequencesread) below.
 
