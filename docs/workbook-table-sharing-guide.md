@@ -6,14 +6,14 @@ last_synced: 2026-04-26T01:40:56.186Z
 
 # Share workbooks and tables as templates
 
-Share your Clay workbooks and tables.
+Share your Clay workbooks and tables. To copy a workbook to another workspace or account, see [Move a workbook to a different workspace](#move-a-workbook-to-a-different-workspace).
 
 In Clay, you can share tables and workbooks via a public link or specific emails. Follow these steps to share your table or workbook.
 
 ## Share a workbook or table
 
-1.  Click on your workbook's title to access workbook settings. If you're sharing a table, click on the table's title or locate the table settings icon in the bottom right corner.
-2.  Scroll to the bottom and toggle on `Share as Template`.
+1.  Click the workbook title and select **Edit workbook settings**. If you're sharing a table, click on the table's title or locate the table settings icon in the bottom right corner.
+2.  Scroll to **Share as template** and turn it on.
 3.  Copy the public link to share the template with anyone or share with specific emails.
 
 Note that when sharing as a template, only the table structure and one row of sample data are shared. If you need to share your table data, you can export the table as a CSV file.
@@ -40,7 +40,7 @@ You can use Share as Template to copy a workbook into any workspace you have acc
 ### Same login, different workspaces
 
 1. Open the workbook in the source workspace.
-2. Click the workbook title, scroll to **Share as Template**, toggle it on, and copy the link.
+2. Click the workbook title, select **Edit workbook settings**, turn on **Share as template**, and copy the link.
 3. Make sure your account is already a member of the destination workspace. If not, add yourself via the workspace's member settings first.
 4. Open the template link in your browser. If you have access to multiple workspaces, Clay will prompt you to choose which workspace to create the workbook in. Select the destination workspace and create the workbook.
 
@@ -48,7 +48,13 @@ Tables, columns, formulas, and enrichment column configurations all copy over. A
 
 **Row data does not transfer.** The template link copies only the table structure and one row of sample data — your existing rows are not included. To bring your row data to the new workspace, export each table as a CSV from the source workspace, then import those CSVs into the corresponding new tables. When prompted during import, choose **Save and don't run** to avoid re-triggering enrichments on the imported rows.
 
-**Clay Lookup Rows columns:** After the workbook is created in the new workspace, any Lookup Rows columns in those tables will have no valid target table — the column's internal table reference points to a table ID in the original workspace that does not exist in the new workspace. Open each Lookup Rows column and repoint it to the correct table in the new workspace. One reconnection is required per lookup target table.
+**References between tables:** When you copy a whole workbook, Lookup Rows and Send Table Data columns that target tables inside that workbook are remapped to the copied tables. Set a new target for columns that pointed outside the workbook. If you copy a single table, reconfigure any Lookup Rows columns that read from other tables.
+
+**Integration accounts:** Source workspace accounts and API keys do not move with a template, even under the same login. In the destination workspace, connect the integrations you need and select the destination account in any column that still needs one.
+
+### Move multiple workbooks or a folder
+
+Share each workbook as a template and use CSV export and import for each table’s row data. Clay’s template sharing works one workbook at a time. If a workbook is above the [table limit](#share-a-workbook-or-table), split it into smaller workbooks before sharing or ask Clay support about a higher limit. Reconfigure references that now point outside the copied workbook.
 
 ### Separate Clay accounts (different logins)
 
@@ -59,7 +65,7 @@ There is no native one-click migration between two unrelated Clay accounts. The 
 3. Import those CSVs into the corresponding new tables in the destination account. When prompted, choose **Save and don't run** to import the rows without triggering enrichments — this prevents enrichment columns from re-running on every imported row and consuming credits. If you want to permanently prevent auto-run on future additions as well, turn off **Auto-run** in the table settings before importing. See [Auto-run](auto-run.md) for details.
 4. Reconnect any integrations and reconfigure enrichment columns that reference connections from the source workspace.
 
-**Clay Lookup Rows columns:** Lookup Rows columns store a reference to a specific table ID within a workspace. That reference does not carry over to the new account — in the new workspace, each Lookup Rows column has no target table configured. After rebuilding all tables in the destination account, open each Lookup Rows column and repoint it at the correct migrated table. One reconnection is required per lookup target table.
+The same rules for [references between tables and integration accounts](#same-login-different-workspaces) apply when you use a separate login.
 
 ### Billing when consolidating two workspaces
 
