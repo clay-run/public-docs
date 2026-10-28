@@ -144,7 +144,7 @@ For example, a function list showing 1,930 rows can be 1,000 recent completed ro
 
 1.  Open the function from **Functions** on your Clay homepage.
 2.  Click **View archive** in the function's footer, at the bottom of the screen. This opens the function's archive table.
-3.  In the archive table's toolbar, click **Export full archive** to download the archived rows as a CSV.
+3.  The archive shows up to **1,000 archived rows** at a time. Use the archive date filter to narrow the view. To search for a field value such as a company name or domain, click **Export full archive** in the toolbar and search the CSV. The export includes archived rows beyond the display limit.
 
 Archived function rows are kept for **30 days** after they're removed from the function's row list. Archiving is turned on by default for new functions. If you don't see **View archive** in a function's footer, archiving isn't enabled for that function — contact support.
 
