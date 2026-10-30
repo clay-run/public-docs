@@ -790,7 +790,7 @@ Connect a Clay workflow to a named audience segment to run it automatically when
 
 **Activating the workflow**
 
-The workflow card shows the current status — **Draft**, **Live**, or **Paused**. To activate it, click the **⋮** (three-dot) menu on the workflow card and select **Open in Workflows**, then click **Publish** in the top toolbar of the workflow editor. A dialog appears where you can name this version. For an audience segment trigger, enable **Run workflow after publishing** and select **Entire segment** to process existing members, or choose a smaller number of records. Leave **Run workflow after publishing** off to publish without starting that run. Publishing the workflow activates all connected triggers. The segment trigger then runs on entries or exits, depending on your **Run when a record** setting.
+The workflow card shows the current status — **Draft**, **Live**, or **Paused**. To activate it, click the **⋮** (three-dot) menu on the workflow card and select **Open in Workflows**, then follow [Version history and publishing](workflows.md#version-history-and-publishing). A dialog appears where you can name this version. For an audience segment trigger, enable **Run workflow after publishing** and select **Entire segment** to process existing members, or choose a smaller number of records. Leave **Run workflow after publishing** off to publish without starting that run. Publishing the workflow activates all connected triggers. The segment trigger then runs on entries or exits, depending on your **Run when a record** setting.
 
 **Running a workflow on existing segment members**
 
