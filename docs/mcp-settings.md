@@ -22,6 +22,12 @@ Audiences controls are available to workspaces with Clay Audiences enabled — c
 
 Glean integration is available on Enterprise plans only.
 
+## Choosing which MCP clients can connect
+
+From the Clay homepage, open `Agent users` under **Orchestration** and find **Allowed MCP clients**. Turn off any client your workspace should block. The **Unknown** option covers clients Clay doesn’t list individually. Workspaces with domain controls can restrict which domains Unknown clients may use.
+
+Turning a client off prevents new connections and token refreshes. For authorization and refresh errors, see [Connect your platform to Clay MCP](https://university.clay.com/docs/connect-to-clay-mcp).
+
 ## **Enabling a function for MCP**
 
 Functions are reusable enrichment workflows built in Clay that reps can invoke directly from ChatGPT, Claude, or Glean with a single prompt. Admins and editors build them once and enable them for MCP — reps never need to open Clay to use them.
