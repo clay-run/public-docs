@@ -150,6 +150,10 @@ For example, a function list showing 1,930 rows can be 1,000 recent completed ro
 
 Archived function rows are kept for **30 days** after they're removed from the function's row list. Archiving is turned on by default for new functions. If you don't see **View archive** in a function's footer, archiving isn't enabled for that function — contact support.
 
+### Where can I find function results from the CLI, MCP, or API?
+
+Open the table-backed function from **Functions** on the Clay homepage and look for the row from your call in its **Live** view. If the row has already moved out of the live view, check **View archive** when archiving is enabled. See [how function rows are retained and exported](#why-does-my-function-show-fewer-rows-than-the-run-count-in-view-run-stats).
+
 ### Why does "Go to row in function" say the function row has been archived?
 
 When you click a cell in your table that was processed by a function and see **"The corresponding function row has been archived and is no longer available to view"** on the **Go to row in function** button, the intermediate processing record for that row has aged out of the function's Live view.
