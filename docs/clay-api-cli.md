@@ -70,6 +70,12 @@ To see how much of your search limit you've used, open the `API and CLI` page in
 
 Legacy paid workspaces on Starter, Explorer, and Pro can have an annual result quota that resets January 1 UTC. This quota is measured separately from Data Credits. When the CLI returns `quota_exceeded`, check **API and CLI → Search usage** to see whether the request would exceed that allowance. If you still have results left, request a page small enough to fit the remaining quota. See [Search result limits](https://developers.clay.com/searches#result-limits).
 
+### When a paid CLI operation reaches a personal credit limit
+
+If a paid CLI operation reports `Monthly user credit limit reached`, ask a workspace admin to check your individual limit in **Orchestration → Agent users**. The workspace can still have credits available when your personal limit is reached. A `quota_exceeded` error alone can also indicate a different limit, such as the search result quota.
+
+See [MCP settings](https://university.clay.com/docs/mcp-settings#setting-credit-limits) for the steps to adjust the individual limit.
+
 ## FAQs
 
 ### Does using the API or CLI cost extra credits?
