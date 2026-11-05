@@ -95,6 +95,12 @@ The most common cause is a **field-mapping or input mismatch**. When a Function 
 
 **Fix:** Use `MCP Caller Email` — the email address of the rep who triggered the Function — as an explicit input wherever the function needs to identify the calling rep (e.g., to look up their Outreach mailbox or Salesforce ownership). Ensure input field names match the output field names from any upstream step (like Find Contacts) so the AI tool maps them correctly.
 
+#### **A workflow needs the identity of the rep who started it**
+
+Functions called through MCP can reference the rep's email in the `MCP Caller Email` field. A workflow called through MCP receives the inputs defined on its manual trigger. Clay does not add the rep's email or user ID to those inputs.
+
+If a workflow needs an email for a lookup, add an explicit input such as `rep_email` to its manual trigger. The AI tool supplies that value, and Clay does not verify it as the caller's identity.
+
 ### **ChatGPT-specific issues**
 
 #### **The Clay widget goes blank or buttons stop working in ChatGPT**
