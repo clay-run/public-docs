@@ -158,11 +158,11 @@ To remove a member from your workspace:
 
 ## Move your team to a new email domain
 
-Plan the move while teammates can still access their old inboxes. Keep at least one active admin on the original workspace throughout the move.
+`Settings` → `Team` has no option for changing members’ login emails, either individually or in bulk. Plan the move while teammates can still access their old inboxes. Keep at least one active admin on the original workspace throughout the move.
 
-1.  Have an admin [change their Clay login email](./workspace-administration-documentation.md#change-your-account-email-address) and confirm they can still open `Settings` > `Team` in the original workspace. For an organization that uses SSO or SCIM, coordinate the change with your identity provider admin and Clay support. See [Account emails in SCIM provisioning](./scim-provisioning.md#account-emails).
-2.  Have teammates with eligible accounts use the same sign-in change while they can verify both addresses. If someone signs in with the new email and lands in a personal workspace, a workspace admin can [invite the new address](#add-workspace-members) to the original workspace if they need access from that account. Assign the intended role and have them accept the invite while signed in with the invited address.
-3.  If you added a separate account, verify its workspace access and review any resources or integrations tied to the old account before [removing the old membership](#remove-a-team-member).
+1.  If `Change sign-in` is available on the admin’s `Settings` → `Account` → `Security` tab, have them [change their Clay login email](./workspace-administration-documentation.md#change-your-account-email-address) and confirm they can still open `Settings` → `Team` in the original workspace. For an organization that uses SSO or SCIM, coordinate the change with your identity provider admin and Clay support. See [Account emails in SCIM provisioning](./scim-provisioning.md#account-emails).
+2.  Have teammates with eligible accounts use the same sign-in change while they can verify both addresses. This keeps their existing Clay accounts. If `Change sign-in` is unavailable or a teammate has lost access to their old inbox, contact Clay support for help keeping the existing account. To use a separate account, a workspace admin can [invite the new address](#add-workspace-members) to the original workspace, including if the teammate has already signed in to a personal workspace. Assign the intended role and have them accept the invite while signed in with the invited address.
+3.  If you added a separate account, verify its workspace access and review any resources or integrations tied to the old account before removing the old membership. Removal can reassign resources to a workspace admin. See [what happens when you remove a member](#remove-a-team-member).
 
 If no admin can get into the original workspace, [contact Clay support](https://www.clay.com/contact) for help recovering access or managing the original workspace's [subscription](./plans-and-billing.md#cancel-your-plan). Include the original workspace name or ID if you know it.
 
