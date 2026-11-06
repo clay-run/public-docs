@@ -35,6 +35,12 @@ In Clay Workflows (the graph editor where you build with nodes), there's no **To
 
 **Can't find a "Waterfalls" tab?** In both Clay tables and Clay Workflows, **Waterfalls** is a card inside the **For you** tab, not a tab of its own. In a table, click **Tools** and stay on the **For you** tab to see the **Waterfalls** card. In a workflow, add an **Enrich** node and look on its **For you** tab for the **Waterfalls** card.
 
+### Validation defaults for Workflows presets
+
+When you add a pre-built waterfall in Clay Workflows, Clay selects the first eligible validator for that data point if your workspace has one. A preset starts with **Require validation success** off. Turn it on if the waterfall should accept only results the validator confirms.
+
+Open the waterfall's **Enrich** node to change the validator. Use **Validate every result** to turn validation on or off when validation is available.
+
 ### Adding waterfalls while setting up a Find leads trigger in Clay Workflows
 
 When a workflow starts from a **Find people** or **Find companies** search (the Find leads trigger), you can add waterfalls right in the trigger setup, so you don't have to add Enrich nodes one by one after saving the trigger. To add waterfalls from the Find leads trigger:
