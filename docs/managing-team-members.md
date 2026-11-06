@@ -85,6 +85,10 @@ This error appears when the invitee tries to sign up using a password with a plu
 
 Alternatively, if the invitee has a Google account at that email address, they can sign up using **Continue with Google** instead — the plus-address restriction applies only to password-based signup, not to Google OAuth.
 
+### Why did someone appear in my workspace after connecting Claude?
+
+Connecting Clay in Claude authorizes access to a workspace the person already belongs to. If someone creates a Clay account while connecting Claude, Clay may offer them the option to join your workspace through [Trusted domain access](./trusted-domain-access.md) if they sign up with an email on an allowed domain. They become a member when they select `Join`.
+
 ## Change a team member's role
 
 To update a member's role:
