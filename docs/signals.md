@@ -155,7 +155,7 @@ Because the table ID hasn't changed, all downstream signal workflows remain conn
 
 The signal's Company Table, View, and Company Identifier fields are locked after the signal is created and cannot be updated via **Edit signal**. If Option 1 is not feasible — for example, if you need to monitor a fundamentally different set of companies — you will need to rebuild each affected signal.
 
-**To preserve your enrichment columns when rebuilding**, save the existing signal results table as a template first: click the table title → scroll to **Share as template** → toggle it on and copy the link. Open the link to create a new table — the new table will include all your enrichment column configurations. Then set up your signal from scratch in your source company table (via the workbook's **Create** panel → **Signals** → the relevant signal type), targeting the new source table.
+To reuse your enrichment and formula columns in the new results table, save them as a [function](functions.md) and add it to the new table. See the [Job Change Signal rebuild steps](job-change-signal-overview.md#how-do-i-reuse-my-results-table-setup-when-i-rebuild-a-job-change-signal).
 
 ### How do I extend my signal to cover more companies?
 
@@ -180,7 +180,7 @@ Because these source fields cannot be re-pointed after creation, the fix is to r
 
 You can then delete the old signal. Rebuilding does not reprocess previously seen results.
 
-**Tip — preserve your enrichment columns during a rebuild:** If your existing signal results table has enrichment columns you've built out, save the table as a template before rebuilding. Click the table title → scroll to **Share as template** → toggle it on and copy the link. Open the link to create a new table — the new table will include all your enrichment column configurations, so you don't have to rebuild them from scratch.
+To keep the columns you built in the old results table, follow the [steps to reuse them in the new table](#how-do-i-update-or-replace-my-master-source-table-without-breaking-my-signal-workflows).
 
 ### Is it safe to delete a View that my Signal is using?
 

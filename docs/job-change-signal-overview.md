@@ -51,7 +51,20 @@ For this reason, the Job Change Signal requires each contact's professional prof
 
 No — the contacts table a Job Change Signal monitors is selected when the signal is first created and cannot be changed afterward via **Edit Signal**. Attempting to edit the signal will show the contacts table field as locked.
 
-To switch to monitoring a different contacts table, create a new signal pointing to the new table. To preserve your enrichment column configurations from the existing signal's results table, save it as a template first: click the table title → scroll to **Share as template** → toggle it on and copy the link. Open the link in a new tab — the resulting table will include all your enrichment column configurations, so you don't have to rebuild them from scratch.
+To monitor a different contacts table, create a new Job Change Signal and select the new table. Clay creates a new results table for the signal.
+
+### Why does my saved profile column show “Please select a valid value”?
+
+The profile column is locked after you create a Job Change Signal. Check whether the original column still exists in the source table. If it was removed or you need to monitor a different column, create a new Job Change Signal and select the correct profile column during setup. After checking the new signal, disable the old signal in **Edit signal**.
+
+### How do I reuse my results table setup when I rebuild a Job Change Signal?
+
+Each Job Change Signal creates its own results table. Duplicating the old table or opening its template does not connect that table to the new signal.
+
+1.  Create the new signal before disabling the old one.
+2.  In the old results table, select the enrichment and formula columns you want to reuse, then click **Save as function**.
+3.  Name the function and check its inputs and outputs.
+4.  In the new results table, add the function and map its inputs to columns in that table. For details, see [Functions](functions.md).
 
 ### How do I track contacts who change jobs ("movers") and refresh their details?
 
