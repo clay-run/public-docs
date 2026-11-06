@@ -148,6 +148,12 @@ Filter or select the runs you care about, choose how to restart them, and kick t
 
 **No duplicate work.** Bulk re-run deduplicates runs by record — if the same person or company appears in multiple selected runs, only one new run is created for them. The preview's run count already reflects this deduplication, so the number of runs created may be lower than the number you selected.
 
+### A workflow run hits the user’s monthly credit limit
+
+If the run says the user who started it has hit their monthly credit limit, or the failed step shows `ERROR_WORKSPACE_SALES_REP_CREDIT_LIMIT_REACHED`, ask a workspace admin to check that user in **Orchestration → Agent users**. A personal limit can block a charged step even when the workflow’s budget still has credits. The workspace admin can raise the user’s limit before you retry the run.
+
+Which cap applies depends on how the run was started and which resource or user funds it. When an MCP Function run is charged to the calling user, paid steps in nested Functions can count toward the same user limit. See [MCP credit controls](https://university.clay.com/docs/mcp-settings#setting-credit-limits).
+
 ### Retrying failed workflow runs via the CLI
 
 If you want an agent or script to catch and re-trigger failed workflow runs on a schedule — for example, when records fail due to provider outages — the Clay CLI's `clay workflows runs` command group covers this without opening the UI. Available on all plans; requires the [Clay CLI Agent Plugin](https://github.com/clay-run/agent-plugins), signed in with `clay login` as a workspace Admin or Editor. API keys don't include the `cli:all` scope these commands need. For a cron job or server, see [CLI authentication and device sign-in](https://developers.clay.com/concepts/cli-basics#authentication).
