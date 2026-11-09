@@ -18,6 +18,13 @@ G2 is a software marketplace where buyers research, compare, and review business
     -   G2 runs on a Clay-provided account, so you don't need your own credentials for most actions. `Find companies with G2 Buyer Intent` is the exception — it requires your own G2 API key.
     -   To use your own key instead, click `+ Add account` and enter your G2 API key. You can then select that account on any G2 action. ([Learn more about managing integration accounts](https://university.clay.com/docs/managing-integration-accounts))
 
+### Troubleshoot G2 API key errors
+
+-   **Invalid G2 API key. Please check your credentials and try again.** G2 rejected the credential during verification. Check that you copied the full key and that it's still active.
+-   **Invalid G2 API credentials. Please check your API key.** If this appears when running `Find companies with G2 Buyer Intent`, check that the source uses your own G2 account and that G2 grants that key access to Buyer Intent for your products. A key can pass verification and still lack access to Buyer Intent.
+
+If you replace the key, use `Reconnect` on the existing G2 connection in [Settings → Connections](./connections.md#verifying-and-reconnecting-a-connection), then retry.
+
 ### `Source` Find companies with G2 Market Signals
 
 Build a list of companies researching the G2 categories you choose, with one row per company.
