@@ -259,6 +259,8 @@ To safely test a new table before committing credits at scale:
 
 See [Ways to save Clay credits](clay-credit-conservation.md) for the full recommended testing workflow.
 
+If a credit spike follows a scheduled import, compare the source’s **Rows added** in [Source history](scheduled-sources.md#did-a-scheduled-import-trigger-enrichment-spend) with spend in the table’s [Usage history](#understanding-table-specific-credit-usage).
+
 ### Credits consumed while auto-run is off
 
 If table-level auto-run is disabled but credits are still being consumed, the most likely causes are manual or team-triggered actions:

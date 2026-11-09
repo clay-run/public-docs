@@ -165,6 +165,15 @@ This error appears when your workspace has reached its scheduled source limit (L
 2.  **Delete tables you no longer use** — deleting a table frees all of its scheduled source slots immediately. You do not need to permanently remove the table from Trash; the count updates as soon as the table is moved there.
 3.  **Contact support if the error persists** — if you still see this error after reducing your scheduled sources, reach out to support with your workspace URL. The team can verify your current usage count and help assess the options.
 
+### Did a scheduled import trigger enrichment spend?
+
+A scheduled import can add rows that trigger enrichment columns when [auto-run](auto-run.md) is enabled and the rows meet the columns’ run conditions.
+
+1. Open **View Run History** from the source column header. Compare **Rows added** and the run date with the period you are investigating.
+2. In the table, open **History** → **Usage history** and use **Column** to see which columns spent credits in that period. A deleted column can still appear with a **(deleted)** label.
+
+If you want the import to continue, turn off auto-run for the relevant enrichment columns or add a [run condition](conditional-runs.md). To stop the import itself, switch the source to **Manually**.
+
 ### Why did my scheduled source stop importing records after previously working?
 
 If a source was running on a schedule and has now stopped importing new records — even though the schedule is still enabled and the table appears to have space — the most likely cause is that the source has reached its 50,000 total records processed limit.
