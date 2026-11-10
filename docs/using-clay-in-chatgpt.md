@@ -24,9 +24,10 @@ This doc covers MCP for Reps, the Clay app sales reps use in ChatGPT to prospect
     -   Toggle to view the list of people as a table
     -   Add a filter (e.g., only people in the US or people who have been there for less than 6 months)
     -   Enrich the data with different data points (email address, work history summary, thought leadership)
-    -   Click `View Info` next to a person's name to view more professional information or `Draft Email`
+    -   Click a person's row to see their details. To draft an outreach email, ask Clay in the chat.
         -   **Note:** You'll need to enrich and find a person's email address before you can draft an outreach email.
-5.  At any time, you can click `Open in Clay` in the top right corner to unlock even more powerful enrichment and workflow capabilities directly in your Clay table.
+5.  The search results table shows up to 20 results per page. Click `Load more` when it appears to fetch another page.
+6.  At any time, you can click `Open in Clay` in the top right corner to unlock even more powerful enrichment and workflow capabilities directly in your Clay table.
 
  Your browser does not support the video tag.
 
@@ -73,8 +74,8 @@ After gathering context on companies and contacts, use Clay to draft personalize
 
 To get the best results when using Clay in ChatGPT:
 
--   Include the company domain (e.g., "rippling.com\"), not just the company name
--   Limit your search to one company at a time for more accurate results
+-   When looking up a specific company, include its domain (e.g., `rippling.com`).
+-   When looking for people, search one company at a time for more focused results.
 -   Specify location and seniority. Give related job titles and any exclusions, such as compliance managers, fraud leads, and payments risk managers, excluding sales and support roles.
 -   For current employees, say so explicitly. If you’re looking for several unrelated teams, search for each team separately.
 -   Specify the number of results and the fields you want. For example, ask for up to 10 people with their name, title, profile URL, and location.
@@ -98,7 +99,7 @@ Clay will find the matching function, run it, and return the results directly in
 
 ## MCP settings for your team
 
-Workspace admins can set credit limits and monitor rep usage from the `Agent users` page, which they open from the sidebar on the Clay homepage. The `Agent users` page is currently in beta and is visible only to workspace admins. For a full walkthrough of the admin controls, see [MCP settings](https://university.clay.com/docs/mcp-settings).
+Workspace admins can set credit limits and monitor rep usage from the `Agent users` page, which they open from the sidebar on the Clay homepage. For a full walkthrough of the admin controls, see [MCP settings](https://university.clay.com/docs/mcp-settings).
 
 ## FAQ
 
@@ -112,7 +113,7 @@ If you need additional data points or more advanced workflows, access the full C
 
 **Can I search for companies?**
 
-Yes — company search is available in Clay in ChatGPT. You can search for and enrich companies in the interactive view, including data like tech stack, funding, headcount trends, and leadership. To move company data into a full Clay table for further workflow, click `Open in Clay` in the top right corner.
+Yes — company search is available in Clay in ChatGPT. You can search for and enrich companies in the interactive view, including data like tech stack, funding, headcount trends, and leadership. For example, ask `@Clay Find healthcare technology companies in the US with 201–500 employees.` To move company data into a full Clay table for further workflow, click `Open in Clay` in the top right corner.
 
 **Can I query my Audiences data or run analytical queries like "group by seller"?**
 
@@ -165,4 +166,4 @@ If you click `Open in Clay`, a table is created in your Clay workspace. For one-
 
 **How does my admin control my credit limit?**
 
-Your workspace admin can set a default credit limit for all reps, or a per-user override, from the `Agent users` page (currently in beta and visible only to workspace admins). If you hit your limit, further enrichments will be blocked until the monthly reset on the 1st of each month at midnight UTC. Contact your admin to have your limit adjusted.
+Your workspace admin can set a default credit limit for all reps, or a per-user override, from the `Agent users` page. If you hit your limit, further enrichments will be blocked until the monthly reset on the 1st of each month at midnight UTC. Contact your admin to have your limit adjusted.

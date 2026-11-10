@@ -12,7 +12,7 @@ MCP (Model Context Protocol) is how Clay connects your workspace to AI tools lik
 
 Clay's MCP integrations are pre-built apps within each supported platform's native connector or app directory — not a generic server URL you configure manually.
 
-From the Clay homepage, select `Agent users` under **Orchestration** in the left sidebar. The page is in beta and is available to workspace admins. Its URL ends in `/mcp`, and some in-product messages still call it `MCP`.
+From the Clay homepage, select `Agent users` under **Orchestration** in the left sidebar. The page is available to workspace admins. Its URL ends in `/mcp`, and some in-product messages still call it `MCP`.
 
 **Note:**  
 
