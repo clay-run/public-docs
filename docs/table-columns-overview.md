@@ -270,6 +270,12 @@ A common example: you have a "Postal Code" column and a "Postal Code (AI Fallbac
 
 To visualize the full dependency chain and identify where the loop originates, open **Graph view**: click the view selector dropdown in your table toolbar and choose **Graph view**.
 
+When the dialog names columns, it lists inputs that already depend on the column you are editing. **I understand these changes were not saved.** dismisses the dialog. References in [run conditions](conditional-runs.md#circular-dependency-error-when-setting-a-run-condition) can also create a loop.
+
+**Example:** A Mobile Phone waterfall reads an email from a HubSpot **Update object** column. Mapping the Mobile Phone result back into that same HubSpot column creates a loop. Change the waterfall to use the original email column, then add the Mobile Phone mapping to HubSpot.
+
+After you change the waterfall’s input, choose **Save and don't run** to keep existing results and skip the immediate run. Future runs use the new input.
+
 ### Find the parent column of your child column
 
 You can identify the parent column of a child column to better understand its data context. Follow these steps:
