@@ -22,7 +22,7 @@ Common things people build:
 
 Workflows lives under `Orchestration` in the left sidebar, or under `Workflows & tables` if your workspace has the combined view (see **Organize workflows in folders** below). Three surfaces build the same thing, so you can start in one and continue in another.
 
-**Already using Clay tables?** `Import a table` on the empty canvas is the fastest way in. Clay scaffolds the graph from the table's schema, so your columns arrive as steps and you start from something that already matches your data rather than describing a workflow from scratch.
+**Already using Clay tables?** `Import a workbook` on a new workflow's empty canvas is the fastest way in. Clay scaffolds the graph from the workbook's schema, so your columns arrive as steps and you start from something that already matches your data rather than describing a workflow from scratch.
 
 **From your terminal or a coding agent.** The Clay CLI and agent plugin create workflows, edit steps, look up actions and their input schemas, test runs, inspect them step by step, and manage version history — and they print JSON, so they script cleanly.
 
@@ -38,7 +38,7 @@ Workflows is the Clay surface built for this; tables can't be created through th
 
 **On the canvas.** Click `Workflows` → `New workflow`. Clay creates it as `Untitled workflow` and drops you straight onto the canvas with the name selected, so you can rename it and start building.
 
-The empty canvas offers three ways in — `Start with a trigger`, `Start with segment`, or `Import a table` to scaffold the graph from a table's schema. From there, add steps from the node library, or drag out from a node's handle, then connect steps by drawing an edge between them.
+On the empty canvas, choose `Import a workbook` to scaffold the graph or `Build manually` to start from an empty trigger node. Depending on your workspace, you can also choose `Start with a segment` or open `Guides` → `Enrich segment`. From there, add steps from the node library, or drag out from a node's handle, then connect steps by drawing an edge between them.
 
 **Adding nodes from the `Node library` sidebar.** The `Node library` stays open as a sidebar on the right side of the workflow editor, so you can add steps without opening a separate menu. It groups nodes into `Categories` such as `Enrich`, `Waterfalls`, `Functions`, and `Signals`. The `Search nodes...` box searches across individual node types — enrichments, waterfalls, functions, Claygents, and signals — not just the category names. Click a specific enrichment or waterfall and Clay adds the node already set up with it, so you don't need to add a blank node and configure it afterwards. The `Node library` sidebar is rolling out gradually. If you don't see it in your workspace, open the node palette with `Add` to pick from `Triggers` and `Nodes` instead — its search finds any step by name.
 
@@ -61,17 +61,17 @@ The workflow now appears inside that folder, next to any workbooks and tables st
 
 ## Triggers
 
-Every workflow starts at its trigger node: it defines the run's initial input, and it's the only step with nothing upstream of it. Click the node to open `Choose trigger`, and add more than one if the same logic should fire from several places.
+Every workflow starts at its trigger node: it defines the run's initial input, and it's the only step with nothing upstream of it. Click the empty trigger node to open `Create trigger`. Pick a `Source`, then a `Type` if the source supports more than one. Add more than one trigger if the same logic should fire from several places.
 
-Some triggers depend on your plan. `On webhook call`, `New member in segment`, `Segment on a schedule`, and `Sequencer activity` stay visible on a plan that doesn't include them, but show an `Upgrade` badge in place of the option to add them.
+Some triggers depend on your plan. `Webhook`, `Segment`, and `Sequencer activity` can show an `Upgrade` badge when your plan doesn't include them.
 
--   `Run manually` — you click `Run workflow` and supply the input, so the trigger needs a defined input schema before a manual run becomes available. Best for testing on one record or a small batch while you build. This is also the trigger behind a workflow called from the CLI or from a Clay table. A workflow that starts from a segment can't be run manually.
--   `New member in segment` — one run per record that enters an audience segment by default. Choose **Leaves** under **Run when a record** to run on exits. Clay detects membership changes when the segment refreshes, so edits to a record that stays in the segment don't start a run. To act on a signal, build a segment where that signal is true and use **Enters**. See [Connecting a workflow to a segment](https://university.clay.com/docs/audiences#connecting-a-workflow-to-a-segment).
--   `Segment on a schedule` — reruns the workflow for every member of a segment on a schedule you set. Best for recurring passes over a whole segment, like a nightly re-score.
--   `On a schedule` — runs on a recurring schedule that isn't tied to a segment. Best for a standalone job, like a daily digest.
--   `On webhook call` — Clay generates a URL, and each POST to it becomes a run. Best when the event starts outside Clay, like a form submission. Define the payload by pasting a sample JSON body or a cURL command and Clay infers the input schema, then copy the URL and a ready-made cURL from the trigger card.
+-   `None`, `Manual` — you click `Run workflow` and supply the input, so the trigger needs a defined input schema before a manual run becomes available. Best for testing on one record or a small batch while you build. This is also the trigger behind a workflow called from the CLI or from a Clay table.
+-   `Segment`, `On event` — one run per record that enters an audience segment by default. Choose **Leaves** under **Run when a record** to run on exits. Clay detects membership changes when the segment refreshes, so edits to a record that stays in the segment don't start a run. To act on a signal, build a segment where that signal is true and use **Enters**. See [Connecting a workflow to a segment](https://university.clay.com/docs/audiences#connecting-a-workflow-to-a-segment).
+-   `Segment`, `Scheduled` — reruns the workflow for every member of a segment on a schedule you set. Best for recurring passes over a whole segment, like a nightly re-score.
+-   `None`, `Scheduled` — runs on a recurring schedule that isn't tied to a segment. Best for a standalone job, like a daily digest.
+-   `Webhook` — Clay generates a URL, and each POST to it becomes a run. Best when the event starts outside Clay, like a form submission. Define the payload by pasting a sample JSON body or a cURL command and Clay infers the input schema, then copy the URL and a ready-made cURL from the trigger card.
 -   `Sequencer activity` — one run per email event from your Clay sequences. Under `Email events`, choose at least one of `Email sent`, `Email opened`, `Link clicked`, `Replied`, `Email bounced`, or `Unsubscribed` (all are selected by default), then choose a single sequence or `All sequences`. Only draft, active, or paused sequences that enroll leads from an audience appear in the list; if none do, add an audience to a sequence first. Best for reacting to what a lead did, like routing a reply to a rep. Sequencer activity is in beta: if the trigger doesn't start runs when your sequence has activity, contact support to turn it on for your workspace.
--   `On CSV upload` — a run for each row of a file you upload. Best for a one-off list you want to push through a workflow you already have.
+-   `CSV` — a run for each row of a file you upload. Best for a one-off list you want to push through a workflow you already have.
 -   `Find leads` — a people or company search, run manually or on a schedule, with one run for each record it returns. Choose `Find people` or `Find companies` to build a new search, or start from a saved one; each time it runs, the search can return up to 5 million records. Best for sourcing a whole market into one workflow instead of splitting it across tables. `Find companies` can also search Google Maps for local businesses by location and category. This option is rolling out gradually, so you may not see it in your workspace yet.
 -   `More sources` — one run for each record a provider's source returns, run manually or on a schedule, like OpenMart's local business search, a Salesforce report, or a Google Sheets sheet. Best when the list you want to act on lives in another tool. `More sources` is rolling out gradually, so you may not see it in your workspace yet.
 
@@ -281,6 +281,8 @@ Pin numbers, IDs, booleans, and anything else that has to be exact: if a scoring
 
 That last one is worth committing to memory — a missing `toolResult.result` prefix is the single most common wiring mistake, and it fails quietly by handing the next step an empty value rather than raising an error. In a step's inputs, type `/` to pick an upstream node's field from a menu. When you write a path by hand, run the workflow once and read the actual output structure on the step you're referencing.
 
+**Running a step once per item.** In an enrichment, waterfall, Claygent, or code step, open `Run settings` and set `Run on` to `Each item, one at a time`. Choose a `List` and map the step's inputs from `Current item`. Choose `Everything, all at once` to run the step once. Clear `Keep going, even if some items fail` to fail the run when only some items fail.
+
 ## Testing and observability
 
 You can see exactly how a workflow reached any result — visually trace the path an individual account or contact took, see which conditions applied at each branch, and read an agent's reasoning where the call wasn't deterministic. That's what turns an unexpected result into something you can reverse-engineer and fix rather than guess at.
@@ -289,7 +291,7 @@ The workflow editor has three views: `Graph`, `Results`, and `Runs`.
 
 **Testing as you build.** To try one step on its own, find a record in the workflow's results table, hover that step's cell, click its play button and choose `Run only this node`. `Run from here` in the same menu continues through the rest of the graph. You can also test a step from its sidebar while you configure it.
 
-Use a single step to prove out its config, and a `Run manually` trigger to prove out a whole path. Runs started from a step carry a `Partial` badge in the list so they're easy to tell apart.
+Use a single step to prove out its config, and a manual trigger to prove out a whole path. Runs started from a step carry a `Partial` badge in the list so they're easy to tell apart.
 
 **Data observability.** Every run is recorded, and the record is fixed once written: it keeps the version it ran against, each step's inputs and outputs, timings, and any error. `Results` lays runs out as a grid so you can compare outputs across many at once — hovering a row previews that run's path on the graph, and clicking pins its trace so you can step through it. `Runs` lists the full history chronologically.
 
@@ -347,16 +349,26 @@ Most cost sits in the enrichment and Claygent steps, and a few habits keep it in
 -   Leave a Claygent on `Auto` so simple tasks run on cheaper models and the strongest ones are saved for complex reasoning.
 -   Prune as you go. Graphs collect steps over time, and unreachable ones still add clutter and cost.
 
+### Capping a workflow's spend
+
+On Enterprise plans, a workspace admin can set a `Credit limit` in workflow settings to cap Data Credit spend across the workflow's runs. Use the `Credit limits` filter on the Workflows homepage to find workflows that have a limit. See [How do I cap what a workflow can spend?](https://university.clay.com/docs/workflow-faqs#how-do-i-cap-what-a-workflow-can-spend) for details on how the limit works.
+
 If your workspace uses [credit budgets](https://university.clay.com/docs/credit-budgets) (available on Enterprise plans), you can also put workflows on a budget: select them on the workflows homepage and choose `Assign budget`, and their runs draw credits from that budget.
 
-**Speed.** Most runs finish in seconds to a couple of minutes, and because runs go in parallel, throughput comes from concurrency rather than from any single run being fast. Within one run, branching independent lookups from the start instead of chaining them shortens data-heavy runs noticeably. A single heavy Claygent — a research-and-compile step, say — can take several minutes and use tens of data credits on its own; that's a step doing more work, not a problem.
+### Speed
 
-**Scale.** Workflows is built for scale. Unlimited records and unlimited steps.
+Most runs finish in seconds to a couple of minutes, and because runs go in parallel, throughput comes from concurrency rather than from any single run being fast. Within one run, branching independent lookups from the start instead of chaining them shortens data-heavy runs noticeably. A single heavy Claygent — a research-and-compile step, say — can take several minutes and use tens of data credits on its own; that's a step doing more work, not a problem.
+
+### Scale
+
+Workflows is built for scale. Unlimited records and unlimited steps.
 
 In practice that means you point a workflow at an entire audience rather than a slice of it. Where a table caps the rows you can work with and the columns you can add, a workflow caps neither, so a long play keeps its whole sequence in one graph instead of being split across several tables.
 
 A single step also isn't the place to load a very large result set — each node handles up to 5MB of data per record, so a warehouse query returning a hundred thousand rows into one node will hit that ceiling. Land the data in [Audiences](https://university.clay.com/docs/audiences) and read it off the record instead — that's the pattern to reach for, since the result stays reusable in every other segment and workflow rather than trapped in one run. If you do need it inside the step, page through with limit and offset.
 
-A segment that changes rapidly is the one case worth planning around: a bulk import that touches thousands of records fires thousands of runs at once, which spends credits quickly and can hit a provider's rate limits. For a high-volume segment, `Segment on a schedule` gives you the same coverage at a pace you control.
+### Fast-changing segments
+
+A segment that changes rapidly is the one case worth planning around: a bulk import that changes segment membership for thousands of records can fire thousands of runs at once, which spends credits quickly and can hit a provider's rate limits. For a high-volume segment, a `Segment` trigger set to `Scheduled` gives you the same coverage at a pace you control.
 
 Have questions about Workflows? See [Workflows FAQs](https://university.clay.com/docs/workflow-faqs).
