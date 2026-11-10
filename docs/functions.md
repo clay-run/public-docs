@@ -561,7 +561,7 @@ To duplicate a function, open the function from your Clay homepage or directly i
 
 ### Can a function be enabled for MCP tools like ChatGPT, Claude, or Glean?
 
-Yes, on supported plans. The `MCP for reps` option in the function editor panel is available on modern Launch, Growth, Enterprise, and Legacy Enterprise plans. On other legacy plans (such as legacy Pro), the toggle does not appear in the function settings — if you do not see it, your workspace plan does not include this capability. Upgrading to a modern plan is required to enable custom Functions for MCP. For setup instructions, see [MCP settings](https://university.clay.com/docs/mcp-settings).
+Yes. To enable a function for MCP tools like ChatGPT, Claude, or Glean, open the function's settings and check `Users` in the `Integrations` section, then set a `Routine name` and `Description`. If your reps have the **Sales Rep** permission type, also check `Sales rep` under `Roles`. For setup instructions, see [MCP settings](https://university.clay.com/docs/mcp-settings#enabling-a-function-or-workflow-for-mcp).
 
 ### Can I call a function programmatically via the API?
 
@@ -576,7 +576,7 @@ To enable API access and find your Routine ID:
 1.  Go to **Functions** on your Clay homepage and open the function.
 2.  If you see an "Editing function" toolbar or an orange banner reading "Changes in Edit Mode will not go live until you review and publish," click **Exit edit mode** at the bottom of the editor.
 3.  In the settings panel on the right, scroll to the **Integrations** section.
-4.  Check **API & CLI** — this exposes the function through the Clay public API and CLI. Without this enabled, API calls to the function return a 403.
+4.  In **Integrations**, select `Users` to expose the function through the Clay public API, CLI, and MCP.
 5.  Copy the **Routine ID** — it has the format `function:t_...`. Use this as `{routine_id}` in API calls.
 
 **Calling the function via API:**
