@@ -689,6 +689,12 @@ Columns inside the function that reference this input by name continue to work w
 
 **Tip:** If the data source your AI tool is mapping from is a regular Clay table (rather than a function), email values may arrive wrapped in an object. Rebuilding that lookup as a Clay function that returns just the plain address is a more durable fix.
 
+### How do I control which Clay-managed Functions reps can run?
+
+To control one Function, open its **Integrations** settings, select **Configure**, and set `Users`. That setting also controls access through the Clay public API and CLI. Changing it keeps the Function attached to Clay’s managed updates.
+
+Workspace admins can turn on **Hide default functions from agents** from `Agent users` to hide every Clay-managed Function from the reps connector. To let reps use only selected managed Functions, turn the workspace control off and adjust `Users` on individual Functions. See [MCP settings](https://university.clay.com/docs/mcp-settings).
+
 ### What happens when I try to edit a Clay-managed function?
 
 Clay-managed functions receive automatic updates from Clay in the background — you don't need to maintain them yourself. When you try to enter edit mode on a Clay-managed function, you'll see a **"Detach from Clay updates?"** prompt before the editor opens. The prompt reads: *"Editing this function will detach it from Clay's managed updates. This action cannot be undone."*
