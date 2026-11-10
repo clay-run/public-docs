@@ -9,7 +9,7 @@ last_synced: 2026-11-19T07:37:54.822Z
 
 Find people, enrich contacts, and draft personalized outreach—all within a Claude conversation
 
-The Clay connector in Claude lets you find people, enrich contacts, and draft personalized outreach—all within a conversation. Clay pulls data from over 150 providers and AI-powered research agents directly into Claude, so you can move from research to action in seconds.
+The Clay connector in Claude lets you find people, enrich contacts, and draft personalized outreach—all within a conversation. Clay brings data from its provider network and AI-powered research agents into Claude, so you can move from research to action in seconds.
 
 ## Getting started
 
@@ -96,7 +96,7 @@ Workspace admins can set credit limits and monitor rep usage from the `Agent use
 
 **What data sources does Clay use in Claude?**
 
-Clay in Claude pulls from a subset of its 150+ third-party data providers to provide comprehensive coverage across contact data, company intelligence, and web research. If you want to enable additional enrichments, add a function for them and enable it for MCP.
+Clay in Claude pulls from a subset of [Clay’s network of 200+ data providers](https://www.clay.com/mcp) to provide comprehensive coverage across contact data, company intelligence, and web research. If you want to enable additional enrichments, add a function for them and enable it for MCP.
 
 **What if I need data that isn't available?**
 
