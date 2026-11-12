@@ -355,6 +355,8 @@ A common pattern is to look up an existing contact, create a lead, and then conv
 
 ## Working with picklist fields
 
+For scheduled exports from Audiences, see [Writing Salesforce picklist values from Audiences](audiences.md#writing-salesforce-picklist-values-from-audiences).
+
 ### How picklist fields appear in the Map fields panel
 
 When you add a Salesforce picklist field in **Map fields**, the input looks different from a regular text field:
