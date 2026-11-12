@@ -230,6 +230,8 @@ Table functions, which are the table-based functions described on this page, can
 
 If workflow functions aren't enabled in your workspace and you need the same logic in both tables and workflows, build it as a table function.
 
+For CLI capabilities, see [Editing functions through the Clay CLI](clay-api-cli.md#can-i-edit-a-function-through-the-clay-cli).
+
 ### What happens if I edit a function while it's running in a production table?
 
 While in edit mode, your function continues to process inputs it receives from production tables. When you publish an edit to your function, the changes apply to all inflight and future rows that the function processes. Note that you can pause your function before publishing changes to ensure that inflight rows are applied with the changes.
