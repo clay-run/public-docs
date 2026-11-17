@@ -112,6 +112,14 @@ Most Signals — Clay's automated monitors for events like job changes, promotio
 
 Signals require a connected data source to run against — either a source table containing the companies or contacts you want to monitor, or an audience segment. Without a linked source table or audience segment (or if the linked table is empty or has been deleted), the Signal has nothing to check and will return 0 results. Confirm that your Signal is connected to an active Clay table with valid company identifiers (domain or LinkedIn URL) or contact LinkedIn URLs, or to a populated audience segment.
 
+### Why did my Signal stop with “Credit balance too low”?
+
+Clay can stop a credit-checked run before it processes records when the estimated cost exceeds the credits available to the signal. Check the workspace balance first. If the signal has its own **Credit limit**, also check the difference between that limit and the amount the signal has already spent.
+
+Where **Credit spend limit** is available, an admin can increase the cap or use **Reset spend**. The limit counts cumulative spend. An Audience signal can show a warning when it reaches 80% of the cap and an error when it reaches the cap.
+
+After fixing the balance or limit, click **Retry** if the error panel offers it. You can also open **Edit signal** and use **Save and run** or **Save and re-run** to start the signal again. If you use **Save only** after the schedule has paused, turn on **Enabled** to resume its schedule.
+
 ### My signal results on an Audience segment appear read-only — how do I analyze or act on them?
 
 When a signal is attached directly to a segment in Clay Audiences, its results are written as signal data on each matching record — not as new rows in a separate editable table. The view you see on the audience surface is read-only: you cannot add AI columns to it or chain Clay table write actions (such as Slack messages, Google Sheets updates, or Salesforce writes) directly off it.
