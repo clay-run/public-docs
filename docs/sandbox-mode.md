@@ -38,6 +38,8 @@ Sandbox mode is a special table mode that lets you safely build, test, and publi
 
 > **Important:** If Sculptor put your table into sandbox mode, use the **Review changes** button to publish Sculptor's columns to your live table — do _not_ click **Exit Sandbox**, which will discard all of Sculptor's proposed changes without saving them. See the [Sculptor — Sandbox mode](https://www.clay.com/university/guide/sculptor) section for the full step-by-step.
 
+For a blocked search save, see [Sources troubleshooting](sources.md#i-see-you-do-not-have-update-access-to-the-sources-subscribed-tables-when-saving-a-search).
+
 ## Using sandbox mode
 
 In sandbox mode, you can test formulas, waterfalls, and enrichments. **Here are some other helpful notes:**
