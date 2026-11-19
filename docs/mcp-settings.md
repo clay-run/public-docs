@@ -183,7 +183,7 @@ To remove the error, a workspace admin raises the user's MCP credit limit:
 2.  In the `MCP users` table, find the user (search by name or email — admins can find themselves here too).
 3.  Click the pencil icon next to their `Credit limit` and enter a higher amount. The user can run enrichments again on their next request in Claude or ChatGPT.
 
-The **Default credit limit** card at the top of the `MCP` page (1,000 credits unless an admin has changed it) sets the limit applied to new MCP users when they first connect an AI tool. If you don't change the limit, MCP credit spend resets on the 1st of each month at midnight UTC. If you aren't a workspace admin, you won't see the `MCP` page — ask your workspace admin to raise your limit.
+The **Default credit limit** card on the `Agent users` page sets the limit applied to new agent users when they first connect an AI tool. New workspaces start without a default limit. The card shows `Set default limit`, and users who connect before an admin sets one show `No limit`. Existing workspaces keep their configured default until an admin changes it.
 
 ### Why does a rep's credit usage appear higher than the number of prompts they sent?
 
