@@ -162,6 +162,10 @@ The Spend breakdown interval depends on the time range you select in the `When` 
 
 To find out how many credits were spent on a specific day, select that day with `Custom range` in the `When` dropdown, then switch the chart to **Spend breakdown** rather than reading the Balance line.
 
+### Reviewing MCP spend after a member leaves
+
+Historical MCP spend stays under the person’s user row, labeled `[Name] (removed)` or `Former user · [user ID]` if their name is unavailable. Expand the row to review the spend breakdown.
+
 ### What "Other" means under AI in the Integrations tab
 
 Available on all plans. In the credit usage dashboard (`Settings → Usage`), the **Integrations** tab lists an **AI** integration row. Expand the **AI** row to see your AI credit spend split into these sub-rows:
