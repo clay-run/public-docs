@@ -874,6 +874,18 @@ To view and manually manage your blocklist—including adding individual email a
 
 If a lead *replies* to your email — rather than clicking an HTML unsubscribe link — their response is categorized by Smartlead (e.g., as `Do Not Contact` or `Not Interested`), but they are **not** automatically added to the blocklist. The `Add email to blocklist` column in the campaign events table is a button by default: you can click it manually for a specific row, or automate it by setting an `Only run if` condition on the column. To trigger the blocklist action for reply-based opt-outs, set the condition to run when `Event type` equals `LEAD_CATEGORY_UPDATED` — this event fires whenever Smartlead categorizes a lead's reply. See [How are replies categorized in the Campaign Events table?](#how-are-replies-categorized-in-the-campaign-events-table) for the full list of reply categories.
 
+### My tracking links are being blocked by corporate email security tools. What should I do?
+
+When open/click tracking is enabled, Clay rewrites every link in your emails to pass through a tracking redirect domain before landing on your destination URL — this is how clicks get counted. By default, those redirect links use a shared tracking domain. Some corporate email security tools flag and block this shared domain, showing recipients a "blocked" page instead of your link destination. When tracking is disabled, links go out unmodified, which is why they work correctly with tracking off.
+
+**The fix: set a custom tracking domain on each sender inbox.** Routing tracking redirects through your own subdomain uses your domain's reputation instead of the shared one.
+
+1. In your DNS provider, add a CNAME record on a subdomain of your sending domain — for example, `track.yourdomain.com` pointing to `emailstats.clay-mail.com`.
+2. Once the record has propagated (usually within an hour), go to **Campaigns → Email Accounts**, click the **⋮** menu on the sender inbox, and select **Set custom tracking domain**. Enter the subdomain you created (for example, `track.yourdomain.com`).
+3. **Repeat step 2 for every sender inbox used in your campaigns.** The custom tracking domain is set per inbox — any inbox you skip will continue to send tracking links through the shared domain.
+
+A custom tracking domain reduces the likelihood of link blocking, but some corporate email security systems may still block tracking links regardless of the domain. If you previously disabled tracking as a workaround, you can re-enable **Track email opens** and **Track link clicks** in your campaign's **Advanced settings → Email tracking** once the custom domain is configured. If links continue to be blocked, disabling click and open tracking entirely means links go out unmodified and won't be flagged.
+
 ### What happens if I manually add a lead to the Global Blocklist while they're already in an active campaign?
 
 Adding an email address to the Global Blocklist stops that address from receiving emails from **all** campaigns in your workspace — including leads already mid-campaign. No separate pause step is required. Emails already in Smartlead's immediate outgoing queue at the moment you add the address (typically within the next few minutes before a scheduled send time) may still be delivered, but no further emails are queued after the blocklist takes effect.
