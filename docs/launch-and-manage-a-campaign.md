@@ -1,7 +1,7 @@
 ---
 title: Launch and manage a campaign
 description: Set a campaign's schedule and credit budget, launch it, and pause, resume, or complete it as leads move through the sequence.
-last_synced: 2026-11-06T23:41:09.596Z
+last_synced: 2026-11-19T19:14:14.559Z
 ---
 
 # Launch and manage a campaign
@@ -14,7 +14,7 @@ From there, managing a campaign comes down to three controls: pause it to make c
 
 ## Schedule settings
 
-A campaign's sending window lives on the `Settings` tab, in the `Schedule` section at the top. Start with `Schedule type` — it sets the shape of the window, and only `Custom schedule` exposes the individual fields.
+A campaign's sending window lives in its settings: click the campaign's name at the top of the page and choose `Settings`. `Schedule` is the section at the top. Start with `Schedule type` — it sets the shape of the window, and only `Custom schedule` exposes the individual fields.
 
 `Timezone` applies to every schedule type but `As fast as possible`, which hides the field. `Custom schedule` opens four more:
 
@@ -34,7 +34,7 @@ As you change these fields, the line above them updates with what the schedule a
 
 `Max new leads per day` caps how many new leads the campaign contacts each day, whichever schedule type you've picked. It defaults to 100,000 and limits new leads only, not follow-ups to leads already in the sequence. Daily volume comes from the sender accounts you've selected and their individual send limits, which is why selecting several accounts is what makes a campaign move faster.
 
-One setting does shape how that capacity gets spent. `Follow-up percentage`, further down the `Settings` tab, sets the share of emails allocated to follow-ups for leads already in the sequence before Clay reaches out to new ones.
+One setting does shape how that capacity gets spent. `Follow-up percentage`, further down in `Settings`, sets the share of emails allocated to follow-ups for leads already in the sequence before Clay reaches out to new ones.
 
 ## Setting a credit budget
 
@@ -62,7 +62,7 @@ When a budget hits its limit, campaigns drawing on it stop spending credits, whi
 When the campaign is ready, click `Launch campaign` at the top of the campaign page.
 
 1.  Clay checks the campaign. If anything's missing, it takes you to the tab that needs attention with the field flagged.
-2.  The `Launch campaign` modal opens. It confirms how many leads the campaign includes, flags a warning if the spam check graded your copy poorly, and shows the `Estimated total cost` in action credits and data credits. A campaign fed by a workflow has no lead total to price against, so it shows `Estimated cost per lead` in place of a total.
+2.  The `Launch campaign` modal opens. It confirms how many leads the campaign includes and shows the `Estimated total cost` in action credits and data credits. A campaign fed by a workflow has no lead total to price against, so it shows `Estimated cost per lead` in place of a total.
 3.  Click `Confirm and launch` to start sending.
 
 The checks that have to pass are:
@@ -73,6 +73,7 @@ The checks that have to pass are:
 -   `Message body is required`, and `Subject is required for new threads`, for every step in every variant.
 -   `Add at least one sender account`.
 -   `Select a sender field or set assignment to none` — only when you've set up per-lead sender assignment.
+-   `Improve your spam check score` — every variant that has copy and a share of leads needs a `Spam check` grade of `Looks good`. A variant graded `Needs work` or `High risk` blocks launch: Clay takes you to the `Sequence` tab and names the variant in the error (for example, `Variant B: Improve your spam check score`). Variants set to receive no leads aren't checked.
 
 ### What launch locks
 
@@ -93,6 +94,40 @@ From there, an enrolled lead:
 -   Runs to the end of the sequence if it's left alone.
 -   Stops early when the lead replies. An out-of-office auto-reply is recognized as such, so it doesn't end the lead's sequence the way a genuine reply does.
 -   Stays in the campaign for good. You can pause it, and pausing is how you stop sending to someone, but you can't remove it.
+
+### Following a lead's status
+
+Each lead's progress is written to its feed on the `Activity` tab, and the `Lead status` filter narrows the feed to one kind of entry. Before a lead's first email goes out, its feed shows where enrollment stands:
+
+| Status | What it means |
+| --- | --- |
+| Pending enrollment | The lead has been picked up from the segment and is waiting to be added to the campaign. |
+| Enrolled | The lead’s emails are rendered and it’s in the campaign, sending on schedule. |
+| Enrollment failed | The lead couldn’t be added, so it isn’t receiving emails from this campaign. The entry’s Failure reason says why, and the lead is marked with an icon in the lead rail. Once you’ve fixed the cause, you can retry the enrollment — see [Retrying a failed enrollment](#retrying-a-failed-enrollment). |
+| Paused | The lead has stopped receiving emails, for example after leaving the segment. |
+
+Once sending starts, the lead's email events follow in the same feed: `Sent`, `Opened`, `Clicked`, `Replied`, `Bounced`, and `Unsubscribed`. For counts across the whole campaign rather than one lead, the `Lead status snapshot` on the `Analytics` tab groups every lead by where it stands. [Campaign analytics and replies](https://university.clay.com/docs/campaign-analytics-and-replies) walks through its buckets.
+
+### Retrying a failed enrollment
+
+A lead marked `Enrollment failed` has used up its enrollment attempts, so Clay stops trying to add it to the campaign. After you fix whatever the Failure reason points to, you can retry the enrollment from the campaign's `Activity` tab. Retrying makes the lead eligible to enroll again, and Clay attempts the enrollment again on a later run.
+
+To retry one lead:
+
+1.  Open the campaign's `Activity` tab and select the failed lead in the lead rail.
+2.  Click `Retry enrollment` in the header of the lead's feed.
+
+To retry several leads at once:
+
+1.  On the `Activity` tab, tick the checkbox next to each failed lead in the lead rail, or click `Select all failed (N)` to tick every failed lead.
+2.  Click `Retry enrollment` in the footer that shows how many leads are selected. `Clear` unticks them all.
+3.  Confirm in the `Retry enrollment for N leads?` dialog, which shows the exact number of leads.
+
+While Clay processes the retry, the lead shows `Retrying enrollment` until its status changes. A lead that's no longer failed by the time the retry is processed is skipped rather than failing the whole batch, and after a multi-lead retry the toast tells you how many leads were no longer failed.
+
+**Note:** `Select all failed` only ticks the failed leads loaded in the lead rail. If the rail has more leads to load, scroll down to load them before selecting all.
+
+Retry controls only appear for people who can manage the campaign. They aren't shown on `Completed` campaigns, or on campaigns that receive their leads from a workflow, since those leads enroll through the workflow.
 
 ## Pause, resume, and complete
 
