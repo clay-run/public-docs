@@ -998,6 +998,24 @@ To make sure you select the correct one, use the Client ID shown in Clay's modal
 
 These are disclosed when you add your account via OAuth. We request: offline\_access, openid, email, profile, Mail.Send, Mail.Send.Shared, Mail.ReadWrite, Mail.ReadWrite.Shared, [User.Read](http://User.Read), MailboxSettings.ReadWrite.
 
+### Microsoft 365 admin consent showed an error page (such as 502 Bad Gateway). Was consent recorded?
+
+An error on the page you land on after granting Microsoft 365 admin consent for Clay Sequencer doesn't by itself mean the consent failed. When your Microsoft 365 admin grants tenant-wide admin consent, Microsoft processes the consent first and then redirects to a confirmation page hosted by Clay's email-sending partner — not by Clay. The app appears in your tenant as **Clay Sequencer - Smartlead (prod)**. If that confirmation page returns an error such as a 502 Bad Gateway, check the consent in Microsoft Entra before repeating it.
+
+To confirm Microsoft 365 admin consent and finish connecting mailboxes to Clay Sequencer:
+
+1.  In the [Microsoft Entra admin center](https://entra.microsoft.com), go to `Enterprise applications` → `Clay Sequencer - Smartlead (prod)` → `Permissions` and check that admin consent shows as granted. If it doesn't, have your admin grant admin consent again.
+2.  Have each person who will send from Clay Sequencer connect their own mailbox: in Clay, go to `Sequencer` → `Email accounts` → `Add email account` and choose Microsoft Outlook OAuth.
+3.  When the `Add email accounts` modal asks **Is your Microsoft 365 already configured?**, choose `Yes, it's already set up` and click `Continue`.
+4.  Click `Connect your Microsoft account` and sign in with the Microsoft 365 mailbox you want to send from.
+
+If someone sees an error during Microsoft sign-in, contact Clay support with the exact error message.
+
+### Does Clay Sequencer need application permissions or access to every mailbox in my Microsoft 365 tenant?
+
+No. Clay Sequencer's Microsoft Outlook OAuth connection uses delegated permissions only — it doesn't need application (app-only) permissions. Each user signs in and connects one mailbox at a time, and Clay Sequencer only gets access to mailboxes whose users have signed in themselves. Granting admin consent doesn't connect any mailbox automatically. See [What exact Microsoft permissions does sequencer require?](#what-exact-microsoft-permissions-does-sequencer-require) for the permissions requested.
+
+If your Microsoft 365 admin has set the Clay Sequencer app to require user assignment in Microsoft Entra, only the users assigned to the app can connect their mailboxes. Microsoft blocks sign-in for anyone else in your tenant.
 ### Does Microsoft 365 admin consent give Clay access to all mailboxes in my organization?
 
 No — admin consent is not domain-wide mailbox access. Granting consent for the Clay Sequencer app in your Microsoft 365 tenant authorizes the app to request the listed permissions in your organization, but it does not give Clay access to any mailbox automatically. Each person who wants to use the sequencer must still individually connect their own Outlook account: in Clay, go to `Sequencer` → `Email Accounts` → `Add email accounts` → `Microsoft Outlook OAuth` and complete the OAuth sign-in for that specific mailbox. Clay can only access a mailbox after that individual user explicitly authorizes it through that process. Mailboxes that have not been individually connected are not visible to Clay, regardless of admin consent status.
