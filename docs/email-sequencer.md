@@ -481,7 +481,7 @@ You will not be charged additional credits for leads that were already sequenced
 
 ### How much does the sequencer cost?
 
-Table-based campaigns are available on Launch, Growth, Enterprise, and Flex plans, and on legacy Explorer and Pro plans.
+Table-based campaigns are available on Launch, Growth, and Enterprise plans, and on legacy Explorer and Pro plans.
 
 Each lead sequenced consumes 1 Action (platform orchestration work). If you use AI snippets in your messages, those consume 1 Action per run and Data Credits for AI generation in addition to the Action for sending the email.
 
