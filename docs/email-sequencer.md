@@ -1,7 +1,7 @@
 ---
 title: Email sequencer
 description: Run outbound campaigns directly from your table.
-last_synced: 2026-09-14T06:34:20.223Z
+last_synced: 2026-10-07T03:54:33.001Z
 upstream_hash: 3d3db81ae3036812b3d4dc0b56f1ae7fff367acb652370008e4fdffc6f91fa96
 ---
 
@@ -77,7 +77,7 @@ For the full list of permissions Clay requests when connecting a Microsoft accou
 
 1.  Start in a table that contains the lead emails you want to contact.
     -   If you haven't done this yet, click `Tools` → `Import` to add emails from a third party or CSV.
-2.  Click `Tools` → `Exports` → `Create Clay email campaign`
+2.  Click `Tools` → `Exports` → `Create Clay email sequence`
     -   The `Sync lead data to campaign` column automatically pushes 10 rows from your parent table into the campaign to draft with
     -   Tip: You can customize the `Sync lead data to campaign` column to only send leads with an email address using `Only run if`.
 3.  In the `Setup` tab, you can set:
@@ -115,8 +115,10 @@ For the full list of permissions Clay requests when connecting a Microsoft accou
     -   `Min time between emails (min)`: Minimum gap between consecutive sends from a single account (3–30 minutes, Custom schedule only). Shorter gaps increase daily throughput; longer gaps improve deliverability.
     -   `Max new leads per day`: Caps the number of new leads contacted daily (in addition to account send limits). Defaults to 100,000 for every schedule type and accepts any whole number of 1 or more, with no upper limit. Your value is kept when you switch schedule types.
     -   `Campaign start date` (optional): Set a future launch date, or start immediately based on your settings.
-7.  Explore `Advanced settings` if needed:
-    -   `Email tracking`: Configure tracking for email opens and link clicks (if HTML is enabled)
+7.  Explore `Advanced settings` if needed. The first three controls require HTML to be enabled:
+    -   `Track email opens (Requires HTML)`: Track the number of recipients who open your emails using a tracking pixel.
+    -   `Track link clicks (Requires HTML)`: Track link clicks automatically using URL redirects.
+    -   `Enable unsubscribe link (Requires HTML)`: Add a link at the bottom of every email allowing the recipient to unsubscribe.
     -   `Pause leads at the same company on reply`: When a lead replies, automatically pause other leads with the same email domain. Off by default.
     -   `Webhooks` (table-based Sequencer v1 campaigns only): Send campaign events to your own webhook endpoint instead of the campaign events table — for example, to route Smartlead campaign events to a downstream tool. Click `Add webhook`, enter a `Webhook name` and `Webhook URL`, choose the `Event types` to send (Email sent, Email reply received, Email bounced, Lead unsubscribed, Lead category updated, Campaign status changed, Manual step reached, Email opened, Email link clicked), and click `Add webhook`. Events sent to a custom webhook won't appear in your campaign events table. Each event type can go to only one custom webhook, so event types another custom webhook already uses are greyed out. Deleting a custom webhook (`Delete webhook?` → `Delete`) can't be undone and returns its event types to the campaign events table. Workspace Admins and Members with edit access to the campaign's table can add or delete webhooks at any campaign status, including while the campaign is live. People-based (Sequencer v2) campaigns don't have a Webhooks setting.
 8.  Go to `Leads` to preview the messages for all people in your campaign
@@ -354,7 +356,7 @@ This usually means the Clay table that the column points to was deleted. Hover o
 
 To fix it, open `Trash` from the bottom-left of your workspace sidebar, find the deleted table, and click `Restore`. The column will reconnect once the table is back.
 
-If the table was permanently deleted from Trash and can't be recovered, create a new campaign: click `Tools` → `Exports` → `Create Clay email campaign` in your source table.
+If the table was permanently deleted from Trash and can't be recovered, create a new campaign: click `Tools` → `Exports` → `Create Clay email sequence` in your source table.
 
 Deleting a campaign through the column header's settings (the **Delete campaign** option) is permanent — it removes the campaign from the sending platform and all associated columns with no recovery option.
 
@@ -711,7 +713,7 @@ Because SendGrid is a send-only relay, you must also fill in the **IMAP section*
 
 ### How do I add multiple email accounts at once?
 
-Use the `Bulk CSV upload` option on the `Add email accounts` screen (it's a top-level choice, not nested under SMTP). Download the example template from the modal and fill in one row per account with eight columns: `from_email`, `from_name`, `user_name`, `password`, `smtp_host`, `smtp_port`, `imap_host`, `imap_port`.
+Use the `Bulk CSV SMTP & IMAP upload` option on the `Add email accounts` screen (it's a top-level choice, not nested under SMTP). Download the example template from the modal and fill in one row per account with eight columns: `from_email`, `from_name`, `user_name`, `password`, `smtp_host`, `smtp_port`, `imap_host`, `imap_port`.
 
 For Google Workspace accounts on adjacent or alternate domains, you'll need to:
 1. Enable SMTP access for each domain in your Google Workspace Admin panel (Apps → Google Workspace → Gmail → End User Access → Enable IMAP and SMTP).
@@ -728,7 +730,7 @@ Signing in to Google OAuth again with the same Google account does not add the a
 To use an alias as a distinct sender, connect it as its own account:
 
 -   **SMTP:** Go to `Sequencer` → `Email accounts` → `Add email account` → `Bring your own accounts` → `Manual SMTP & IMAP setup`. Set **Sender email** to the alias address, set **Username** to your primary mailbox's login address, and enter your primary account's server credentials (password, SMTP host, and IMAP host). For Google Workspace aliases, see [Connecting a Google Workspace alias via SMTP](#connecting-a-google-workspace-alias-via-smtp) below.
--   **Bulk CSV upload:** Use the `Bulk CSV upload` option to add multiple aliases at once. Set each row's `from_email` to the alias address and fill in the remaining SMTP and IMAP fields using your primary account's server settings.
+-   **Bulk CSV upload:** Use the `Bulk CSV SMTP & IMAP upload` option to add multiple aliases at once. Set each row's `from_email` to the alias address and fill in the remaining SMTP and IMAP fields using your primary account's server settings.
 
 **For Microsoft 365 aliases:** The SMTP and bulk CSV paths work with Microsoft 365, provided your tenant has SMTP AUTH enabled and the alias has "Send As" permissions configured in your Microsoft 365 admin settings.
 
@@ -995,7 +997,7 @@ The **Analytics** tab shows open rate, click-through rate, and other engagement 
 For per-step analysis, use the campaign events table. Each event includes a `sequence_number` value identifying which email in the sequence it came from:
 
 -   **Bounce rate per step**: `EMAIL_BOUNCE` events always carry `sequence_number`. Filter the events table by `sequence_number` and compare sent versus bounced counts for that step.
--   **Open rate and click-through rate per step**: `EMAIL_OPEN` and `EMAIL_LINK_CLICK` events also carry `sequence_number`, but only appear when HTML email tracking is enabled (`Advanced settings` → `Email tracking`). With tracking on, filter by `sequence_number` to calculate open and click rates per step.
+-   **Open rate and click-through rate per step**: `EMAIL_OPEN` and `EMAIL_LINK_CLICK` events also carry `sequence_number`, but only appear when HTML email tracking is enabled (`Advanced settings` → `Track email opens (Requires HTML)` and `Track link clicks (Requires HTML)`). With tracking on, filter by `sequence_number` to calculate open and click rates per step.
 
 To extract `sequence_number` as a standalone column, click any Campaign event cell, find `sequence_number` in the Cell details panel, and click **Add as column**.
 
