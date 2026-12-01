@@ -1,7 +1,7 @@
 ---
 title: Launch and manage a campaign
 description: Set a campaign's schedule and credit budget, launch it, and pause, resume, or complete it as leads move through the sequence.
-last_synced: 2026-11-19T19:14:14.559Z
+last_synced: 2026-12-01T06:43:20.371Z
 ---
 
 # Launch and manage a campaign
@@ -10,7 +10,7 @@ Set a campaign's schedule and credit budget, launch it, and manage sending as le
 
 A campaign is ready to launch once it has a lead list, at least one sequence step, and at least one sender account. Launching starts sending on the schedule you've set and enrolls new leads as they arrive in your segment.
 
-From there, managing a campaign comes down to three controls: pause it to make changes, resume when you're ready, and complete it once you've got what you need. For the reporting side once it's live, see [Campaign analytics and replies](https://university.clay.com/docs/campaign-analytics-and-replies).
+From there, managing a campaign comes down to three controls: pause it to make changes, resume when you're ready, and end it once you've got what you need. For the reporting side once it's live, see [Campaign analytics and replies](https://university.clay.com/docs/campaign-analytics-and-replies).
 
 ## Schedule settings
 
@@ -129,24 +129,24 @@ While Clay processes the retry, the lead shows `Retrying enrollment` until its s
 
 Retry controls only appear for people who can manage the campaign. They aren't shown on `Completed` campaigns, or on campaigns that receive their leads from a workflow, since those leads enroll through the workflow.
 
-## Pause, resume, and complete
+## Pause, resume, and end
 
 The controls for a launched campaign sit in the same place as `Launch campaign` did, at the top of the campaign page. Which ones you see depends on where the campaign is in its lifecycle, shown as a badge next to its name.
 
 | State | What you can do | What’s happening |
 | --- | --- | --- |
 | Draft | Configure everything — sequence, leads, senders, schedule, settings. Send test emails once the campaign is valid. | Nothing is sending. |
-| Active | Monitor Analytics, Activity, and Replies. Pause to make changes, or complete the campaign. | Emails are going out on schedule, and new leads are enrolled as they arrive. |
-| Paused | Edit copy, senders, schedule, and settings, then resume or complete. Sequence steps can’t be added, removed, or reordered. | Sending has stopped. Lead data and statuses are preserved. |
+| Active | Monitor Analytics, Activity, and Replies. Pause to make changes, or end the campaign. | Emails are going out on schedule, and new leads are enrolled as they arrive. |
+| Paused | Edit copy, senders, schedule, and settings, then resume or end. Sequence steps can’t be added, removed, or reordered. | Sending has stopped. Lead data and statuses are preserved. |
 | Completed | View Analytics, Activity, and Replies. | The campaign has ended permanently. No new leads are enrolled and no further emails go out. |
 
-Three controls move a campaign between those states. Each one opens a confirmation modal you have to confirm — `Pause campaign`, `Resume campaign`, or `Complete campaign` — so a campaign never changes state on a single click.
+Three controls move a campaign between those states. Each one opens a confirmation modal you have to confirm — `Pause campaign`, `Resume campaign`, or `End sequence` — so a campaign never changes state on a single click.
 
 | Control | What it does |
 | --- | --- |
 | Pause | Stops new emails going out. Leads already in progress finish their current step, and everything else waits until you resume. Pausing is also how you get back into a campaign — it’s the state where copy, senders, schedule, and settings become editable again. |
 | Resume | Starts sending again. New leads get sequenced, and paused leads continue from where they left off. |
-| Complete | Ends the campaign permanently, and it can’t be undone. Leads still in the sequence stop receiving emails and no new leads are enrolled. Analytics, Activity, and Replies all stay available afterwards. |
+| End | Ends the campaign permanently, and it can’t be undone. Leads still in the sequence stop receiving emails and no new leads are enrolled. Analytics, Activity, and Replies all stay available afterwards. |
 
 **Note:** Edits you make while a campaign is paused need `Save` before they take effect. `Save` sits alongside the status buttons and only lights up when there are unsaved changes, so it doubles as a quick check on whether anything is still pending.
 
@@ -175,7 +175,7 @@ Credits are charged when a lead is enrolled, and a lead that's already been sequ
 
 New leads arriving in the segment after you resume are charged as they enroll, at 1 action credit per lead plus any data credits your AI snippets use.
 
-### Can I reuse a campaign after completing it?
+### Can I reuse a campaign after ending it?
 
 `Completed` is a final state. A completed campaign can't be moved back to `Active` and won't enroll new leads, so reaching those people again means building a new campaign and pointing it at the segment you want.
 
