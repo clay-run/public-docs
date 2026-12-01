@@ -93,7 +93,7 @@ The list then shows every Ad Sync that exports to at least one of the platforms 
 
 Ad syncs created from Audiences company and people segments before the current Ad Sync experience (legacy audience ad syncs) have been migrated to the new Ad Sync format. Migrated Ad Syncs appear in the **Ad syncs** view of the Ads page, not the **Legacy ad syncs** view, and their names start with **Legacy ad sync** followed by the original name.
 
--   **One-time legacy syncs** show the **Exported** status and are read-only. See [Can I change a one-time Ad Sync to recurring?](#can-i-change-a-one-time-ad-sync-to-recurring) to start syncing that audience on a schedule.
+-   **One-time legacy syncs** show the **Exported** status and are read-only. See [Can I change a one-time Ad Sync to always-on?](#can-i-change-a-one-time-ad-sync-to-always-on) to start syncing that audience on a schedule.
 -   **Recurring legacy syncs** show the **Active** status and keep syncing automatically every 3 days, whatever schedule the legacy sync originally had.
 -   **Table ads** (Ad Sync tables built directly from a Clay table) are not affected by this migration.
 
@@ -257,14 +257,14 @@ Yes — you can change the destinations on an existing Ad Sync using **Pause to 
 -   When you remove a destination, the audience already built in that ad account stays there, but Clay stops updating it. Adding the same ad account back later creates a new audience.
 -   Google Ads and Bing Ads are only available for audiences sourced from first-party data (your own CRM or data warehouse). If your audience includes contacts from Clay's company/people search data, Google Ads and Bing Ads will not be available as destination options. See [Why are some contacts excluded when I set up an ad sync?](#why-are-some-contacts-excluded-when-i-set-up-an-ad-sync) for details.
 
-### **Can I change a one-time Ad Sync to recurring?**
+### **Can I change a one-time Ad Sync to always-on?**
 
-No. You choose an Ad Sync's schedule (**One-time** or **Recurring**) in the **Schedule** section when you set up the sync. When a one-time Ad Sync finishes, its status changes to **Exported** on the Ads page (recurring syncs show **Active** instead). An exported Ad Sync is read-only: you can't change its schedule, add destinations, or edit its settings, and **Pause to edit** is not available.
+No. You choose an Ad Sync's schedule (**Always-on** or **One-time**) in the **Schedule** section when you set up the sync. An always-on Ad Sync re-syncs your segment on a regular interval; the Ads page lists it as **Always-on** in the **Schedule** column. When a one-time Ad Sync finishes, its status changes to **Exported** on the Ads page (always-on syncs show **Active** instead). An exported Ad Sync is read-only: you can't change its schedule, add destinations, or edit its settings, and **Pause to edit** is not available.
 
-To keep an audience updating on a schedule, create a new Ad Sync with **Recurring** selected and include every destination you want — including any destination the exported one-time sync already sent to, such as Meta. Because each audience segment supports only one Ad Sync, use one of these options:
+To keep an audience updating on a schedule, create a new Ad Sync with **Always-on** selected and include every destination you want — including any destination the exported one-time sync already sent to, such as Meta. Because each audience segment supports only one Ad Sync, use one of these options:
 
 1.  **Delete and recreate:** Delete the exported Ad Sync, then create a new Ad Sync from the same segment. Deletion is permanent, but it does not affect your segment or its contacts. If you used Enhanced Match, contacts that were already enriched are not enriched again — see [Will I be charged again if I deactivate and recreate an Ad Sync?](#will-i-be-charged-again-if-i-deactivate-and-recreate-an-ad-sync).
-2.  **Duplicate the segment:** Keep the exported Ad Sync, select **Duplicate** from the segment's menu, then create the new recurring Ad Sync from the duplicated segment.
+2.  **Duplicate the segment:** Keep the exported Ad Sync, select **Duplicate** from the segment's menu, then create the new always-on Ad Sync from the duplicated segment.
 
 ### **Will I be charged again if I deactivate and recreate an Ad Sync?**
 
@@ -367,12 +367,12 @@ To see exactly what each provider requires: open the waterfall setup panel, clic
 
 Yes. Once synced, your audiences automatically update as data changes in your Clay table. New rows that match your criteria are added, and rows that no longer match are removed. This keeps your ad targeting aligned with your latest data without manual updates.
 
-For recurring syncs, Clay sets the update interval automatically based on the segment type and your destinations — you can't choose a custom interval:
+For always-on Ad Syncs, Clay sets the update interval automatically based on the segment type and your destinations — you can't choose a custom interval:
 
 -   **Companies segment syncs** (account-level syncs, supported by LinkedIn Ads only) update every 7 days.
 -   **People segment syncs** update every 3 days by default, or every 7 days when Bing Ads is one of your destinations.
 
-The **Recurring** option in the Ad Sync's **Schedule** section shows the interval that applies — for example, `re-sync your segment every 7 days` for a Companies segment sync. A People segment sent to LinkedIn Ads and Meta re-syncs every 3 days, even if you add data to the segment more often.
+The **Always-on** option in the Ad Sync's **Schedule** section shows the interval that applies — for example, `re-sync your segment every 7 days` for a Companies segment sync. A People segment sent to LinkedIn Ads and Meta re-syncs every 3 days, even if you add data to the segment more often.
 
 ### **Can I see which contacts matched?**
 
