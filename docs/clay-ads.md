@@ -291,6 +291,22 @@ To move an existing LinkedIn Ads audience to incremental syncs once the feature 
 4.  Allow up to **48 hours** for the new audience to be created on LinkedIn Ads. After that, each recurring run sends only the companies or contacts that were added to or removed from the segment.
 5.  Once the new audience is ready in the LinkedIn's campaign manager, switch your campaigns to it, then retire the old audience. Keep the old audience attached to your campaigns until the new one is ready.
 
+### **Why does my LinkedIn Ads ad sync say "Expected completion" is days away?**
+
+The **Expected completion** date on a sync destination card is a fixed, conservative estimate. It is not a forecast for your specific list. Clay calculates it by adding a set processing window to the time the sync run started. The window depends on the ad platform:
+
+| Ad platform | Expected completion shown |
+| --- | --- |
+| LinkedIn Ads | 120 hours (5 days) after the sync run starts |
+| Meta, Google Ads, Reddit Ads, Vibe.co | 72 hours (3 days) after the sync run starts |
+| Bing Ads | 144 hours (6 days) after the sync run starts |
+
+For example, a LinkedIn Ads ad sync that starts on Nov 4 at 12:17 PM shows an **Expected completion** of Nov 9 at 12:17 PM. LinkedIn Ads usually finishes processing an audience much sooner, typically within **48 hours**, so your audience is often ready well before the date shown.
+
+While LinkedIn Ads is processing your audience, the sync destination card shows the **Building** status, and the match rate and audience size fields on the card show "—". This is expected. The platform only reports these numbers once the audience is ready. Hovering over the info icon next to the audience size shows "The audience size will be determined once the synced audience is ready." **People sent** shows how many contacts Clay has already sent to the platform.
+
+You don't need to do anything while an ad sync shows **Building**. Clay checks LinkedIn Ads for an update every 30 minutes and updates the status, match rate, and audience size automatically once processing finishes. If the platform still hasn't reported results for a People (contact-level) sync after 5 days, the sync shows a **Timed out** status — see [Why does my professional network ad sync show a "Timed out" status?](#why-does-my-professional-network-ad-sync-show-a-timed-out-status).
+
 ### **Why should I use personal emails instead of work emails?**
 
 Personal emails give much higher match rates because most people sign up for Meta and Google using personal email addresses (Gmail, Yahoo, Outlook) rather than their work address. When building your audience, pass all available signals — ad platforms try to match on each signal independently, so more data typically improves your overall match rate. The general priority order is:
