@@ -286,17 +286,14 @@ Clay syncs data from Google BigQuery on the following schedules:
 
 ### Importing from people and companies search
 
-1.  On the `Sources` tab, click `Add source` → `Find people` (on `All People`) or `Find companies` (on `All Companies`) to open a search.
-2.  Narrow your search using parameters like `Job title` and `Experience`.
-3.  Click `Continue` → `Save to People/Companies`.
-    -   Note: This sends your search results to a draft version—it won't combine them with your existing Audience data.
-    -   If the draft shows a banner that says **"X records from this search are already in the All People list,"** those records are already excluded from the merge. Clicking **All people** in step 4 will only add net-new contacts — the existing records are not duplicated.
-4.  When your search data looks good, click `All people` to merge.
-5.  Create a named segment and use an [enrichment workflow](#adding-enrichments) to refine your data.
+1.  On the **Sources** tab, click **Add source**, then choose **Find people** in People or **Find companies** in Companies. Set your search filters.
+2.  Review your search results and choose **Save to Audiences**. Depending on where you start the search, the button may be labeled **Save to People** or **Save to Companies**.
+3.  Review the workflow details and click **Create**. Clay opens the workflow on its **Write to Audiences** node.
+4.  Review the destination and field mappings, then click **Publish**. To write the results on the first publish, select **Run workflow after publishing** and click **Publish and run**. The search starts with no schedule.
 
-**Note:** When you save a search to your Audience, only basic identity fields are carried over as columns — additional data fields visible in the search preview (such as Company Size or Annual Revenue for companies, or Job Title for people) are not automatically added to your Audience. To add one of these fields, create it as a custom Audience field first: see [How do I create a custom Audience field that isn't tied to Salesforce?](#how-do-i-create-a-custom-audience-field-that-isnt-tied-to-salesforce) below.
+To capture additional search fields, review the **Write to Audiences** mappings and create any custom Audience fields you need. See [How do I create a custom Audience field that isn't tied to Salesforce?](#how-do-i-create-a-custom-audience-field-that-isnt-tied-to-salesforce).
 
-**Note:** A search import only populates field values for companies or people that are **new** to your Audience. Records already in your Audience from Salesforce, Snowflake, or another higher-priority source keep their existing field values — Clay's search data has lower precedence and will not overwrite them. To populate or update a field (such as Industry) on records that already exist in your Audience, bring the search results into a Clay table and use the `Create or update Audiences record` action to push those values to matching records.
+**For existing live-search sources:** Search imports only populate field values for companies or people that are **new** to your Audience. Records already in your Audience from Salesforce, Snowflake, or another higher-priority source keep their existing field values — Clay's search data has lower precedence and will not overwrite them. To populate or update a field (such as Industry) on records that already exist in your Audience, bring the search results into a Clay table and use the `Create or update Audiences record` action to push those values to matching records.
 
 **Excluding people (or companies) from your search**
 
@@ -362,7 +359,7 @@ Each source listed on the **Sources** tab of **All People** or **All Companies**
 
 To turn sync on or off for a source, open its settings by clicking the **⋮** menu next to the source row and selecting **Settings**, then toggle the **Import sync** switch.
 
-**For people and companies search sources:**
+**For existing sources with live search:**
 
 | Status | Meaning |
 |--------|---------|
@@ -475,6 +472,8 @@ To create a new audience segment:
 
 **Filtering by CRM and data warehouse properties:** All fields synced from your CRM (Salesforce, HubSpot) or data warehouse are available as filter options alongside Clay's built-in fields — you are not limited to Clay's native properties. When you click **+ Filter**, type the property name in the search box to find it. For example, to build a Companies segment of your existing customers, add a filter on the field in your CRM that tracks account type (such as **Account Type** in Salesforce) and set the value to `Customer`. Any field included in your import field mapping appears in the filter picker after the next sync completes. If a CRM field isn't showing up in the filter list, see [A Salesforce field isn't appearing in my audience filters — how do I add it?](#a-salesforce-field-isnt-appearing-in-my-audience-filters--how-do-i-add-it) in the FAQs below.
 
+If a managed segment shows **Populated by** above its filters, click the workflow name to open the node that writes to that segment. If several workflows populate the segment, select one from the dropdown.
+
 ### Saving filter changes to a segment
 
 Filter changes on an Audiences segment aren't saved automatically. When you add, edit, or remove a filter on a saved segment, a **Save filters** button appears next to **Filters**. Until you click **Save filters**, the segment keeps its last saved filters — anyone else opening the segment, and you after you come back, sees the last saved version.
@@ -573,13 +572,13 @@ Once you have a Companies Audience segment, you can run a people search scoped s
 4.  In the setup panel, apply filters for job title, seniority, location, and experience.
 5.  Click **Continue**. Clay searches for matching contacts at the companies currently in that segment.
 
-The search is scoped to the exact companies in the segment at run time. In the final step of the wizard, click **Send to Audiences** to add the contacts to your People Audience. You can then run enrichment workflows (for example, to find work email or phone) and export them to an ad platform — see [Syncing audiences to ad platforms](#syncing-audiences-to-ad-platforms).
+The search is scoped to the exact companies in the segment at run time. After reviewing the results, choose **Save to Audiences** and [create and run the workflow](#importing-from-people-and-companies-search) to add the contacts to your People Audience. You can then run enrichment workflows (for example, to find work email or phone) and export them to an ad platform — see [Syncing audiences to ad platforms](#syncing-audiences-to-ad-platforms).
 
 **Note:** **Find people from this list** is available only on Companies Audience segments — it does not appear on People Audience segments.
 
 **Note:** **Find people from this list** does not appear in the **Enrich segment** workflow panel and cannot be added as an enrichment column. If you searched for it in the Enrich panel, that is expected — use the ⋮ menu on the Companies Audience segment as described above.
 
-**Note:** You can also run a standalone **Find People** search from any workbook and set **Target companies** to a Companies Audience segment — the segment appears alongside Clay tables in the company picker, and the search is free. Both paths open the same Find People wizard; in the final step, click **Send to Audiences** to add contacts to your People Audience, or **Import to Table** to create a new Clay table. The main difference is that **Find people from this list** pre-scopes the search to the companies in the current segment, while standalone Find People requires you to set the Target companies filter yourself. **Note:** The option to use a Companies Audience segment as the Target companies filter in standalone Find People requires Audiences to be enabled on your workspace (available on Launch, Growth, and Enterprise plans).
+**Note:** You can also run a standalone **Find People** search from any workbook and set **Target companies** to a Companies Audience segment — the segment appears alongside Clay tables in the company picker, and the search is free. After reviewing the results, choose **Save to Audiences** to [write contacts through a workflow](#importing-from-people-and-companies-search), or choose the table destination to create a new Clay table. The main difference is that **Find people from this list** pre-scopes the search to the companies in the current segment, while standalone Find People requires you to set the Target companies filter yourself. **Note:** The option to use a Companies Audience segment as the Target companies filter in standalone Find People requires Audiences to be enabled on your workspace (available on Launch, Growth, and Enterprise plans).
 
 ## Enriching and monitoring
 
@@ -977,8 +976,8 @@ The simplest framing: Tables are how you _work on_ data. Audiences is where your
 
 **People sourcing for ad platform sync — recommended flow:**
 
-1.  In your Companies Audience segment, click **⋮** → **Find people from this list**. Apply job title, seniority, and location filters. At the end of the wizard, click **Send to Audiences** to add the contacts to your People Audience at no credit cost.
-    -   Alternatively, use the standalone **Find People** source (also free) with your Companies Audience as the **Target companies** filter (requires Launch, Growth, or Enterprise plan). The same wizard opens — click **Send to Audiences** to send contacts to your People Audience, or **Import to Table** if you prefer to review results first (then click **Continue → Save to People** from the table).
+1.  In your Companies Audience segment, click **⋮** → **Find people from this list**. Apply job title, seniority, and location filters. After reviewing the results, choose **Save to Audiences**, then [create and run the workflow](#importing-from-people-and-companies-search).
+    -   Alternatively, use the standalone **Find People** source (also free) with your Companies Audience as the **Target companies** filter (requires Launch, Growth, or Enterprise plan). Choose **Save to Audiences** to [write contacts through a workflow](#importing-from-people-and-companies-search), or choose the table destination if you prefer to review the results in a table first.
 2.  From your People Audience, [create an enrichment workflow](#adding-enrichments) to add the contact fields you need (for example, work email and phone number).
 3.  Build a filtered segment from your enriched People Audience.
 4.  Click **Send → Sync to ad platforms** to push the segment to LinkedIn Ads or Meta Ads. See [Syncing audiences to ad platforms](#syncing-audiences-to-ad-platforms).
@@ -1464,14 +1463,15 @@ Enrichments configured with `Continuous Enrichment` enabled automatically proces
 When people say an Audience "updates constantly," they can mean three different things. Audiences handles each one differently:
 
 -   **Segment membership — automatic for every source.** Audience segments are filter-based. Each segment recalculates its membership from every record's current data, so a record joins the segment when it starts matching the filters and leaves when it stops matching. This applies no matter how the record got into Audiences — Clay search, Clay table, CSV, CRM, or data warehouse. See [Does Audiences update automatically?](#does-audiences-update-automatically) for how often segments refresh.
--   **New records — depends on the source.** Only sources that re-run or sync bring in new records on their own. A Find People or Find Companies search saved to Audiences has live search turned on by default and re-runs once a day, adding records that newly match the search filters.
+-   **New records — depends on the source.** Only sources that re-run or sync bring in new records on their own. Existing search sources with live search enabled re-run once a day. Searches saved through a workflow write new results when the workflow runs.
 -   **Field data on existing records — never automatic.** Audiences doesn't re-enrich records in the background. A record's fields change only when something writes to them: a CRM or data warehouse sync, a CSV re-import, re-running a Clay table send or `Upsert Audiences Record` column, or an enrichment workflow that writes back to the record.
 
 The following table shows how each Audiences source keeps records up to date:
 
 | Source | New records added automatically | Field data on existing records refreshes automatically | Segment membership updates |
 |---|---|---|---|
-| Find People or Find Companies search | Yes — live search re-runs once a day | No | Yes |
+| Existing live search source | Yes — when live search is on | No | Yes |
+| Search saved through a workflow | When the workflow runs. New workflows start without a schedule. | Depends on the **Write to Audiences** settings | Yes |
 | Salesforce or HubSpot | Only with **Import sync** turned on | Only with **Import sync** turned on | Yes |
 | Data warehouse (Snowflake, BigQuery, Databricks, Redshift) | Yes — on each sync | Yes — on each sync | Yes |
 | Clay table | No — records are written each time you send the table or the column runs | No — re-run the send to update | Yes |
@@ -1491,7 +1491,7 @@ For any source, two practices keep a TAM Audience accurate:
 -   **Use filter-based criteria for segments** (for example, industry, employee count, and country), so segment membership corrects itself whenever record data changes.
 -   **Fill missing or stale fields with an enrichment workflow.** Create a segment of records where a field is empty, connect an enrichment workflow to it, and write the results back to the records. Records drop out of that segment as their fields get filled in.
 
-To also catch companies that are new to your market, add a Find Companies search with the same criteria as your TAM. Its live search adds newly matching companies once a day.
+To also catch companies that are new to your market, set up a Find Companies search with the same criteria as your TAM and [save it through a workflow](#importing-from-people-and-companies-search).
 
 ### Do people in my Audience update automatically when they change jobs?
 
@@ -1558,13 +1558,13 @@ To work with only the narrower set, open the search, tighten your filters, click
 
 ### Why did my people (or companies) search audience count keep growing without any changes?
 
-If you saved a Find People or Find Companies search to Audiences and the count continues to grow — even though you haven't changed the search criteria — live search is likely enabled. Live search re-runs the search **once per day** and adds any new matching contacts or companies. This runs independently of any signal cadence you have set on the audience: a monthly signal and a daily live search are entirely separate schedules. Turning off or modifying the signal does not stop the live search from running.
+If an existing Find People or Find Companies source keeps adding records even though its criteria are unchanged, check whether live search is on. Live search re-runs the search **once per day** and adds any new matching contacts or companies. This runs independently of any signal cadence you have set on the audience: a monthly signal and a daily live search are entirely separate schedules. Turning off or modifying the signal does not stop the live search from running.
 
 To stop the audience from growing, turn live search off: click the **⋮** menu next to the search source in the audience sidebar, or go to the **Sources** tab of **All People** or **All Companies**, click **⋮** next to the source row, and select **Turn live search off**. Contacts already imported remain in your audience — only new daily additions stop. You can always turn live search back on later if you want to resume continuous sourcing.
 
 ### Does a live search keep adding new people after I save it to Audiences?
 
-Yes. When you save a Find People or Find Companies search to Audiences, live search is on by default, and it isn't limited to the original batch of results. Clay re-runs the search every 24 hours, counted from when you first imported it (not at a fixed time of day). Each run adds people or companies who newly match the search criteria to **All People** or **All Companies**, and skips anyone the search already imported.
+Yes. While live search is enabled on an existing source, it continues to add new matches after the original batch. Clay re-runs the search every 24 hours, counted from when you first imported it (not at a fixed time of day). Each run adds people or companies who newly match the search criteria to **All People** or **All Companies**, and skips anyone the search already imported.
 
 **New live search matches flow into segments filtered on the search.** Every record a live search adds is tagged with that search as its source. A segment that filters on the search using the **Origin source** filter picks up the new matches automatically on its next refresh — no manual step is needed.
 
@@ -1572,7 +1572,7 @@ To stop a live search from adding new matches, open the segment, click the **⋯
 
 ### Why does my live search segment have more people per company than my "People per company" limit?
 
-In a Find People search saved to Audiences, the **People per company** limit applies to each live search run. It doesn't cap the total number of people from a company in your segment. Each daily live search run skips everyone the search already imported, then adds up to your **People per company** limit of *new* matching people at each company. Each run also adds people who newly match your search criteria, for example after their profiles update.
+For an existing Find People source with live search enabled, the **People per company** limit applies to each live search run. It doesn't cap the total number of people from a company in your segment. Each daily live search run skips everyone the search already imported, then adds up to your **People per company** limit of *new* matching people at each company. Each run also adds people who newly match your search criteria, for example after their profiles update.
 
 For example, if you set **People per company** to 10 and a company has 30 matching people:
 
