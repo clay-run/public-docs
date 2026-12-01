@@ -1,7 +1,7 @@
 ---
 title: Audiences
 description: "Clay Audiences is available on Growth and Enterprise plans. Launch workspaces can import via CSV, people/company search, and Clay table sends; connecting a CRM or data warehouse requires Growth or above. Trial workspaces do not have access to Audiences."
-last_synced: 2026-11-17T20:58:08.337Z
+last_synced: 2026-12-01T06:46:39.919Z
 ---
 
 # Audiences
@@ -184,9 +184,10 @@ A record subset import works alongside any standard Salesforce import. You can a
 3.  Choose the `Object type` — `Companies`, `Contacts`, or `Deals` — and select `All records` under `Record selection`.
     -   Deal data is associated with both your Companies and People records. In a Companies audience, you can filter by deal attributes. In a People audience, only contacts directly linked to a deal via HubSpot contact associations appear when you filter on deal attributes — not all contacts at the company that owns the deal.
 4.  Click `Continue`. Clay saves the import and opens its settings, with `Import sync` turned on.
-5.  Map your Audiences fields to HubSpot fields — only fields you map here will appear as columns and filter options in your Audience. Click `Auto-map` to match them automatically, or `Add mapping` to add a row yourself.
-6.  Click `Save and review`, then `Confirm` to start the import.
-7.  Repeat the wizard for each additional object you want in Audiences.
+5.  Next to `Import record matching`, click `Set up` and choose whether Clay combines these HubSpot records with matching records from your other sources. See **Import record matching** under [Entity resolution and deduplication](#entity-resolution-and-deduplication).
+6.  Map your Audiences fields to HubSpot fields — only fields you map here will appear as columns and filter options in your Audience. Click `Auto-map` to match them automatically, or `Add mapping` to add a row yourself.
+7.  Click `Save and review`, then `Confirm` to start the import.
+8.  Repeat the wizard for each additional object you want in Audiences.
 
 **Note: HubSpot is currently import-only.** Clay imports HubSpot records and enriches them in your Audience, but the HubSpot source doesn't natively write enriched data or segment membership back to HubSpot. Salesforce is the only native write-back destination. To send Audiences data to HubSpot, use a workflow export — see [How do I write enriched data back to HubSpot from Audiences?](#how-do-i-write-enriched-data-back-to-hubspot-from-audiences) in the FAQs below.
 
@@ -534,6 +535,16 @@ To change and share a segment's column layout:
 **Unsaved column changes are only visible to you.** Until you click **Save for everyone**, the columns menu shows "Changes are only visible to you until you save them for everyone," and a blue dot appears next to the column count on the **Columns** button. To undo your unsaved column changes, click **Discard changes** in the same menu.
 
 **Who can save a column layout:** Any workspace member who can view Audiences can click **Save for everyone** on a segment — saving a column layout doesn't require Admin or Editor access.
+
+### Organizing segments with tags
+
+You can tag Audiences segments to group them on the **Segments** page, which lists your segments under the **All**, **Created by me**, and **Drafts** tabs.
+
+-   **To tag a segment:** open the segment row's actions menu and choose **Tag...**.
+-   **To show only segments with certain tags:** click **Filters** → **Tags** and select the tags you want.
+
+Tagging a segment requires permission to edit segments. Without it, **Tag...** is disabled and shows "You don't have permission to tag this resource." Segment tags aren't shown on the **Drafts** tab.
+
 ### Removing overlapping records between two segments or sources
 
 If two of your segments are built from different sources (for example, two Find People searches) and some people appear in both, you can make one segment contain only the records unique to its own source. Use the **Sources** filter. It matches every source a record came from, and a person imported by two searches is a single record that lists both sources.
