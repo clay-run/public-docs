@@ -247,7 +247,7 @@ Yes. Once synced, your audiences automatically update as data changes in your Cl
 
 For recurring syncs, Clay sets the update interval automatically based on the segment type and your destinations — you can't choose a custom interval:
 
--   **Companies segment syncs** (account-level syncs, supported by the professional network only) update every 7 days.
+-   **Companies segment syncs** (account-level syncs, supported by LinkedIn Ads only) update every 7 days.
 -   **People segment syncs** update every 3 days by default, or every 7 days when Bing Ads is one of your destinations.
 
 The **Recurring** option in the Ad Sync's **Schedule** section shows the interval that applies — for example, `re-sync your segment every 7 days` for a Companies segment sync.
