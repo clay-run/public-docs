@@ -388,7 +388,7 @@ The **People** (or **Companies**) list shown next to the Setup, Match, and Sync 
 
 1. Open the ad sync from the **Ads** page and click **Setup** at the top of the page. This works for active syncs too — the Setup step opens in read-only mode.
 2. In the **Segment** card, click the **⋮** (three-dot) menu and select **Open segment in new tab**. The segment opens in Audiences.
-3. In the segment, click **Export to CSV** (or open the **Export action** dropdown and select **Export to CSV**), choose your fields, and click **Start export**.
+3. In the segment, click **Send** → **Export Action** → **Export to CSV**, choose your fields, and click **Start export**.
 4. When the export finishes, click **Exports** in the left sidebar, click **…** on the export's row, and select **Download**.
 
 **Export to CSV** supports segments with up to 100,000 records. Workspace Admins and Editors can start the export; Workspace Viewers can't. For larger segments, or for the full steps, see [How do I export an audience segment to CSV or Excel?](https://university.clay.com/docs/audiences#how-do-i-export-an-audience-segment-to-csv-or-excel) in Audiences.
