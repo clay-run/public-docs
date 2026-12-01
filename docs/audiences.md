@@ -1636,7 +1636,7 @@ Workspace Admins and Editors can start a CSV export; Workspace Viewers can't. **
 **To export an audience segment to CSV with Export to CSV:**
 
 1.  Open the segment in Audiences.
-2.  Click **Export to CSV**. If your segment has more than one export option, open the **Export action** dropdown and select **Export to CSV**.
+2.  Click **Send** → **Export action** → **Export to CSV**. If your segment has more than one export option, open the **Export action** dropdown and select **Export to CSV**.
 3.  Optionally change the **File name** and choose which fields to include under **Fields**. The fields default to the columns currently shown for the segment.
 4.  Click **Start export**.
 5.  The export runs in the background, and you aren't notified when it finishes. To download the file, click **Exports** in the left sidebar, find your export, click **…** on its row, and select **Download**. **Download** stays disabled while the export is still processing.
