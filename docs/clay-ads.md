@@ -28,7 +28,7 @@ Table ads (Ad Sync tables created directly from a Clay table) are deprecated. In
 You don't need to rebuild a contact list in Audiences or pay to enrich it again. If you already built and enriched a list in a Clay table — a regular table or a legacy table ad sync — you can send those rows into Audiences and run the ad sync from a segment. Ad syncs from Audiences are available on **Growth** and **Enterprise** plans.
 
 1.  In your Clay table, add a column and search for **Create or update Audiences record** (also referred to as `Upsert Audiences Record`). It's listed under **Send Data**, and it's also available in legacy table ad sync tables. The action only appears in workspaces with Audiences enabled.
-2.  Set **Record Type** to **People**. Under **Lookup Fields**, map the column Clay should use to match each contact — for example, **Email** or the contact's LinkedIn profile URL.
+2.  Set **Record Type** to **People**. Under **Lookup Fields**, map the column Clay should use to match each contact — for example, **Email** or the contact's professional network profile URL.
 3.  Under **Fields to update**, map the table columns you want to carry over, such as work email, personal email, first name, and last name. If you already found hashed personal emails in the table, map them to **Hashed email 1**, **Hashed email 2**, and **Hashed email 3**.
 4.  Run the column on all rows. The action writes the values already in your table into Audiences — it doesn't run any enrichment, so you don't pay again for email finding.
 5.  In Audiences, open **All People**, filter to these contacts (for example, with the **Person source** filter set to your table's name — see [Why doesn't my Clay table appear in the Person source filter?](https://university.clay.com/docs/audiences#why-doesnt-my-clay-table-appear-in-the-person-source-filter)), and click **Create segment**.
@@ -289,7 +289,7 @@ The migration path depends on what type of ad sync you currently have:
 
 ### **How long does it take for audiences to be created?**
 
-After sending your audience to LinkedIn Ads or Meta, it will be created within **48 hours** (typically 1-2 days). A company (account-level) Ad Sync takes longer — it can take more than three days to build. Plan accordingly when launching time-sensitive campaigns.
+After sending your audience to the professional network or Meta, it will be created within **48 hours** (typically 1-2 days). A company (account-level) Ad Sync takes longer — it can take more than three days to build. Plan accordingly when launching time-sensitive campaigns.
 
 ### **Does my LinkedIn Ads ad sync re-upload the full list on every run?**
 
@@ -409,7 +409,7 @@ Before an ad sync sends data, Clay checks every value in the email fields you ma
 
 The ad sync only uses the fields you mapped. If the mapped hashed email field holds placeholder values, those contacts can't be matched by email, even if their audience record has a valid email address in a different field.
 
-**How the match rate relates to people sent:** An ad sync's match rate is measured against the records sent to the ad platform, not your full segment. For example, if a 13,000-contact segment sends 410 people and LinkedIn Ads matches 372 of them, the match rate is about 91% (372 ÷ 410), not 372 ÷ 13,000 (about 3%). A high match rate with a low people sent count means most of the contacts that were sent matched, but most of your segment was never sent.
+**How the match rate relates to people sent:** An ad sync's match rate is measured against the records sent to the ad platform, not your full segment. For example, if a 13,000-contact segment sends 410 people and the professional network matches 372 of them, the match rate is about 91% (372 ÷ 410), not 372 ÷ 13,000 (about 3%). A high match rate with a low people sent count means most of the contacts that were sent matched, but most of your segment was never sent.
 
 **To send more of your segment:**
 
@@ -417,7 +417,7 @@ The ad sync only uses the fields you mapped. If the mapped hashed email field ho
 2.  **Clear placeholder values from the audience field.** Use the **Upsert Audiences Record** action in a Clay table:
     1.  In Audiences, create a segment that contains only the affected contacts (for example, records where the hashed email field equals `true` or `false`).
     2.  Click `Enrich`, then click **Add enrichment table** to send the segment's records to a Clay table.
-    3.  Add an **Upsert Audiences Record** column. Map a lookup identifier so Clay updates the existing record rather than creating a new one, such as the Audiences record ID, email, LinkedIn profile URL, phone, or CRM record ID.
+    3.  Add an **Upsert Audiences Record** column. Map a lookup identifier so Clay updates the existing record rather than creating a new one, such as the Audiences record ID, email, professional network profile URL, phone, or CRM record ID.
     4.  Map an empty column to the hashed email field you want to clear.
     5.  Turn **Ignore blank values** off. It's on by default, and while it's on, blank values are skipped instead of clearing the field.
     6.  Run the column on a few rows first and confirm the field is empty in Audiences, then run it on the rest of the table.
@@ -479,7 +479,7 @@ In an Ad Sync's **Sync history** panel, each run shows a colored status dot plus
 
 ### **Why does my ad sync fail with "The segment is too large to upload"?**
 
-An Audiences ad sync destination shows **Failed** with the message **"The segment is too large to upload. Narrow the segment before your next sync."** when the ad platform rejects Clay's upload file as too large. Other destinations on the same ad sync can still succeed. For example, a segment can sync to Meta Ads and fail on LinkedIn Ads.
+An Audiences ad sync destination shows **Failed** with the message **"The segment is too large to upload. Narrow the segment before your next sync."** when the ad platform rejects Clay's upload file as too large. Other destinations on the same ad sync can still succeed. For example, a segment can sync to Meta Ads and fail on the professional network.
 
 -   **Records sent per sync:** Clay sends at most **300,000** records per sync to LinkedIn Ads. Meta Ads, Google Ads, Bing Ads, Reddit Ads, and Vibe.co are capped at **1,000,000** records per sync.
 -   **Why a LinkedIn Ads sync can fail with fewer than 300,000 contacts:** Clay sends more than one identifier for each contact (such as email addresses and first and last name), so the upload file can hold more identifiers than contacts. LinkedIn Ads can reject that file even when the segment has fewer than 300,000 contacts. For example, a segment of about 237,000 contacts can sync to Meta Ads and still fail on LinkedIn Ads.
@@ -557,7 +557,7 @@ If you see **"Access blocked: Your institution's admin needs to review Clay"** w
 6.  Review the summary and click `Finish`.
 
 **Note:** Changes in Google Admin can take up to 24 hours to apply. Once your admin has approved Clay, return to Clay and connect your Google Ads account again — the Google sign-in should complete and return you to Clay. If you still see an error after that, contact [Clay support](https://www.clay.com/contact) with a screenshot of the error.
-For LinkedIn Ads specifically: the connecting user needs **Account Manager** access or higher on the Campaign Manager ad account. No IP whitelisting or additional network configuration is required — the connection is OAuth only.
+For the professional network specifically: the connecting user needs **Account Manager** access or higher on the Campaign Manager ad account. No IP whitelisting or additional network configuration is required — the connection is OAuth only.
 
 ### **Why do I see "Need admin approval" when connecting my Bing Ads account?**
 
