@@ -321,7 +321,7 @@ For example, a LinkedIn Ads ad sync that starts on Nov 4 at 12:17 PM shows an **
 
 While LinkedIn Ads is processing your audience, the sync destination card shows the **Building** status, and the match rate and audience size fields on the card show "—". This is expected. The platform only reports these numbers once the audience is ready. Hovering over the info icon next to the audience size shows "The audience size will be determined once the synced audience is ready." **People sent** shows how many contacts Clay has already sent to the platform.
 
-You don't need to do anything while an ad sync shows **Building**. Clay checks LinkedIn Ads for an update every 30 minutes and updates the status, match rate, and audience size automatically once processing finishes. If the platform still hasn't reported results for a People (contact-level) sync after 5 days, the sync shows a **Timed out** status — see [Why does my professional network ad sync show a "Timed out" status?](#why-does-my-professional-network-ad-sync-show-a-timed-out-status).
+You don't need to do anything while an ad sync shows **Building**. Clay checks LinkedIn Ads for an update every 30 minutes and updates the status, match rate, and audience size automatically once processing finishes. If the platform still hasn't reported results for a People (contact-level) sync after 5 days, the sync shows a **Timed out** status — see [Why does my LinkedIn Ads sync show a "Timed out" status?](#why-does-my-linkedin-ads-sync-show-a-timed-out-status).
 
 ### **Why should I use personal emails instead of work emails?**
 
@@ -372,7 +372,7 @@ For recurring syncs, Clay sets the update interval automatically based on the se
 -   **Companies segment syncs** (account-level syncs, supported by LinkedIn Ads only) update every 7 days.
 -   **People segment syncs** update every 3 days by default, or every 7 days when Bing Ads is one of your destinations.
 
-The **Recurring** option in the Ad Sync's **Schedule** section shows the interval that applies — for example, `re-sync your segment every 7 days` for a Companies segment sync.
+The **Recurring** option in the Ad Sync's **Schedule** section shows the interval that applies — for example, `re-sync your segment every 7 days` for a Companies segment sync. A People segment sent to LinkedIn Ads and Meta re-syncs every 3 days, even if you add data to the segment more often.
 
 ### **Can I see which contacts matched?**
 
@@ -449,13 +449,33 @@ You do not need to delete and recreate the ad sync. Once you've addressed the se
 
 **Note:** This error is distinct from the "too small for use in campaigns" status. The "Audience failed to sync to Ad destination" error means the sync failed before LinkedIn Ads created the audience at all. For the related case where LinkedIn creates the audience but cannot activate it for ad serving, see [Why does my ad audience show "too small for use in campaigns"?](#why-does-my-ad-audience-show-too-small-for-use-in-campaigns).
 
-### **Why does my professional network ad sync show a "Timed out" status?**
+### **Why does my LinkedIn Ads sync show a "Timed out" status?**
 
-A **Timed out** status (yellow indicator) means Clay successfully sent your audience data to the professional network, but the platform did not return match rate data within Clay's 5-day polling window. The audience data was synced — the timeout reflects Clay stopping its wait on the platform's response, not a failure to send your contacts.
+A **Timed out** status (yellow indicator on the destination's status card) means Clay successfully sent your audience data to the ad platform, but the platform did not finish processing it within Clay's polling window. The audience data was synced — the timeout reflects Clay stopping its wait on the platform's response, not a failure to send your contacts.
 
-When you see this status, Clay shows the message: **"Audience synced. No matches came back in time."** Check your campaign manager on the ad platform directly for the latest match rate and audience size — the platform may have processed the data without returning results to Clay in the expected window.
+After each sync, Clay checks the ad platform every 30 minutes until the platform finishes processing or the polling window below ends:
 
-The **Timed out** status applies only to professional network syncs. Other platforms use shorter polling windows and show a **Failed** status if they do not respond in time.
+-   **LinkedIn Ads, People (contact-level) syncs:** 5 days (120 hours)
+-   **LinkedIn Ads, Companies (account-level) syncs:** 7 days (168 hours)
+-   **Bing Ads:** 7 days (168 hours)
+-   **Meta, Google Ads, Reddit Ads, and Vibe.co:** 3 days (72 hours)
+
+For LinkedIn Ads syncs, if the platform reported a matched count above zero before the polling window ended, Clay marks the run as completed instead of Timed out.
+
+When you see the Timed out status, Clay shows the message: **"Audience synced. No matches came back in time."** Check your campaign manager on the ad platform directly for the latest match rate and audience size — the platform may have processed the data without returning results to Clay in the expected window.
+
+The **Timed out** status can appear on any ad platform, although LinkedIn Ads audiences are the most likely to time out because they can take several days to build. A **Failed** status (red indicator) is different: it means the ad platform returned an error or Clay hit an internal error during the sync.
+
+### **What does a 0.0% match rate or "—" mean in my ad sync's Sync history?**
+
+In an Ad Sync's **Sync history** panel, each run shows a colored status dot plus **Match rate** and **Audience size** values. A 0.0% match rate does not always mean your contacts failed to match — check the run's status dot to tell an in-progress or timed-out sync apart from a real match result:
+
+-   **Blue dot, "—" for match rate and audience size:** the run is still building. The ad platform hasn't finished processing your audience yet, so Clay doesn't show a match rate. LinkedIn Ads audiences can stay in this state for several days.
+-   **Orange dot (Timed out):** the platform didn't finish processing within Clay's polling window, so the match rate and audience size shown (including 0.0% and 0, or "—" if no data came back) may not be final. Check your campaign manager on the ad platform for the current numbers. See [Why does my LinkedIn Ads sync show a "Timed out" status?](#why-does-my-linkedin-ads-sync-show-a-timed-out-status) for the polling window on each platform.
+-   **Green dot (Ready):** the sync completed and the match rate and audience size are the values the platform reported. A completed run can still be below the platform's minimum audience size for serving ads — see [Why does my ad audience show "too small for use in campaigns"?](#why-does-my-ad-audience-show-too-small-for-use-in-campaigns)
+-   **Red dot (Failed):** the platform returned an error or the sync hit an internal error.
+
+"—" means no value is available for that run — either the run is still building or the platform never returned a value. A 0 or 0.0% value means the platform reported zero.
 
 ### **Why does my ad sync fail with "The segment is too large to upload"?**
 
