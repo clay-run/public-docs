@@ -269,6 +269,8 @@ Narrow the list by time (`All`, `1d`, `1w`, `1m`), or by `Status`, `Versions`, a
 
 Open one to see its `Inputs` and `Outputs`, its step-by-step trace with per-step duration and credit usage, and the routing decision behind an `AI` conditional. From the list you can re-run a run with the same inputs, or pause and resume one that's still going. A new run can take around 30 seconds to appear, so give it a moment before assuming a trigger didn't fire.
 
+**Inspecting a waterfall result.** In the runs table, open a waterfall result cell to see the **Inputs** and **Outputs** tabs. In **Outputs**, review each provider’s result or error and its credit usage. Choose **View run trace** to inspect the waterfall step in the full run.
+
 **Reading how a decision was made.** Opening a run lights up the path it actually took on the graph, so you can see which branch each record went down and which steps never fired.
 
 Each conditional shows its own evidence: `Matched rule` for a `Rules` branch, `Script output` for `Code`, and `Reasoning` for `AI`, where the model writes out why it routed the record the way it did. A `Run Claygent` step surfaces its reasoning the same way, alongside a summary of the tools it called.
