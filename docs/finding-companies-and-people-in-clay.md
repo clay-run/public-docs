@@ -36,6 +36,23 @@ For an advanced query such as `select from people ...` or `select from companies
 
 Standard people and company table searches do not have a per-search Data Credit charge. Paid options, such as technographics in the standard company import flow, and enrichments can add charges. Workflow search execution can also use Actions. Review the displayed estimate before importing or running a Workflow; do not assume that every search option or follow-up action is free.
 
+## How do I check if upgraded search is on?
+
+Upgraded search (also called advanced search) is Clay's newer search experience in **Find leads**, described in the product as "Custom queries across people, companies, & jobs." **Upgraded search is currently in beta and is turned on per workspace by Clay, so not every workspace has it.** Pricing for upgraded search is subject to change while it is in beta.
+
+To check whether upgraded search is on in your workspace:
+
+1.  In the left sidebar, click **Find leads**.
+2.  Choose **Companies** or **People**.
+3.  At the top of the sidebar, click the **gear icon** (Search settings).
+4.  The dropdown shows the upgraded search toggle with a **Beta** badge:
+    -   **Upgraded search is on** — "Custom queries across people, companies, & jobs." You're using upgraded search.
+    -   **Upgraded search is off** — "Less filtering, limited flexibility." Click the toggle to turn upgraded search on.
+
+You can use the same toggle to switch upgraded search off and go back to the standard search. Clay remembers your choice the next time you open Find leads.
+
+**If you don't see the gear icon or the upgraded search toggle:** your workspace either doesn't have upgraded search yet, or is set up to always use upgraded search, in which case there's no toggle to switch it off. If a Clay course or your Clay contact asked you to confirm you have upgraded search and you can't tell, contact Clay support.
+
 ## Company search
 
 ### Anchor on description keywords
@@ -725,6 +742,18 @@ The answer depends on which feature you're using:
 -   **Find People / Find Companies / Find Contacts at Company (CPJ sourcing)** — these features draw from a pre-indexed dataset that providers refresh through bulk record processing. Results can show some deviation from what you see live on LinkedIn, because the index reflects the provider's most recent batch update rather than an immediate lookup. Data freshness has improved significantly over time, so deviation is rarely a problem in practice.
 
 Across all three, high-importance profiles (frequently accessed records, decision-makers, active companies) refresh more often than long-tail profiles.
+
+### Why do professional profile URLs from Find People show "page not found" or an error when I open them?
+
+Professional profile URLs returned by **Find people** come from Clay's stored people dataset, not from a live lookup on the professional network at the moment you search. Each Find people result reflects the profile as it was when that dataset last refreshed it. If the person later deleted or deactivated their account, or changed their profile URL (for example, from `jane-doe-12345abc` to `jane-doe`), the profile URL stored in your table still points to the old address — so opening it shows a "page not found" error.
+
+To get the current profile URL for rows with broken links:
+
+1.  In your people table, click **Add enrichment**, search for **Enrich person**, and add it. Map the **Professional URL** input to the profile URL column from Find people.
+2.  Run Enrich person on the rows with broken links. Enrich person makes a live profile lookup each time it runs, so its **Url** output returns the person's current profile URL — including the new URL if they changed it.
+3.  Use the **Url** returned by Enrich person instead of the original Find people profile URL.
+
+If the person deleted their account entirely, there is no current profile to look up, so Enrich person can return **❌ No Profile Found** for that row. In that case, there is no working profile URL for that person to replace the broken one.
 
 ### Where does the total funding data in Enrich Company come from?
 
