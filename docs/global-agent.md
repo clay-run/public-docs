@@ -1,7 +1,7 @@
 ---
 title: Clay (global agent)
 description: Chat with Clay's global agent (Beta) to plan, build, and run go-to-market work across Workflows, Audiences, Search, Sequencer, and Signals, including permissions and credit usage.
-last_synced: 2026-11-19T07:45:50.367Z
+last_synced: 2026-12-01T06:42:43.455Z
 ---
 
 # Clay (global agent)
@@ -66,7 +66,7 @@ For the tools themselves, see [Workflows](https://university.clay.com/docs/workf
 
 The global agent starts from your `Knowledge Hub`, your workspace’s record of what you sell and who you sell it to. When a task should lean on something specific, add a reference to it as you write the message:
 
--   Type `@` for a part of your `Knowledge Hub`, a document you’ve uploaded there, or, if your workspace uses Audiences, one of your saved segments.
+-   Type `@` for a part of your `Knowledge Hub`, a document you’ve uploaded there, a workflow, or, if your workspace uses Audiences, one of your saved segments. A workflow you mention reaches the global agent with its ID, so it works from that exact workflow rather than looking one up by name.
 -   Type `$` or `/` for your `Workspace skills`, the instructions your team has written for work the global agent does often. Your team creates them on the `Agent skills` page in workspace settings, or by asking the global agent to save one from a chat.
 -   Select the `+` button (`Add context`) in the message box to pick a reference from a menu instead of typing:
     -   `Attach files` adds one or more files to a message: spreadsheets including CSVs, PDFs, Word documents, text files, and images, up to 50 MB each.
