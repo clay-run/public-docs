@@ -10,7 +10,7 @@ Sequencer runs cold email sequences at scale from your Audiences data, handling 
 
 Sequencer runs cold email sequences at scale from your Audiences data, handling sending infrastructure, copy, and deliverability in one place.
 
-Sequencer is Clay's cold email tool: you point a sequence at a set of leads, write up to four emails, and Clay paces the sending across your email accounts. You'll find it under `Sequencer` in the sidebar, where each sequence is one set of emails sent to one set of leads.
+Sequencer is Clay's cold email tool: you point a sequence at a set of leads, write up to four emails, and Clay paces the sending across your email accounts. Open `Sequencer` in the sidebar to see your sequences. To connect or buy sending accounts, switch to `Email accounts`.
 
 There are two ways to build one, and the difference is where the leads come from:
 

@@ -21,7 +21,7 @@ From the `Sequencer` homepage, go to the `Email Accounts` tab and click `Add Ema
     -   Each domain supports up to 5 email accounts.
     -   The preview panel on the right shows your current order, including per-domain pricing (yearly) and per-account pricing (monthly).
 2.  **Add personas.** Personas map directly to the reps who will manage replies coming into these inboxes.
-    -   Each persona requires a first name, last name, and profile picture to appear as realistic as possible.
+    -   Each persona requires a first name, last name, and profile picture to appear as realistic as possible. Clay fills in the linked user’s Clay profile picture when one is available. Upload a different picture before checkout if needed. You can’t change it in Clay after purchase.
     -   Each persona must be linked to a user in your Clay workspace. The email accounts created for that persona are assigned to that user, who receives the replies. You can change the assigned user after purchase — see [Can I reassign a purchased email account to a different rep?](#can-i-reassign-a-purchased-email-account-to-a-different-rep)
     -   **Auto-balance personas** is enabled by default and distributes email accounts evenly across personas. Turn it off to assign accounts manually per domain or to customize email prefixes.
     -   Each email prefix must be unique within a domain. For example, you can't have two `partners@` email accounts on the same domain — use a different prefix for the second one (such as `partnerships@`).
