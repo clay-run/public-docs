@@ -255,7 +255,7 @@ Yes — you can change the destinations on an existing Ad Sync using **Pause to 
 
 **Notes:**
 
--   Once an Ad Sync has run, it must keep at least one destination. To replace the only destination, add the new destination first, then remove the old one.
+-   To replace the only destination on an editable Ad Sync, remove the old destination, then add the replacement under **Sync destinations**. You need at least one destination before you can continue.
 -   When you remove a destination, the audience already built in that ad account stays there, but Clay stops updating it. Adding the same ad account back later creates a new audience.
 -   Google Ads and Bing Ads are only available for audiences sourced from first-party data (your own CRM or data warehouse). If your audience includes contacts from Clay's company/people search data, Google Ads and Bing Ads will not be available as destination options. See [Why are some contacts excluded when I set up an ad sync?](#why-are-some-contacts-excluded-when-i-set-up-an-ad-sync) for details.
 
