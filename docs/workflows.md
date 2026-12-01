@@ -1,7 +1,7 @@
 ---
 title: Workflows
 description: "Build Clay workflows: graphs of connected nodes that start on a trigger, branch on your logic, and run once per record, with node types, testing, versioning, and credit guidance."
-last_synced: 2026-11-24T08:11:27.311Z
+last_synced: 2026-12-01T19:44:19.387Z
 ---
 
 # Workflows
@@ -12,7 +12,7 @@ Workflows is Clay's primary orchestration layer. A workflow is a graph of connec
 
 **Note:** Workflows is in open beta, and you turn it on by enrolling your workspace in the beta program from your workspace settings. If you don't see `Workflows` in the left sidebar under `Orchestration`, check your enrollment there first. Your Growth Strategist or Clay support can help if it still doesn't appear.
 
-### What Workflows is
+### Introduction to Workflows
 
 Common things people build:
 
@@ -34,7 +34,7 @@ Workflows is the Clay surface built for this; tables can't be created through th
 
 **With the in-app assistant.** Sculptor sits in a side panel in the workflow editor and builds or edits the graph from a description of what you want. It runs in a live session, so stay on the page while it works — navigating away ends the session. It tends to reach for `Run Claygent` steps, so read what it produces before you publish.
 
-### Build a workflow with Sculptor
+### Build workflows by prompting in Clay
 
 **On the canvas.** Click `Workflows` → `New workflow`. Clay creates it as `Untitled workflow` and drops you straight onto the canvas with the name selected, so you can rename it and start building.
 
@@ -275,7 +275,7 @@ Each conditional shows its own evidence: `Matched rule` for a `Rules` branch, `S
 
 That's what you work backwards from when a record ends up somewhere you didn't expect — the decision itself, not just its outcome.
 
-### Read the runs dashboard
+### Debug and monitor workflows
 
 ## Version history and publishing
 
