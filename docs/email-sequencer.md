@@ -1,7 +1,7 @@
 ---
 title: Email sequencer
 description: Run outbound campaigns directly from your table.
-last_synced: 2026-11-10T20:23:45.095Z
+last_synced: 2026-12-01T06:42:04.114Z
 upstream_hash: 3d3db81ae3036812b3d4dc0b56f1ae7fff367acb652370008e4fdffc6f91fa96
 ---
 
@@ -113,7 +113,7 @@ For the full list of permissions Clay requests when connecting a Microsoft accou
     -   `Days of the week`: Choose which days emails are sent.
     -   `Start/End times`: Set sending windows within the chosen timezone.
     -   `Min time between emails (min)`: Minimum gap between consecutive sends from a single account (3–30 minutes, Custom schedule only). Shorter gaps increase daily throughput; longer gaps improve deliverability.
-    -   `Max new leads per day`: Caps the number of new leads contacted daily (in addition to account send limits). Defaults to 100,000 for every schedule type and accepts any whole number of 1 or more, with no upper limit. Your value is kept when you switch schedule types.
+    -   `Max new leads per day`: Caps the number of new leads contacted daily (in addition to account send limits). Defaults to 100,000 for every schedule type and accepts any whole number of 1 or more, with no upper limit. It limits new leads only, not follow-ups to leads already in the campaign. Your value is kept when you switch schedule types.
     -   `Campaign start date` (optional): Set a future launch date, or start immediately based on your settings.
 7.  Explore `Advanced settings` if needed. The first three controls require HTML to be enabled:
     -   `Track email opens (Requires HTML)`: Track the number of recipients who open your emails using a tracking pixel.
@@ -138,10 +138,10 @@ Once all your settings are saved, you can launch your campaign. Launching a camp
     -   All campaign settings become locked, except custom `Webhooks` in Sequencer v1 campaigns, which you can still add or delete.
 -   In Sequencer v2, campaign events are captured in the workspace-wide [campaign events table](#campaign-events-table). In table-based Sequencer v1 campaigns, events are captured in the campaign's own events table. If you route an event type to a custom webhook, those events go to the webhook instead of the table.
 
-At any point, you can pause or complete a campaign:
+At any point, you can pause or end a campaign:
 
--   `Pause`: Stops emails from sending and allows edits to message copy and campaign settings (but not change the number of messages in the sequence). You can relaunch later without being charged additional credits for previously sequenced leads.
--   `Complete`: Permanently ends the campaign and freezes analytics. Use this option only when you're certain you won't need to sequence leads in the campaign again.
+-   `Pause campaign`: Stops emails from sending and allows edits to message copy and campaign settings (but not change the number of messages in the sequence). You can relaunch later without being charged additional credits for previously sequenced leads.
+-   `End campaign`: Permanently ends the campaign and freezes analytics. Use this option only when you're certain you won't need to sequence leads in the campaign again.
 
 ### Spam check
 
@@ -498,7 +498,7 @@ Keep in mind that HTML can hurt deliverability for cold outbound — see [Best p
 
 ### Why can't I see or edit the Message sequence section?
 
-If your campaign is active, all settings — including the Message sequence — are locked. To make edits, open the campaign's `Setup` tab and click `Pause`. Once paused, you can edit message copy and campaign settings. Note that you cannot change the total number of messages while paused — to add or remove messages, complete the campaign and create a new one.
+If your campaign is active, all settings — including the Message sequence — are locked. To make edits, open the campaign's `Setup` tab and click `Pause`. Once paused, you can edit message copy and campaign settings. Note that you cannot change the total number of messages while paused — to add or remove messages, end the campaign and create a new one.
 
 ### Why is the three-dot menu on my campaign messages greyed out after pausing?
 
