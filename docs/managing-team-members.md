@@ -1,6 +1,6 @@
 ---
 title: Managing team members
-description: Understand Clay's Admin, Editor, and Viewer roles, learn how to invite, update, and remove team members, export your member list as a CSV, and transfer ownership of workbooks and tables.
+description: Understand Clay's Admin, Editor, and Viewer roles, learn how to invite, update, and remove team members, edit member job titles, export your member list as a CSV, and transfer ownership of workbooks and tables.
 last_synced: 2026-04-26T01:40:56.525Z
 ---
 
@@ -93,6 +93,22 @@ To update a member's role:
 -   Locate the team member whose role you want to update.
 -   Use the dropdown menu next to their name to select the desired role.
 -   Changes are applied immediately.
+
+## Edit a team member's job title
+
+Each member's job title appears under their name in the team member list in `Settings` > `Team`, next to their email address (for example, `Account Executive · alex@domain.com`). Workspace admins can add, change, or clear a member's job title.
+
+To edit a team member's job title:
+
+1.  Go to `Settings` > `Team`. If your workspace shows `Members` and `Groups` tabs, stay on the `Members` tab.
+2.  Find the member and click the `…` (three-dot) menu at the end of their row.
+3.  Select `Edit details`.
+4.  Enter the job title in the `Job title` field. The `Name` field is read-only and can't be changed here.
+5.  Click `Save changes`.
+
+You'll see a "Member details saved" confirmation, and the new job title appears under the member's name. Job titles can be up to 255 characters. To remove a job title, clear the `Job title` field and save.
+
+**If you don't see `Edit details` for a member:** Members managed by [SCIM provisioning](./scim-provisioning.md) don't have the `Edit details` option. Their job title is synced from your identity provider and can only be changed there.
 
 ## Remove a team member
 
