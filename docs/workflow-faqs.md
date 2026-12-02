@@ -1,7 +1,7 @@
 ---
 title: Workflow FAQs
 description: "Answers to common questions about Clay Workflows, including access and plans, run failures, costs and credit limits, pausing triggers, list handling, and how Workflows works with Audiences and tables."
-last_synced: 2026-12-02T14:10:26.037Z
+last_synced: 2026-12-02T14:41:36.756Z
 ---
 
 # Workflow FAQs
@@ -56,15 +56,15 @@ There is one indirect route worth knowing about. A workspace admin or editor can
 
 ### Can a step run once for each item in a list?
 
-Yes. Enrichment, Claygent, and code steps each have a `Run options` section, where `Run on` decides whether the step runs once or repeats. `Each item, one at a time` repeats the step for every item in the list you choose under `List`, all inside the same run. When a people or company search feeds the step, `Each person, one at a time` or `Each company, one at a time` repeats it over that search's results without you picking a list.
+Yes. Enrichment, Claygent, and code steps each have a `Run settings` section, where `Run on` decides whether the step runs once or repeats. `Each item, one at a time` repeats the step for every item in the list you choose under `List`, all inside the same run. When a people or company search feeds the step, choosing `Each item, one at a time` picks that search's results for you, shown under `List` as `People search results` or `Company search results`.
 
-By default, a repeating step lets the run continue when some items fail and others succeed. Choose `Mark the run as failed` instead if a partial result shouldn't count.
+By default, a repeating step lets the run continue when some items fail and others succeed. Uncheck `Keep going, even if some items fail` if a partial result shouldn't count.
 
 For pure logic, `Run code` can also work through a list on its own, since it iterates freely over data within a record. It can't call an enrichment or any other Clay action, though — that work belongs in its own step.
 
 ### Can a workflow loop back on itself?
 
-No — the graph runs one way, so there's no cycle or counting loop between steps. Iteration happens inside a step instead, either by setting the step to repeat over a list in its `Run options` or by looping over the data in `Run code`.
+No — the graph runs one way, so there's no cycle or counting loop between steps. Iteration happens inside a step instead, either by setting the step to repeat over a list in its `Run settings` or by looping over the data in `Run code`.
 
 If what you want is for something to happen repeatedly over time rather than within one run, that's a trigger question rather than a graph question: a trigger with its `Type` set to `Scheduled`, on a `Segment` source or with `None`, gives you a fresh run on each pass, which is usually what people are reaching for.
 
@@ -82,7 +82,7 @@ When two runs genuinely need to see the same state, keep that state in Audiences
 
 You can run a single step on its own from its run button on the canvas, against a recent run's data or values you type in. That's the fast way to prove out one step's configuration without paying for the steps around it.
 
-What you can't do yet is start at a step and let the run continue through everything downstream of it — a step you run this way executes on its own and stops. So for checking a whole path, a manual trigger with one record or a handful is still the move. A workflow that runs on a segment can also run on a set number of its members instead of the whole segment, which you choose when you start the run. If the workflow has more than one segment, that number applies to each segment.
+A step you run this way executes on its own and stops. To carry on from a step through everything downstream of it, find a record that has already run in the workflow's results table, hover that step's cell, click its play button and choose `Run from here`: the new run reuses that run's earlier results and runs the step and everything after it again. A workflow that runs on a segment can also run on a set number of its members instead of the whole segment, which you choose when you start the run. If the workflow has more than one segment, that number applies to each segment.
 
 One thing worth knowing before you publish: a manual run and a triggered run can resolve input mappings differently, so a mapping that renders correctly on a manual run is worth confirming on a real trigger.
 
