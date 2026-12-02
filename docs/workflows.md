@@ -40,6 +40,8 @@ Workflows is the Clay surface built for this; tables can't be created through th
 
 The empty canvas offers three ways in — `Start with a trigger`, `Start with segment`, or `Import a table` to scaffold the graph from a table's schema. From there, open the node palette with `Add` to pick from `Triggers` and `Nodes`, or drag out from a node's handle, then connect steps by drawing an edge between them.
 
+**Keeping the selected node in view.** When you select a node and the side panel opens over part of the workflow canvas, Clay pans the canvas so the selected node stays visible. This is on by default. To turn it off, open workflow settings and switch off `Keep selected nodes in view` under `Appearance`. The setting is saved per user, so it changes the canvas for you only, not for anyone else in the workspace.
+
 **Who can do what.** Workspace members can create, edit, and run workflows, and deleting one is admin-only. `Integrations` in workflow settings is the section that exposes a workflow as a routine, so it can be called from `API & CLI` or as a tool inside a Claygent. Everyone can see that section, but only workspace admins and editors can change what it exposes.
 
 ## Triggers
