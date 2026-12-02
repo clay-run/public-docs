@@ -153,7 +153,7 @@ To add a second Send table data column, click **Tools > Export** and select **Se
 
 ### Can I export to a table from Clay Workflows?
 
-Send Table Data is only available inside a Clay table, where you open it from **Tools → Export → Send table data**. Clay Workflows (currently in beta) doesn't have a Send table data node or any other node that writes rows directly into a Clay table. If you search the **Export** tab of a workflow node, or open the **Send and export** menu on the workflow canvas, you won't find an "export to table" option. This applies to every workflow, including workflows that start from a segment or run a lookalike search like **Find company lookalikes**.
+Send Table Data is only available inside a Clay table, where you open it from **Tools → Export → Send table data**. Clay Workflows doesn't have a Send table data node or any other node that writes rows directly into a Clay table. If you search the **Export** tab of a workflow node, or open the **Send and export** menu on the workflow canvas, you won't find an "export to table" option. This applies to every workflow, including workflows that start from a segment or run a lookalike search like **Find company lookalikes**.
 
 To get workflow results into a Clay table, send them to a table's webhook URL:
 

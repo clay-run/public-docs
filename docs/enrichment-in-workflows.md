@@ -10,7 +10,7 @@ Enrich an Audiences segment through a guided workflow that opens with its trigge
 
 Enrichment in Workflows is the guided way to add third-party data to a segment in Audiences. Because the trigger and the write-back are already in place when you start from a segment, the first thing you do is pick an enrichment — and you can test it on real records before it touches the whole segment.
 
-**Note:** This experience is in beta, and it needs both Audiences and Workflows enabled in your workspace. If you open a segment's `Enrichments` panel and don't see `Create enrichment workflow` under the `+` button, it isn't switched on for your workspace yet.
+**Note:** The guided enrichment experience is in beta and requires access to Audiences. If you open a segment's `Enrichments` panel and don't see `Create enrichment workflow` under the `+` button, it isn't switched on for your workspace yet.
 
 ## Before you start
 
