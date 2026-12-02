@@ -1,7 +1,7 @@
 ---
 title: Clay (global agent)
 description: Chat with Clay's global agent (Beta) to plan, build, and run go-to-market work across Workflows, Audiences, Search, Sequencer, and Signals, including permissions and credit usage.
-last_synced: 2026-12-01T06:42:43.455Z
+last_synced: 2026-12-02T14:11:39.278Z
 ---
 
 # Clay (global agent)
@@ -122,6 +122,7 @@ With `Ask for approval`, the global agent stops and shows you an approval card b
 -   Creating, changing, pausing, resuming, or deleting a signal.
 -   Archiving a segment, deleting a segment field, or deleting a workflow, a workflow alert, or a Claygent.
 -   Accepting or dismissing a suggested change to your Knowledge Hub.
+-   Launching or resuming a sequence, including one that publishing a workflow launches.
 
 ### Why an approval card says "It may change data outside Clay."
 
@@ -144,13 +145,14 @@ With `Ask for approval`, building and editing go ahead on their own, and so does
 -   Creating or updating segments and fields.
 -   Deleting a webhook, and taking a destination off an ad sync that’s paused or still a draft, or off an always-on sync that failed.
 -   Renaming an API key and starting a credit purchase, which you still complete yourself.
--   Sending a test email from a campaign, or a test event to a webhook.
+-   Sending a test email from a sequence, or a test event to a webhook.
 
 ## What the global agent won’t do on its own
 
 The global agent works through a task without stopping for approval at each step, so it’s worth knowing where it stops on purpose. The actions that reach people outside your workspace, or that you can’t take back, stay with you:
 
--   **It won’t launch or send a campaign.** The global agent drafts one, edits the copy and settings, runs a spam check, and sends a single test email. Starting it, pausing it, and completing it happen in Sequencer, by you.
+-   **By default, it won’t launch or resume a sequence without your approval.** The global agent drafts a sequence, edits the copy and settings, runs a spam check, and sends a single test email. Under `Ask for approval`, launching or resuming a sequence waits for you on a `Launch sequence` or `Resume sequence` card; under `Allow everything` it doesn’t wait. The global agent can pause a sequence without asking, and completing a sequence happens in Sequencer, by you.
+-   **Publishing a workflow can launch a sequence.** When the global agent publishes a workflow whose `Add person to sequence` step adds people to a draft sequence, publishing launches that sequence too. Under `Ask for approval`, each launch waits for you on a `Launch sequence` card. Pausing the workflow’s last live trigger, or deleting the workflow, pauses those sequences. It’s rolling out gradually, so you may not see it in your workspace yet.
 -   **A signal it creates starts paused**, so you can read it back before it starts checking records and spending credits. It resumes the signal once you confirm, not on its own initiative.
 -   **It won’t create or edit a table.** Ask it to rebuild one as a workflow instead.
 -   **It won’t delete a campaign or an ad sync.** It can take a destination off an ad sync that’s paused or still a draft, or off an always-on sync that failed.
@@ -163,7 +165,7 @@ It does come back to you mid-task when a decision is genuinely yours and would c
 
 The global agent spends data credits as it works, and the work it sets up spends credits and actions the same way it does when you run it yourself. Two kinds of spend sit behind a task:
 
--   **The agent’s own work.** Reading your workspace, answering a question, and planning an approach cost very little. Building something — a workflow, a campaign, a segment — costs more, because it takes more steps across more of Clay.
+-   **The agent’s own work.** Reading your workspace, answering a question, and planning an approach cost very little. Building something — a workflow, a sequence, a segment — costs more, because it takes more steps across more of Clay.
 -   **What the agent runs for you.** Enrichments, workflow runs, and other downstream work spend credits and actions as usual. That spend lands under whatever the agent built, not under the agent.
 
 Working with the global agent spends data credits only; it doesn’t consume actions. What you pay for its own work doesn’t change with the model behind it, so a model change on our side never changes your cost. Asking it to redo something, or changing direction partway through a build, spends credits on top of the first attempt.

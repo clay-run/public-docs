@@ -16,6 +16,8 @@ Workflows is Clay's orchestration layer — a graph of connected steps that a tr
 
 Anyone with member access can create workflows, edit them, and run them, and can delete the workflows they created; workspace admins can delete any of them. View-only roles can open a workflow and read its runs but not change it. If you see `You do not have the proper access for workflows in this workspace`, your role is what's in the way.
 
+A workflow's `Access permissions` section in workflow settings can also set `Edit access` to `Admins and invited collaborators only`. With that setting, only the workflow's owner, workspace admins, and the collaborators you invite can edit and run that workflow, and other members can still view it. Only the workflow's owner or a workspace admin can change it. If that setting is what's blocking you, you'll see `You do not have permission to access this workflow` instead. Workflow `Access permissions` is rolling out gradually, so you may not see it in your workspace yet.
+
 `Integrations` in workflow settings is visible to everyone, but only workspace admins and editors can change what a workflow exposes there.
 
 Access to Workflows itself is separate from your role, and every plan includes it. If `Workflows` isn't in your left sidebar under `Orchestration` at all, your Growth Strategist or Clay support can help.
@@ -124,7 +126,7 @@ If you won't need a trigger again, `Remove` in the same `⋮` menu deletes it in
 
 ### Is every enrichment, source, and signal available in Workflows?
 
-The action library is at parity, so anything you can run as an enrichment in a table you can run in a `Run enrichment` step, and which actions you see depends on your plan exactly as it does in a table. Sources come in as triggers: `Find leads` runs people and company searches. Not every table source and signal is available in Workflows.
+The action library is at parity, so anything you can run as an enrichment in a table you can run in a `Run enrichment` step, and which actions you see depends on your plan exactly as it does in a table. Sources come in as triggers: `Find leads` runs people and company searches, including Google Maps, and `More sources` covers providers like Openmart, Salesforce, and Google Sheets. `More sources` is rolling out gradually, so you may not see it in your workspace yet. Not every table source and signal is available in Workflows.
 
 When you need one that isn't, build that part where it does exist and meet the workflow at the record: run the source or signal against your data so the results land in Audiences, then trigger the workflow off a segment that filters on them. The workflow reads the record, so it doesn't matter which surface filled the field.
 
