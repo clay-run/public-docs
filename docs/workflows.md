@@ -38,7 +38,7 @@ Workflows is the Clay surface built for this; tables can't be created through th
 
 The empty canvas offers three ways in — `Start with a trigger`, `Start with segment`, or `Import a table` to scaffold the graph from a table's schema. From there, open the node palette with `Add` to pick from `Triggers` and `Nodes`, or drag out from a node's handle, then connect steps by drawing an edge between them.
 
-**Who can do what.** Workspace members can create, edit, and run workflows, and can delete the ones they created. Workspace admins can delete any workflow.
+**Who can do what.** Workspace members can create, edit, and run workflows, and can delete the ones they created. Workspace admins can delete any workflow. To limit who can change a workflow, open workflow settings and set `Edit access` under `Access permissions` to `Admins and invited collaborators only`, then use `Add collaborators`. People with edit access can also run the workflow, and the rest of the workspace can still view it.
 
 `Integrations` in workflow settings is the section that exposes a workflow as a routine, so it can be called from the Clay API, CLI, and MCP clients or as a tool inside a Claygent. The `Claygent` option is rolling out gradually, so you may not see it in your workspace yet. Everyone can see that section, but only workspace admins and editors can change what it exposes.
 
@@ -54,7 +54,8 @@ Some triggers depend on your plan. `On webhook call`, `New member in segment`, a
 -   `On a schedule` — runs on a recurring schedule that isn't tied to a segment. Best for a standalone job, like a daily digest.
 -   `On webhook call` — Clay generates a URL, and each POST to it becomes a run. Best when the event starts outside Clay, like a form submission. Define the payload by pasting a sample JSON body or a cURL command and Clay infers the input schema, then copy the URL and a ready-made cURL from the trigger card.
 -   `On CSV upload` — a run for each row of a file you upload. Best for a one-off list you want to push through a workflow you already have.
--   `Find leads` — a people or company search, run manually or on a schedule, with one run for each record it returns. Choose `Find people` or `Find companies` to build a new search, or start from a saved one; each time it runs, the search can return up to 5 million records. Best for sourcing a whole market into one workflow instead of splitting it across tables.
+-   `Find leads` — a people or company search, run manually or on a schedule, with one run for each record it returns. Choose `Find people` or `Find companies` to build a new search, or start from a saved one; each time it runs, the search can return up to 5 million records. Best for sourcing a whole market into one workflow instead of splitting it across tables. `Find companies` can also search Google Maps for local businesses by location and category. This option is rolling out gradually, so you may not see it in your workspace yet.
+-   `More sources` — one run for each record a provider's source returns, run manually or on a schedule, like OpenMart's local business search, a Salesforce report, or a Google Sheets sheet. Best when the list you want to act on lives in another tool. `More sources` is rolling out gradually, so you may not see it in your workspace yet.
 
 ## Node types
 
@@ -325,6 +326,8 @@ Most cost sits in the enrichment and Claygent steps, and a few habits keep it in
 -   Map an action's parameters yourself so the step doesn't need a model call to fill them in.
 -   Leave a Claygent on `Auto` so simple tasks run on cheaper models and the strongest ones are saved for complex reasoning.
 -   Prune as you go. Graphs collect steps over time, and unreachable ones still add clutter and cost.
+
+If your workspace uses [credit budgets](https://university.clay.com/docs/credit-budgets) (available on Enterprise plans), you can also put workflows on a budget: select them on the workflows homepage and choose `Assign budget`, and their runs draw credits from that budget.
 
 **Speed.** Most runs finish in seconds to a couple of minutes, and because runs go in parallel, throughput comes from concurrency rather than from any single run being fast. Within one run, branching independent lookups from the start instead of chaining them shortens data-heavy runs noticeably. A single heavy Claygent — a research-and-compile step, say — can take several minutes and use tens of data credits on its own; that's a step doing more work, not a problem.
 
