@@ -1,7 +1,7 @@
 ---
 title: Workflow FAQs
 description: "Answers to common questions about Clay Workflows, including access and plans, run failures, costs and credit limits, pausing triggers, list handling, and how Workflows works with Audiences and tables."
-last_synced: 2026-12-02T07:39:47.306Z
+last_synced: 2026-12-02T07:43:21.400Z
 ---
 
 # Workflow FAQs
@@ -80,7 +80,7 @@ When two runs genuinely need to see the same state, keep that state in Audiences
 
 You can run a single step on its own from its run button on the canvas, against a recent run's data or values you type in. That's the fast way to prove out one step's configuration without paying for the steps around it.
 
-What you can't do yet is start at a step and let the run continue through everything downstream of it — a step you run this way executes on its own and stops. So for checking a whole path, a manual trigger with one record or a handful is still the move. Running against a slice of a segment isn't available either; point a manual trigger at a few records instead.
+What you can't do yet is start at a step and let the run continue through everything downstream of it — a step you run this way executes on its own and stops. So for checking a whole path, a manual trigger with one record or a handful is still the move. A workflow that runs on a segment can also run on a set number of its members instead of the whole segment, which you choose when you start the run. If the workflow has more than one segment, that number applies to each segment.
 
 One thing worth knowing before you publish: a manual run and a triggered run can resolve input mappings differently, so a mapping that renders correctly on a manual run is worth confirming on a real trigger.
 
@@ -130,6 +130,6 @@ When you need one that isn't, build that part where it does exist and meet the w
 
 ### Are waterfalls available in Workflows?
 
-Yes. Waterfalls are available in Workflows for every workspace that has Workflows turned on. To add one, click **+** below the step it should run after, choose **Enrich**, and in the enrichment panel either click the **Waterfalls** card on the **For you** tab or search for the data point you need, such as `Phone number`. To build your own provider sequence instead of a pre-built waterfall, click **New waterfall** in the same panel. A waterfall can have up to 50 providers, which run in the order you set and stop at the first result that passes. See [Adding a waterfall in Clay Workflows](https://university.clay.com/docs/building-a-data-waterfall#adding-a-waterfall-in-clay-workflows) for the full steps.
+Yes. Waterfalls are available in Workflows for every workspace that has Workflows turned on. To add one as its own step, click **+** below the step it should run after and open **Waterfalls** to pick a ready-made one, or click **Create a new waterfall** to choose your own providers. You can also reach waterfalls from an **Enrich** step. In the enrichment panel, click the **Waterfalls** card on the **For you** tab or search for the data point you need, such as `Phone number`. To build your own provider sequence there, click **New waterfall**. A waterfall can have up to 50 providers, which run in the order you set and stop at the first result that passes. See [Adding a waterfall in Clay Workflows](https://university.clay.com/docs/building-a-data-waterfall#adding-a-waterfall-in-clay-workflows) for the full steps.
 
 If you want the same waterfall shared between your workflows and your tables, you can still put it inside a function and call that function with `Run function`: the function runs the waterfall, and the workflow branches on whatever it returns. See [Managed functions](https://university.clay.com/docs/managed-functions).
