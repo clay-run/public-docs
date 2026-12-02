@@ -10,7 +10,7 @@ Build a graph of connected steps that starts on a trigger, branches on your logi
 
 Workflows is Clay's primary orchestration layer. A workflow is a graph of connected nodes that a trigger starts. It runs once per record or event — where a table enriches a list row by row, a workflow moves a single record along a path, with branching, conditions, and logic on the way.
 
-**Note:** Workflows is in open beta, and you turn it on by enrolling your workspace in the beta program from your workspace settings. If you don't see `Workflows` in the left sidebar under `Orchestration`, check your enrollment there first. Your Growth Strategist or Clay support can help if it still doesn't appear.
+**Note:** Workflows is in open beta and every plan includes it. If you don't see `Workflows` in the left sidebar under `Orchestration`, your Growth Strategist or Clay support can help.
 
 ### Introduction to Workflows
 
