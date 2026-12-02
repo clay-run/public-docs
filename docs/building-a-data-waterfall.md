@@ -35,6 +35,19 @@ In Clay Workflows (the graph editor where you build with nodes), there's no **To
 
 **Can't find a "Waterfalls" tab?** In both Clay tables and Clay Workflows, **Waterfalls** is a card inside the **For you** tab, not a tab of its own. In a table, click **Tools** and stay on the **For you** tab to see the **Waterfalls** card. In a workflow, add an **Enrich** node and look on its **For you** tab for the **Waterfalls** card.
 
+### Adding waterfalls while setting up a Find leads trigger in Clay Workflows
+
+When a workflow starts from a **Find people** or **Find companies** search (the Find leads trigger), you can add waterfalls right in the trigger setup, so you don't have to add Enrich nodes one by one after saving the trigger. To add waterfalls from the Find leads trigger:
+
+1.  Set up your **Find people** or **Find companies** search as the workflow's trigger.
+2.  In the **Enrich to add more data?** section, check the waterfalls you want to run. The waterfalls offered are:
+    -   **Find people:** **Work email**.
+    -   **Find companies:** **News**, **Latest Funding**, **Job Openings**, and **Competitors**.
+3.  Review the estimated credit cost shown for each waterfall, which is the cost per run.
+4.  Click **Save**. Clay adds each selected waterfall to the workflow as its own node after the Find leads trigger, with the waterfall's inputs mapped from the Find leads record.
+
+The waterfalls in **Enrich to add more data?** only include providers your workspace can use. Providers that are turned off in your workspace, or that don't have a connected account you can access, are left out. If none of a waterfall's providers are available, that waterfall isn't offered. To add a waterfall that the Find leads trigger setup doesn't offer, use an **Enrich** node as described above.
+
 ### Mapping each provider's output from a waterfall in Clay Workflows
 
 In a table, every provider in a waterfall has its own sub-column, so you can reference any field a provider returned. In Clay Workflows, a waterfall's Enrich node gives you the same access through its **All waterfall steps** output. When you map from a waterfall's Enrich node in a later step, you can choose from:
