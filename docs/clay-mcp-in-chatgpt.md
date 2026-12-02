@@ -1,7 +1,7 @@
 ---
 title: Clay MCP in ChatGPT
 description: Connect the Clay MCP to ChatGPT, sign in to your workspace, and see what you can build and run from a chat on your plan.
-last_synced: 2026-11-24T06:21:11.473Z
+last_synced: 2026-12-02T15:06:43.296Z
 ---
 
 # Clay MCP in ChatGPT
@@ -62,8 +62,6 @@ Run Clay-managed functions and your own custom functions on a single record or i
 -   _"What's the status of my last bulk run?"_
 
 ### Workflows
-
-**Note:** Workflows is in beta. A Workspace Admin can request access from the `Beta program` section of your workspace settings by clicking `Join beta program`.
 
 Build and edit Workflows, Clay's builder for multi-step logic that runs one record at a time, for enrichment, research, scoring, routing, and other repeatable GTM work. You can run a test, rerun failed runs, read the results step by step, set alerts, and publish a workflow when it's ready. ChatGPT can show the workflow and its recent runs in the chat.
 
