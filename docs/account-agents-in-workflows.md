@@ -1,7 +1,7 @@
 ---
 title: Account Agents in Workflows
 description: Run an Account Agent as a node inside a workflow so it decides the next step using the account's full history from Audiences.
-last_synced: 2026-10-23T20:20:59.346Z
+last_synced: 2026-12-02T14:52:26.128Z
 ---
 
 # Account Agents in Workflows
@@ -41,7 +41,7 @@ An Account Agent reads the account from Audiences, so the account layer has to e
 1.  Open your workflow and click `Add`, then choose `Run Claygent` from the `Nodes` section. Account Agents aren't a separate node type — they're a choice you make inside this node.
 2.  Connect the node downstream of something that supplies an account. An account segment trigger is the common path, since it hands the agent its account automatically, but the node works anywhere downstream of a step that passes in an account ID. See **Giving the agent account context** below for which triggers work.
     -   `Start with a segment` on a new workflow is the quickest way to a trigger that carries account context. It opens on `People`, so switch to `Companies` and pick an account segment there.
-3.  In the node's side panel, switch to the `Account Agents` tab and pick an existing agent in your workspace. To build a new one instead, click `Create` and choose `Create Account Agent`, which opens the agent builder. `See all agents` opens the full list when the recent ones aren't enough.
+3.  In the node's side panel, switch to the `Account Agents` tab and pick an existing agent in your workspace. To build a new one instead, click `Create`, write what the agent should do under `Prompt` or pick one of the suggestions, then click `Continue` to open the agent builder. Starting from a suggestion creates an Account Agent and binds it to the node; with a prompt of your own, turn on `Account context` in the builder to make the agent an Account Agent. `See all agents` opens the full list when the recent ones aren't enough.
 4.  Confirm the node is bound to an Account Agent. The `Account Agent` section at the top of the panel reads `This is an Account Agent` and lists the sources it can reach. In `Inputs`, `Account ID` fills itself in from the trigger's ID — that auto-wiring is the second confirmation that account context resolved.
 5.  Check the agent's `Outputs`. These are the fields the agent returns, each with a type — this is what your downstream nodes will branch on, so it's worth reading before you wire anything up.
 6.  Wire the downstream path.
@@ -106,9 +106,9 @@ Every node's inputs, outputs, timing, and cost per record show up in the workflo
 
 When the play should do different things for different accounts, the agent's output fields become the routing variables. Design the output schema and the routing rules together, since what the agent emits is what the `Conditional` reads.
 
-A three-way play makes the shape concrete: the agent returns one field per path — send the email, send a message instead, or the contact still needs an email address — alongside the recipient and the drafted copy. The `Conditional` reads those flags with `Rules`, evaluated top to bottom so the first match wins, and ends the run when none of them match. Each branch is then an ordinary action node: add the contact to a sequencer, post the message, or enrich the person for an email address and add them after.
+A three-way play makes the shape concrete: the agent returns one field per path — send the email, send a message instead, or the contact still needs an email address — alongside the recipient and the drafted copy. The `Conditional` reads those flags with `Rules`, evaluated top to bottom so the first match wins, and with `End run when no rule matches` checked under `Otherwise`, it ends the run when none of them match. Each branch is then an ordinary action node: add the contact to a sequencer, post the message, or enrich the person for an email address and add them after.
 
--   **Let Clay wire the mappings.** `Suggest input mappings` on the conditional detects the agent's outputs and maps them for you. To do it by hand, type `/` in a field to open a picker of every upstream node and its output fields.
+-   **Map inputs from upstream nodes.** To map an input, type `/` in a field to open a picker of upstream nodes and their output fields.
 -   **Put the guardrails in the prompt, not just in the routing.** When an agent can start outbound, spell out in its prompt what should stop a send — an open opportunity you don't want to cut across, an account flagged as a competitor — and ask for the reasoning on both the true and the false case. The conditional routes on the flag; the prompt is where you decide what the flag means.
 
 ### Route the agent's decision to three actions
