@@ -18,4 +18,4 @@ Clay runs free live product walkthroughs and demos multiple times a week — the
 -   **Clay University cohorts** — Clay University offers multi-day cohort programs that include live sessions, hands-on exercises, and a private Slack channel. Browse available programs and schedules at [university.clay.com/cohorts](https://university.clay.com/cohorts).
 ## Clay Community Slack
 
-Clay has a community Slack where you can connect with other Clay users, share workflows, and get help from the community. To join, visit [clay.com/slack](https://clay.com/slack).
+Clay has a community Slack where you can connect with other Clay users, share workflows, and get help from the community. To join, visit [clay.com/slack-community](https://www.clay.com/slack-community).

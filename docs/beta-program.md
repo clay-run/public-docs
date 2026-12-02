@@ -29,7 +29,7 @@ Only Workspace Admins can join or leave the Beta program. If you don't see `Work
 
 Beta program members can hear about new beta launches and share feedback in the Clay Slack community.
 
-1.  Join the [Clay Slack community](https://clay.com/slack).
+1.  Join the [Clay Slack community](https://www.clay.com/slack-community).
 2.  Hop into the [#clay-beta-program](https://clayrunhq.slack.com/archives/C08T0RDMBBR) channel.
 
 ## Leaving the Beta program
