@@ -1,7 +1,7 @@
 ---
 title: Enrichment in Workflows
 description: Guided workflow for enriching an Audiences segment with third-party data, with pre-configured trigger and write-back steps, test panel, and scheduling options.
-last_synced: 2026-09-08T15:41:56.218Z
+last_synced: 2026-12-02T14:51:15.462Z
 ---
 
 # Enrichment in Workflows
@@ -22,23 +22,23 @@ The guide builds the enrichment from data you already have in Audiences, so the 
 
 ## Building the enrichment
 
-The guide runs in four steps — `Source`, `Enrich segment`, `Map fields`, and `Review & run`.
+The guide runs in four steps — `Source`, `Enrich`, `Map fields`, and `Review & run`.
 
 1.  Open the segment you want to enrich and go to its `Enrichments` panel. Click `+`, then choose `Create enrichment workflow`.
 2.  On `Source`, confirm the segment you started from. Add more segments here if the same enrichment should cover several.
-3.  On `Enrich segment`, pick what to run. Alongside the enrichment catalog you can add a Claygent, a function, or a utility step — `Run code` and `Delay` are always offered, and `Conditional` appears wherever the graph can take one.
+3.  On `Enrich segment`, pick what to run: an enrichment from the catalog, a waterfall, a Claygent, or a function. For a waterfall, pick a ready-made one under `Waterfalls` or choose `New waterfall` to build your own from providers Clay tries in order until one finds a result.
     -   Clay fills in most of the input mapping for you from the segment's fields. It's worth checking before you run, especially on enrichments that take more than one input.
     -   Placement and wiring are handled for you. You pick the spot — the `Enrich segment` placeholder at the end of the flow, or an insertion point before, after, or in parallel with a step that's already there — and Clay inserts the step and reconnects whatever sat on either side of it.
-    -   The canvas position of each step follows the shape of the flow, so there are no connections to draw and nothing to drag into place. That's specific to the guide; the manual builder gives you the freeform canvas back.
+    -   You can drag steps anywhere on the canvas, and when you add one, Clay makes room around that spot so nothing overlaps.
 4.  On `Map fields`, point each `Workflow output` at the `Segment field` it should land in. Suggested pairings arrive already filled in, and `Add field` creates a new segment field when nothing existing fits.
 
 Moving on from `Map fields` adds the `Upsert segment record` step that writes the data back.
 
 ### Testing as you build
 
-`Test data` gives you one row per record and one column per step, so every intermediate output is visible rather than just the field that lands in the segment. It's the fastest way to see what an enrichment actually returned for a particular person or company.
+The test panel gives you one row per record and one column per step, so every intermediate output is visible rather than just the field that lands in the segment. It's the fastest way to see what an enrichment actually returned for a particular person or company.
 
--   `Add data` pulls records in from the segment. Include a few thin ones on purpose — the records missing a domain or a title — since those are where mappings tend to break.
+-   `Add` → `From a segment` pulls records in from the segment. Include a few thin ones on purpose — the records missing a domain or a title — since those are where mappings tend to break.
 -   To iterate on one step, change its settings and run just that node, on a single record if you like. Nothing upstream has to run again.
 -   The run log for a row shows why a step returned nothing.
 
@@ -50,22 +50,21 @@ If you'd rather build the rest by hand, `Guide actions` → `Switch to manual bu
 
 ## Reviewing and running
 
-`Review & run` summarizes what you built, and it's where the workflow goes live. `Status` fills in `Completed rows`, `Errored rows`, and `Credit cost` once there are runs to count, and `Manage runs` opens the full run history.
+`Review & run` summarizes what you built, and it's where the workflow goes live. `Credit cost` estimates what a run will spend, and once there are runs to count, `Status` fills in `Completed rows`, `In-progress rows`, and `Errored rows`. `View runs` opens the full run history.
 
-The `Run` button gives you three ways to finish, and the one you pick decides whether you spend credits now.
+The `Run` button gives you two ways to finish, and the one you pick decides whether you spend credits now.
 
--   `Publish` saves the workflow and its triggers without running anything, which is what you want when the setup should be in place but you're not ready to spend credits.
--   `Publish and run on …` publishes and then runs across the whole segment. A credit estimate sits on the option, and Clay asks you to confirm before it starts.
+-   `Publish and run` opens the publish dialog. Keep `Run workflow after publishing` checked and click `Next` to see the credit estimate on `Run after publishing`, then click `Publish and run` to start the run. To put the workflow and its triggers in place without spending credits yet, uncheck it and click `Publish`.
 -   `Test on …` runs against the rows in the test panel instead of going wide, so you can keep iterating.
 
 ### Keeping the segment enriched over time
 
-Two settings on `Review & run` decide whether the enrichment keeps working after that first run:
+Two settings under `Manage runs` on `Review & run` decide whether the enrichment keeps working after that first run:
 
 -   `Auto-enrich new records` enriches records in the background as they join the segment.
 -   `Recurring enrichments` re-enriches everything in the segment on a schedule. This is the setting that keeps the data fresh: without it, an enriched field holds whatever was true on the day it ran, while titles, headcount, and funding keep moving.
 
-Either one can be paused and picked back up later. A paused workflow shows `Resume` on `Review & run`, or `Resume all` when more than one of its triggers is paused.
+Either one can be switched off and back on later, and `Pause` on `Review & run` stops both at once. A paused workflow shows `Resume` or `Resume all` there, and resuming asks whether to also continue runs that stopped partway, which can use credits.
 
 ## Where the enrichment lives afterward
 
@@ -91,7 +90,7 @@ Yes, and nothing has to be rebuilt. Reopen the workflow from the segment, go bac
 
 ### How do run conditions and formulas from tables translate here?
 
-They become steps rather than column settings, but you don't have to build them on the canvas. For a run condition, open the enrichment's setup panel and use `Run if` — Clay adds a `Conditional` in front of that step and connects it, and records that don't meet the condition stop there rather than running the enrichment. Come back to the same section later and it offers `Edit run condition` instead.
+They become steps rather than column settings, but you don't have to build them on the canvas. For a run condition, open the enrichment's setup panel and go to `Run settings`. Under `Run condition`, describe when the step should run or choose `Build manually` — either way, Clay adds a `Conditional` in front of that step and connects it, and records that don't meet the condition stop there rather than running the enrichment. Come back to the same section later and it offers `Edit run condition` instead.
 
 A formula becomes a `Run code` step returning the value you want mapped. It's the same logic expressed a different way, so give yourself a bit more time on the first one than a table column would take.
 
