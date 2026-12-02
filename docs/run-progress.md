@@ -3,7 +3,7 @@ title: Run progress
 description: Clay provides multiple ways to track and monitor run progress
   across your tables and workflows, including how to use the built-in Errored
   rows view to filter to failed rows, what happens when a workflow node fails
-  (including why action nodes fail with timeout errors, and how the Run options failure setting works for nodes that run on each person, company, or list item), bulk re-run many workflow runs at once
+  (including why action nodes fail with timeout errors, and how the Run settings failure checkbox works for nodes that run on each item), bulk re-run many workflow runs at once
   from the runs dashboard, set a row limit to control which rows are processed,
   manually trigger unrun enrichment cells, run enrichments on a specific subset
   of rows, troubleshoot cells stuck in Queued status, cancel a queued write-back
@@ -116,16 +116,17 @@ To recover runs that failed with a timeout:
 
 ### Continuing past failed items when a node runs on each item
 
-Repeating a node and its failure setting are available to all Workflows customers. A workflow node's sidebar has a **Run options** section with a **Run on** choice that controls whether the node repeats:
+Repeating a node and its failure setting are available to all Workflows customers. A workflow node's sidebar has a **Run settings** section that holds the node's **Run condition** and a **Run on** choice that controls whether the node repeats:
 
--   **The whole list, all at once** — The node runs once and doesn't repeat.
--   **Each person, one at a time** or **Each company, one at a time** — Shown when an upstream data source in the workflow searches people or companies. The node runs once for each person or company that search returns.
--   **Each item, one at a time** — The node runs once for each item in a list you pick.
+-   **Everything, all at once** — The node runs once and doesn't repeat.
+-   **Each item, one at a time** — The node runs once for each item in the **List** you pick. When an upstream data source in the workflow searches people or companies, choosing this option preselects that search's records, labeled **People search results** or **Company search results** in the list picker, so the node runs once for each person or company the search returns.
 
-When a node runs on each person, company, or item, the sidebar's credit estimate is shown per run of that unit (for example, **/ person run**, **/ company run**, or **/ list item run**). A **Run options** failure setting, labeled **If some, but not all, people fail**, **If some, but not all, companies fail**, or **If some, but not all, list items fail**, controls what happens when individual items error:
+The **Run settings** section opens automatically when the node repeats or already has a run condition. Tool-specific settings such as rate limit, static IP, and batches are in a separate **Advanced** section.
 
--   **Continue the run** — The node completes, failed items are left out of its output, and the run keeps going.
--   **Mark the run as failed** — The run is marked **Failed** after all items finish.
+When a node runs on each item, the sidebar's credit estimate is shown per run of that unit: **/ person run** or **/ company run** when the list is a people or company search's results, and **/ list item run** for other lists. In **Run settings**, the **Keep going, even if some items fail** checkbox controls what happens when individual items error. The checkbox is checked by default:
+
+-   **Checked** — The node completes, failed items are left out of its output, and the run keeps going.
+-   **Unchecked** — The run is marked **Failed** after all items finish.
 
 ## Bulk re-run for Workflows
 
