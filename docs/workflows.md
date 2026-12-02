@@ -1,7 +1,7 @@
 ---
 title: Workflows
 description: "Build Clay workflows: graphs of connected nodes that start on a trigger, branch on your logic, and run once per record, with node types, testing, versioning, and credit guidance."
-last_synced: 2026-12-01T19:44:19.387Z
+last_synced: 2026-12-02T07:39:47.579Z
 ---
 
 # Workflows
@@ -9,8 +9,6 @@ last_synced: 2026-12-01T19:44:19.387Z
 Build a graph of connected steps that starts on a trigger, branches on your logic, and acts on one record at a time.
 
 Workflows is Clay's primary orchestration layer. A workflow is a graph of connected nodes that a trigger starts. It runs once per record or event — where a table enriches a list row by row, a workflow moves a single record along a path, with branching, conditions, and logic on the way.
-
-**Note:** Workflows is in open beta, and you turn it on by enrolling your workspace in the beta program from your workspace settings. If you don't see `Workflows` in the left sidebar under `Orchestration`, check your enrollment there first. Your Growth Strategist or Clay support can help if it still doesn't appear.
 
 ### Introduction to Workflows
 
@@ -40,7 +38,9 @@ Workflows is the Clay surface built for this; tables can't be created through th
 
 The empty canvas offers three ways in — `Start with a trigger`, `Start with segment`, or `Import a table` to scaffold the graph from a table's schema. From there, open the node palette with `Add` to pick from `Triggers` and `Nodes`, or drag out from a node's handle, then connect steps by drawing an edge between them.
 
-**Who can do what.** Workspace members can create, edit, and run workflows, and deleting one is admin-only. `Integrations` in workflow settings is the section that exposes a workflow as a routine, so it can be called from `API & CLI` or as a tool inside a Claygent. Everyone can see that section, but only workspace admins and editors can change what it exposes.
+**Who can do what.** Workspace members can create, edit, and run workflows, and can delete the ones they created. Workspace admins can delete any workflow.
+
+`Integrations` in workflow settings is the section that exposes a workflow as a routine, so it can be called from `API & CLI` or as a tool inside a Claygent. Everyone can see that section, but only workspace admins and editors can change what it exposes.
 
 ## Triggers
 
@@ -54,6 +54,7 @@ Some triggers depend on your plan. `On webhook call`, `New member in segment`, a
 -   `On a schedule` — runs on a recurring schedule that isn't tied to a segment. Best for a standalone job, like a daily digest.
 -   `On webhook call` — Clay generates a URL, and each POST to it becomes a run. Best when the event starts outside Clay, like a form submission. Define the payload by pasting a sample JSON body or a cURL command and Clay infers the input schema, then copy the URL and a ready-made cURL from the trigger card.
 -   `On CSV upload` — a run for each row of a file you upload. Best for a one-off list you want to push through a workflow you already have.
+-   `Find leads` — a people or company search, run manually or on a schedule, with one run for each record it returns. Choose `Find people` or `Find companies` to build a new search, or start from a saved one; each time it runs, the search can return up to 5 million records. Best for sourcing a whole market into one workflow instead of splitting it across tables.
 
 ## Node types
 
@@ -72,6 +73,8 @@ Some triggers depend on your plan. `On webhook call`, `New member in segment`, a
 ### `Run enrichment`
 
 Runs a single Clay action: find an email, enrich a company or a person, read or write a CRM record, post to Slack. This step has Clay's full action library behind it, and you can choose which connected account runs the action. Its output is wrapped one level deeper than you'd expect — see **Connecting nodes** below.
+
+To try several providers for the same value, pick a waterfall instead of a single action. In the step's picker, `Waterfalls` lists ready-made waterfalls and `New waterfall` builds your own; order the providers under `Providers`, and they run top to bottom, stopping at the first result that passes.
 
 ### `Run Claygent`
 
@@ -222,6 +225,10 @@ To add one, open the node palette and choose `Delay`, then set two fields in its
 
 The longest single delay is 60 minutes, and the delay applies every time the branch runs.
 
+### `Merge`
+
+Combines values from several upstream steps into one set of outputs, which is useful where split branches come back together. Each output lists the steps it can read from in order and takes the first value that isn't empty.
+
 ### Where the deterministic and agentic parts sit
 
 The graph itself is deterministic: the edges are fixed and every run follows the same connections. The judgment happens inside `Run Claygent` steps, `Classify` steps (Classify is in alpha), and `AI` conditionals. That split is the main design lever you have. Keep a step in `Run enrichment`, `Run code`, or a `Rules` conditional when you want it predictable and repeatable, and move it into a Claygent when you want it to adapt.
@@ -269,6 +276,10 @@ Narrow the list by time (`All`, `1d`, `1w`, `1m`), or by `Status`, `Versions`, a
 
 Open one to see its `Inputs` and `Outputs`, its step-by-step trace with per-step duration and credit usage, and the routing decision behind an `AI` conditional. From the list you can re-run a run with the same inputs, or pause and resume one that's still going. A new run can take around 30 seconds to appear, so give it a moment before assuming a trigger didn't fire.
 
+Select several runs to act on them together with `Pause`, `Resume`, `Stop`, or `Re-run`. `Stop` cancels the runs for good, so Clay asks you to confirm first.
+
+**Alerts.** `Alerts` in the `Runs` view tells you when a workflow needs attention, like when too many runs fail or no runs arrive during a timeframe, and can send to Slack or email. A workflow is watched only while it has a live automatic trigger.
+
 **Inspecting a waterfall result.** In the runs table, open a waterfall result cell to see the **Inputs** and **Outputs** tabs. In **Outputs**, review each provider’s result or error and its credit usage. Choose **View run trace** to inspect the waterfall step in the full run.
 
 **Reading how a decision was made.** Opening a run lights up the path it actually took on the graph, so you can see which branch each record went down and which steps never fired.
@@ -287,7 +298,7 @@ What reaches your live triggers is a version you publish.
 
 1.  Build and test freely. While a published workflow has unpublished changes, the badge next to the version selector reads `Edit` rather than `Live`, and a trigger you haven't published sits in `Draft` and won't fire.
 2.  When it's ready, click `Publish`. On `Ready to go live?`, name the version in `Version name` — Clay suggests the next number, like `V4` — and confirm with `Publish`. This sets every trigger on the workflow live at that version. If `Publish` is unavailable, the workflow has no trigger yet.
-3.  For a workflow on a segment, check `Run on all members now` to also run it across the segment's current members. Clay shows how many records that covers and a credit estimate for the backfill before you confirm.
+3.  For a workflow on a segment, check `Run workflow after publishing` to also run it across the segment's current members, then click `Next`. On `Run after publishing`, Clay shows how many records that covers and a credit estimate before you confirm with `Publish and run`.
 
 The `Versions` dropdown in the topbar lists published versions by name or number alongside when each went live. For the full picture, open workflow settings and click `History` to see `Workflow history`, which shows published versions with their autosaves underneath.
 
@@ -303,7 +314,7 @@ Restoring rewrites your working copy, so it moves the workflow back into `Edit` 
 
 Workflows bills on the same two meters as the rest of Clay. If a node consumes an action or credits, those will be billed per record per node. There's no difference in cost to run the same work through a workflow or a table.
 
-Workflows is available on the Enterprise, Growth, and Launch plans indefinitely, and free and trial plans include it as well, with some limitations.
+Workflows is available on the Enterprise, Growth, and Launch plans indefinitely. Free and trial plans include it too, and each workflow on those plans can run up to 100 times in total.
 
 Legacy plans differ by tier. Legacy Enterprise customers keep Workflows indefinitely, with no change to their access. The legacy self-serve plans — Starter, Explorer, and Pro — have access for a limited time, after which Workflows moves to a free-plan experience rather than switching off. See [Workflows FAQs](https://university.clay.com/docs/workflow-faqs) for what changes then.
 

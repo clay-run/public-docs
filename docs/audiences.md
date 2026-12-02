@@ -586,7 +586,7 @@ The search is scoped to the exact companies in the segment at run time. After re
 
 Use [Workflows](https://university.clay.com/docs/workflows) to add contact data, firmographics, technographics, and other enrichment results to your Audience records.
 
-Workflows is in open beta. If it isn't available in your workspace, contact Clay support. Enrichment workflow creation requires Admin or Editor access; Viewers can't create one. Segment triggers also depend on your plan.
+Enrichment workflow creation requires Admin or Editor access; Viewers can't create one. Segment triggers also depend on your plan.
 
 1. Open a saved Audience segment and click **Enrich**.
 2. Choose **Create enrichment workflow** from the **+** menu.
@@ -1067,7 +1067,7 @@ You can populate a People or Companies Audience field directly from that field i
 4.  In the **Enrichments** section, click **Create workflow**. (If the field has no enrichments yet, the section shows **No enrichments** above the button.)
 5.  Clay opens a new draft workflow with **All People** or **All Companies** already selected as the trigger audience and the field already selected as the destination the workflow writes to.
 6.  Add the steps that produce the value — for example, an AI step that classifies each company — and test them.
-7.  Publish the workflow. To run it on records already in your Audience, check **Run on all members now** when you publish — see [Connecting a workflow to a segment](#connecting-a-workflow-to-a-segment) above.
+7.  Publish the workflow. To run it on records already in your Audience, check **Run workflow after publishing** when you publish — see [Connecting a workflow to a segment](#connecting-a-workflow-to-a-segment) above.
 
 ### Is there a limit on how many fields I can add in Audiences? Can the field limit be raised?
 

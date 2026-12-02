@@ -252,7 +252,7 @@ With this setup, each record is updated if it already exists in the sheet, or ad
 
 ### Rows written to Google Sheets from a workflow are out of order or mixed together
 
-If you write rows to a Google Sheet at the end of a Clay workflow (Workflows is in open beta) with the Google Sheets **Add row** step, rows can appear in a different order than you sent them, or one person's rows (for example, their work and education history) can be interleaved with another person's. It can look like rows are being overwritten, but the **Add row** action never overwrites existing rows: it uses Google's append operation with the insert-rows option, which adds each new row after the last row of the table Google detects on the sheet. Clay never picks a row number.
+If you write rows to a Google Sheet at the end of a Clay workflow with the Google Sheets **Add row** step, rows can appear in a different order than you sent them, or one person's rows (for example, their work and education history) can be interleaved with another person's. It can look like rows are being overwritten, but the **Add row** action never overwrites existing rows: it uses Google's append operation with the insert-rows option, which adds each new row after the last row of the table Google detects on the sheet. Clay never picks a row number.
 
 Rows written by **Add row** end up out of order or mixed together for these reasons:
 
