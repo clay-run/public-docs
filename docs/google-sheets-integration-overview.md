@@ -235,6 +235,18 @@ If you open a Google Sheets action or source and the **Sheet ID** or column mapp
 
 **To fix:** In Clay, go to your workspace `Settings` → `Connections`, remove the Google Sheets connection, and reconnect with the Google account that has access to the spreadsheet. Once reconnected, the Sheet ID and column mapping fields will appear.
 
+### "Only [name] can select files with this account" when selecting a spreadsheet
+
+If you see the message `Only [name] can select files with this account. Connect your own Google account to select a spreadsheet.` under the **Select a spreadsheet** button (or under the spreadsheet you already selected), the Google account chosen in the account dropdown was connected by a teammate and only lets Clay open files picked through Clay. Google's file picker only works for the person who connected that kind of Google account, so you can't pick a spreadsheet with a teammate's account.
+
+**To fix:**
+
+1.  Click **Manage accounts** in the message to open your workspace's account settings for Google Sheets.
+2.  Connect your own Google account.
+3.  Return to the Google Sheets source or enrichment, select your own Google account in the account dropdown, then select your spreadsheet.
+
+If Clay can't load the teammate's name, the message reads `Only the person who connected this account can select files with it.` The same message appears on Google Docs, Google Slides, and folder pickers, with "document", "presentation", or "folder" in place of "spreadsheet".
+
 ### Lookup rows are slow or return errors
 
 If rows using a **Look up row** or **Update rows** enrichment run slowly or fail with errors, the Google Sheets API rate limit is the most likely cause. According to Google's published API documentation, the Google Sheets API enforces a default limit of 300 read requests per minute per project. When Clay's integration exceeds this limit, Google temporarily blocks further requests until the quota resets — typically after one minute.
