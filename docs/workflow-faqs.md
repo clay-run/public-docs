@@ -1,7 +1,7 @@
 ---
 title: Workflow FAQs
 description: "Answers to common questions about Clay Workflows, including access and plans, run failures, costs and credit limits, pausing triggers, list handling, and how Workflows works with Audiences and tables."
-last_synced: 2026-11-10T19:03:47.302Z
+last_synced: 2026-12-02T07:39:47.306Z
 ---
 
 # Workflow FAQs
@@ -14,15 +14,15 @@ Workflows is Clay's orchestration layer — a graph of connected steps that a tr
 
 ### Who can create and edit a workflow?
 
-Anyone with member access can create workflows, edit them, and run them. Deleting a workflow is reserved for workspace admins. View-only roles can open a workflow and read its runs but not change it. If you see `You do not have the proper access for workflows in this workspace`, your role is what's in the way.
+Anyone with member access can create workflows, edit them, and run them, and can delete the workflows they created; workspace admins can delete any of them. View-only roles can open a workflow and read its runs but not change it. If you see `You do not have the proper access for workflows in this workspace`, your role is what's in the way.
 
 `Integrations` in workflow settings is visible to everyone, but only workspace admins and editors can change what a workflow exposes there.
 
-Access to Workflows itself is separate from your role: during open beta you turn it on by enrolling your workspace in the beta program from your workspace settings. If `Workflows` isn't in your left sidebar under `Orchestration` at all, check your enrollment there first. Your Growth Strategist or Clay support can help if it still doesn't appear.
+Access to Workflows itself is separate from your role, and every plan includes it. If `Workflows` isn't in your left sidebar under `Orchestration` at all, your Growth Strategist or Clay support can help.
 
 ### Which plans include Workflows?
 
-Workflows is available on every plan, including free and trial plans. On the modern Enterprise, Growth, and Launch plans it's available indefinitely, and legacy Enterprise customers keep it indefinitely as well — the time limit below applies only to the legacy self-serve plans.
+Workflows is available on every plan, including free and trial plans, where each workflow can run up to 100 times in total. On the modern Enterprise, Growth, and Launch plans it's available indefinitely, and legacy Enterprise customers keep it indefinitely as well — the time limit below applies only to the legacy self-serve plans.
 
 What varies by plan is which trigger sources you can use. `Webhook` and `Segment` need a paid plan, but they stay visible with an upgrade badge on their card rather than being hidden.
 
@@ -124,12 +124,12 @@ If you won't need a trigger again, `Remove` in the same `⋮` menu deletes it in
 
 ### Is every enrichment, source, and signal available in Workflows?
 
-The action library is at parity, so anything you can run as an enrichment in a table you can run in a `Run enrichment` step. Table data sources and signals are still being brought across, so a few aren't in Workflows yet, and which actions you see depends on your plan exactly as it does in a table.
+The action library is at parity, so anything you can run as an enrichment in a table you can run in a `Run enrichment` step, and which actions you see depends on your plan exactly as it does in a table. Sources come in as triggers: `Find leads` runs people and company searches. Not every table source and signal is available in Workflows.
 
 When you need one that isn't, build that part where it does exist and meet the workflow at the record: run the source or signal against your data so the results land in Audiences, then trigger the workflow off a segment that filters on them. The workflow reads the record, so it doesn't matter which surface filled the field.
 
 ### Are waterfalls available in Workflows?
 
-Yes. Waterfalls are available in Workflows for every workspace that has Workflows turned on. To add one, click **+** below the step it should run after, choose **Enrich**, and in the enrichment panel either click the **Waterfalls** card on the **For you** tab or search for the data point you need, such as `Phone number`. To build your own provider sequence instead of a pre-built waterfall, click **New waterfall** in the same panel. See [Adding a waterfall in Clay Workflows](https://university.clay.com/docs/building-a-data-waterfall#adding-a-waterfall-in-clay-workflows) for the full steps.
+Yes. Waterfalls are available in Workflows for every workspace that has Workflows turned on. To add one, click **+** below the step it should run after, choose **Enrich**, and in the enrichment panel either click the **Waterfalls** card on the **For you** tab or search for the data point you need, such as `Phone number`. To build your own provider sequence instead of a pre-built waterfall, click **New waterfall** in the same panel. A waterfall can have up to 50 providers, which run in the order you set and stop at the first result that passes. See [Adding a waterfall in Clay Workflows](https://university.clay.com/docs/building-a-data-waterfall#adding-a-waterfall-in-clay-workflows) for the full steps.
 
 If you want the same waterfall shared between your workflows and your tables, you can still put it inside a function and call that function with `Run function`: the function runs the waterfall, and the workflow branches on whatever it returns. See [Managed functions](https://university.clay.com/docs/managed-functions).
