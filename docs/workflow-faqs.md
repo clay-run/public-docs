@@ -86,7 +86,7 @@ One thing worth knowing before you publish: a manual run and a triggered run can
 
 ### How much will a run cost before I run it?
 
-Estimates show up in three places: each step's configuration panel as you set it up, the panel when you run a single step, and on the `Run after publishing` step when you publish a workflow onto a segment and run it across its members. Between them you can size most things before committing.
+Estimates show up in three places: each step's configuration panel as you set it up, the panel when you run a single step, and next to `Run on all members now` when you publish a workflow onto a segment. Between them you can size most things before committing.
 
 For the whole workflow, hover over `Run` or `Run test` in the toolbar at the upper right of the workflow canvas to see the estimated cost of one run, shown per run (for example, `~2.5 / run`). This per-run estimate prices the whole graph, not just one step: when the workflow has more than one trigger, it uses the most expensive trigger's run, and when a condition splits the path, it counts the most expensive branch. It prices the draft you're editing, or the version you're viewing. The `Credits` row in workflow settings shows the same whole-workflow estimate for the published version. If the estimate can't be calculated, hovering `Run` shows no tooltip, and when the main toolbar button reads `Publish`, it shows no estimate.
 
