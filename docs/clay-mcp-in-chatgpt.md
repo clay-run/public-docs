@@ -1,7 +1,7 @@
 ---
 title: Clay MCP in ChatGPT
 description: Connect the Clay MCP to ChatGPT, sign in to your workspace, and see what you can build and run from a chat on your plan.
-last_synced: 2026-11-24T06:21:11.473Z
+last_synced: 2026-12-02T14:12:33.789Z
 ---
 
 # Clay MCP in ChatGPT
@@ -81,7 +81,7 @@ Listing tables and reading rows need a paid or trial plan. Queries that combine 
 
 ### Sequencer
 
-Build and edit campaign sequences in Sequencer, Clay's email outreach tool. You can check copy for spam triggers, send a test email, run variant tests, and read analytics, and ChatGPT can show the campaign in the chat after an edit. Launching, pausing, and resuming a campaign stay in the Clay app.
+Build and edit campaign sequences in Sequencer, Clay's email outreach tool. You can check copy for spam triggers, send a test email, run variant tests, and read analytics, and ChatGPT can show the campaign in the chat after an edit. If your workspace has the `Add person to sequence` workflow step (it isn't available in every workspace yet), publishing a workflow from ChatGPT also launches the draft sequences its `Add person to sequence` steps add people to, unless you ask it not to. To launch, pause, or resume a sequence on its own, use the Clay app.
 
 -   _"Draft a 3-step sequence for the VP of Sales list we just built."_
 -   _"How is the Q4 outbound campaign performing?"_

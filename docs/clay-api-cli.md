@@ -1,7 +1,7 @@
 ---
 title: Clay API & CLI
 description: How to access Clay's data and enrichments programmatically using the Clay CLI and Public API, including setup, plan limits, and available features.
-last_synced: 2026-12-02T07:39:47.272Z
+last_synced: 2026-12-02T14:12:04.148Z
 ---
 
 # Clay API & CLI
@@ -38,6 +38,8 @@ The platform has three core primitives:
 -   **Searches** — Find companies and people using structured filters over Clay's GTM dataset. Learn more about Searches in [this video walkthrough](https://www.loom.com/share/6a125988c8b14b89aded2e75b8265d5c).
 -   **Routines** — Run Clay-managed functions, custom functions, and Workflows for enrichment, research, scoring, routing, and other repeatable GTM logic. Learn more about functions in [this video walkthrough](https://www.loom.com/share/7050c0b62b0648a984d6438112d02985).
 -   **Tables** — Read structured data from known Clay tables. Available on Enterprise plans only.
+
+From the CLI, you can also build and edit [Sequencer](/docs/getting-started-with-sequencer) sequences, run variant tests, and read sequence analytics. Publishing a workflow with the `clay workflows publish` command also launches the draft sequences its `Add person to sequence` steps add people to, unless you pass `--no-launch-sequences`. To launch, pause, or resume a sequence on its own, use the Clay app.
 
 **Note:** The CLI and API are currently supported on Mac and Linux. Windows is not supported in open beta.
 

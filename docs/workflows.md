@@ -1,7 +1,7 @@
 ---
 title: Workflows
 description: "Build Clay workflows: graphs of connected nodes that start on a trigger, branch on your logic, and run once per record, with node types, testing, versioning, and credit guidance."
-last_synced: 2026-12-02T07:39:47.579Z
+last_synced: 2026-12-02T14:50:07.684Z
 ---
 
 # Workflows
@@ -38,7 +38,7 @@ Workflows is the Clay surface built for this; tables can't be created through th
 
 The empty canvas offers three ways in — `Start with a trigger`, `Start with segment`, or `Import a table` to scaffold the graph from a table's schema. From there, open the node palette with `Add` to pick from `Triggers` and `Nodes`, or drag out from a node's handle, then connect steps by drawing an edge between them.
 
-**Who can do what.** Workspace members can create, edit, and run workflows, and can delete the ones they created. Workspace admins can delete any workflow.
+**Who can do what.** Workspace members can create, edit, and run workflows, and can delete the ones they created. Workspace admins can delete any workflow. To limit who can change a workflow, open workflow settings and set `Edit access` under `Access permissions` to `Admins and invited collaborators only`, then use `Add collaborators`. People with edit access can also run the workflow, and the rest of the workspace can still view it.
 
 `Integrations` in workflow settings is the section that exposes a workflow as a routine, so it can be called from the Clay API, CLI, and MCP clients or as a tool inside a Claygent. The `Claygent` option is rolling out gradually, so you may not see it in your workspace yet. Everyone can see that section, but only workspace admins and editors can change what it exposes.
 
@@ -54,7 +54,8 @@ Some triggers depend on your plan. `On webhook call`, `New member in segment`, a
 -   `On a schedule` — runs on a recurring schedule that isn't tied to a segment. Best for a standalone job, like a daily digest.
 -   `On webhook call` — Clay generates a URL, and each POST to it becomes a run. Best when the event starts outside Clay, like a form submission. Define the payload by pasting a sample JSON body or a cURL command and Clay infers the input schema, then copy the URL and a ready-made cURL from the trigger card.
 -   `On CSV upload` — a run for each row of a file you upload. Best for a one-off list you want to push through a workflow you already have.
--   `Find leads` — a people or company search, run manually or on a schedule, with one run for each record it returns. Choose `Find people` or `Find companies` to build a new search, or start from a saved one; each time it runs, the search can return up to 5 million records. Best for sourcing a whole market into one workflow instead of splitting it across tables.
+-   `Find leads` — a people or company search, run manually or on a schedule, with one run for each record it returns. Choose `Find people` or `Find companies` to build a new search, or start from a saved one; each time it runs, the search can return up to 5 million records. Best for sourcing a whole market into one workflow instead of splitting it across tables. `Find companies` can also search Google Maps for local businesses by location and category. This option is rolling out gradually, so you may not see it in your workspace yet.
+-   `More sources` — one run for each record a provider's source returns, run manually or on a schedule, like OpenMart's local business search, a Salesforce report, or a Google Sheets sheet. Best when the list you want to act on lives in another tool. `More sources` is rolling out gradually, so you may not see it in your workspace yet.
 
 ## Node types
 
@@ -80,7 +81,7 @@ To try several providers for the same value, pick a waterfall instead of a singl
 
 Points the step at an existing Claygent rather than configuring one inline. Pick the agent, then pick a `Version` — `Current` to follow the agent as it changes, or a pinned `v#` to hold this workflow steady while the agent evolves.
 
-The `Prompt` and `Model` show read-only here; `Builder` opens the Claygent builder if you need to change them. If the agent has moved on since you wired the step, Clay surfaces `Not using current Claygent version` with a one-click update.
+The `Prompt` and `Model` show read-only here; `Edit in Builder` opens the Claygent builder if you need to change them. If the agent has moved on since you wired the step, Clay surfaces `Not using current Claygent version` with a one-click update.
 
 A new Claygent's `Model` reads `Auto`, where a model router classifies each web research task and runs it on a model that fits:
 
@@ -218,12 +219,12 @@ The `Add person to sequence` node sends a person from a workflow to a Clay seque
 
 A `Delay` node pauses the branch it sits on before the next node runs. Use it when a downstream step needs time that isn't its own — letting an export land before you read the result back, or spacing out writes to an external system that rate-limits you.
 
-To add one, open the node palette and choose `Delay`, then set two fields in its `Configuration` panel:
+To add one, open the node palette and choose `Delay`, then pick how it waits:
 
-1.  `Duration` — how long to wait, as a whole number of at least 1.
-2.  `Unit` — either `Seconds` or `Minutes`.
+-   `Wait for` — set a `Duration` and a `Unit` in seconds, minutes, hours, or days. Type a number, or use a value from an earlier node so each record can wait a different amount.
+-   `Wait until` — continue at the next matching time, like a day of the month, a day of the week, or the first Monday of the month, at a time you set.
 
-The longest single delay is 60 minutes, and the delay applies every time the branch runs.
+The longest single delay is 45 days, and the delay applies every time the branch runs.
 
 ### `Merge`
 
@@ -258,7 +259,7 @@ Pin numbers, IDs, booleans, and anything else that has to be exact: if a scoring
 -   Grouped action parameters use a pipe: `fields|domain`.
 -   Tool step outputs are wrapped. A field the action returned as `name` is read as `$.toolResult.result.name`, not `$.name`.
 
-That last one is worth committing to memory — a missing `toolResult.result` prefix is the single most common wiring mistake, and it fails quietly by handing the next step an empty value rather than raising an error. There's no autocomplete for upstream fields yet, so the reliable way to get a path right is to run the workflow once and read the actual output structure on the step you're referencing.
+That last one is worth committing to memory — a missing `toolResult.result` prefix is the single most common wiring mistake, and it fails quietly by handing the next step an empty value rather than raising an error. In a step's inputs, type `/` to pick an upstream node's field from a menu. When you write a path by hand, run the workflow once and read the actual output structure on the step you're referencing.
 
 ## Testing and observability
 
@@ -325,6 +326,8 @@ Most cost sits in the enrichment and Claygent steps, and a few habits keep it in
 -   Map an action's parameters yourself so the step doesn't need a model call to fill them in.
 -   Leave a Claygent on `Auto` so simple tasks run on cheaper models and the strongest ones are saved for complex reasoning.
 -   Prune as you go. Graphs collect steps over time, and unreachable ones still add clutter and cost.
+
+If your workspace uses [credit budgets](https://university.clay.com/docs/credit-budgets) (available on Enterprise plans), you can also put workflows on a budget: select them on the workflows homepage and choose `Assign budget`, and their runs draw credits from that budget.
 
 **Speed.** Most runs finish in seconds to a couple of minutes, and because runs go in parallel, throughput comes from concurrency rather than from any single run being fast. Within one run, branching independent lookups from the start instead of chaining them shortens data-heavy runs noticeably. A single heavy Claygent — a research-and-compile step, say — can take several minutes and use tens of data credits on its own; that's a step doing more work, not a problem.
 
