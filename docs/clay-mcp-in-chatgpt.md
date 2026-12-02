@@ -63,8 +63,6 @@ Run Clay-managed functions and your own custom functions on a single record or i
 
 ### Workflows
 
-**Note:** Workflows is in beta. A Workspace Admin can request access from the `Beta program` section of your workspace settings by clicking `Join beta program`.
-
 Build and edit Workflows, Clay's builder for multi-step logic that runs one record at a time, for enrichment, research, scoring, routing, and other repeatable GTM work. You can run a test, rerun failed runs, read the results step by step, set alerts, and publish a workflow when it's ready. ChatGPT can show the workflow and its recent runs in the chat.
 
 -   _"Build a workflow that takes a company domain, finds the head of marketing, and scores fit against our ICP."_

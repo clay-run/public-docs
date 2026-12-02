@@ -10,7 +10,7 @@ Access Clay's data and enrichments programmatically with the Clay CLI and Public
 
 Clay's Agent Plugin lets you use Clay programmatically — from coding agents, terminals, and backend systems — without working in the UI. With the API and CLI, you can run searches over Clay's GTM dataset, call Clay enrichment functions, and build Workflows, all using Clay's existing integrations and data infrastructure.
 
-**Note:** Clay's Agent Plugin is in open beta. Some capabilities — particularly Workflows — are in an earlier Alpha stage and are actively evolving.
+**Note:** Clay's Agent Plugin is in open beta.
 
 ## Getting started
 
