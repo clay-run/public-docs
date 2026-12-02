@@ -1,7 +1,7 @@
 ---
 title: Workflows
 description: "Build Clay workflows: graphs of connected nodes that start on a trigger, branch on your logic, and run once per record, with node types, testing, versioning, and credit guidance."
-last_synced: 2026-12-02T07:39:47.579Z
+last_synced: 2026-12-02T14:50:07.684Z
 ---
 
 # Workflows
@@ -63,7 +63,7 @@ Some triggers depend on your plan. `On webhook call`, `New member in segment`, a
 | Run enrichment | Runs one Clay action, like finding an email, enriching a company, or writing to a CRM | Any single data lookup or external action | 1 action + credit cost of enrichment |
 | Run function | Calls a reusable Clay function | Reusing governed enrichment or qualification logic | No added credit or action cost — the steps inside it charge as usual |
 | Run Claygent | Runs a Claygent — an agent with a prompt, a model, and its own tools. New Claygents use Auto, which picks a model per task | Work that needs reasoning or judgment | 1 action + credit cost of AI run |
-| Update audience members | Writes results back to a contact or account in Audiences | Persisting what the run produced | Free |
+| Write to Audiences | Writes results back to a contact or account in Audiences | Persisting what the run produced | Free |
 | Add person to sequence | Saves a person to Audiences and adds them to a Clay sequence's lead list | Sending people from a workflow straight into a sequence | See [Costs, plans, and limits](https://university.clay.com/docs/getting-started-with-sequencer) in Sequencer |
 | Conditional | Branches the graph on rules, code, or an AI judgment | Sending a record down one of several paths | Free for Rules and Code; For AI, same as Run Claygent |
 | Classify | Sorts a record into one of the categories you define | Yes/no or fixed-category decisions on data you already have | Free for a limited time during alpha |
@@ -80,7 +80,7 @@ To try several providers for the same value, pick a waterfall instead of a singl
 
 Points the step at an existing Claygent rather than configuring one inline. Pick the agent, then pick a `Version` — `Current` to follow the agent as it changes, or a pinned `v#` to hold this workflow steady while the agent evolves.
 
-The `Prompt` and `Model` show read-only here; `Builder` opens the Claygent builder if you need to change them. If the agent has moved on since you wired the step, Clay surfaces `Not using current Claygent version` with a one-click update.
+The `Prompt` and `Model` show read-only here; `Edit in Builder` opens the Claygent builder if you need to change them. If the agent has moved on since you wired the step, Clay surfaces `Not using current Claygent version` with a one-click update.
 
 A new Claygent's `Model` reads `Auto`, where a model router classifies each web research task and runs it on a model that fits:
 
@@ -206,24 +206,24 @@ A workflow function has defined inputs and outputs, so each workflow that calls 
 
 **List mode isn't available for workflow functions yet.** A workflow function step can't run in list mode (once for each item in a list). Call it for one record at a time.
 
-### `Update audience members`
+### `Write to Audiences`
 
 Writes what the run produced back to the contact or account in Audiences. Results land on the record rather than in the run, so anything you write back is immediately filterable in every other segment. Writing back is free.
 
 ### `Add person to sequence`
 
-The `Add person to sequence` node sends a person from a workflow to a Clay sequence. It saves the person to Audiences and builds the segment the sequence enrolls from, so you don't need an `Update audience members` or other Audiences step before it. You can create and edit the sequence from the node itself. The node requires both Sequencer and Audiences on your plan. Setup steps and inputs are in [Get leads ready to sequence](https://university.clay.com/docs/get-leads-ready-to-sequence).
+The `Add person to sequence` node sends a person from a workflow to a Clay sequence. It saves the person to Audiences and builds the segment the sequence enrolls from, so you don't need a `Write to Audiences` or other Audiences step before it. You can create and edit the sequence from the node itself. The node requires both Sequencer and Audiences on your plan. Setup steps and inputs are in [Get leads ready to sequence](https://university.clay.com/docs/get-leads-ready-to-sequence).
 
 ### `Delay`
 
 A `Delay` node pauses the branch it sits on before the next node runs. Use it when a downstream step needs time that isn't its own — letting an export land before you read the result back, or spacing out writes to an external system that rate-limits you.
 
-To add one, open the node palette and choose `Delay`, then set two fields in its `Configuration` panel:
+To add one, open the node palette and choose `Delay`, then pick how it waits:
 
-1.  `Duration` — how long to wait, as a whole number of at least 1.
-2.  `Unit` — either `Seconds` or `Minutes`.
+-   `Wait for` — set a `Duration` and a `Unit` in seconds, minutes, hours, or days. Type a number, or use a value from an earlier node so each record can wait a different amount.
+-   `Wait until` — continue at the next matching time, like a day of the month, a day of the week, or the first Monday of the month, at a time you set.
 
-The longest single delay is 60 minutes, and the delay applies every time the branch runs.
+The longest single delay is 45 days, and the delay applies every time the branch runs.
 
 ### `Merge`
 
@@ -258,7 +258,7 @@ Pin numbers, IDs, booleans, and anything else that has to be exact: if a scoring
 -   Grouped action parameters use a pipe: `fields|domain`.
 -   Tool step outputs are wrapped. A field the action returned as `name` is read as `$.toolResult.result.name`, not `$.name`.
 
-That last one is worth committing to memory — a missing `toolResult.result` prefix is the single most common wiring mistake, and it fails quietly by handing the next step an empty value rather than raising an error. There's no autocomplete for upstream fields yet, so the reliable way to get a path right is to run the workflow once and read the actual output structure on the step you're referencing.
+That last one is worth committing to memory — a missing `toolResult.result` prefix is the single most common wiring mistake, and it fails quietly by handing the next step an empty value rather than raising an error. In a step's inputs, type `/` to pick an upstream node's field from a menu. When you write a path by hand, run the workflow once and read the actual output structure on the step you're referencing.
 
 ## Testing and observability
 
