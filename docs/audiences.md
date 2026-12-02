@@ -1,7 +1,7 @@
 ---
 title: Audiences
 description: "Clay Audiences is available on Growth and Enterprise plans. Launch workspaces can import via CSV, people/company search, and Clay table sends; connecting a CRM or data warehouse requires Growth or above. Trial workspaces do not have access to Audiences."
-last_synced: 2026-12-01T06:46:39.919Z
+last_synced: 2026-12-02T14:09:50.912Z
 ---
 
 # Audiences
@@ -289,7 +289,8 @@ Clay syncs data from Google BigQuery on the following schedules:
 1.  On the **Sources** tab, click **Add source**, then choose **Find people** in People or **Find companies** in Companies. Set your search filters.
 2.  Review your search results and choose **Save to Audiences**. Depending on where you start the search, the button may be labeled **Save to People** or **Save to Companies**.
 3.  Review the workflow details and click **Create**. Clay opens the workflow on its **Write to Audiences** node.
-4.  Review the destination and field mappings, then click **Publish**. To write the results on the first publish, select **Run workflow after publishing** and click **Publish and run**. The search starts with no schedule.
+4.  (Optional) Add enrichment steps ahead of the **Write to Audiences** node. They run on each record before it's saved, so records arrive in Audiences already enriched.
+5.  Review the destination and field mappings, then click **Publish**. To write the results on the first publish, select **Run workflow after publishing** and click **Publish and run**. The search starts with no schedule.
 
 To capture additional search fields, review the **Write to Audiences** mappings and create any custom Audience fields you need. See [How do I create a custom Audience field that isn't tied to Salesforce?](#how-do-i-create-a-custom-audience-field-that-isnt-tied-to-salesforce).
 
