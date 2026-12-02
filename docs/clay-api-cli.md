@@ -1,7 +1,7 @@
 ---
 title: Clay API & CLI
 description: How to access Clay's data and enrichments programmatically using the Clay CLI and Public API, including setup, plan limits, and available features.
-last_synced: 2026-11-19T07:41:30.596Z
+last_synced: 2026-12-02T07:39:47.272Z
 ---
 
 # Clay API & CLI
@@ -86,7 +86,7 @@ No. The CLI builds logic via Workflows, not tables. The `Tables` primitive in th
 
 ### Can I build Workflows with the API or CLI?
 
-Yes, Workflows are available from the CLI and plugin in Alpha. For production use, Clay-managed functions and custom functions are the more stable option.
+Yes. You can build workflows from the CLI and the Plugin, and they run like any other workflow in your workspace.
 
 ### Are credit budgets available via the developer platform?
 
