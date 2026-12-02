@@ -91,7 +91,7 @@ Yes, and nothing has to be rebuilt. Reopen the workflow from the segment, go bac
 
 ### How do run conditions and formulas from tables translate here?
 
-They become steps rather than column settings, but you don't have to build them on the canvas. For a run condition, open the enrichment's setup panel and use `Run if` — Clay adds a `Conditional` in front of that step and connects it, and records that don't meet the condition stop there rather than running the enrichment. Come back to the same section later and it offers `Edit run condition` instead.
+They become steps rather than column settings, but you don't have to build them on the canvas. For a run condition, open the enrichment's setup panel and add a `Run condition` in its `Run settings` section — Clay adds a `Conditional` in front of that step and connects it, and records that don't meet the condition stop there rather than running the enrichment. Come back to the same section later and it offers `Edit run condition` instead.
 
 A formula becomes a `Run code` step returning the value you want mapped. It's the same logic expressed a different way, so give yourself a bit more time on the first one than a table column would take.
 
