@@ -86,7 +86,7 @@ No. The CLI builds logic via Workflows, not tables. The `Tables` primitive in th
 
 ### Can I build Workflows with the API or CLI?
 
-Yes. You can build workflows from the CLI and the Plugin, and they run like any other workflow in your workspace. Building workflows from the CLI and Plugin is still in Alpha, so for production use, Clay-managed functions and custom functions are the more stable option.
+Yes. You can build workflows from the CLI and the Plugin, and they run like any other workflow in your workspace.
 
 ### Are credit budgets available via the developer platform?
 
