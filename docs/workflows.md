@@ -90,6 +90,8 @@ Runs a single Clay action: find an email, enrich a company or a person, read or 
 
 To try several providers for the same value, pick a waterfall instead of a single action. In the step's picker, `Waterfalls` lists ready-made waterfalls and `New waterfall` builds your own; order the providers under `Providers`, and they run top to bottom, stopping at the first result that passes. If your workspace has the `Node library` sidebar, you can skip the blank step: open `Waterfalls` in the sidebar, pick a waterfall, and Clay adds the node with that waterfall already configured.
 
+**Hide blank inputs on actions with many fields.** When a `Run enrichment` step's action has 10 or more inputs — a CRM `Update object` action, for example — the step's input section shows a `Show only mapped fields` switch. Turn it on to hide every input that doesn't have a value mapped yet, so you can check what the step will send without scrolling past blank fields. Turn it off to see all inputs again. Actions with fewer than 10 inputs don't show the switch.
+
 ### `Run Claygent`
 
 Points the step at an existing Claygent rather than configuring one inline. Pick the agent, then pick a `Version` — `Current` to follow the agent as it changes, or a pinned `v#` to hold this workflow steady while the agent evolves.
