@@ -332,6 +332,8 @@ Workflows is available on the Enterprise, Growth, and Launch plans indefinitely.
 
 Legacy plans differ by tier. Legacy Enterprise customers keep Workflows indefinitely, with no change to their access. The legacy self-serve plans — Starter, Explorer, and Pro — have access for a limited time, after which Workflows moves to a free-plan experience rather than switching off. See [Workflows FAQs](https://university.clay.com/docs/workflow-faqs) for what changes then.
 
+To estimate the cost for one input record before a run, use `clay workflows estimate-credits <workflowId>`. Actual spend depends on the steps executed and the records processed. After a run, check usage in **Runs** or query `data_credits_used` and `action_credits_used` through `POST /public/v0/workflows/runs/query` where the beta endpoint is available. Use `GET /public/v0/workflows/runs/query/reference` for the query syntax.
+
 Most cost sits in the enrichment and Claygent steps, and a few habits keep it in proportion:
 
 -   Do transforms, routing, and formatting in `Run code` rather than asking a model to do them.

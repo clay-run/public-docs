@@ -69,6 +69,8 @@ To quickly toggle auto-run: click the `⛭` icon in the top toolbar → toggle *
 
 ## Duplicate table
 
+Duplicate tables in the Clay app. To rerun selected columns on existing rows, use the table's [run controls](run-progress.md#manually-running-unrun-cells). For repeatable enrichment that your systems can invoke with new inputs, build a [workflow](workflows.md) or a [function](functions.md).
+
 When you duplicate a table, Clay copies the table structure and run settings — but **does not copy enriched data**. The duplicate starts empty; you'll need to manually trigger enrichments and source imports to populate it.
 
 **What is copied:**
