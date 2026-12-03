@@ -579,6 +579,8 @@ To enable API access and find your Routine ID:
 4.  Check **API & CLI** — this exposes the function through the Clay public API and CLI. Without this enabled, API calls to the function return a 403.
 5.  Copy the **Routine ID** — it has the format `function:t_...`. Use this as `{routine_id}` in API calls.
 
+To find routine IDs from the CLI, run `clay routines list`. On workspaces with REST discovery enabled, `GET /public/v0/routines` lists available routines. If that endpoint returns `403` because discovery is disabled, use the function settings or the CLI. To inspect a function's declared input keys and types, run `clay functions get <functionId>` and read `inputSchema`.
+
 **Calling the function via API:**
 
 Once you have your Routine ID and a [workspace-scoped API key](https://developers.clay.com/public-api/authentication), send a POST request:
