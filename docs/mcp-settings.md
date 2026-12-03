@@ -86,7 +86,7 @@ The `MCP for reps` option requires a modern Launch, Growth, Enterprise, or Legac
 
 ### Does Clay provide an MCP server URL I can paste into any AI tool?
 
-No. Clay's MCP integrations are pre-built apps within each supported platform's native connector or app directory. Connect through:
+For supported platforms, connect through the platform's connector or app directory:
 
 -   **Claude:** [claude.com/connectors/clay](https://claude.com/connectors/clay)
 -   **ChatGPT:** Type `@Clay` (browser) or `/Clay` (desktop) in a prompt
@@ -95,19 +95,13 @@ No. Clay's MCP integrations are pre-built apps within each supported platform's 
 
 Each connector uses Clay's OAuth flow for authentication — when you click through to connect, you're redirected to log in to your Clay workspace to complete the authorization.
 
-There is no generic Clay MCP server URL to enter manually. The "Add MCP server" configuration screen in tools like Glean is for custom third-party servers — Clay's integration connects through Glean's built-in app directory, not that form.
+For Glean, use its built-in Clay integration. For a custom MCP client, see [third-party client setup](#can-i-connect-clays-mcp-server-through-a-third-party-mcp-gateway-or-client).
 
 **Note on `mcp.clay.earth`:** You may encounter `mcp.clay.earth/mcp` while searching for Clay's MCP endpoint. That URL belongs to a separate, unaffiliated product — a personal CRM tool previously called Clay.earth, now rebranded to Mesh. It is not Clay's MCP server.
 
 ### Can I connect Clay's MCP server through a third-party MCP gateway or client?
 
-Not currently. Clay's MCP OAuth flow only accepts redirect URIs from supported platforms. If you try to register a client via Dynamic Client Registration through a third-party MCP gateway, you will see this error:
-
-```
-redirect_uris.0: redirect_uri must be from an allowed domain
-```
-
-There is no self-service way to add a custom redirect URI to Clay's OAuth allowlist. If your organization needs to connect Clay through a specific third-party MCP client or gateway, reach out to Clay support with the redirect URI(s) you require. Adding a new platform requires a code change on Clay's side.
+Yes, if the client supports OAuth Dynamic Client Registration (DCR). It can register at `https://api.clay.com/oauth/register`, then ask a Clay workspace member to authorize access. Registration is rate-limited. For a background integration using MCP, start with an interactive authorization code flow with PKCE and use the refresh token for subsequent access. For a backend that calls the Public API directly, see [Public API authentication](https://developers.clay.com/public-api/authentication).
 
 ### What role should I assign to team members who will only use Clay through MCP?
 
