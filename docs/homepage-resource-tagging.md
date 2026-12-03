@@ -27,6 +27,8 @@ The Clay homepage at [app.clay.com](https://app.clay.com) lists every table, wor
 
 To open a table or workbook, click its name from any of these views.
 
+In workspaces with `Workflows & tables` in the left sidebar, workflows are listed on the same page as tables, workbooks, and folders, and you can move a workflow into a folder the same way you organize workbooks. This is rolling out gradually, so you may not see it in your workspace yet. See [Workflows](https://university.clay.com/docs/workflows) for how to move a workflow into a folder.
+
 ## **When to use tags**
 
 **Tags complement folders** by adding flexible cross-categorization to your workspace:

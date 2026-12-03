@@ -20,7 +20,7 @@ Common things people build:
 
 ## Building a workflow
 
-Workflows lives under `Orchestration` in the left sidebar. Three surfaces build the same thing, so you can start in one and continue in another.
+Workflows lives under `Orchestration` in the left sidebar, or under `Workflows & tables` if your workspace has the combined view (see **Organize workflows in folders** below). Three surfaces build the same thing, so you can start in one and continue in another.
 
 **Already using Clay tables?** `Import a table` on the empty canvas is the fastest way in. Clay scaffolds the graph from the table's schema, so your columns arrive as steps and you start from something that already matches your data rather than describing a workflow from scratch.
 
@@ -43,6 +43,17 @@ The empty canvas offers three ways in — `Start with a trigger`, `Start with se
 **Who can do what.** Workspace members can create, edit, and run workflows, and can delete the ones they created. Workspace admins can delete any workflow. To limit who can change a workflow, open workflow settings and set `Edit access` under `Access permissions` to `Admins and invited collaborators only`, then use `Add collaborators`. People with edit access can also run the workflow, and the rest of the workspace can still view it.
 
 `Integrations` in workflow settings is the section that exposes a workflow as a routine, so it can be called from the Clay API, CLI, and MCP clients or as a tool inside a Claygent. The `Claygent` option is rolling out gradually, so you may not see it in your workspace yet. Everyone can see that section, but only workspace admins and editors can change what it exposes.
+
+### Organize workflows in folders
+
+You can put workflows in the same folders you use for workbooks and tables, and find workflows, workbooks, tables, and folders together under `Workflows & tables` in the left sidebar. This is rolling out gradually, so you may not see it in your workspace yet — until it reaches you, workflows and tables keep their separate `Workflows` and `Tables & workbooks` entries.
+
+To move a workflow into a folder:
+
+1.  In `Workflows & tables`, open the menu on the workflow's row and click `Move`.
+2.  Choose a folder, then click `Move to this folder`. To take a workflow out of a folder, choose the top level of your workspace and click `Move to workspace`.
+
+The workflow now appears inside that folder, next to any workbooks and tables stored there.
 
 ## Triggers
 
