@@ -92,6 +92,10 @@ Each result includes a **Structured Location** object in the cell details with g
 -   **Country**
 -   **Country Iso**
 
+### Filter by time in current role from code
+
+For new integrations, use [advanced search](https://developers.clay.com/searches/advanced) and its query reference. If you maintain an integration that still uses the deprecated filters-mode API, use `current_role_min_months_since_start_date` for a minimum tenure or `current_role_max_months_since_start_date` for recent hires. For example, to find people who joined Stripe within the last three months, pass `{"company_identifier":["stripe.com"],"current_role_max_months_since_start_date":3}` as the People search's `filters` object. See the [filter field reference](https://developers.clay.com/api-reference/search/list-the-filter-fields-available-for-a-search-source-type).
+
 ## Enriching your results
 
 **Note on data freshness:** Find People results come from a periodically refreshed index — not a live LinkedIn lookup at search time. A person's job title or company in the results may not reflect their most recent LinkedIn update. To get current employment data, run **Enrich Person** after importing — this fetches the live profile and returns the most up-to-date job title and company information.
