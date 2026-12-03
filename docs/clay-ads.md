@@ -95,6 +95,23 @@ Ad syncs created from Audiences company and people segments before the current A
 -   **Recurring legacy syncs** show the **Active** status and keep syncing automatically every 3 days, whatever schedule the legacy sync originally had.
 -   **Table ads** (Ad Sync tables built directly from a Clay table) are not affected by this migration.
 
+## How Clay reports match rates
+
+On each destination card, a label such as **Google match rate** identifies the platform's matching metric. **Match rate** is the label Clay uses for estimates based on how many records were sent.
+
+| Destination | How the rate is calculated |
+| --- | --- |
+| LinkedIn Ads | LinkedIn reports its matched count divided by its input record count. The card also shows **Matched count** when available. |
+| Google Ads | Clay uses Google's reported match rate. |
+| Vibe.co Ads | Clay divides the matched reach Vibe.co reports by the number of profiles Vibe.co resolved. The card labels this **Vibe.co match rate**. |
+| Meta Ads | Clay divides the midpoint of Meta's reported audience size range by the number of records sent. |
+| Reddit Ads | Clay divides the midpoint of Reddit's reported audience size range by the number of records sent. |
+| Bing Ads | Clay divides the larger available value for Search or Network audience size by the number of records sent. |
+
+The card shows the denominator for Clay's estimates as **People sent** or **Companies sent**. Records filtered out before upload are excluded from that count.
+
+While a destination is **Building**, the card shows a dash for match rate. Once a rate is available, it reflects Clay's most recent check. It can differ from the current figure in your ad platform and may change after the destination shows **Ready**.
+
 ## **Glossary**
 
 -   **Match rate** — The percent of contacts or accounts your ad platform can match to real users. Personal emails usually improve match rates (often ~40–60%+ on Meta and up to ~95% on LinkedIn).
@@ -418,7 +435,7 @@ Before an ad sync sends data, Clay checks every value in the email fields you ma
 
 The ad sync only uses the fields you mapped. If the mapped hashed email field holds placeholder values, those contacts can't be matched by email, even if their audience record has a valid email address in a different field.
 
-**How the match rate relates to people sent:** An ad sync's match rate is measured against the records sent to the ad platform, not your full segment. For example, if a 13,000-contact segment sends 410 people and the professional network matches 372 of them, the match rate is about 91% (372 ÷ 410), not 372 ÷ 13,000 (about 3%). A high match rate with a low people sent count means most of the contacts that were sent matched, but most of your segment was never sent.
+**How the match rate relates to people sent:** If the card shows a high match rate but a low **People sent** count, the rate may represent only a small part of your segment. See [How Clay reports match rates](#how-clay-reports-match-rates) for each destination's calculation.
 
 **To send more of your segment:**
 
@@ -481,10 +498,10 @@ In an Ad Sync's **Sync history** panel, each run shows a colored status dot plus
 
 -   **Blue dot, "—" for match rate and audience size:** the run is still building. The ad platform hasn't finished processing your audience yet, so Clay doesn't show a match rate. LinkedIn Ads audiences can stay in this state for several days.
 -   **Orange dot (Timed out):** the platform didn't finish processing within Clay's polling window, so the match rate and audience size shown (including 0.0% and 0, or "—" if no data came back) may not be final. Check your campaign manager on the ad platform for the current numbers. See [Why does my LinkedIn Ads sync show a "Timed out" status?](#why-does-my-linkedin-ads-sync-show-a-timed-out-status) for the polling window on each platform.
--   **Green dot (Ready):** the sync completed and the match rate and audience size are the values the platform reported. A completed run can still be below the platform's minimum audience size for serving ads — see [Why does my ad audience show "too small for use in campaigns"?](#why-does-my-ad-audience-show-too-small-for-use-in-campaigns)
+-   **Green dot (Ready):** the sync completed and match rate and audience size are available when the platform has provided the data Clay needs to display them. A completed run can still be below the platform's minimum audience size for serving ads — see [Why does my ad audience show "too small for use in campaigns"?](#why-does-my-ad-audience-show-too-small-for-use-in-campaigns)
 -   **Red dot (Failed):** the platform returned an error or the sync hit an internal error.
 
-"—" means no value is available for that run — either the run is still building or the platform never returned a value. A 0 or 0.0% value means the platform reported zero.
+"—" means no value is available for that run — either the run is still building or the platform never returned a value. A 0 or 0.0% value means the available data produced a zero result.
 
 ### **Why does my ad sync fail with "The segment is too large to upload"?**
 
