@@ -190,6 +190,10 @@ To stop a running table, click the **Stop** button in the run summary panel at t
 
 To prevent unintended credit usage before it starts, turn off [auto-run](auto-run.md) before importing large batches of rows. This prevents enrichments from triggering automatically on new data.
 
+### Stop a routine run
+
+Open **API and CLI** and find the run in **Routine runs**. Select the stop icon on an in-progress run. If the button is disabled, check that you have permission to manage routine runs. The Public Routines API has no stop endpoint.
+
 ## Manually running unrun cells
 
 The progress tooltip shows **"X% left to run"** — this figure represents enrichment cells that have not yet completed, including cells currently in progress and cells that haven't started at all. If [auto-run](auto-run.md) is disabled, cells won't start automatically; you'll need to trigger them manually.
