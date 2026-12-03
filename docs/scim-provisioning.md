@@ -2,7 +2,7 @@
 title: Set up SCIM provisioning in Clay
 description: SCIM provisioning syncs Clay workspace membership, roles, and user
   groups with your identity provider through the WorkOS Admin Portal.
-last_synced: 2026-11-03T20:20:47.024Z
+last_synced: 2026-12-03T20:44:32.982Z
 ---
 
 # Set up SCIM provisioning in Clay
@@ -124,6 +124,8 @@ When a user is deprovisioned through SCIM, the workbooks, workflows, and other r
 Clay initially matches an assigned person to a Clay account by email. Once linked, their workspace membership stays attached to that account. Changing their email in your identity provider doesn't change the user's email in Clay, move the membership to another Clay account, or merge accounts.
 
 To update users' email addresses through SCIM, you need single sign-on configured and verified ownership of the email domains. Contact the Clay team to set this up.
+
+**Note:** Once your SAML connection is active, anyone who signs in with an email on a verified domain goes through single sign-on. Google sign-in, password login and password resets stop working for those addresses, including reset links sent before the connection went live.
 
 ## Disconnect SCIM provisioning
 
