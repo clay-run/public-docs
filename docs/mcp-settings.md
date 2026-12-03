@@ -76,6 +76,10 @@ If your workspace uses Clay Audiences, two additional workspace-level toggles ap
 
 ## FAQ
 
+### Can I manage Audiences segments or fields through MCP for Reps?
+
+Use the Clay app or the Clay CLI to create and edit segments and fields. MCP for Reps can query accounts and related data within the workspace's access controls. For the CLI commands and workspace requirements, see [Audiences for agents and the CLI](audiences-for-agents.md).
+
 ### Why does Clay MCP return different results than my Clay table?
 
 The native Clay MCP contact enrichment — including the `search-contacts` and `add-contact-data-points` tools, which replaced the older "Find and Enrich list of contacts" tool — runs a preset set of enrichment steps. It does not run the multi-provider waterfall you may have set up in your Clay tables. As a result, contacts that are only findable via a specific waterfall provider may return an email in your Clay table but not through MCP.
