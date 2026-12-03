@@ -358,6 +358,12 @@ Use the `Hashed Email for Ads` waterfall (or individual providers such as Vector
 
 The table waterfall returns a **single hashed email** per contact from the first provider that finds a result, which provides fewer matching identifiers per contact than Enhanced Match.
 
+### **Can I change the Enhanced Matching tier after saving it?**
+
+The **Good match rates** or **Best match rates** tier locks when Clay saves the enrichment settings in **Match**. To switch tiers after that, create a new Ad Sync.
+
+If you originally chose **None**, you can choose a tier later on an editable sync. For a running always-on sync, click **Pause to edit** before opening **Match**. See [which Ad Syncs are editable](#can-i-edit-the-field-mapping-after-setting-up-an-ad-sync).
+
 ### **What if my contacts don't have work emails? Can I still use the Personal Email waterfall?**
 
 Yes. Not all providers in the Personal Email waterfall require a work email as input. Many providers — including Forager, Wiza, Limadata, ContactOut, and Aviato — can look up personal emails using only a LinkedIn profile URL, with no work email needed.
@@ -498,6 +504,8 @@ An Audiences ad sync destination shows **Failed** with the message **"The segmen
 ### **Why am I getting a 403 error when I click Continue on an ad sync?**
 
 A 403 error when clicking **Continue** means Clay blocked the save before ever contacting the ad platform. When you click **Continue**, Clay checks whether the current user has permission to use every connection linked to the sync. If any connection is private — not shared with the workspace or with you individually — the entire save is rejected, even if you are a workspace admin.
+
+**If you see "Failed to save ad sync":** This is a generic save error. If the error details show a 403 or identify a connection you can't access, check the connection sharing settings below.
 
 **Being a workspace admin does not automatically grant permission to use private connections.** Admin role lets you manage connections (change who they're shared with), but it does not give you permission to use connections you don't own unless they have been explicitly shared with you.
 
