@@ -581,7 +581,7 @@ To enable API access and find your Routine ID:
 
 **Calling the function via API:**
 
-Once you have your Routine ID and a workspace-scoped API key (see [Does Clay have an API?](https://university.clay.com/docs/using-clay-as-an-api)), send a POST request:
+Once you have your Routine ID and a [workspace-scoped API key](https://developers.clay.com/public-api/authentication), send a POST request:
 
 `POST https://api.clay.com/public/v0/routines/{routine_id}/run`
 
