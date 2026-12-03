@@ -815,6 +815,7 @@ There is no single button to make an entire workflow "not live." To stop a workf
 
 **The Send panel:** Clicking `Send` on a saved Audiences segment opens the `Send` panel, which lists the exports already set up from that segment. Click `Export action` at the bottom of the panel to choose one of the following export options (when only one option is available in your workspace, the button shows that option's name instead of `Export action`):
 
+-   `Export to CSV` — downloads the segment's records as a CSV file, for segments of up to 100,000 records. Workspace Admins and Editors can start the export; Workspace Viewers can't. The file builds in the background and is downloaded from **Exports** in the left sidebar. See [How do I export an audience segment to CSV or Excel?](#how-do-i-export-an-audience-segment-to-csv-or-excel).
 -   `Send to workflow` — connects the segment to a new or existing workflow. See [Connecting a workflow to a segment](#connecting-a-workflow-to-a-segment).
 -   `Add to workbook` — sends the segment to a Clay table. This option isn't available in every workspace.
 -   `Sync to ad platforms` — syncs the segment to an ad platform, described below.
