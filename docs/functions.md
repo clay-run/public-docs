@@ -601,7 +601,7 @@ Set the header `clay-api-key: YOUR_API_KEY`. The request body is a JSON object w
 }
 ```
 
-Clay returns a run ID immediately — poll `GET /routines/run/{run_id}/results` to retrieve results. For the full API reference, see [developers.clay.com/routines/api](https://developers.clay.com/routines/api).
+Clay returns a run ID immediately. Poll `GET /routines/run/{run_id}/results`. An HTTP `202` response gives `total` and `finished` counts while the run is in progress. When the response is HTTP `200` with `status: "complete"`, read the per-item results and follow any returned cursor. For examples and polling guidance, see the [Routines API guide](https://developers.clay.com/routines/api).
 
 **Required inputs must be non-blank.** Passing an empty string (`""`), whitespace-only value, or `null` for a required input is treated the same as omitting the key entirely.
 
