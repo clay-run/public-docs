@@ -62,6 +62,23 @@ Check the following in order:
 3.  Confirm the function has an **enrichment or output column** — toggling MCP and setting inputs alone won't populate data without a column that actually returns results.
 4.  Confirm the rep has been added to the workspace with a role of Sales Rep, Editor, or Admin.
 
+#### **A rep gets "Routine "workflow:..." not found or unavailable through MCP"**
+
+When a rep calls a Clay workflow from Claude, ChatGPT, or another AI tool and the workflow isn't available to them, Clay MCP returns this error:
+
+`Error: Routine "workflow:<id>" not found or unavailable through MCP. Check MCP access permissions and the workspace connected to this client. Call list_subroutines to see available routines.`
+
+Clay returns the same error whether the workflow doesn't exist, hasn't been exposed through MCP, or isn't shared with the rep's role, so the message alone doesn't tell you which applies. For reps with the **Sales Rep** role, the usual cause is that the workflow isn't shared with that role. Admins, Editors, and Viewers can always use a workflow that's exposed through MCP, but the Sales Rep role must be switched on for each workflow — which is why a workflow can work for you and fail for your reps.
+
+To share a workflow with the Sales Rep role (requires a workspace admin or editor):
+
+1.  Open the workflow and go to its settings.
+2.  In the `Integrations` section, under `Products`, make sure `Users` is checked. This exposes the workflow through the Clay public API, CLI, and MCP. The `Roles` field only appears once a product is checked.
+3.  Under `Roles`, check `Sales rep`. `Admin`, `Editor`, and `Viewer` are always checked and can't be unchecked. `Sales rep` starts unchecked.
+4.  Click `Save changes`, then have the rep run the tool again in their AI tool.
+
+Repeat these steps for every workflow your reps call through MCP. If the error persists, have the rep ask their AI tool to call `list_subroutines` to see which workflows and functions they can access, and confirm they're connected to the right Clay workspace.
+
 #### **Function name conflicts with a built-in Clay tool**
 
 If a custom function is named too similarly to a default Clay MCP tool, the AI tool may invoke the default one instead.
