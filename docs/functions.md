@@ -623,6 +623,12 @@ When you call a Clay function from an external system through the public API, th
 
 **Note:** Function processing speed via the API is subject to workspace-level throttling. If you upload several large batches at once, expect slower completion rates as Clay distributes the workload across your workspace.
 
+### What happens if a batch routine run fails?
+
+Poll `GET /routines/run-batch/{routine_run_id}/results` for a batch run. While it is `in_progress`, the response includes counts. A terminal `validation_failed` or `processing_failed` response gives error details and has no `result_url`. Fix the input for validation failures. A processing failure can happen after some items have run, so reconcile any results your destination has already received before retrying.
+
+If you supplied `webhook_id`, Clay sends a best-effort notification when the run reaches a terminal state. Use the run ID to fetch the status and handle duplicate deliveries. See [Routines webhooks](https://developers.clay.com/public-api/webhooks).
+
 ### How can I limit who can edit my functions?
 
 1.  Click on the function.
