@@ -479,6 +479,16 @@ You do not need to delete and recreate the ad sync. Once you've addressed the se
 
 **Note:** This error is distinct from the "too small for use in campaigns" status. The "Audience failed to sync to Ad destination" error means the sync failed before LinkedIn Ads created the audience at all. For the related case where LinkedIn creates the audience but cannot activate it for ad serving, see [Why does my ad audience show "too small for use in campaigns"?](#why-does-my-ad-audience-show-too-small-for-use-in-campaigns).
 
+### **Why is my LinkedIn company sync showing a 0% match rate?**
+
+Open the LinkedIn destination on the sync and check the run status and **Companies sent**:
+
+-   If the run is **Building** or **Timed out**, check the [run status guidance](#what-does-a-00-match-rate-or--mean-in-my-ad-syncs-sync-history) before interpreting the match rate.
+-   If few or no companies were sent, review the mapped company identifiers in **Match**. Use the company's name, website or domain, and LinkedIn company page URL wherever you have them. Clay can extract the domain from a website URL.
+-   If companies were sent and a **Ready** run still shows 0%, verify that the mapped websites and LinkedIn company page URLs belong to the companies you're trying to reach. Use [the field mapping steps](#can-i-edit-the-field-mapping-after-setting-up-an-ad-sync) to correct the mapping and run again.
+
+**Companies sent** counts the companies Clay sent to LinkedIn. **Audience size** is LinkedIn's deduplicated member count for the matched companies.
+
 ### **Why does my LinkedIn Ads sync show a "Timed out" status?**
 
 A **Timed out** status (yellow indicator on the destination's status card) means Clay successfully sent your audience data to the ad platform, but the platform did not finish processing it within Clay's polling window. The audience data was synced — the timeout reflects Clay stopping its wait on the platform's response, not a failure to send your contacts.
