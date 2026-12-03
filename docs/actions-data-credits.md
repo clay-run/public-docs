@@ -368,6 +368,8 @@ You don't need to change your Actions tier.
 
 If your workspace's Data Credit balance runs out while an enrichment column is running, the remaining cells in that column don't run. Each of those cells shows the status **Not enough Clay credits 😢**. Click a cell to open the cell details panel, which says "Oh no! Looks like you ran out of credits. Please click the link below to get more." Cells with the "Not enough Clay credits" status count as errored in the column progress bar. You are not charged Data Credits for these cells. Results in cells that finished before your balance ran out stay in your table.
 
+Adding credits — whether through a one-time top-up, a plan upgrade, or your plan's monthly renewal — does not automatically re-run enrichments that were skipped or errored because of insufficient credits. Those cells remain in their errored state and will not retry on their own.
+
 To finish the run after you run out of Data Credits:
 
 1.  Add Data Credits. Either buy a one-time top-up (`Settings` → `Usage` → `Add one-time data credits`, see [Purchase one-time Data Credit top-ups](#purchase-one-time-data-credit-top-ups)) or upgrade your Data Credits tier in `Settings` → `Plan & billing`.
