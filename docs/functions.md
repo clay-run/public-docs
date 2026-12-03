@@ -618,7 +618,7 @@ When you call a Clay function from an external system through the public API, th
 
 -   **Rate limit:** 300 requests per minute across all public API endpoints in your workspace, with short bursts of up to 30 requests. Polling for results counts toward this limit. If you exceed it, the API returns a `429` error with a `Retry-After` header (at least 5 seconds) — wait that long before retrying.
 -   **Inline run (single request):** Up to 100 items per call. Submit your items as a JSON array and Clay returns results asynchronously — poll the run ID to retrieve them.
--   **File upload batch:** Up to 100,000 items per batch. Upload a JSONL file, start the batch run, then poll for a downloadable results file when processing is complete.
+-   **File upload batch:** Up to 100,000 items per batch. Upload a JSONL file, start the batch run, then poll for results. A completed run returns a presigned `result_url` for the JSONL file. The URL expires 15 minutes after it is generated and needs no `clay-api-key` header. See [Batch runs](https://developers.clay.com/routines/batch-runs).
 -   **Concurrent batch runs:** Up to 20 file upload batch runs can be in progress at once per workspace. If 20 batches are already running, starting another returns a `429` error: *"Workspace has 20 batch runs in progress (limit 20). Wait for one to finish before starting another."* A batch stops counting toward the limit once it completes or fails. Wait for an in-progress batch to finish, then start the next one. Inline runs don't count toward this limit.
 
 **Note:** Function processing speed via the API is subject to workspace-level throttling. If you upload several large batches at once, expect slower completion rates as Clay distributes the workload across your workspace.

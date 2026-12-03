@@ -102,4 +102,6 @@ Clay doesn't have a workspace-wide search for row values in the web app. To find
 
 See the [Clay Tables API guide](https://developers.clay.com/tables) for query setup and plan requirements and the [Clay API and CLI setup guide](https://university.clay.com/docs/clay-api-cli) to install the CLI.
 
+If you page through a table scan while rows are being updated, the same row can appear again with newer data. Deduplicate by row `id` when you need one result per record. See [querying Clay tables](https://developers.clay.com/tables).
+
 The Clay CLI and API are read-only for table data, so they can't delete rows. Once you've found a person's rows, delete them in the web app (see [Delete rows](#delete-rows)) or include them in a deletion request to **privacy@clay.com** as described above.
