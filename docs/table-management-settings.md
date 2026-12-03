@@ -17,6 +17,12 @@ You can access your table settings via your table settings dropdown.
 
 You can also click the `⛭` icon in the top toolbar to open the Run Settings panel directly.
 
+## Enable a table for API queries
+
+If `POST /public/v0/tables/query` returns `400` with `Tables do not have ClayQL sync enabled`, open **Table settings** for each named table. Under **Integrations**, turn on **Enable for API**, select **Save changes**, and wait for **Synced** before querying. Function tables do not support this setting. A `403` saying API table sync is unavailable points to workspace access. See the [Tables API guide](https://developers.clay.com/tables) for plan requirements and query setup.
+
+If your workspace has reached its sync limit, turning off **Enable for API** on another table frees a slot when you save the change.
+
 ## Auto-dedupe
 
 Duplicate rows in a Clay table can occur when the same record is added more than once — for example, from repeated CSV uploads, overlapping source imports, or webhook sends that deliver the same contact multiple times. Auto-dedupe continuously monitors a specified column to detect and resolve duplicate values. When duplicates are found, Clay keeps one row and deletes the rest — you choose whether to keep the **oldest** or **newest** row (defaults to **Keep oldest row**). Blank cells and cells with more than 200 characters in the dedupe column are excluded from this process — those rows will not be deleted by auto-dedupe, even if the same value appears in another row.
