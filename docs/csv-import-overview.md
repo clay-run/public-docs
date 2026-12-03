@@ -68,6 +68,10 @@ The exported CSV includes only the columns and rows visible in your current view
 
 Downloading a table as CSV does not consume any Actions or Data Credits.
 
+### Deliver table data to an SFTP server
+
+For a one-time delivery, download the table as CSV and upload the file with your SFTP client. For recurring deliveries, have an intermediary pull rows with the [Tables API](https://developers.clay.com/tables) or receive rows from a Clay [HTTP API column](http-api-integration-overview.md). Configure the SFTP connection and credentials in the intermediary that uploads the file.
+
 ## Next steps after importing
 
 Once your data is in Clay, you can enrich rows to pull in additional information.
