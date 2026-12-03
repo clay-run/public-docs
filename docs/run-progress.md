@@ -152,6 +152,8 @@ Filter or select the runs you care about, choose how to restart them, and kick t
 
 If you want an agent or script to catch and re-trigger failed workflow runs on a schedule — for example, when records fail due to provider outages — the Clay CLI's `clay workflows runs` command group covers this without opening the UI. Available on all plans; requires the [Clay CLI Agent Plugin](https://github.com/clay-run/agent-plugins), signed in with `clay login` as a workspace Admin or Editor. API keys don't include the `cli:all` scope these commands need. For a cron job or server, see [CLI authentication and device sign-in](https://developers.clay.com/concepts/cli-basics#authentication).
 
+**If a run needs approval:** In workspaces where CLI approvals are enabled, a workflow run command can return `approval_required` (HTTP `428`) with a request ID. Use `clay approvals get <requestId>` to review the request, then `clay approvals approve <requestId>` to start the run or `clay approvals deny <requestId>` to decline it. Where offered, a standing approval rule can cover future runs of that workflow.
+
 **Typical agent-driven retry loop:**
 
 1.  **Find failed runs** for your workflow:
