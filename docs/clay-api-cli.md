@@ -24,6 +24,12 @@ Your agent will install the plugin, put `clay` on its PATH, and sign you in. The
 
 For the full CLI quickstart, Public API setup, code examples, and guides for Searches, Routines, and Workflows, see [**developers.clay.com**](https://developers.clay.com/).
 
+### Troubleshoot a CLI sign-in that does not save
+
+After approving sign-in in your browser, run `clay whoami` in the same environment where you ran `clay login`. If `clay login` reported `Could not write`, make the Clay config directory writable by your user or set `CLAY_CONFIG_HOME` to a writable directory you own, then sign in again. Use the same setting in terminals and jobs that need the saved session.
+
+If login reported `network_timeout`, check your connection to Clay and retry. See [CLI authentication and environment variables](https://developers.clay.com/concepts/cli-basics) for device sign-in and config paths.
+
 ## What you can do
 
 Agent Plugin has two primary features:
