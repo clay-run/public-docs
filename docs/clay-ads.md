@@ -417,6 +417,10 @@ The **People** (or **Companies**) list shown next to the Setup, Match, and Sync 
 
 **Export to CSV** supports segments with up to 100,000 records. Workspace Admins and Editors can start the export; Workspace Viewers can't. For larger segments, or for the full steps, see [How do I export an audience segment to CSV or Excel?](https://university.clay.com/docs/audiences#how-do-i-export-an-audience-segment-to-csv-or-excel) in Audiences.
 
+### **Why does my match rate show 95%+ instead of an exact number?**
+
+Clay displays **95%+** for match rates at or above 95% on LinkedIn Ads, Meta Ads, Reddit Ads, Bing Ads, and Vibe.co Ads. You can see this cap on destination cards and in **Sync history**. A platform can match multiple identifiers for one person, which can push the calculated rate above 100%. Google Ads displays its percentage without this cap.
+
 ### **Why is my matched count higher than the number of contacts I sent?**
 
 This is expected on platforms that match on multiple identifiers per contact. Clay sends up to 3 hashed personal email addresses per contact (via Enhanced Matching) rather than a single email, giving the ad platform more identifiers to match against. The platform counts each matched identifier separately in its reporting — not each unique contact. A single contact with 3 matching hashed emails contributes 3 to the matched count, which is why the matched count can exceed your total contact count.
