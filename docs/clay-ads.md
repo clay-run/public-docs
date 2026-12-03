@@ -196,10 +196,7 @@ For a full explanation of how Clay applies geographic and platform-level complia
 
 ### **Is this feature available on all plans?**
 
-Ad audiences are available on **Growth** and **Enterprise** plans:
-
--   **Growth**: Includes 1 active recurring ad sync
--   **Enterprise**: Includes unlimited active ad syncs — there is no limit on the number of recurring syncs you can have live at one time
+Ad Syncs from Audiences segments are available on **Growth** and **Enterprise**. Both plans support unlimited segment-based ad syncs, with one ad sync per segment.
 
 Each record exported or synced consumes 1 action. Data credits apply for any enrichments used in the table to build the audience.
 
