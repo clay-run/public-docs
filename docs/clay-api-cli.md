@@ -45,7 +45,7 @@ From the CLI, you can also build and edit [Sequencer](/docs/getting-started-with
 
 ## Plan availability and limits
 
-The developer platform is available across all Clay plans, including free and trial plans. Clay's Agent Plugin open beta is available on all modern plans and on legacy plans.
+The developer platform is available on current, legacy, free, and trial Clay plans. Some features have their own plan or workspace requirements.
 
 Search result limits vary by plan:
 
