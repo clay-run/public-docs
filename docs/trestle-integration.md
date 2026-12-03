@@ -1,7 +1,7 @@
 ---
 title: Trestle integration
 description: Verify phone numbers, email addresses, names, and addresses.
-last_synced: 2026-04-26T01:40:48.983Z
+last_synced: 2026-12-01T14:51:24.414Z
 ---
 
 # Trestle integration
@@ -17,11 +17,11 @@ Trestle is a data validation tool for verifying and enriching contact informatio
 3.  In the modal, you will be asked to `Select Trestle account`.
     -   If you have your own account, click `+ Add account` and go through authentication. Otherwise, use the Clay provided key.
 
-**Note:** This integration supports US and Canada phone numbers only.
-
 ### `Action` Verify contact
 
 Verifies and grades phone numbers, emails, and addresses, delivering a phone activity score, line type, name match, and contact grade for both phone and email.
+
+**Note:** Verify contact supports US and Canada phone numbers only. To check numbers from other countries, use the Verify phone number action.
 
 **Inputs:**
 
@@ -52,7 +52,7 @@ Optional:
 -   Email Is Valid: Whether the email address is valid.
 -   Email Contact Grade: A grade indicating email contact quality.
 
-### `Action` Validate phone number
+### `Action` Verify phone number
 
 Validates a phone number and returns carrier details and line type. Optionally includes a phone activity score and litigator risk check.
 
