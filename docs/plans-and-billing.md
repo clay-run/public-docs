@@ -45,6 +45,8 @@ Your new plan will activate immediately, and any applicable charges will be appl
 -   Unused Actions never carry over to the new plan — on a prorated upgrade, their value is credited to your invoice instead.
 -   On a prorated upgrade, your Data Credit balance is reset to your new plan's allotment — unused credits are credited to your invoice rather than carried over.
 
+**Upgrading from Free or a trial:** Your remaining Free or trial plan Data Credits expire. Your balance is set to your new paid plan's Data Credit allotment.
+
 ### Free plan
 
 -   **Best for:** Exploring the platform and experimenting with small-scale workflows
