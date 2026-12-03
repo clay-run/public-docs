@@ -36,7 +36,9 @@ Workflows is the Clay surface built for this; tables can't be created through th
 
 **On the canvas.** Click `Workflows` → `New workflow`. Clay creates it as `Untitled workflow` and drops you straight onto the canvas with the name selected, so you can rename it and start building.
 
-The empty canvas offers three ways in — `Start with a trigger`, `Start with segment`, or `Import a table` to scaffold the graph from a table's schema. From there, open the node palette with `Add` to pick from `Triggers` and `Nodes`, or drag out from a node's handle, then connect steps by drawing an edge between them.
+The empty canvas offers three ways in — `Start with a trigger`, `Start with segment`, or `Import a table` to scaffold the graph from a table's schema. From there, add steps from the node library, or drag out from a node's handle, then connect steps by drawing an edge between them.
+
+**Adding nodes from the `Node library` sidebar.** The `Node library` stays open as a sidebar on the right side of the workflow editor, so you can add steps without opening a separate menu. It groups nodes into `Categories` such as `Enrich`, `Waterfalls`, `Functions`, and `Signals`. The `Search nodes...` box searches across individual node types — enrichments, waterfalls, functions, Claygents, and signals — not just the category names. Click a specific enrichment or waterfall and Clay adds the node already set up with it, so you don't need to add a blank node and configure it afterwards. The `Node library` sidebar is rolling out gradually. If you don't see it in your workspace, open the node palette with `Add` to pick from `Triggers` and `Nodes` instead.
 
 **Who can do what.** Workspace members can create, edit, and run workflows, and can delete the ones they created. Workspace admins can delete any workflow. To limit who can change a workflow, open workflow settings and set `Edit access` under `Access permissions` to `Admins and invited collaborators only`, then use `Add collaborators`. People with edit access can also run the workflow, and the rest of the workspace can still view it.
 
@@ -75,7 +77,7 @@ Some triggers depend on your plan. `On webhook call`, `New member in segment`, a
 
 Runs a single Clay action: find an email, enrich a company or a person, read or write a CRM record, post to Slack. This step has Clay's full action library behind it, and you can choose which connected account runs the action. Its output is wrapped one level deeper than you'd expect — see **Connecting nodes** below.
 
-To try several providers for the same value, pick a waterfall instead of a single action. In the step's picker, `Waterfalls` lists ready-made waterfalls and `New waterfall` builds your own; order the providers under `Providers`, and they run top to bottom, stopping at the first result that passes.
+To try several providers for the same value, pick a waterfall instead of a single action. In the step's picker, `Waterfalls` lists ready-made waterfalls and `New waterfall` builds your own; order the providers under `Providers`, and they run top to bottom, stopping at the first result that passes. If your workspace has the `Node library` sidebar, you can skip the blank step: open `Waterfalls` in the sidebar, pick a waterfall, and Clay adds the node with that waterfall already configured.
 
 ### `Run Claygent`
 
