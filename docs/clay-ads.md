@@ -56,14 +56,12 @@ _Note: Personal email addresses significantly improve match rates when syncing t
     -   **Note:** When syncing a LinkedIn **Account list**, a **Company URL** field is also available in the mapping step and can improve match rates. This field does not appear for Contact list audiences — LinkedIn does not support company URL matching for contacts.
     -   **Note:** Meta and Reddit audiences support **Mobile Advertiser ID (MAID)** as an optional contact-matching field. If you have MAID data — for example, from mobile app installs — map it alongside email to give the platform an additional identifier to match on.
     -   **Note:** The **Country** field (for both contact and account syncs) expects a two-letter ISO country code, such as `US` or `GB`. In the mapping step, hover the info icon next to **Country** to see the reminder "Use an ISO country code. Country names are converted when possible." If your mapped column contains full country names (for example, `United States`), Clay converts them to ISO codes when possible before sending them to the ad platform. A country value that Clay can't convert to an ISO code isn't sent to the ad platform.
-    -   **Important:** Email is the primary field ad platforms use to match contacts. If no email column is mapped, the platform will process the sync but return an audience size of 0 — even for tens of thousands of contacts. This appears as a "too small for use in campaigns" status. Because field mapping cannot be changed after an Ad Sync is created, verify at least one email column is mapped before sending your audience.
+    -   **Important:** Email is the primary field ad platforms use to match contacts. If no email column is mapped, the platform will process the sync but return an audience size of 0 — even for tens of thousands of contacts. This appears as a "too small for use in campaigns" status. Verify at least one email column is mapped before sending your contact audience.
 4.  **Review enrichment and sync status** in the Sync panel. Your audience starts syncing automatically after you complete field mapping.
     -   If Enhanced Matching is configured, the Sync panel shows enrichment progress while personal email addresses are being found for your contacts.
     -   If Enhanced Matching encounters an error, the Sync panel shows **Enhanced Match could not be completed.**
     -   **Sync destinations** shows a status card for each connected ad platform with details from the most recent and previous sync runs. To view the full sync history, click **Sync history** at the top of this section. The Sync history panel shows past runs grouped by date — each row displays match rate, records sent, matched count, and the change in match rate since the previous run.
     -   Your audience will be available in your ad platform's campaign manager within **48 hours** of the first sync.
-
-**Note:** The Sync panel is currently in beta and rolling out progressively to Growth and Enterprise workspaces. Contact [Clay support](https://www.clay.com/contact) if you'd like early access.
 
 Once synced, your audience updates automatically as data changes in your Clay table. Contacts and accounts are added or removed based on your criteria, keeping your ad targeting aligned with your latest data.
 
@@ -225,7 +223,13 @@ To target contacts at your company accounts on those platforms, use **Find peopl
 
 ### **Can I edit the field mapping after setting up an Ad Sync?**
 
-No. Field mapping is configured when you create the Ad Sync and cannot be changed afterward. To use a different field mapping, delete the current sync and create a new Ad Sync with your updated configuration. **Deletion is permanent — the sync cannot be restored afterward.** Deleting the sync does not affect your underlying audience segment. See [Can I permanently delete an Ad Sync?](#can-i-permanently-delete-an-ad-sync) for details.
+You can edit field mapping on an **Always-on** Ad Sync if you have permission to manage ads.
+
+1. Open the sync from **Ads**. If it is running, click **Pause to edit**. An always-on sync that is **Paused** or **Failed** is already editable.
+2. Open **Match** and update the mapped fields.
+3. Click **Continue** and confirm **Enrich and sync** if Enhanced Matching is enabled. Otherwise, click **Sync**. This runs the sync with your updated mapping and resumes its schedule.
+
+An **Exported** or **Failed** one-time sync is read-only. To try again with different mapping, duplicate the source segment and create a new sync from the copy. To reuse the original segment, [delete the old sync](#can-i-permanently-delete-an-ad-sync) before creating the replacement.
 
 ### **Can I pause or edit a recurring Ad Sync?**
 
@@ -235,7 +239,7 @@ To pause or resume a sync, go to the **Ads** homepage, find your sync, and click
 
 To edit a sync's name or schedule, select **Edit** in the same **⋮** menu.
 
-**Note:** Completed one-time syncs cannot be paused or edited. Field mapping cannot be changed on any Ad Sync after creation — see [Can I edit the field mapping after setting up an Ad Sync?](#can-i-edit-the-field-mapping-after-setting-up-an-ad-sync) for details.
+**Note:** Completed one-time syncs cannot be paused or edited. To change field mapping on an always-on sync, open it and follow the [field mapping steps](#can-i-edit-the-field-mapping-after-setting-up-an-ad-sync).
 
 ### **Can I permanently delete an Ad Sync?**
 
@@ -415,7 +419,7 @@ The ad sync only uses the fields you mapped. If the mapped hashed email field ho
 
 **To send more of your segment:**
 
-1.  **Map a field that holds real emails.** Plain email addresses work because Clay hashes them for you. Field mapping can't be changed after an Ad Sync is created, so delete the current sync and create a new one with the corrected mapping. See [Can I edit the field mapping after setting up an Ad Sync?](#can-i-edit-the-field-mapping-after-setting-up-an-ad-sync).
+1.  **Map a field that holds real emails.** Plain email addresses work because Clay hashes them for you. Follow the [field mapping steps](#can-i-edit-the-field-mapping-after-setting-up-an-ad-sync) to update the sync or create a replacement for a read-only one-time sync.
 2.  **Clear placeholder values from the audience field.** Use the **Upsert Audiences Record** action in a Clay table:
     1.  In Audiences, create a segment that contains only the affected contacts (for example, records where the hashed email field equals `true` or `false`).
     2.  Click `Enrich`, then click **Add enrichment table** to send the segment's records to a Clay table.
@@ -434,7 +438,7 @@ Ad platforms enforce a minimum number of matched members before an audience can 
 
 A second factor: if Enhanced Matching is enabled, it uses a professional profile URL or Work Email column you designate to look up personal emails before syncing. If those input columns are not configured, Enhanced Matching cannot improve your match rate.
 
-**To fix a contact audience:** Because field mapping cannot be changed after an Ad Sync is created, you'll need to delete the current sync and create a new one. **Note: Deletion is permanent — the sync cannot be restored afterward. Deleting the sync does not affect your underlying audience segment.** Map at least one email column, and configure Enhanced Matching inputs if using that feature. See [Why should I use personal emails instead of work emails?](#why-should-i-use-personal-emails-instead-of-work-emails) for guidance on which email type gives the best results.
+**To fix a contact audience:** [Update the field mapping](#can-i-edit-the-field-mapping-after-setting-up-an-ad-sync) and map at least one email column. If you're using Enhanced Matching, check its inputs as well. See [Why should I use personal emails instead of work emails?](#why-should-i-use-personal-emails-instead-of-work-emails) for help choosing which emails to map.
 
 ### **Why is my LinkedIn ad sync showing "Audience failed to sync to Ad destination"?**
 
