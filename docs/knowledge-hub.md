@@ -1,7 +1,7 @@
 ---
 title: Knowledge Hub
 description: A reviewable record of what you sell, who you sell to, and which signals matter — drafted by Clay, edited and approved by workspace admins.
-last_synced: 2026-11-19T07:44:08.380Z
+last_synced: 2026-12-03T17:22:27.926Z
 ---
 
 # Knowledge Hub
@@ -116,7 +116,9 @@ Your business context lives in `Knowledge Hub` now. The `AI context` page no lon
 
 ### When does my Knowledge Hub update?
 
-Adding or removing a document, or disconnecting an app, starts an update right away. Past that it’s always on: as Clay learns from your workspace activity and your chats with it, it proposes a change whenever something in your sections should change. A stretch can pass with nothing waiting for you, and if you leave one of Clay’s suggestions waiting, a later update can replace it with a fresh one.
+Adding or removing a document, or disconnecting an app, starts an update right away. Past that, Clay refreshes your `Knowledge Hub` about every two weeks, drawing on your workspace activity and your chats with it, and proposes any changes as suggestions. It re-researches your website about every six weeks, since that changes less often, so news like an acquisition can take several weeks to show up on its own. To get it in sooner, upload a document that covers it, or ask our global agent to update your `Knowledge Hub` and accept the suggestion it proposes.
+
+A stretch can pass with nothing waiting for you, and if you leave one of Clay’s suggestions waiting, a later update can replace it with a fresh one.
 
 ### Does Knowledge Hub cost anything?
 
