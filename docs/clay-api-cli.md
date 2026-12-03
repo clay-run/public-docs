@@ -60,6 +60,10 @@ Search result limits vary by plan:
 
 To see how much of your search limit you've used, open the `API and CLI` page in the left sidebar. The `Search usage` card shows the results your workspace has used out of its limit for the current period. A rolling 30-day period shows `Counts the last 30 days`, and a fixed period shows `Resets on` followed by the date it resets.
 
+### When the CLI reports an annual search limit
+
+Legacy paid workspaces on Starter, Explorer, and Pro can have an annual result quota that resets January 1 UTC. This quota is measured separately from Data Credits. When the CLI returns `quota_exceeded`, check **API and CLI → Search usage** to see whether the request would exceed that allowance. If you still have results left, request a page small enough to fit the remaining quota. See [Search result limits](https://developers.clay.com/searches#result-limits).
+
 ## FAQs
 
 ### Does using the API or CLI cost extra credits?
