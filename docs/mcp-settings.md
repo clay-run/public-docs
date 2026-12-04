@@ -63,6 +63,16 @@ Use the search bar at the top of the table to find a specific rep by name or ema
 
 MCP credit usage also appears at `Settings` → `Usage`, on the `MCP` tab. Spend there is grouped by rep — expand a rep's row to see their spend per Function, plus an `Other` row for usage outside your Functions. That `Other` row is where Clay's built-in tools, like company and contact search, land.
 
+## Assigning an agent user to a credit budget
+
+If Credit Budgets is enabled in your workspace, admins can assign a user's MCP spend to a named budget.
+
+1.  From the Clay homepage, open `Agent users` under **Orchestration**.
+2.  Find the user and open the dropdown in their `Budget` column. Choose a budget the user has access to.
+3.  Click `Change budget` to confirm. To clear an assignment, select `No budget` and confirm with `Remove budget`.
+
+An assigned budget adds a spending cap alongside the user's individual credit limit, if one is set. For budget access and budget-level spend controls, see [Credit budgets](https://university.clay.com/docs/credit-budgets).
+
 ## Audiences controls
 
 If your workspace uses Clay Audiences, two additional workspace-level toggles appear on the `Agent users` page:
