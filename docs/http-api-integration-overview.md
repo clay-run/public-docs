@@ -30,6 +30,10 @@ If your app needs to push leads into Clay or query Clay data, see [Webhooks in C
 -   Connect to custom tools without native Clay integrations.
 -   Push enriched records to a data warehouse or data lake (e.g., POST to an AWS API Gateway endpoint that writes to S3).
 
+### Send leads to a CRM without a native integration
+
+Use an HTTP API column to send each lead to the CRM's API. You can also send the lead to a middleware webhook, such as [Zapier](clay-to-zapier.md), and have that tool create or update the CRM record.
+
 ## Choose your path
 
 Before you begin, decide which approach fits your needs.
