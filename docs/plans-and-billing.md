@@ -217,10 +217,11 @@ If you're unsure whether you need a higher tier, check your current usage in `Se
 
 **Actions:** Actions cannot be purchased as one-time top-ups — they represent fixed platform capacity tied to your action tier. To increase your Actions limit, you must upgrade to a higher action tier in `Settings` → `Plans & billing`.
 
-**Data Credits:** You have two options:
+**Data Credits:**
 
 -   **Upgrade your Data Credits tier** (recommended for ongoing needs) — no premium charged.
 -   **Purchase a one-time top-up** — available on paid plans only; not available on the free plan. For emergency needs during your billing cycle at a 30% premium (50% on legacy plans), subject to rollover limits. Go to `Settings` → `Usage` and click `Add one-time data credits`.
+-   **Set up automatic top-ups** — Workspace admins on eligible paid self-serve plans can [configure automatic top-ups](actions-data-credits.md#set-up-automatic-top-ups) in `Settings` → `Usage`.
 
 ### How many actions and data credits do I need?
 
