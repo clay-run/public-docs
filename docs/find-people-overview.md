@@ -172,6 +172,12 @@ When people are imported, the **Job Title** column shows the person's role **at 
 2.  Make sure every title you want to exclude is on your excluded job titles list. A title that isn't on the list, such as "Consultant", isn't filtered out.
 3.  To clean up rows already in your table, add a table filter on the Job Title column using **does not contain**, and join the conditions with **And**, not **Or**. See [Combine table filters with And or Or](table-columns-overview.md#combine-table-filters-with-and-or-or).
 
+### Why can the Experiences preview show a different job title?
+
+In upgraded Find People search, **Experiences** shows roles that match your experience conditions. If you put a title filter in one experience group and company size in another, two different roles can satisfy those groups. In the preview, hover over the count next to the displayed role to inspect the matching roles.
+
+To require a match from the same role, [put both filters in one experience group set to all](#how-do-all-and-any-work-in-upgraded-find-people-search).
+
 ### How do I adjust or refine my search criteria on an existing Find People table?
 
 Your search filters are saved on the source, not on the table rows. To update them after initial setup:
