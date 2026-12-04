@@ -201,6 +201,8 @@ Yes, for self-serve plans. When you upgrade a paid self-serve plan in the middle
 
 For example, if your current Actions tier costs $200 per month for 40,000 Actions (0.5 cents per Action) and you have 33,000 Actions left when you upgrade, the first invoice of your new plan is reduced by $165 for unused Actions (33,000 × $0.005), plus the value of any unused Data Credits.
 
+If you are on a legacy plan, see [Legacy plans](legacy-plans.md#faqs) for how this applies when you move to a modern plan.
+
 **What happens to your balance after a prorated upgrade:**
 
 -   You receive the **full** Actions and Data Credits for your new plan right away, not just the incremental difference over your current plan.
