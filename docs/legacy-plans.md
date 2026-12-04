@@ -138,7 +138,7 @@ Legacy plans carry a **50% premium** on top-up purchases (compared to 30% on mod
 
 **Can legacy annual customers renew early?**
 
-Yes for Starter and Explorer annual plans. No for Pro annual plans — requires GS or support intervention, which may be used as an upsell opportunity to Enterprise.
+For early renewal of an annual Starter, Explorer, or Pro plan, contact [Clay support](https://app.clay.com) or your Growth Strategist. See [early renewal on current plans](plans-and-billing.md#can-i-renew-my-annual-plan-early).
 
 **What's the difference between priority support on Growth vs. legacy Pro?**
 
