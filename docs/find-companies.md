@@ -55,14 +55,12 @@ For advanced query syntax, use [Find with query](finding-companies-and-people-in
         -   **Has domain** — Whether a company has a resolved domain.
         -   **Domain is live** — Whether the company's domain is currently active.
         -   **Domain redirects to another domain** — Whether the domain redirects elsewhere.
-    -   **Exclude companies:** Exclude up to 3 different sets of companies from your search using Clay tables, CSVs, or manual lists. You can exclude up to 300,000 companies total (100,000 per source). Exclusions require a company domain or professional network company URL. Available on Launch plan and above.
-    -   **Limit results** — Defaults to 10,000. Maximum 10,000.
-2.  Click `Preview companies` and `Import to new table` when the results look good.
-3.  Select import options:
-    -   Add additional enrichments like `Company Headcount Growth` or `Most Recent News`. Any enrichments you select here run on import and **consume Data Credits** (the wizard shows the estimated cost per row). To avoid credit spend at this step, skip optional enrichments and add them as table columns after the table is created instead.
-    -   **For trial accounts:** The **Enrich Company** enrichment is pre-selected and cannot be removed during import.
-    -   Enable or disable auto-update and auto-dedupe.
-4.  Click `Continue`.
+    -   **Exclude companies:** Use domains or professional network company URLs. See [exclusion sources and limits](finding-companies-and-people-in-clay.md#excluding-companies-and-people).
+    -   **Result limits** (also labeled **Limit results**) — Set how many companies to import. For a table import, check the limit shown in the search panel or see [search source limits](finding-companies-and-people-in-clay.md#your-source-has-exceeded-your-plans-limit-error-on-find-companies-or-find-people). If your workspace offers Audiences as a destination, check the separate limit shown for that destination.
+2.  Review the preview as you adjust your filters. In the workbook source wizard, the preview shows up to 50 companies.
+3.  In upgraded search, click **Continue** and choose **Save to new table**.
+
+If the wizard offers enrichment options, review the Data Credit estimate before importing. Optional enrichments such as **Company Headcount Growth** can also be added after import. On a trial, **Enrich Company** may be preselected and required.
 
 **Outputs:**
 
@@ -158,11 +156,11 @@ You can't use a Companies audience segment to limit which companies a Find Compa
 
 If the count still doesn't match after the import finishes, the **preview count** (e.g., "Showing 50 of ~39,869 results") is an approximate figure — the `~` tilde prefix in the UI indicates the total is estimated using a fast approximate count, not an exact query. The actual import can return a slightly different total, and this is normal.
 
-Also check your **Limit results** setting: the import won't exceed whatever limit you've configured (default 10,000).
+Also check **Result limits**. The import stops at the number you entered or the limit for your destination, whichever is lower.
 
-### My search preview shows more than 10,000 results — how do I import all of them?
+### My search preview shows more results than I can import — how do I import all of them?
 
-Find Companies caps imports at 10,000 results per search. When your filters match more than 10,000 companies, the import stops at that limit — there is no way to raise it within a single search.
+If your matches exceed your table import limit, split the search into smaller segments. You can also check the separate limit for Audiences if that destination is available.
 
 To capture the full universe, split your search into smaller segments so each import stays under the cap. Use any filter dimension to divide the space:
 

@@ -278,7 +278,9 @@ This returns people who currently work at your target companies and have the for
 
 ## Excluding companies and people
 
-You can exclude up to **150,000 companies or people** from any company or people search by adding up to **three exclusion sources**. Each exclusion source can be one of:
+You can add up to **three exclusion sources** in upgraded search. The limits depend on the source type. A manual list can contain up to **100,000 identifiers**.
+
+Available sources include:
 
 -   A Clay table
 -   A comma-separated list of URLs (e.g., LinkedIn profile or company page URLs)
@@ -289,9 +291,9 @@ You can exclude up to **150,000 companies or people** from any company or people
 -   For companies: domain or LinkedIn URL
 -   For people: LinkedIn URL
 
-This is the current way to suppress your existing CRM or list against new searches. In the future, Audiences will allow you to exclude an entire synced CRM instance (e.g., all of Salesforce) in one step.
+If your workspace offers **Audiences** as an exclusion source, you can also use an accessible People or Companies segment for the corresponding search type. Recent membership changes can take time to appear in search results. See [Audiences](audiences.md#importing-from-people-and-companies-search).
 
-**Plan availability:** The exclusion option in source settings is available on Launch plan and above. It is not available on Free or Starter plans.
+**Availability:** Exclusion options depend on your plan and search layout. Audience segments also require access to the segment.
 
 ### Exclusions apply to future source runs — not existing rows
 
