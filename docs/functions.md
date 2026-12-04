@@ -212,14 +212,21 @@ Yes. Functions can be nested — a function can call another function as part of
 
 ### Can I call a Workflow Function from a table?
 
-No. A Workflow Function (a function built in Clay Workflows) can only be called from inside another workflow, by adding it as a step (it's labeled **Workflow function** in the step picker). You can't call Workflow Functions from a table right now. They don't appear in the table's **Function** picker (under `Tools` → `Functions`) or under **Run workflow**, so you won't find them there.
+Yes, in workspaces where workflow functions are enabled. Workflow functions aren't enabled in every workspace yet — if you don't see them, contact support. A Workflow Function (a function built in Clay Workflows) can be called from a table column as well as from inside another workflow:
+
+-   **From a table:** when you add a column, search for the workflow function by name, or choose it in a **Run workflow** column. Then map your table's columns to the workflow function's inputs. Only published workflow functions can be called from a table.
+-   **From a workflow:** add it as a step (it's labeled **Workflow function** in the step picker).
+
+A table column that calls a workflow function is pinned to the published version you selected when you set up the column. Publishing a new version of the workflow function doesn't change which version that column runs.
+
+A workflow function column can't be started from inside a workflow run. If it is, the column fails with the error `Workflow function columns require a published version and must be started outside a workflow run.`
 
 Table functions, which are the table-based functions described on this page, can be called from both tables and workflows:
 
 -   **From a table:** click `Tools` and select an option under `Functions`. See [Calling a function from a table](#calling-a-function-from-a-table).
 -   **From a workflow:** add a **Table function** step.
 
-If you need the same logic in both tables and workflows, build it as a table function.
+If workflow functions aren't enabled in your workspace and you need the same logic in both tables and workflows, build it as a table function.
 
 ### What happens if I edit a function while it's running in a production table?
 
