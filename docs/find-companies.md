@@ -93,7 +93,7 @@ In Clay, a workbook is a container for related tables. It's common to keep linke
 
 ### Can I filter by job title or role in company search?
 
-No — `Find Companies` only filters by company-level attributes (industry, size, location, revenue, etc.). There is no job title filter in company search. Job title is a person-level attribute available only in People search.
+Find Companies can match titles in a company’s open job postings through [Job openings](#how-do-i-find-companies-with-relevant-job-openings). Use [Find People](find-people-overview.md) to find people who hold a job title.
 
 **To find people with specific roles (e.g., CEO, Founder, Owner) at companies in your list, you have two options:**
 
@@ -198,6 +198,10 @@ To match the intended entity, enrich from the company's professional network com
 **Clay's employee count methodology differs from compiled-headcount providers.** Clay's count reflects the number of professional network profiles discoverable for the matched company — the same measurement described in [What does the Estimated employee count filter measure?](#what-does-the-estimated-employee-count-filter-measure) above. Providers like ZoomInfo publish compiled or self-reported figures that may draw from regulatory filings, surveys, or other sources. For organizations with low professional-network presence — government agencies, military branches, educational institutions, and many non-Western companies — Clay's count will run substantially below a compiled headcount figure, and this is expected.
 
 For size-based segmentation (for example, filtering to companies with more than 1,000 employees), use the self-reported **Company size** band rather than an exact enriched count, or cross-validate against a second source — exact counts near a threshold are too sensitive to methodology differences to use as a reliable cut-off on their own.
+
+### How do I find companies with relevant job openings?
+
+If **Job openings** is available in your search, add it to match companies by their postings. For example, filter by **Job title** and **Job still open?** to find companies with a specific open role. The results are companies. To find people who hold a particular title, use [Find People](find-people-overview.md).
 
 ### What does the Funding raised filter measure?
 
