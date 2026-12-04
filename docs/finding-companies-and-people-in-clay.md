@@ -671,6 +671,10 @@ The per-source limit for Find People and Find Companies sources varies by plan a
 
 **Note:** this limit is separate from the 50,000-row table limit. A source can hit its plan-based record limit even when the table shows fewer visible rows — the source tracks every record it has ever introduced, including rows you've since deleted from the table.
 
+### "Too many concurrent requests in your workspace" error
+
+If several Find People or Find Companies table sources run together, they can reach the workspace’s concurrent import limit. Wait for the other imports to finish, then open the failed source and run it again. Stagger scheduled sources if the error keeps recurring.
+
 ### "Your workspace has reached its monthly limit for search results" error in Find People or Find Companies
 
 If a Find People or Find Companies search shows **Enter a valid query** with the message **"Your workspace has reached its monthly limit for search results."**, your workspace has used its monthly allowance of search results. Some workspaces have a monthly cap on how many people and company results Clay searches can return. Workspaces without a cap never see this error.
