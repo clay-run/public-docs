@@ -67,11 +67,7 @@ A common TAM sourcing mistake is pulling a large list and then running enrichmen
 
 ### Filter by location with structured fields
 
-The **Location** filter in company search supports structured sub-filters — **Country**, **City**, **State or province**, **Region**, and **Postal code** — each with include and exclude modes. These fields match against geocoded, normalized location data, so you get accurate results rather than relying on free-text string matching.
-
-Enable **Headquarters only** to restrict results to companies whose *primary* office is in the specified location. Without it, any matching office — branch, satellite, or headquarters — qualifies a company for inclusion.
-
-For the full filter spec and a list of the structured location fields returned in each result's cell details, see [Find Companies](find-companies.md).
+Use the [Location filter in Find Companies](find-companies.md#source-find-companies) to search by structured location and choose which offices count.
 
 ### Understand how filters combine
 
