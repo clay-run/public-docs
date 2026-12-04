@@ -102,6 +102,8 @@ To downgrade your Clay workspace plan:
 
 **What happens to your Data Credits:** When the plan change takes effect, your credit balance is reduced to the applicable rollover cap of your new plan. For a monthly plan, that is 2× its monthly credit limit. For the free plan (100 credits/month), that cap is 200 credits. Any credits above the cap are forfeited. If you have a large balance, spend it down before the change takes effect.
 
+To move a self-serve workspace to the Free plan, use [Cancel plan](#cancel-your-plan). The paid plan stays active until the end of the current billing period, when the workspace moves to Free.
+
 ### Cancel your plan
 
 Clay subscriptions **auto-renew by default** — if you do not cancel before your renewal date, your plan renews and you are billed for the next period.
