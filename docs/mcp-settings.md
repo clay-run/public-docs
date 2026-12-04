@@ -151,13 +151,13 @@ When a user connects their AI tool to Clay, they go through Clay's OAuth flow, w
 
 ### How do I disconnect Clay from an AI tool?
 
-Clay doesn't manage the MCP connection from its side — each AI platform controls its own connector integrations. To disconnect Clay, go to that platform's settings and remove the Clay connector:
+To disconnect Clay from one AI tool, remove the Clay connector in that tool’s settings:
 
 -   **ChatGPT:** Open ChatGPT **Settings → Connectors**, find Clay, and remove it.
 -   **Claude:** Go to [claude.com/connectors](https://claude.com/connectors/clay) and remove the Clay connector.
 -   **Codex or other tools:** Find connected apps, MCP integrations, or connectors in that tool's settings and remove Clay from there.
 
-Your Clay workspace data and workflows are unaffected — only the connection from that AI tool is removed.
+To disconnect your Clay sessions together, open **Settings → Account** and select **Log out of all sessions** when available. This revokes Clay web sessions and MCP authorizations. Resetting your Clay password or changing how you sign in also revokes those authorizations. Reauthorize the connector when you need access again. For CLI sessions, see [CLI security and privacy](https://university.clay.com/docs/cli-security-privacy).
 
 ### Can admins remove a rep's access to Clay in ChatGPT or Claude?
 
