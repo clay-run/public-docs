@@ -671,17 +671,25 @@ The per-source limit for Find People and Find Companies sources varies by plan a
 
 **Note:** this limit is separate from the 50,000-row table limit. A source can hit its plan-based record limit even when the table shows fewer visible rows — the source tracks every record it has ever introduced, including rows you've since deleted from the table.
 
-### "Your workspace has reached its monthly limit for search results" error in Find People or Find Companies
+### "Your workspace has reached its 30-day limit for search results" error in Find People or Find Companies
 
-If a Find People or Find Companies search shows **Enter a valid query** with the message **"Your workspace has reached its monthly limit for search results."**, your workspace has used its monthly allowance of search results. Some workspaces have a monthly cap on how many people and company results Clay searches can return. Workspaces without a cap never see this error.
+If a Find People or Find Companies search shows the message **"Your workspace has reached its 30-day limit for search results."** or the alert **"This workspace has reached its search results limit"**, your workspace has used its allowance of search results for the last 30 days. Some workspaces have a cap on how many people and company results Clay searches can return over a rolling 30-day window. Workspaces without a cap never see this error.
 
--   **What counts toward the monthly search results limit:** people and company results returned to you, including search previews, results added to tables, and exports. Checking how many records match your filters doesn't count.
--   **When the monthly search results limit resets:** on the 1st of each calendar month at 00:00 UTC. This is a calendar-month reset, not a rolling 30-day window. For example, results returned on October 20 stop counting on November 1.
--   **Your filters aren't the problem:** "Enter a valid query" is the header Clay shows above every search error. The message under it is the actual cause, and the same search works again once the monthly limit resets.
--   **The monthly search results limit is separate from the Search API quota:** the **Search usage** section on the **API and CLI** page tracks only results returned through Clay's Public API and CLI. It doesn't include Find People or Find Companies searches in the app, so it can show low usage while this error appears.
--   **The monthly search results limit is separate from the per-source limit** described in the section above.
+-   **What counts toward the 30-day search results limit:** people and company results returned to you, including search previews, results added to tables, and exports. Checking how many records match your filters doesn't count.
+-   **How the 30-day search results limit resets:** the limit counts results returned over the last 30 days (720 hours) on a rolling basis. There's no single monthly reset date. Results stop counting exactly 30 days after they were returned. For example, results returned on October 20 at 14:00 UTC stop counting on November 19 at 14:00 UTC. Searches work again once enough older results have aged out of the window to bring your workspace back under its limit.
+-   **Warning before you reach the limit:** once your workspace has used 80% or more of its 30-day search results limit, the search shows an alert such as **"[N] search results left for this workspace"**.
+-   **Your filters aren't the problem:** "Enter a valid query" is the header Clay shows above every search error. The message under it is the actual cause, and the same search works again once your workspace is back under its 30-day limit.
+-   **The 30-day search results limit is separate from the Search API quota:** the **Search usage** section on the **API and CLI** page tracks only results returned through Clay's Public API and CLI. It doesn't include Find People or Find Companies searches in the app, so it can show low usage while this error appears.
+-   **The 30-day search results limit is separate from the per-source limit** described in the section above.
 
-To review your workspace's monthly search results limit, or to ask about more results before it resets, [contact Clay support](https://www.clay.com/contact-form).
+To get more search results, use the button on the search results limit alert. The button depends on your role and plan:
+
+-   **View upgrade options** — opens the plan picker. Shown to billing managers on Free, Trial, or Flex plans with the standard limit.
+-   **Contact Growth Strategist** — shown to billing managers on Enterprise plans.
+-   **Contact admin** — shown to workspace members who aren't billing managers.
+-   **Contact Clay** — opens a chat with Clay support. Shown to all other billing managers.
+
+You can also [contact Clay support](https://www.clay.com/contact-form) to review your workspace's 30-day search results limit.
 
 ## FAQs
 
