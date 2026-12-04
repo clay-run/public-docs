@@ -210,3 +210,7 @@ Events reach Clay within five minutes for 99% of sends on accounts purchased in 
 
 -   Retry the operation. Most errors of this kind are transient, particularly anything reporting a 502.
 -   If the same error keeps returning, contact support with the campaign name and roughly when it happened.
+
+### Can I turn off Sequencer access for Sales Reps?
+
+In **Settings → Sequencer**, turn on **Disable Sales Rep sequencer access**. This hides Sequencer controls from Sales Reps across the workspace, including reps who have already connected a mailbox. This setting applies to the workspace as a whole.
