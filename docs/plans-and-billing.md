@@ -137,14 +137,18 @@ For instructions on deleting tables and permanently removing them from Trash, se
 
 ## Billing
 
-To update your billing address, payment method, or billing email:
+To update your billing address or payment method:
 
 1.  Click your profile picture in the bottom-left corner of the sidebar and select `Settings`.
-2.  In the sidebar, navigate to `Plans & billing`.
+2.  In the sidebar, navigate to `Plan & billing`.
 3.  Click the `Edit` dropdown.
-    -   Select `Edit billing info...` to update your name, billing email, and country. If your billing address is in the United States, this modal also lets you edit your address, city, state, and ZIP code.
-    -   Select `Edit payment method...` to update your credit card or payment method. If you are outside the United States and need to update your billing address, use this option — it opens a Stripe-hosted page where you can enter your updated details.
+    -   Select `Edit billing info...` to update your name and country. If your billing address is in the United States, this modal also lets you edit your address, city, state, and ZIP code.
+    -   Select `Edit payment method...` to update your credit card or payment method. If you are outside the United States and need to update your billing address, use this option to open the Stripe-hosted page.
 4.  Enter the updated information and confirm your changes.
+
+#### Checkout and invoice email
+
+In `Plan & billing`, check the email in the `Billing info` card under `Payment method`. This card shows the email on your Stripe customer record. If checkout or an invoice shows the wrong email, contact [Clay support](https://app.clay.com) with the workspace name and the email you want to use for billing.
 
 ### Trials
 
