@@ -72,9 +72,7 @@ A Viewer can use credits in two cases:
 
 In both cases, credits come from your workspace's shared credit balance. To keep a Viewer view-only in the Clay web app, don't give them Editor access to tables or workbooks. To cap how many credits a Viewer can spend through AI tools, a workspace admin can set a per-user MCP credit limit for them on the `MCP` settings page. See [MCP settings](https://university.clay.com/docs/mcp-settings).
 
-## Sales rep _(Beta)_
-
-**Note:** The Sales Rep role is currently in beta — contact support to request access for your workspace.
+## Sales rep
 
 The sales rep role is designed for team members who need to set up email accounts for the Clay Sequencer and/or access Clay through AI tools (Claude, ChatGPT, or Microsoft Copilot) via the Clay MCP integration. Users with this role **cannot access the standard Clay workspace** — they have no access to tables, workbooks, or other workspace resources. When a Sales Rep user logs in, they see a setup page prompting them to connect an AI platform (Claude, ChatGPT, or Microsoft Copilot) and manage their email accounts for the Sequencer. This is the expected experience — the page does not include navigation to the standard Clay interface.
 
