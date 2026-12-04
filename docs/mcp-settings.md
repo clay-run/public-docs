@@ -197,6 +197,14 @@ To remove the error, a workspace admin raises the user's MCP credit limit:
 
 The **Default credit limit** card on the `Agent users` page sets the limit applied to new agent users when they first connect an AI tool. New workspaces start without a default limit. The card shows `Set default limit`, and users who connect before an admin sets one show `No limit`. Existing workspaces keep their configured default until an admin changes it.
 
+### Which credit limit blocked a request?
+
+Paid MCP activity draws from the workspace balance. A user’s personal credit limit and any assigned credit budget can also cap that activity. Increasing a budget leaves the user’s personal limit in place.
+
+-   **Personal limit reached:** Open `Agent users` under **Orchestration** and adjust that user’s `Credit limit`.
+-   **Assigned budget exhausted:** Adjust or reset the budget in **Settings → Budgets**. See [Credit budgets](https://university.clay.com/docs/credit-budgets).
+-   **Workspace credits exhausted:** Check **Settings → Usage** for the workspace balance.
+
 ### Why does a rep's credit usage appear higher than the number of prompts they sent?
 
 Credits are charged per record enriched, not per MCP request or prompt. A rep who sends a small number of prompts can consume many more credits than the prompt count suggests, for two reasons:
