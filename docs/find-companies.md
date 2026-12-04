@@ -46,10 +46,10 @@ For advanced query syntax, use [Find with query](finding-companies-and-people-in
         -   **Revenue streams** — e.g., Subscriptions/Recurring, Professional Services, Transaction Fees, Advertising, Licensing/IP
         -   **Business types** — B2B, B2C, or Nonprofit
     -   **Technographics** — Filter by installed technology, powered by [BuyerCaddy](https://university.clay.com/docs/buyercaddy-integration). Costs **3 credits per matching company row** — cheaper in most cases than pulling a broad list and running a technographic enrichment afterward, since you pay only for companies that already match your tech criteria. Technographics data is also included when sending company rows to Audiences; the same 3-credit cost per matching row applies. The Audiences **Technographics** field is filled in only when the Find Companies search used at least one Technographics filter, and it holds the technologies that matched your filter — not the company's full tech stack. Companies sent to Audiences from a search without a Technographics filter have an empty Technographics field. See [Why does my Technographics filter return no results in my Companies audience?](#why-does-my-technographics-filter-return-no-results-in-my-companies-audience).
-        -   **Vendors** — e.g., AWS, Salesforce, HubSpot
-        -   **Products** — e.g., Amazon EC2, Salesforce Sales Cloud
+        -   **Vendors** — Matches companies using at least one product from the selected vendor. For example, searching for Salesforce here can match a company that uses a different Salesforce product from the one you want.
+        -   **Products** — Matches the specific product you select, such as Salesforce Sales Cloud.
         -   **Categories** and **Subcategories** (labeled **Product categories** and **Product subcategories** in some search setups)
-        There is no vendor-domain filter — to target every product from one vendor, use **Vendors** and select the vendor by name.
+        There is no vendor-domain filter.
         Product and vendor names in the filter come from BuyerCaddy's catalog and may not match a company's public brand name exactly. To identify what a product name refers to, run the search and check the **Vendor** field in the cell details for any returned row — it shows the company behind the product.
     -   **Domain filters:**
         -   **Has domain** — Whether a company has a resolved domain.
