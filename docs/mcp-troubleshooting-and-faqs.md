@@ -128,6 +128,12 @@ Clay MCP exposes several distinct actions to ChatGPT. In some enterprise account
 
 **Fix:** Your OpenAI workspace admin needs to review the Clay connector's action list in ChatGPT's admin settings and ensure all actions are enabled, not just the connector itself. This is an OpenAI-side access control, not a Clay configuration issue.
 
+### **Salesforce User sync is not configured for this workspace**
+
+If an account query shows this error, check **Sync user IDs from audiences** on `Agent users`. The toggle requires a Salesforce audience import in **Companies**. Once the sync matches the rep, the rep’s Salesforce ID appears in the users table.
+
+If your workspace should let reps query across the synced audience, an admin can turn off **Restrict account querying by Salesforce owner**. This broadens access for users with the Sales Rep role.
+
 ### **Audiences data is accessible in Claude but returns generic results in ChatGPT**
 
 The MCP exposes the same tools and Audiences capabilities to both Claude and ChatGPT — there's no platform-specific restriction on Audiences access. When ChatGPT returns generic results where Claude returns rich Audiences data, the cause is almost always an org-level action restriction on the OpenAI side (same fix as above).
