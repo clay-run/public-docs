@@ -32,6 +32,7 @@ For advanced query syntax, use [Find with query](finding-companies-and-people-in
 
 1.  Configure the source to your preferences:
     -   **Industries** to include and exclude — choose from a fixed list of 457 industry values; see [the FAQ below](#what-are-all-the-industries-in-the-industries-filter) for the full list
+    -   **NAICS codes** — If this filter appears in your workspace, select codes from the [2022 NAICS taxonomy](https://www.census.gov/naics/) published by the U.S. Census Bureau.
     -   **Company size** — The self-reported size band on the company's profile (e.g., 11–50, 51–200). Select one or more bands from the dropdown.
     -   **Annual revenue ranges** — Filter by revenue brackets from $0–$500K up to $100B+.
     -   **Funding raised** — Filter by total funding raised across all known rounds, in pre-set ranges (for example, $1M–$5M, $5M–$10M). This reflects cumulative funding across all rounds, not the most recent round alone. To target companies that raised recently, use a signal (such as **Monitor for news & fundraising**) or enrich for the latest funding round with an integration like Crunchbase.
