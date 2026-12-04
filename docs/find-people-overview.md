@@ -154,6 +154,10 @@ Compare each missing person against your Find People search settings and check t
 
 To change the filters, follow the steps in [How do I adjust or refine my search criteria on an existing Find People table?](#how-do-i-adjust-or-refine-my-search-criteria-on-an-existing-find-people-table), then re-run the source. People the search already imported won't be added again. For job title phrasing tips, see the people search FAQs in [Guide: Finding companies and people in Clay](finding-companies-and-people-in-clay.md#faqs).
 
+### Why does Find People show "Unknown field 'country_name' in experience expression"?
+
+In upgraded search, **Experience country** filters where the role is based. To filter on the employer’s location inside an experience group, add a **Company location** group and put **Country** inside it. Putting that company field directly in the experience group can produce this error. A person-level **Country** filter outside the group applies to the person’s profile location.
+
 ### Why does my Find People table show job titles I excluded, like HR or Intern?
 
 If you excluded job titles in your Find People search (for example, **Job title doesn't contain** Human Resources, Intern, HR) but the **Job Title** column in your table still shows those titles, check your **Target companies** setting.
