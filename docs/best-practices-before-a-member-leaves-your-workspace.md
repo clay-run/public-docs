@@ -64,6 +64,12 @@ Review the email accounts tied to the departing member so sender names and repli
 3.  For an account purchased through Clay, open the three-dot menu and select `Update sender variables` to change the name recipients see, then `Assign to user` to route replies to someone still on the team. Updating the sender variables is the better move here than deleting the account or its domain.
 4.  For an account you connected yourself, open the three-dot menu and select `Delete account` if the address is going away with the member.
 
+## Revoke sign-in and workspace access
+
+If the departing member uses single sign-on (SSO), revoke their assignment to the Clay app in your identity provider to prevent future sign-ins through that connection.
+
+For each workspace they should lose access to, remove manually managed memberships in `Settings` > `Team`. For memberships managed by [SCIM provisioning](https://university.clay.com/docs/scim-provisioning), unassign the user from Clay or deactivate them in your identity provider, then confirm the membership is gone after the directory sync.
+
 ## FAQs
 
 ### What happens if I try to remove my only admin?
