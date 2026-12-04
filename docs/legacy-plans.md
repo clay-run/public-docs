@@ -98,6 +98,10 @@ No. New features (Ads, new integrations, advanced orchestration) are only availa
 
 After April 10, 2026 11:59pm PDT, any plan change forces migration to modern plans. Legacy customers cannot switch between legacy plans or return to legacy plans once they leave.
 
+**How are unused credits handled when I move to a modern plan?**
+
+If your immediate move to a higher-priced modern plan qualifies for proration, the checkout summary can include an `Unused plan credit` for eligible unused Data Credits. After payment, your Data Credit balance resets to the modern plan's allowance. Moving from annual to monthly billing does not qualify for this credit. Check [upgrade proration eligibility and calculation](plans-and-billing.md#is-upgrading-my-plan-prorated) before confirming.
+
 **What specifically changes if I move from Explorer (Legacy) to the Launch plan?**
 
 Here is a breakdown of what you gain, lose, and what changes when migrating from Explorer (Legacy) to the modern Launch plan.
