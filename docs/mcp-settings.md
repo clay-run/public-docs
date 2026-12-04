@@ -20,19 +20,15 @@ Credit controls and usage monitoring are available on all modern paid plans (Lau
 
 Audiences controls are available to workspaces with Clay Audiences enabled — contact support if you're unsure whether your workspace qualifies.  
 
-The `MCP for reps` option on [Functions](#enabling-a-function-for-mcp) (reusable enrichment workflows built in Clay) is available on modern Launch, Growth, Enterprise, and Legacy Enterprise plans.
-
 Glean integration is available on Enterprise plans only.
 
 ## **Enabling a function for MCP**
 
 Functions are reusable enrichment workflows built in Clay that reps can invoke directly from ChatGPT, Claude, or Glean with a single prompt. Admins and editors build them once and enable them for MCP — reps never need to open Clay to use them.
 
-1.  Go to the `Functions` tab in your workspace and find the function you want (or click `+ New function` to create a new one.)
-2.  Click the function to open it's settings and check `MCP for reps` in the Integrations section.
-    -   Set a name and description for the MCP app — this is what reps see when browsing available functions, so make it actionable (e.g., _"Company enrichment waterfall"_ or _"Outbound email generator"_).
+To expose a Function, open its **Integrations** settings and select `Users`. If people with the Sales Rep role should be able to run it, select `Sales rep` under **Roles**. Use the `Routine name` and `Description` fields to describe what the Function does. Selecting `Users` also exposes the Function through the Clay public API and CLI.
 
-_For more information about functions, check out our_ [_full doc_](https://university.clay.com/docs/functions)_._
+Workflows use the same integration controls. See [Workflow setup and troubleshooting](https://university.clay.com/docs/mcp-troubleshooting-and-faqs) for the steps to share a workflow with reps.
 
 ## How Actions are spent through MCP
 
@@ -95,8 +91,6 @@ Use the Clay app or the Clay CLI to create and edit segments and fields. MCP for
 The native Clay MCP contact enrichment — including the `search-contacts` and `add-contact-data-points` tools, which replaced the older "Find and Enrich list of contacts" tool — runs a preset set of enrichment steps. It does not run the multi-provider waterfall you may have set up in your Clay tables. As a result, contacts that are only findable via a specific waterfall provider may return an email in your Clay table but not through MCP.
 
 **To bring your waterfall coverage into MCP**, wrap the waterfall in a Clay Function and enable it for MCP. See [Enabling a function for MCP](#enabling-a-function-for-mcp) above for step-by-step instructions. Once enabled, you and your reps can invoke the waterfall function directly from Claude or ChatGPT.
-
-The `MCP for reps` option requires a modern Launch, Growth, Enterprise, or Legacy Enterprise plan.
 
 ### Does Clay provide an MCP server URL I can paste into any AI tool?
 
@@ -165,7 +159,7 @@ To apply the same ICP check every time a rep uses Clay from Claude, put your ICP
 
 1.  In the `Functions` tab, build a Function that holds your fixed ICP qualification logic.
 2.  Give the Function outputs such as `is_icp`, `icp_score`, and `qualification_reason`. When a rep runs the Function from Claude, these output fields come back in the conversation.
-3.  Check `MCP for reps` on the Function so reps can run it from Claude, ChatGPT, or Glean (see [Enabling a function for MCP](#enabling-a-function-for-mcp)).
+3.  Select `Users` in the Function’s **Integrations** settings so reps can run it from Claude, ChatGPT, or Glean (see [Enabling a function for MCP](#enabling-a-function-for-mcp)).
 4.  Have reps run the ICP Function first, and only go on to enrichment or outreach when `is_icp` is true.
 5.  For reps who only use Clay through AI tools, assign the **Sales Rep** role (currently in beta — contact support to request access for your workspace). This role gives them MCP access without access to tables, workbooks, or other workspace resources (see [What role should I assign to team members who will only use Clay through MCP?](#what-role-should-i-assign-to-team-members-who-will-only-use-clay-through-mcp)).
 
