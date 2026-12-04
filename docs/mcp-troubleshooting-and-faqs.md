@@ -41,9 +41,9 @@ This happens when a rep runs the Clay MCP connection flow in their AI tool _befo
 
 If the original invite expired, resend it from `Settings → Team`.
 
-#### **Viewer-role users can't complete the MCP OAuth flow**
+#### **A Viewer can connect through MCP for Reps**
 
-The Viewer role doesn't have permission to complete the MCP connection. Upgrade the user to **Sales Rep** (preferred — restricts them to MCP only) or **Editor** before they attempt to connect.
+The Viewer role controls access in Clay’s web app. Viewers can connect through MCP for Reps when workspace policy allows their client, and routine access still depends on how the routine is shared. If authorization fails, verify the viewer accepted the workspace invite and check **Allowed MCP clients** in `Agent users`.
 
 #### **Enrichment returning no results after connecting**
 
@@ -61,7 +61,7 @@ Check the following in order:
 2.  Confirm `Users` is checked under `Edit function settings` → `Integrations` — not just that the function exists. If the rep has the **Sales Rep** role, also confirm `Sales rep` is checked under `Roles`.
 3.  Confirm the function has a **name and description** set. These are required for reps to see and invoke it.
 4.  Confirm the function has an **enrichment or output column** — toggling MCP and setting inputs alone won't populate data without a column that actually returns results.
-5.  Confirm the rep has been added to the workspace with a role of Sales Rep, Editor, or Admin.
+5.  Confirm the rep is an active member of the workspace and the MCP client is connected to that workspace.
 
 If you edit a published Function, reps keep running the published version through MCP. To make your draft changes available to reps, click `Review changes` → `Publish to function`.
 
@@ -164,7 +164,7 @@ Yes. Credit cost is identical regardless of where the Function is triggered. If 
 Set a default credit limit on the `Agent users` page before reps connect — this applies automatically to every new rep. You can also set per-user overrides for heavier or lighter users. The **Sales Rep** role provides an additional layer: reps with this role can only invoke Functions and workflows that you've explicitly enabled.
 
 **Can I remove a rep's "connected" status from the Agent users page?**  
-Not directly — admins can't revoke an OAuth connection from the `Agent users` page itself. To block access, either remove the rep from the workspace entirely (`Settings → Team`) or set their credit limit to 0, which hard-blocks any further actions without removing them.
+To remove workspace access, remove the member in **Settings → Team**. A credit limit of `0` blocks paid activity subject to that cap. Eligible searches can still run.
 
 ### **Product behavior**
 
