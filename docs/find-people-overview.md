@@ -94,7 +94,7 @@ Each result includes a **Structured Location** object in the cell details with g
 
 ## Enriching your results
 
-**Note on data freshness:** Find People results come from a periodically refreshed index — not a live LinkedIn lookup at search time. A person's job title or company in the results may not reflect their most recent LinkedIn update. To get current employment data, run **Enrich Person** after importing — this fetches the live profile and returns the most up-to-date job title and company information.
+**Note on data freshness:** Find People uses a periodically refreshed index. To check employment details after importing, run **Enrich Person**. Its results can also come from a stored profile. See [how often company and people data is updated](finding-companies-and-people-in-clay.md#how-often-is-company-and-people-data-updated).
 
 After importing Find People results, use Clay's enrichments to add contact information such as work email and mobile phone numbers.
 

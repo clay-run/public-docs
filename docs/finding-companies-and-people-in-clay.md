@@ -737,8 +737,8 @@ Two main causes:
 
 The answer depends on which feature you're using:
 
--   **Enrich Person** — data is fetched close to real-time each time you run the enrichment, pulling the provider's latest available data at the moment of the run.
--   **Enrich Company** — Enrich Company looks up the company in Clay's own company dataset. If the company's record is missing or hasn't been updated in more than 180 days, Enrich Company can fetch fresher data at the moment of the run.
+-   **Enrich Person** — Clay can reuse a recently fetched profile. A cached result reflects the provider data at the time it was fetched. Even a fresh request depends on what the provider has available.
+-   **Enrich Company** — Enrich Company looks up the company in Clay's own company dataset. If the company's record is missing or hasn't been updated in more than 180 days, Enrich Company can fetch fresher data at the moment of the run. The **Last Refresh** field shows when the stored company record was last updated. Results fetched at run time may have no **Last Refresh** value.
 -   **Find People / Find Companies / Find Contacts at Company (CPJ sourcing)** — these features draw from a pre-indexed dataset that providers refresh through bulk record processing. Results can show some deviation from what you see live on LinkedIn, because the index reflects the provider's most recent batch update rather than an immediate lookup. Data freshness has improved significantly over time, so deviation is rarely a problem in practice.
 
 Across all three, high-importance profiles (frequently accessed records, decision-makers, active companies) refresh more often than long-tail profiles.
@@ -750,7 +750,7 @@ Professional profile URLs returned by **Find people** come from Clay's stored pe
 To get the current profile URL for rows with broken links:
 
 1.  In your people table, click **Add enrichment**, search for **Enrich person**, and add it. Map the **Professional URL** input to the profile URL column from Find people.
-2.  Run Enrich person on the rows with broken links. Enrich person makes a live profile lookup each time it runs, so its **Url** output returns the person's current profile URL — including the new URL if they changed it.
+2.  Run Enrich person on the rows with broken links. Check its **Url** output for an updated profile URL. A recently cached result can still contain the older URL.
 3.  Use the **Url** returned by Enrich person instead of the original Find people profile URL.
 
 If the person deleted their account entirely, there is no current profile to look up, so Enrich person can return **❌ No Profile Found** for that row. In that case, there is no working profile URL for that person to replace the broken one.
