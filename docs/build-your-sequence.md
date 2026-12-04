@@ -48,6 +48,7 @@ Type `/` anywhere in a subject line or message body to open the insert menu — 
 | Any lead field, listed by name | A value from that lead's record in Audiences — first name, company, job title, and so on. Each row shows a sample value beside it so you can tell similar fields apart. |
 | AI snippet | A piece of copy written per lead by AI, from a brief you write once. |
 | Spintax | One value picked at random, per lead, from a short list of alternatives you supply. |
+| Unsubscribe rule | One of 20 Clay-approved opt-out lines, picked at random per lead, that invite the lead to reply if they don't want more emails. Message body only. |
 | Sender data | Opens a submenu of details drawn from whichever sending account the email goes out from. |
 | Link | A hyperlink with its own display text. Appears only when Enable HTML is on. Both the URL and the Label accept lead fields and sender variables. |
 
@@ -100,6 +101,18 @@ Spintax randomizes wording so that no two leads receive a byte-identical email �
 3.  Choose `Save`. Closing the panel with fewer than two values removes the token again, and clicking a saved token reopens the panel whenever you want to change the list.
 
 Clay picks one of those alternatives at random for each lead. Spintax is a deliverability tool, not a measurement tool: Clay doesn't track which alternative a lead received, so if you want to know which of two phrasings performs better, run an [A/B test](https://university.clay.com/docs/ab-test-sequence-copy) instead.
+
+### Unsubscribe rule
+
+The Unsubscribe rule adds a polite opt-out line to a message body, such as "A reply of 'no' is enough and I'll step out of your inbox." Clay keeps a fixed list of 20 approved opt-out lines. Each lead gets one of the 20 lines, picked at random, so the closing line varies the way spintax does. The Unsubscribe rule works in plaintext sequences because it is a line of text, not a link.
+
+1.  Type `/` in a message body, or open the variable menu, and choose `Unsubscribe rule`.
+2.  The Unsubscribe rule appears in the message as a locked `Unsubscribe rule · 20 options` chip. When a lead is selected in the preview, the chip shows one of the approved lines.
+3.  Click the chip to open `Unsubscribe rule options`, which lists all 20 lines. Choose `Remove` to delete the Unsubscribe rule from the message, or `Done` to close the list.
+
+The 20 Unsubscribe rule lines are set by Clay and you can't edit them, only remove the chip. To write your own opt-out wording, type it into the message or use spintax instead. The Unsubscribe rule isn't available in a `Subject`, inside a link, or inside an AI snippet brief. The spam check reads all 20 lines, the same way it reads every spintax option.
+
+The Unsubscribe rule doesn't add an unsubscribe link and doesn't unsubscribe anyone automatically. A lead who replies to opt out is handled like any other reply. To add a clickable unsubscribe link, turn on `Enable HTML` and `Enable unsubscribe link` (see [Plaintext vs. HTML](#plaintext-vs-html)).
 
 ## AI snippets
 
