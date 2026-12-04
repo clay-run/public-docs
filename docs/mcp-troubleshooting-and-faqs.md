@@ -57,10 +57,13 @@ If a rep's connection appears active but enrichments return nothing, the connect
 
 Check the following in order:
 
-1.  Confirm `Users` is checked under `Edit function settings` → `Integrations` — not just that the function exists. If the rep has the **Sales Rep** role, also confirm `Sales rep` is checked under `Roles`.
-2.  Confirm the function has a **name and description** set. These are required for reps to see and invoke it.
-3.  Confirm the function has an **enrichment or output column** — toggling MCP and setting inputs alone won't populate data without a column that actually returns results.
-4.  Confirm the rep has been added to the workspace with a role of Sales Rep, Editor, or Admin.
+1.  Confirm the Function has been published. If it has only ever been a draft, open it and click `Review changes` → `Publish`. Then check its integration settings.
+2.  Confirm `Users` is checked under `Edit function settings` → `Integrations` — not just that the function exists. If the rep has the **Sales Rep** role, also confirm `Sales rep` is checked under `Roles`.
+3.  Confirm the function has a **name and description** set. These are required for reps to see and invoke it.
+4.  Confirm the function has an **enrichment or output column** — toggling MCP and setting inputs alone won't populate data without a column that actually returns results.
+5.  Confirm the rep has been added to the workspace with a role of Sales Rep, Editor, or Admin.
+
+If you edit a published Function, reps keep running the published version through MCP. To make your draft changes available to reps, click `Review changes` → `Publish to function`.
 
 #### **A rep gets "Routine "workflow:..." not found or unavailable through MCP"**
 
