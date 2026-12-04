@@ -122,7 +122,9 @@ To request a refund for a recent charge, contact [Clay support](https://app.clay
 
 ## Workspace row limit
 
-All workspaces have a global row limit of **10 million rows** across all tables. This cap counts rows in every table in your workspace, regardless of plan. If you reach this limit, you may see the error **"Your Subscription Does Not Allow Any More Records."**
+The default workspace limit is **10 million rows** across all tables. Some workspaces have a different limit. When your workspace is at its limit, it cannot add more table rows until you free up capacity. An API response may say **"Your plan does not allow any more records"**.
+
+If you've deleted unused tables and still need more capacity, contact [Clay support](https://app.clay.com) with the number of rows you expect to need and your use case.
 
 Deleting a table removes its rows from your workspace row count immediately — rows are freed as soon as the table is moved to Trash, without requiring permanent deletion from Trash.
 
