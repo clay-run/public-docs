@@ -152,6 +152,10 @@ To find companies that use a specific technology, use one of these options:
 
 You can't use a Companies audience segment to limit which companies a Find Companies search returns. In Find Companies, audience segments can be used only to exclude companies from the results.
 
+### How do I target specific companies by domain or company page URL?
+
+If your search shows **Company identifiers**, choose one identifier type and add the domains or company page URLs. If you already know the exact company, use its company page URL. A description keyword such as `Amazon` can also match a company that mentions it in its profile. If the preview shows an estimated total, see [why the total can differ from the import](#why-does-my-table-show-fewer-rows-than-the-preview-count).
+
 ### Why does my table show fewer rows than the preview count?
 
 **The import may still be in progress.** Find Companies imports process asynchronously — rows are added in batches. If you check right after clicking Import, the row count will be lower than the final total. Wait a minute and refresh to see the complete count.
