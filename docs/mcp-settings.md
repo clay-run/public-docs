@@ -12,7 +12,7 @@ MCP (Model Context Protocol) is how Clay connects your workspace to AI tools lik
 
 Clay's MCP integrations are pre-built apps within each supported platform's native connector or app directory — not a generic server URL you configure manually.
 
-Navigate to it from the Clay homepage by clicking `Agent users` under **Orchestration** in the left sidebar. The MCP settings page is only visible to workspace admins — if you don't see it in the sidebar, ask your workspace admin.
+From the Clay homepage, select `Agent users` under **Orchestration** in the left sidebar. The page is in beta and is available to workspace admins. Its URL ends in `/mcp`, and some in-product messages still call it `MCP`.
 
 **Note:**  
 
@@ -47,11 +47,11 @@ Credit limits cap how many Clay credits a rep can spend through ChatGPT, Claude,
 There are two levels of control:
 
 -   **Default credit limit** — applies automatically to all new MCP users when they first connect ChatGPT, Claude, or Glean. Click `Set default limit` to configure. Reps without an individual override inherit this limit at their first connection — until then, they show `No limit`. To apply the default to current workspace members right away, see [Why do new MCP users show `No limit` after I set a default credit limit?](#why-do-new-mcp-users-show-no-limit-after-i-set-a-default-credit-limit)
--   **Per-user override** — find the rep in the user table and click the pencil icon next to their `Credit limit` to set an individual amount. Their current usage tracks against this limit in real time (e.g., `0 / 1,000`). Reps showing `No limit` have no cap applied.
+-   **Per-user override** — find the rep in the user table and click the pencil icon next to their `Credit limit` to set an individual amount. Their current usage tracks against this limit in real time (e.g., `0 / 1,000`). Reps showing `No limit` have no cap applied. To remove a user’s cap, open `Edit credit limit`, clear the field, and click `Remove limit`. The user then shows `No limit`.
 
 ## Monitoring usage
 
-The `MCP users` table lists all workspace members, including those who haven't yet connected Clay to an external platform. Connected members appear at the top; remaining workspace members appear below, sorted by name. Admins can pre-assign credit limits and Salesforce IDs for any member before the member connects an MCP client.
+The `Agent users` table lists all workspace members, including those who haven't yet connected Clay to an external platform. Connected members appear at the top; remaining workspace members appear below, sorted by name. Admins can pre-assign credit limits and Salesforce IDs for any member before the member connects an MCP client.
 
 -   **Name** — rep's name and email address
 -   **Platforms** — icons indicating which platforms the rep has connected (ChatGPT, Claude, Glean, or a combination). Members who haven't connected yet show no platform icons.
@@ -65,12 +65,12 @@ MCP credit usage also appears at `Settings` → `Usage`, on the `MCP` tab. Spend
 
 ## Audiences controls
 
-If your workspace uses Clay Audiences, two additional workspace-level toggles appear on the `MCP` page:
+If your workspace uses Clay Audiences, two additional workspace-level toggles appear on the `Agent users` page:
 
 -   **Sync user IDs from audiences** — continuously syncs audience data to match MCP users to the Salesforce accounts they own. Updates run incrementally every 15 minutes, with a full sync once a week.
 -   **Restrict account querying by Salesforce owner** — when enabled (the default when Salesforce is connected), reps can only query accounts they own in Salesforce. When disabled, reps can query any account in the synced audience.
 
-**Troubleshooting — error: "Contact queries are not available in this workspace":** If a rep using Clay through Claude or ChatGPT sees the error `Contact queries are not available when account ownership restriction is enabled. Disable "Restrict account querying by Salesforce owner" in workspace MCP settings to use contact queries`, the **Restrict account querying by Salesforce owner** toggle is on. Click `MCP` under **Orchestration** in the left sidebar and disable it. The MCP page is only visible to workspace admins — if you don't see it in the sidebar, ask your workspace admin to make the change.
+**Troubleshooting — error: "Contact queries are not available in this workspace":** If a rep using Clay through Claude or ChatGPT sees the error `Contact queries are not available when account ownership restriction is enabled. Disable "Restrict account querying by Salesforce owner" in workspace MCP settings to use contact queries`, the **Restrict account querying by Salesforce owner** toggle is on. Click `Agent users` under **Orchestration** in the left sidebar and disable it. The `Agent users` page is only visible to workspace admins — if you don't see it in the sidebar, ask your workspace admin to make the change.
 
 **Troubleshooting — rep sees no results when querying Audiences:** When `Restrict account querying by Salesforce owner` is on, results are scoped to accounts the rep owns in Salesforce. A rep who owns no accounts (or whose Salesforce ownership hasn't synced yet) will receive empty results — which can look like the feature isn't working. To resolve: either disable `Restrict account querying by Salesforce owner` so the rep can see all workspace accounts, or ensure `Sync user IDs from audiences` is on and the rep's Salesforce account ownership is correctly mapped.
 
@@ -117,7 +117,7 @@ If a team member already has Viewer, Member, or Admin access to your workspace, 
 
 To invite MCP-only users: go to `Settings` → `Team`, click `+ Invite`, enter their email address, and select **Sales Rep** from the role dropdown.
 
-**Important:** Team members must accept their workspace invite email *before* connecting Clay to Claude, ChatGPT, or Glean. If a rep goes through the Clay MCP connection flow before accepting the invite, they'll be routed into a new personal workspace instead of your team workspace — and they won't appear in your `MCP users` table or be eligible for credit allocation.
+**Important:** Team members must accept their workspace invite email *before* connecting Clay to Claude, ChatGPT, or Glean. If a rep goes through the Clay MCP connection flow before accepting the invite, they'll be routed into a new personal workspace instead of your team workspace — and they won't appear in your `Agent users` table or be eligible for credit allocation.
 
 If this happens: have the rep disconnect Clay in their AI tool (remove and re-add the connector), then during re-authorization select your team workspace instead of "Personal Workspace." If invite links have expired, remove the user from `Settings → Team` and resend the invite before they reconnect.
 
@@ -145,7 +145,7 @@ Your Clay workspace data and workflows are unaffected — only the connection fr
 
 ### Can admins remove a rep's access to Clay in ChatGPT or Claude?
 
-Yes, by removing them from your workspace. While admins cannot directly revoke a rep's MCP connection from the `MCP` page, they can remove the rep from the workspace entirely. If a rep is not added to your workspace, they won't have access to the data and workflows in your Clay instance. Alternatively, to limit usage without removing access, set their credit limit to a low value.
+Yes, by removing them from your workspace. While admins cannot directly revoke a rep's MCP connection from the `Agent users` page, they can remove the rep from the workspace entirely. If a rep is not added to your workspace, they won't have access to the data and workflows in your Clay instance. Alternatively, to limit usage without removing access, set their credit limit to a low value.
 
 ### How do I make sure reps only send ICP accounts from Claude to Clay?
 
@@ -159,7 +159,7 @@ To apply the same ICP check every time a rep uses Clay from Claude, put your ICP
 4.  Have reps run the ICP Function first, and only go on to enrichment or outreach when `is_icp` is true.
 5.  For reps who only use Clay through AI tools, assign the **Sales Rep** role (currently in beta — contact support to request access for your workspace). This role gives them MCP access without access to tables, workbooks, or other workspace resources (see [What role should I assign to team members who will only use Clay through MCP?](#what-role-should-i-assign-to-team-members-who-will-only-use-clay-through-mcp)).
 
-**Limitation:** Turning on `MCP for reps` adds the Function alongside Clay's built-in MCP tools. It doesn't replace them. Reps can still search for people and add contact or company data points straight from Claude, without going through your ICP Function. Clay has no setting that turns off the built-in tools or limits a rep to specific Functions. To cap what a rep can spend, set their credit limit in the `MCP users` table. A credit limit of `0` blocks enrichments and Functions through AI tools. Searches that don't add paid data points still run.
+**Limitation:** Turning on `MCP for reps` adds the Function alongside Clay's built-in MCP tools. It doesn't replace them. Reps can still search for people and add contact or company data points straight from Claude, without going through your ICP Function. Clay has no setting that turns off the built-in tools or limits a rep to specific Functions. To cap what a rep can spend, set their credit limit in the `Agent users` table. A credit limit of `0` blocks enrichments and Functions through AI tools. Searches that don't add paid data points still run.
 
 ### When do credits reset?
 
@@ -167,7 +167,7 @@ The MCP user credit limit is a rolling monthly limit. Credit spend automatically
 
 ### What happens when a rep hits their credit limit?
 
-Further actions through ChatGPT, Claude, or Glean are hard-blocked until the monthly reset — the rep won't be able to run enrichments or invoke Functions. Admins can increase the per-user limit at any time from the `MCP users` table to restore access immediately.
+Further actions through ChatGPT, Claude, or Glean are hard-blocked until the monthly reset — the rep won't be able to run enrichments or invoke Functions. Admins can increase the per-user limit at any time from the `Agent users` table to restore access immediately.
 
 ### Why am I seeing `ERROR_WORKSPACE_SALES_REP_CREDIT_LIMIT_REACHED` in Claude or ChatGPT?
 
@@ -175,13 +175,13 @@ The error `ERROR_WORKSPACE_SALES_REP_CREDIT_LIMIT_REACHED` means the Clay user m
 
 Despite `SALES_REP` in the error name, the MCP credit limit applies to every workspace member who uses Clay through an AI tool — including workspace admins, Members, and Viewers — not only users with the Sales Rep role. The MCP credit limit is available on all modern paid plans (Launch, Growth, Enterprise) and Legacy Enterprise.
 
-This error is not caused by workbook credit limits under `Settings → Usage → Workbook limits`. The MCP credit limit is managed only on the `MCP` page.
+This error is not caused by workbook credit limits under `Settings → Usage → Workbook limits`. The MCP credit limit is managed only on the `Agent users` page.
 
 To remove the error, a workspace admin raises the user's MCP credit limit:
 
-1.  From the Clay homepage, click `MCP` under **Orchestration** in the left sidebar.
-2.  In the `MCP users` table, find the user (search by name or email — admins can find themselves here too).
-3.  Click the pencil icon next to their `Credit limit` and enter a higher amount. The user can run enrichments again on their next request in Claude or ChatGPT.
+1.  From the Clay homepage, click `Agent users` under **Orchestration** in the left sidebar.
+2.  In the `Agent users` table, find the user (search by name or email — admins can find themselves here too).
+3.  Click the pencil icon next to their `Credit limit` to open `Edit credit limit`. Enter a higher amount and click `Save`, or clear the field and click `Remove limit` so the user shows `No limit` and the MCP credit limit no longer caps their usage. The user can run enrichments again on their next request in Claude or ChatGPT.
 
 The **Default credit limit** card on the `Agent users` page sets the limit applied to new agent users when they first connect an AI tool. New workspaces start without a default limit. The card shows `Set default limit`, and users who connect before an admin sets one show `No limit`. Existing workspaces keep their configured default until an admin changes it.
 
@@ -206,11 +206,11 @@ The default limit is a workspace-wide setting that applies automatically to any 
 
 ### Why do new MCP users show `No limit` after I set a default credit limit?
 
-The MCP default credit limit isn't applied when you invite or add a user to your workspace. Clay copies the default credit limit onto a user the first time that user connects Clay to ChatGPT, Claude, Glean, or another AI tool. Until that first connection, the user has no credit limit of their own, so the `Credit limit` column in the `MCP users` table shows `No limit` — even though a workspace default is set. Users who already have a manually set limit keep it when they first connect; the default doesn't replace it.
+The MCP default credit limit isn't applied when you invite or add a user to your workspace. Clay copies the default credit limit onto a user the first time that user connects Clay to ChatGPT, Claude, Glean, or another AI tool. Until that first connection, the user has no credit limit of their own, so the `Credit limit` column in the `Agent users` table shows `No limit` — even though a workspace default is set. Users who already have a manually set limit keep it when they first connect; the default doesn't replace it.
 
 To make sure every user is capped by the MCP default credit limit, a workspace admin can do either of the following:
 
--   **Apply the default to current members.** From the Clay homepage, click `MCP` under **Orchestration** in the left sidebar. In the **Default credit limit** card, click `Set default limit` (or the pencil icon next to the current default), enter the amount, and set `Apply to` to `New and existing users`. Clay applies the limit to every current workspace member, including members who haven't connected an AI tool yet, and to future users. This overwrites any manually set individual limits — the modal warns: "This will overwrite any manually-set individual credit limits."
--   **Set individual limits before users connect.** In the `MCP users` table, click the pencil icon (`Set credit limit`) next to a user who shows `No limit` and enter an amount. Use this if you want to cap specific users without overwriting other users' manual limits.
+-   **Apply the default to current members.** From the Clay homepage, click `Agent users` under **Orchestration** in the left sidebar. In the **Default credit limit** card, click `Set default limit` (or the pencil icon next to the current default), enter the amount, and set `Apply to` to `New and existing users`. Clay applies the limit to every current workspace member, including members who haven't connected an AI tool yet, and to future users. This overwrites any manually set individual limits — the modal warns: "This will overwrite any manually-set individual credit limits."
+-   **Set individual limits before users connect.** In the `Agent users` table, click the pencil icon (`Set credit limit`) next to a user who shows `No limit` and enter an amount. Use this if you want to cap specific users without overwriting other users' manual limits.
 
 Choosing `New users only` saves the default without changing current members — they keep their existing limit, or `No limit` until they first connect. After saving, the `Credit limit` column shows the limit (for example, `1,000 credits`) for each user it was applied to.
