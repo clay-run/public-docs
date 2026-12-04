@@ -54,7 +54,7 @@ Your new plan will activate immediately, and any applicable charges will be appl
 -   **Monthly pricing:** $0
 -   **Table limit:** 200 rows per table
 -   **Key limitations:**
-    -   Source record limit: up to **100 records total** per source across all runs (compared to 15,000+ on paid plans). Once a source reaches this limit, it stops adding new records — create a new source to continue.
+    -   Find People and Find Companies sources can add up to **100 records total** each across all runs. Once a source reaches its limit, create a new source to continue. See [source record limits by plan](finding-companies-and-people-in-clay.md#your-source-has-exceeded-your-plans-limit-error-on-find-companies-or-find-people).
     -   Scheduled source runs are not available
     -   Phone number enrichments are not available (see [Trials](#trials) for details)
     -   CRM integrations (e.g., HubSpot, Salesforce, Pipedrive) require Growth plan or higher
