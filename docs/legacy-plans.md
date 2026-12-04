@@ -86,6 +86,10 @@ Growth charges for **Actions** in addition to Data Credits. Your Starter (Legacy
 
 No. Legacy plan subscriptions are closed to new and returning subscribers as of April 10, 2026. If you are not currently on an active legacy plan — including customers who previously cancelled their legacy subscription — the legacy plan option is no longer available in the billing UI. To subscribe to Clay, choose from the [current plans](https://www.clay.com/pricing).
 
+**Can I lower my bill by switching to a modern plan?**
+
+Compare your current subscription price and billing interval with the options on the [pricing page](https://www.clay.com/pricing). If your legacy plan costs less than the modern option you need, keeping it preserves your current subscription price. A move to a modern plan is permanent.
+
 **How long will legacy plans be supported?**
 
 Legacy plans will be supported for the foreseeable future with bug fixes, security updates, and quality of life improvements. We may sunset legacy plans in the long term as they become a smaller part of our customer base.
