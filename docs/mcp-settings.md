@@ -53,7 +53,7 @@ There are two levels of control:
 
 ## Monitoring usage
 
-The `Agent users` table lists all workspace members, including those who haven't yet connected Clay to an external platform. Connected members appear at the top; remaining workspace members appear below, sorted by name. Admins can pre-assign credit limits and Salesforce IDs for any member before the member connects an MCP client.
+The `Agent users` table lists active workspace members, including members who haven’t connected an AI tool. Pending invites appear in **Settings → Team**. Connected members appear first. Admins can pre-assign credit limits and Salesforce IDs before a member connects an MCP client.
 
 -   **Name** — rep's name and email address
 -   **Platforms** — icons indicating which platforms the rep has connected (ChatGPT, Claude, Glean, or a combination). Members who haven't connected yet show no platform icons.
@@ -74,6 +74,8 @@ If Credit Budgets is enabled in your workspace, admins can assign a user's MCP s
 3.  Click `Change budget` to confirm. To clear an assignment, select `No budget` and confirm with `Remove budget`.
 
 An assigned budget adds a spending cap alongside the user's individual credit limit, if one is set. For budget access and budget-level spend controls, see [Credit budgets](https://university.clay.com/docs/credit-budgets).
+
+If the budget you want is missing from the dropdown, check whether the member can use it. In **Settings → Budgets**, edit the budget to grant them access directly or through a group, then return to `Agent users` to assign it. A previously assigned budget can remain visible even after the member loses access to it.
 
 ## Audiences controls
 

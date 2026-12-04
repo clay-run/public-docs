@@ -45,6 +45,10 @@ If the original invite expired, resend it from `Settings → Team`.
 
 The Viewer role controls access in Clay’s web app. Viewers can connect through MCP for Reps when workspace policy allows their client, and routine access still depends on how the routine is shared. If authorization fails, verify the viewer accepted the workspace invite and check **Allowed MCP clients** in `Agent users`.
 
+#### **An invited rep is missing from Agent users**
+
+If **Invite users** says the person is already a member and you can’t find them in `Agent users`, check **Settings → Team** for a pending invite. Ask the rep to accept it. An active member can appear in `Agent users` before connecting Clay to an AI tool.
+
 #### **Enrichment returning no results after connecting**
 
 If a rep's connection appears active but enrichments return nothing, the connection may have gone out of sync.
