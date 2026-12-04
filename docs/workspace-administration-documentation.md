@@ -185,6 +185,10 @@ To invite a new member to your workspace:
 
 The invited person will receive an email to join the workspace with the specified role.
 
+With single sign-on (SSO), a first sign-in can create a Clay account. Workspace access is separate. For manual invitations, assign the Clay app to each user in your identity provider if required, then ask them to open the email invite and sign in with the address you invited. Enterprise workspaces can also use [Trusted domain access](https://university.clay.com/docs/trusted-domain-access) for eligible teammates to join, or [SCIM provisioning](https://university.clay.com/docs/scim-provisioning) to sync workspace membership.
+
+If a teammate already signed in and landed in a personal workspace, send or resend the company workspace invite. They can open it and select `Accept invite` while signed in with the invited address. Clay opens the workspace when they accept. They can also select it from the workspace switcher after accepting.
+
 ## **Change a team member's role**
 
 To update a member's role:
