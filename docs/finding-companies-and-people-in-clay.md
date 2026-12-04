@@ -293,6 +293,8 @@ This is the current way to suppress your existing CRM or list against new search
 
 **Plan availability:** The exclusion option in source settings is available on Launch plan and above. It is not available on Free or Starter plans.
 
+To exclude companies based on a CRM field, first use the field to build a list in your CRM. For Salesforce, [import a filtered list view](salesforce-integration-overview.md) or export a report to CSV. Include a company domain or company page URL for each account, then add the imported table or CSV under **Exclude companies**.
+
 ### Exclusions apply to future source runs — not existing rows
 
 Exclusion sources filter companies from **new imports only** — they do not remove or hide rows that are already in your table. If you add an exclusion list to the source settings of an existing, populated table, the rows that are already there are not affected.
