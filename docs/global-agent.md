@@ -255,3 +255,5 @@ If you’d rather add the rows to a table you already have, open that table and 
 ### Should I use `Core` or `Deep`?
 
 The picker in the message box sets how much reasoning the global agent puts into your next message. `Core` is the default and covers most everyday work. `Deep` reasons longer, for complex work such as building a new workflow from scratch, and can spend more credits as a result. You can switch between them on any message.
+
+The global agent remembers the last level you picked. New chats start with your most recent choice of `Core` or `Deep`, even after you reload the page, and each existing chat keeps the level it was using. The choice is saved to your user account, so it follows you across workspaces. If you've never picked a level, new chats start on `Core`.
