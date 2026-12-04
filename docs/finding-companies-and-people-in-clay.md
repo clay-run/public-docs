@@ -61,7 +61,7 @@ Industry categories map to the categories companies self-select on LinkedIn — 
 
 ### Use AI filters to avoid paying for data you won't use
 
-A common TAM sourcing mistake is pulling a large list and then running enrichments afterward to qualify it — which means paying credits for companies you'll ultimately discard. **AI filters** (sub-industries, revenue streams, business types, and other derived attributes) let you filter out noise before any rows are returned, so you only pay for companies you actually want.
+A common mistake when sourcing your total addressable market (TAM) is pulling a large list and then running enrichments afterward to qualify it — which means paying credits for companies you'll ultimately discard. **AI filters** (sub-industries, revenue streams, business types, and other derived attributes) let you filter out noise before any rows are returned, so you only pay for companies you actually want.
 
 **Note:** Technographics filtering is also available directly in company search and costs 3 credits per company returned — cheaper in most cases than running a technographic enrichment after the fact, and more direct since you only pay for companies that already match your tech criteria. Technographics data is also available when sending company rows to Audiences; the same credit cost applies.
 
@@ -198,6 +198,8 @@ For example, if you have a "Headquarters Location" column in your company table,
 **Note:** If the location column you're referencing contains a combined city/state/country string — for example, "Chicago, Illinois, United States" — `Find Contacts at Company` interprets each comma-separated value as a separate OR condition. Passing "Chicago, Illinois, United States" to the **Locations** input returns contacts from Chicago OR Illinois OR the United States, not only Chicago. To filter by a specific city, use a formula to extract just the city name and map that single, clean value to the **Include cities** input. Map the state to **Include states, provinces, or municipalities** and the country to **Include countries** — each as a separate, comma-free value.
 
 ### Target ICP contacts first with a senior fallback
+
+Your ideal customer profile (ICP) describes the types of companies that are a good fit for your product.
 
 When your goal is to reach your ideal customer profile (ICP) at each company — but fall back to the most senior people available if no ICP match is found — run two separate `Find Contacts at Company` enrichment columns in your company table, then use AI to select the best contacts before routing them to a people table.
 
