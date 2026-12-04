@@ -92,6 +92,10 @@ If a custom function is named too similarly to a default Clay MCP tool, the AI t
 
 **Fix:** Prompt the AI tool to `List subroutines` (the MCP tool that lists your available Functions), then call the specific custom Function by its exact name. When naming functions, avoid generic terms like "find contacts" or "enrich company" that overlap with Clay's built-in capabilities.
 
+#### **A people or company search uses the wrong Function**
+
+Ask the AI tool to use Clay’s built-in people or company search and include the criteria in your prompt. For example, ask it to find sales directors and VPs at a named company. A custom Function can accept only the inputs configured by its author, so it may omit filters available in built-in search. For API or CLI search syntax and limits, see [Searches](https://developers.clay.com/searches).
+
 #### **"Failed to update integration settings" when enabling a Function for MCP**
 
 If you see this error, hard-refresh the page. If it persists, recreate the Function under a different name and try again — or contact Clay support.
