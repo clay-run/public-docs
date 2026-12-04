@@ -605,7 +605,11 @@ If **Match companies using** is left blank, Enrich Company guesses the identifie
 
 **If your Enrich Company column has no "Match companies using" setting**, it's an older version of the Enrich Company action. The older version reads a plain number as a professional-network company ID, not a Clay Company ID — so a Clay Company ID can return **Company Not Found** or match an unrelated company. Add a new **Enrich Company** column that shows the **Match companies using** setting and use it instead.
 
+When company records merge, an older ID can resolve to the surviving ID. The associated company profile URL can also resolve to that same record. Store the current ID returned by Enrich Company when refreshing a CRM mapping.
+
 **Use a stable key for downstream systems:** If your data pipeline joins companies by ID, store the Clay Company ID that Enrich Company returns rather than the one from Find Companies, or key on the company's professional profile URL or domain. In rare cases where a company's ID changed very recently, Enrich Company can return **Company Not Found** for a Clay Company ID — rerun the row using the company's professional profile URL or domain instead.
+
+If a company has no **Clay Company ID** after matching, check the domain or company profile URL and rerun **Enrich Company** with the corrected identifier. For parent and subsidiary IDs, see [Account hierarchies](https://university.clay.com/docs/account-hierarchies).
 
 ### Getting "Invalid input: Invalid person identifier" from Enrich person
 
