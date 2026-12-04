@@ -124,6 +124,14 @@ Also check your **Limit results** setting: the import won't exceed whatever limi
 
 **If you're re-running or editing an existing Find People source:** When you reopen a source that has already run, the preview reflects only *net new* records — people who match your filters and aren't already in your table. Contacts imported in previous runs are automatically excluded from the preview count, so the number shown can be much lower than the total matching universe. To see the full unfiltered count, create a new Find People search with the same filters. See [The preview count drops dramatically when editing an existing Find People source](finding-companies-and-people-in-clay.md#the-preview-count-drops-dramatically-when-editing-an-existing-find-people-source) for more detail.
 
+### How do all and any work in upgraded Find People search?
+
+Use **all** when every condition in the group must match (AND). Use **any** when one condition is enough (OR). For example, to find library directors, use **all** with a library-related job title and a director seniority filter. With **any**, a director from an unrelated field can qualify through seniority alone.
+
+Filters inside a single experience group apply to the same role. For example, use one **current experience** group with **all** to require both the job title and the company industry on the same job. Separate experience groups can match different roles. If you need to exclude people with any current role containing a title, set an experience group to **no** current experiences and use a positive title condition such as `Job title contains "Project Manager"`.
+
+For more complex logic, see [the query editor](finding-companies-and-people-in-clay.md#find-with-filters-and-the-query-editor).
+
 ### Why does my Find People search return people from companies I didn't add to my list?
 
 When you use domains (e.g., `acme.com`) as company identifiers, Clay maps each domain to internal company records at the root-domain level. This mapping can occasionally include people from a parent company, subsidiary, or other entity associated with that domain — resulting in contacts from companies you didn't explicitly target.
