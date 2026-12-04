@@ -120,7 +120,7 @@ Any enrichments you add afterward (work email, phone number, profile enrichment)
 
 If the count still doesn't match after the import finishes, the **preview count** shown in the search wizard (for example, "~1,507 found") is an approximate figure — the `~` tilde prefix indicates the total is estimated, not an exact count. The actual import can return a slightly different total, and this is expected.
 
-Also check your **Limit results** setting: the import won't exceed whatever limit you've configured.
+Also check **Limit results** and **Limit per company**. If someone matches at more than one target company, Clay imports that person once.
 
 **If you're re-running or editing an existing Find People source:** When you reopen a source that has already run, the preview reflects only *net new* records — people who match your filters and aren't already in your table. Contacts imported in previous runs are automatically excluded from the preview count, so the number shown can be much lower than the total matching universe. To see the full unfiltered count, create a new Find People search with the same filters. See [The preview count drops dramatically when editing an existing Find People source](finding-companies-and-people-in-clay.md#the-preview-count-drops-dramatically-when-editing-an-existing-find-people-source) for more detail.
 
@@ -180,9 +180,11 @@ Your search filters are saved on the source, not on the table rows. To update th
 2. Click **Edit inputs** in the panel. A wizard opens where you can update your criteria — job title, seniority, location, company filters, exclusions, and so on.
 3. When you apply your changes, open the dropdown on the button and choose how the updated search should change your table:
     -   **Add new results to table** — "Bring new results into table without deleting what is already in the table." Only contacts that match your updated criteria and aren't already in the table are added. Contacts that were previously imported, and their enrichment data, stay as they are and are not re-evaluated against the new criteria.
-    -   **Replace existing results in table** — "Delete all results that are already in the table and import only the ones matching the latest search filters." Clay asks you to confirm in a **Replace existing rows?** dialog before deleting anything. Deleted rows can't be restored.
+    -   **Replace existing results in table** — This replaces rows previously imported by this source, including their enrichment data, with rows matching the latest filters. Clay asks for confirmation and starts a new import history for the source.
 
 **Note:** If auto-run is on, choosing **Replace existing results in table** re-runs every enrichment in the table on every re-imported row and charges credits again — see [Why did changing my Find People filters use up my credits?](#why-did-changing-my-find-people-filters-use-up-my-credits) below. To keep your existing contacts and only enrich new ones, choose **Add new results to table**.
+
+If you want to see a narrower set of results while keeping the underlying rows and enrichments, filter a table view instead of replacing the source results.
 
 ### Why did changing my Find People filters use up my credits?
 
