@@ -130,6 +130,8 @@ Use **all** when every condition in the group must match (AND). Use **any** when
 
 Filters inside a single experience group apply to the same role. For example, use one **current experience** group with **all** to require both the job title and the company industry on the same job. Separate experience groups can match different roles. If you need to exclude people with any current role containing a title, set an experience group to **no** current experiences and use a positive title condition such as `Job title contains "Project Manager"`.
 
+To find people at a target company size while excluding people with past jobs at larger companies, add a separate **no past experiences** group for the larger sizes. Combine that group with the current-role group using **all**.
+
 For more complex logic, see [the query editor](finding-companies-and-people-in-clay.md#find-with-filters-and-the-query-editor).
 
 ### Why does my Find People search return people from companies I didn't add to my list?
