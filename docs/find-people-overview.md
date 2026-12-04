@@ -134,7 +134,7 @@ To limit results to a specific company only, use **company profile URLs from the
 
 If you see **100 valid rows (out of 469)** under a company table, Clay resolved 100 unique companies from 469 rows with a value in the selected column. Several rows can resolve to the same company. Empty cells and values Clay cannot resolve can also explain a lower count than you expected.
 
-Expand the company table in **Target companies** to check the selected view and identifier column. Choose a column with one company domain or company profile URL per row. If the existing search is linked to the wrong column, create a new Find People search with the correct mapping.
+Expand the company table in **Target companies** to check the selected view and identifier column. Choose a column with one company domain or company profile URL per row. If the existing search is linked to the wrong column, create a new Find People search with the correct mapping. If a small business still does not resolve, you can try a provider such as Openmart’s **Find people at company (SMB)** using its domain. Review the credit estimate before running it.
 
 ### Why does someone from my exclusion list still appear in my Find People results?
 
