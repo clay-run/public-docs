@@ -355,4 +355,6 @@ The full set, grouped by parent category:
 
 -   **Non-Profit, Public Sector and Education (Non-Commercial):** Government Administration and Municipal Services, NGOs, Charities and Community Organizations, Public Healthcare and Social Services, Public/Private Research Institutions and Educational Foundations, Student Organizations and Campus Services
 
+The standard **Industries** list and Clay’s **AI Subindustries** classify companies separately. If you map the standard Industry field to a CRM picklist, use the [standard filter values](#what-are-all-the-industries-in-the-industries-filter) and define your own mapping for any AI categories you use.
+
 **Note:** AI Subindustries is a filter input, not an output column. It controls which companies are returned in Find Companies, but does not add a dedicated Subindustry column to your table.
