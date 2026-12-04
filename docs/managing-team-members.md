@@ -58,9 +58,9 @@ By default, workspace access in Clay is invitation-only. When a new user signs u
 
 **Enterprise workspaces** can also use [Trusted domain access](./trusted-domain-access.md) to let teammates with a verified company email address join in one click, without a per-person invite.
 
-**If your workspace uses SSO (such as Okta or another SAML identity provider):** Clay's SSO handles authentication only — it does not provision users or add them to your workspace. Adding a user in your identity provider does not create a Clay account or grant access to your organization's workspace. You must send a Clay workspace invite before a user can log in via SSO and be directed to your workspace. If a user clicks the SSO tile before receiving a Clay invite, they will be routed to a new, empty workspace of their own instead of your organization's workspace. Sending a Clay invite after the fact still works — once the user accepts the invite and logs in via SSO, they will be directed to the correct workspace.
+**If your workspace uses SSO:** First sign-in can create a Clay account. Workspace access is separate. For manual invitations, ask new members to open the email invite and sign in with the address you invited.
 
-**If an invited user logs in before clicking the invitation email:** When an invited user visits Clay directly (for example, by going to app.clay.com) before accepting their invitation, Clay has no invite code to act on and automatically creates a new free workspace for that user instead of routing them to your workspace. Once the free workspace exists, every subsequent login redirects the user there — they will not be able to access your workspace even after you re-send the invite. To prevent this, instruct invited users to always access Clay for the first time through the workspace invitation email link, not by logging in directly. If this has already happened, contact Clay support via the in-app chat to delete the erroneously created workspace. Once it is removed, re-send the invitation and have the user accept it through the email link.
+**If an invited teammate has already landed in a personal workspace:** See [how to recover access to the company workspace](./workspace-administration-documentation.md#add-a-team-member-to-your-workspace).
 
 To invite a new member to your workspace:
 
@@ -196,4 +196,4 @@ Clay doesn't have a public API for workspace member management. There's no API e
 
 To automate user provisioning and deprovisioning, Enterprise workspaces can use [SCIM provisioning](./scim-provisioning.md). SCIM provisioning adds members to your Clay workspace when they're assigned to Clay in your identity provider (such as Okta), removes them from the workspace when they're unassigned or deactivated, and sets their workspace roles from your identity provider groups. Workspace admins set it up in `Settings` > `Workspace` > `SCIM provisioning`.
 
-On plans without SCIM provisioning, manage members manually in `Settings` > `Team`. [Single Sign-On (SSO)](/docs/single-sign-on) handles sign-in only and doesn't add or remove workspace members.
+On plans without SCIM provisioning, manage members manually in `Settings` > `Team`. SSO handles sign-in separately from workspace membership.

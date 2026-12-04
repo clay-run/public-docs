@@ -91,16 +91,7 @@ Clay's SSO routing is domain-based: when a user enters their email on the Clay l
 
 ## User provisioning
 
-SSO (via WorkOS) is used for authentication only — Clay does not add users to your workspace automatically through SSO, and there is no JIT (Just-in-Time) or domain-join provisioning for workspace membership. Automatic provisioning through SCIM is a separate feature available only on Enterprise plans — see [Is SCIM provisioning included with the SSO add-on?](#is-scim-provisioning-included-with-the-sso-add-on). If an uninvited user with your email domain signs in via SSO, they will authenticate successfully and a Clay account will be created for them, but they will not be added to your enterprise workspace — instead, they will be placed into a new standalone personal workspace. To onboard a new team member:
-
-1.  Invite them to your Clay workspace via `Settings` > `Team` > `+ Invite`.
-2.  Assign the Clay app to the user in your identity provider (for example, add them to the Clay tile in Okta).
-3.  Have the user **accept the Clay workspace invite from their email** before signing in through the IdP.
-4.  Once they have accepted the invite, they can sign in through your IdP — SSO will match them to the workspace seat you created.
-
-**Important:** Always invite users to your workspace before they sign in with SSO. If a user signs in via SSO before receiving their workspace invite, they will be placed into a new standalone personal workspace instead of your enterprise workspace.
-
-**If a user has already landed in a personal workspace instead of the company workspace:** You can recover without contacting support. From your company workspace, go to `Settings` > `Team` > `+ Invite` and send them a workspace invite. Have them accept the Clay invite from their email first, then sign in through your IdP (for example, by clicking the Clay tile in Okta). SSO will match them to the workspace seat you created and place them in the correct workspace. The empty personal workspace they were initially placed in remains as an orphan but does not affect their access to the company workspace.
+Signing in through SSO can create a Clay account. Workspace access is managed separately. For manual invitations and recovery if someone lands in a personal workspace, see [Add a team member to your workspace](./workspace-administration-documentation.md#add-a-team-member-to-your-workspace). Enterprise workspaces can also use [Trusted domain access](./trusted-domain-access.md) or [SCIM provisioning](./scim-provisioning.md).
 
 **Clay does not have a user management API.** There is no API endpoint to programmatically create, update roles for, or deactivate workspace members. All user management must be performed through the Clay UI at `Settings` > `Team`, or — on Enterprise plans — through your identity provider with [SCIM provisioning](#how-do-i-set-up-scim-provisioning).
 
@@ -108,7 +99,7 @@ SSO (via WorkOS) is used for authentication only — Clay does not add users to 
 
 ### Is SCIM provisioning included with the SSO add-on?
 
-No. SCIM provisioning (also called Directory Sync), which automatically adds and removes Clay workspace members from your identity provider, is available only on **Enterprise plans**. The paid SSO add-on for annual Pro and Growth plans covers SSO sign-in only — buying the SSO add-on or setting up SSO does not make SCIM provisioning available on a Pro or Growth workspace. On Pro and Growth plans, add team members by inviting them from `Settings` > `Team` > `+ Invite`, as described in [User provisioning](#user-provisioning).
+No. SCIM provisioning (also called Directory Sync), which automatically adds and removes Clay workspace members from your identity provider, is available only on **Enterprise plans**. The paid SSO add-on for annual Pro and Growth plans covers SSO sign-in only — buying the SSO add-on or setting up SSO does not make SCIM provisioning available on a Pro or Growth workspace. For manual invitations, see [Add a team member to your workspace](./workspace-administration-documentation.md#add-a-team-member-to-your-workspace).
 
 SCIM provisioning does not depend on SSO. Enterprise workspaces can set up SCIM provisioning whether or not SSO is configured for the workspace.
 
