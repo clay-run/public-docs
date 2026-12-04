@@ -118,23 +118,7 @@ SSO (SAML or OIDC) only handles authentication when someone signs in to Clay —
 
 ### How do I set up SCIM provisioning?
 
-SCIM provisioning (Directory Sync) is available on **Enterprise plans**. SCIM setup is self-serve in Clay — you don't need to contact Clay support. To set up SCIM provisioning:
-
-1.  In Clay, go to `Settings` > `Workspace` and find the **SCIM provisioning** section ("Manage workspace membership and roles through your identity provider. Enabling SCIM won't remove existing workspace members.").
-2.  Click **Set up SCIM**. A WorkOS setup portal opens in a new browser tab.
-3.  Follow the portal's step-by-step instructions for your identity provider (for example, Microsoft Entra ID or Okta) to connect your directory.
-4.  In the WorkOS portal, map your identity provider groups to Clay workspace roles: **Admin**, **Editor**, **Viewer**, or **Sales rep**.
-5.  In your identity provider, assign the users or groups you want to sync to the Clay application and turn provisioning on.
-
-Once SCIM provisioning is connected, the button in the **SCIM provisioning** section changes to **Manage**. Click **Manage** to review or change your SCIM configuration.
-
-**How SCIM provisioning affects workspace members:**
-
--   Enabling SCIM provisioning won't remove existing workspace members.
--   Users your identity provider assigns to Clay are added to the workspace with the role mapped from their group.
--   Users your identity provider unassigns or deprovisions are removed from the Clay workspace.
--   Groups your identity provider pushes to Clay sync as SCIM-managed [user groups](./user-groups.md), with names and membership kept up to date.
--   Clay has no SCIM sync schedule to configure and no "sync now" button — Clay picks up changes automatically after your identity provider sends them, so when users appear in Clay depends on your identity provider's provisioning schedule.
+See [Set up SCIM provisioning in Clay](./scim-provisioning.md) for workspace eligibility, setup, role mapping, and what syncs from your identity provider.
 
 ## Disabling or re-enabling SSO
 

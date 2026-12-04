@@ -109,6 +109,8 @@ The button beside it follows that status: `Set up SCIM` before any connection ex
 
 Sync time depends on your identity provider and the size of your directory.
 
+If a member appears as `Editor` when you expected another role, confirm that the member is assigned to Clay in your identity provider and belongs to the expected group. In the WorkOS Admin Portal, check that the group is mapped to the intended Clay role. Once the directory changes have synced, refresh `Settings` > `Team` and check the member's role again. If the role still differs, contact Clay Support.
+
 ## Manage members and roles
 
 After setup, manage SCIM-provisioned memberships in your identity provider. To change group-to-role mappings, open `Settings` → `Workspace` → `SCIM provisioning` → `Manage`, which opens the WorkOS Admin Portal, and update them under `Role assignment` → `Configure role assignment`.
@@ -118,6 +120,8 @@ After setup, manage SCIM-provisioned memberships in your identity provider. To c
 **Note: SCIM-managed members are managed in your identity provider.** You can't change their role or remove them from the workspace in Clay. Members added outside of SCIM can still be managed directly in Clay.
 
 When a user is deprovisioned through SCIM, the workbooks, workflows, and other resources they created stay in the workspace.
+
+If a user leaves a role-mapped group but remains assigned to Clay in your identity provider, their workspace membership can remain active. To remove their workspace access, unassign or deactivate the user in your identity provider and verify the change after syncing.
 
 ## Account emails
 
