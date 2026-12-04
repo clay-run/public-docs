@@ -44,6 +44,8 @@ One prompt can turn into more than one charged operation, though. The AI tool de
 
 ## Setting credit limits
 
+To reset a user’s spend, find their row in `Agent users`, click **Reset credit spend to zero**, and confirm with **Reset spend**. The reset restores room under the user’s existing credit limit. Their assigned budget has its own balance and reset control.
+
 Credit limits cap how many Clay credits a rep can spend through ChatGPT, Claude, or Glean in a given month. Credit spend automatically resets on the 1st of each month at midnight UTC.
 
 There are two levels of control:
