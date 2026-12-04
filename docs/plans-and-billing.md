@@ -82,6 +82,8 @@ When your 14-day trial ends, your workspace automatically moves to the Free plan
 -   **Table limit:** 50,000 rows per table
 -   **Features:** Webhooks, CRM integrations, HTTP API, web intent signals, advanced automation, audiences
 
+The [HTTP API integration](http-api-integration-overview.md) sends requests from Clay to external services. To call Clay programmatically, see [Clay API and CLI](clay-api-cli.md#plan-availability-and-limits).
+
 ### Enterprise plan
 
 -   **Best for:** Teams enriching 10,000+ records per month
