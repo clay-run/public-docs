@@ -122,7 +122,7 @@ If you'd rather not spend credits, keep `Enhanced matching` on `None` and map a 
 
 ### A one-time ad sync failed — how do I run it again?
 
-A one-time ad sync that failed can't be edited or retried. To run it again, duplicate the audience segment the sync used, then create a new ad sync from the copy with the corrected `Match` settings — for example, an `Enhanced matching` tier if your segment only has professional profile URLs.
+Open the sync from **Ads** and review the failed run's error under **Sync destinations**. If **Setup** is editable, return to that step and continue through **Match** and **Sync** to start a new run. For example, if your People segment only has professional profile URLs, you can choose an `Enhanced matching` tier in **Match**. If **Setup** is read-only, see [How do I restart a failed Ad Sync?](https://university.clay.com/docs/clay-ads#how-do-i-restart-a-failed-ad-sync).
 
 ## Related
 
