@@ -68,7 +68,7 @@ Account context from Audiences is what makes the node an Account Agent rather th
 
 | Trigger | Carries account context | Use it for |
 | --- | --- | --- |
-| New member in segment | Yes, on an account segment | Plays that fire as accounts meet a condition. The default choice. |
+| New member in segment | Yes, on an account segment | Plays that run when accounts enter a segment by default, or when they exit if you select **Leaves** under **Run when a record**. |
 | Segment on a schedule | Yes, on an account segment | Recurring passes over a whole segment, like a nightly re-score. |
 | Run manually | For testing | Single-record testing while you build. |
 | On a signal | No | Build a segment where the signal is true and trigger on segment membership instead. |
@@ -80,7 +80,9 @@ Three rules to design around:
 
 -   **The trigger has to be on accounts, not contacts.** A segment trigger built on a contact segment won't resolve account context, even though it's an Audiences trigger. Use an account segment.
 -   **Keep one trigger node upstream of the agent.** When more than one trigger node can reach the agent, Clay can't tell which one supplied the account, and context won't resolve. Split the entry points into separate workflows instead.
--   **To act on a signal, make the signal a segment.** Build a segment where the signal is true and trigger on `New member in segment`, so entering the segment _is_ the event. The `On a signal` trigger doesn't carry account context today.
+-   **To act on a signal, make the signal a segment.** Build a segment where the signal is true and select **Enters** under **Run when a record** on the segment trigger. The `On a signal` trigger doesn't carry account context today.
+
+An exit run for a permanently deleted account receives only its record ID. See [Connecting a workflow to a segment](https://university.clay.com/docs/audiences#connecting-a-workflow-to-a-segment).
 
 The agent doesn't have to sit directly next to the trigger. You can put enrichment or code steps in between and the agent will still resolve the account, as long as there's only the one trigger node upstream of it.
 
