@@ -191,7 +191,9 @@ When a field's coverage is thinner than you'd like, you have two good options:
 
 `Spam check` in the left sidebar grades your copy out of 100 and labels it `Looks good`, `Needs work`, or `High risk`. Expand it and you get the specific signals it found — flagged phrases, formatting patterns, and so on — each marked with how serious it is, so you know which one to look at first.
 
-Treat the score as a first pass. Clay describes it plainly in the panel as a lightweight heuristic to catch common flags, not a guarantee of deliverability — a clean score is a good sign, not a promise about the inbox.
+Treat the score as a first pass. The spam check is a lightweight heuristic to catch common flags, not a guarantee of deliverability — a clean score is a good sign, not a promise about the inbox.
+
+A `Needs work` or `High risk` grade blocks launch. If you accept the risk, tick `Launch without a passing score` at the top of the `Spam check` panel to launch anyway — see [Launch and manage a campaign](https://university.clay.com/docs/launch-and-manage-a-campaign#launching-with-a-low-spam-check-score).
 
 ### Test sends
 
