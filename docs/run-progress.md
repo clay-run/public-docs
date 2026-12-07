@@ -109,6 +109,8 @@ In Clay Workflows, an action node that calls an outside provider — for example
 
 A timed-out node is marked **Failed** like any other node error, so the run ends at that node and the nodes after it don't run. A timeout means the provider took longer than 100 seconds to answer that node's request, so changing how the node is batched doesn't change the timeout limit. Workflows don't have a setting to skip a node that times out and continue the run.
 
+**Audiences write steps wait up to 12 hours.** The **Write to Audiences** (**Create or update Audiences record**) and **Update Audiences record** workflow steps wait up to **12 hours** for Audiences to finish a queued write, instead of the default **1 hour** limit for steps that wait on a write to complete. Audiences writes can stay queued behind large imports for hours, so a step can stay running for a long time and still succeed. The step shows a failure only if Audiences hasn't finished the write within 12 hours.
+
 To recover runs that failed with a timeout:
 
 -   **From the UI:** use **Bulk re-run** (below) to restart the failed runs at their failed step. Steps that already completed successfully are not re-run, so no credits are spent repeating them.
