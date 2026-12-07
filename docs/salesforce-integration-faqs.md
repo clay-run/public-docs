@@ -181,7 +181,7 @@ Open the action column, scroll to the **Map fields** section, and click **Refres
 
 **In a Lookup Record enrichment (Clay table)**
 
-Open the Lookup Record column and click **Refresh fields** in the **Object Field(s)** section. This re-fetches the field list from Salesforce and adds any newly created fields to the selector.
+Open the Lookup Record column and click **Refresh fields** in the **Object Field(s)** section. This re-fetches the available match fields from Salesforce. If you only need the new field in the output, run Lookup Record and open the result cell to find it.
 
 **In Audiences (Salesforce sync field mapping)**
 
@@ -199,7 +199,7 @@ If a specific field is visible in Salesforce but missing from Clay's Lookup Reco
 
 Fields that Salesforce marks as non-filterable — most notably **Long Text Area**, **Rich Text Area**, and **Encrypted Text** fields — do not appear in the Lookup Record dropdown. This is a Salesforce restriction: these field types cannot be used as filter criteria in queries, so Clay cannot use them to look up records.
 
-**Permissions are not the issue** if the field is visible to your Salesforce users but still absent from the Clay dropdown. Field-type filtering is applied on top of access checks.
+The picker applies field-type restrictions in addition to the connected Salesforce user's access permissions. A field can still appear in a lookup result even when Salesforce does not allow it as a match field.
 
 **Workaround**
 
@@ -213,15 +213,12 @@ Once the value is in a filterable Text field, it will appear in the Clay Lookup 
 
 ## Why are some Salesforce fields missing from the Object Field(s) selector in the Lookup Record action?
 
-If a Salesforce field is visible in your Salesforce UI but doesn't appear in the **Object Field(s)** list in Clay's Lookup Record action — the list of fields you can select to *return* from the lookup — the most common cause is **field-level security (FLS)**.
+**Object Field(s)** selects the Salesforce fields to match on. Each selection adds a **[field name] to search for** input. Map a Clay column or enter the value to match in each input.
 
-Clay populates the Object Field(s) list by calling Salesforce's object describe API with the connected Salesforce user's credentials. Salesforce's describe API respects FLS: fields that the connected user does not have **Read** access to are not returned, so they never appear as selectable options in Clay. This is distinct from the [search-field picker issue above](#why-is-a-salesforce-field-not-appearing-in-the-lookup-record-field-picker), which is a data-type restriction; the Object Field(s) selector is filtered by what the connected user can actually access.
+The lookup returns all fields on the matching record that the connected Salesforce user can read. To use a returned field, run the lookup, open the result cell, and add that field as a column.
 
-**How to fix it:**
-
-1. **Update field-level security in Salesforce.** Ask a Salesforce admin to go to `Setup` → `Profiles` (or `Permission Sets`) → find the profile or permission set assigned to the connected Salesforce user → `Object Settings` → select the relevant object (for example, `Contact`) → `Field Permissions`. Enable **Read** access for each field that should appear in Clay.
-2. **Refresh the field list in Clay.** After the permission change is saved, open the Lookup Record column in your Clay table and click **Refresh fields**. This re-fetches the object's field definitions from Salesforce and adds the newly accessible fields to the Object Field(s) selector.
-3. **Add the fields to your lookup.** Once the fields appear in the **Object Field(s)** dropdown, select each one you want returned. Fields not added here are not returned by the lookup, even if the connected user now has access to them.
+-   **If you need the field as a match criterion**, check that it is a [supported, filterable field](#why-is-a-salesforce-field-not-appearing-in-the-lookup-record-field-picker) and that the connected user has **Read** access. After a schema or permission change, click **Refresh fields** to reload the available match fields.
+-   **If you need the field in the output**, check the record in the lookup result. If the field is missing, ask a Salesforce admin to check **Read** access for the connected user in Salesforce under **Setup** → **Profiles** or **Permission Sets** → **Object Settings** → **Field Permissions**. Run the lookup again after the permission is granted.
 
 **To confirm which Salesforce user your connection is authenticated as**, go to `Settings` → `Connections` → `Salesforce`, click `…` next to your connection, and select `Test Connection`. Clay displays that user's email address — confirm the user has the correct FLS permissions for the fields you need.
 
@@ -518,7 +515,7 @@ The Salesforce **Lookup Record** action, when given the Salesforce Object ID of 
 
 1. In your Clay table, click **Add enrichment** and search for **Salesforce Lookup record**.
 2. Set **Salesforce Object** to match the object type you imported (for example, **Contact** or **Account**).
-3. Under **Object Field(s)**, select **Salesforce Object ID** (or any specific fields you want returned).
+3. Under **Object Field(s)**, select **Salesforce Object ID**.
 4. Under **Salesforce Object ID to search for**, select the `Id` column from your Clay table.
 5. Save and run the column. Click into any cell in the Lookup Record column to see and extract individual fields.
 
@@ -526,11 +523,9 @@ Make sure the Lookup Record column uses the **same Salesforce connection** as yo
 
 **If the Lookup Record column also shows only a limited number of fields**
 
-The connected Salesforce user may not have Read access to those fields. Salesforce field-level security (FLS) controls which fields the integration user can read — fields without Read permission are not returned by the lookup regardless of whether they exist in Salesforce. See [Why are some Salesforce fields missing from the Object Field(s) selector in the Lookup Record action?](#why-are-some-salesforce-fields-missing-from-the-object-fields-selector-in-the-lookup-record-action) for instructions on granting the necessary permissions.
+The connected Salesforce user may not have Read access to those fields. Salesforce field-level security (FLS) controls which fields the integration user can read — fields without Read permission are not returned by the lookup regardless of whether they exist in Salesforce. See the [Lookup Record field and permission checks](#why-are-some-salesforce-fields-missing-from-the-object-fields-selector-in-the-lookup-record-action) for instructions on granting access.
 
-**Alternative: add the missing fields to your Salesforce list view**
-
-In Salesforce, edit the list view to include the fields you need, then re-run the source in Clay — new columns will be picked up on the next sync. For fields stored on a related object (such as Account Name on a Contact record), create a formula field on the Contact object that copies the related value, then add that formula field to the list view. See [Fields not in your Salesforce list view](salesforce-integration-overview.md#source-import-records-from-a-salesforce-list) in the Salesforce integration overview for details.
+For future imports, include the fields you need when setting up the [Salesforce list view](salesforce-integration-overview.md#source-import-records-from-a-salesforce-list). Use Lookup Record by ID to add fields to rows already in your Clay table.
 
 ## Will Clay create duplicate records in Salesforce?
 
@@ -767,8 +762,8 @@ Add a **conditional run** to your Update Record column to skip records that matc
 
 A run condition on an Update Record column evaluates values already present in your Clay table — it cannot read Salesforce field values directly at run time. If the field you want to gate on (such as Account Status) is not already a column in your table, add a **Lookup record** column to pull it in:
 
-1.  In the Lookup record column settings, select the Salesforce object (for example, Account) and add the field to **Object Field(s)**.
-2.  Run the column to populate values for each row.
+1.  In the Lookup record column settings, choose the Salesforce object (for example, **Account**). Select **Salesforce Object ID** under **Object Field(s)** and map your record ID column to **Salesforce Object ID to search for**.
+2.  Run the lookup, open a result cell, and add the field you want to check (for example, **Account Status**) as a column.
 
 If your table already imports the field from a Salesforce list source, skip this step — the value is already in your table.
 
