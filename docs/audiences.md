@@ -742,7 +742,9 @@ For a connected segment trigger, the **Run** button is available in any trigger 
 A segment trigger can start the workflow when a record leaves a segment, instead of when it enters. To choose the direction for a segment trigger:
 
 1.  Open the workflow in the editor and click the **Trigger** node.
-2.  Under **Run when a record**, select **Enters** or **Leaves**. The setting saves immediately, and the trigger node header changes to "When a record enters" or "When a record leaves".
+2.  Select the **Source** trigger and **On event** type, then **Add trigger**.
+3.  Select the segment to monitor.
+4.  Under **Run when a record**, select **Enters** or **Leaves**. The setting saves immediately, and the trigger node header changes to "When a record enters" or "When a record leaves".
 
 How the **Enters** / **Leaves** setting works on a segment trigger:
 
