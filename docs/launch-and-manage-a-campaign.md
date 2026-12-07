@@ -73,7 +73,19 @@ The checks that have to pass are:
 -   `Message body is required`, and `Subject is required for new threads`, for every step in every variant.
 -   `Add at least one sender account`.
 -   `Select a sender field or set assignment to none` — only when you've set up per-lead sender assignment.
--   `Improve your spam check score` — every variant that has copy and a share of leads needs a `Spam check` grade of `Looks good`. A variant graded `Needs work` or `High risk` blocks launch: Clay takes you to the `Sequence` tab and names the variant in the error (for example, `Variant B: Improve your spam check score`). Variants set to receive no leads aren't checked.
+-   `Improve your spam check score` — every variant that has copy and a share of leads needs a `Spam check` grade of `Looks good`. A variant graded `Needs work` or `High risk` blocks launch: Clay takes you to the `Sequence` tab and names the variant in the error (for example, `Variant B: Improve your spam check score`). Variants set to receive no leads aren't checked. To launch anyway, see [Launching with a low spam check score](#launching-with-a-low-spam-check-score).
+
+### Launching with a low spam check score
+
+If you accept the deliverability risk, you can launch a campaign even when a variant's `Spam check` grade is `Needs work` or `High risk`. Available to anyone launching a campaign from the campaign page.
+
+1.  Open the `Sequence` tab and expand `Spam check` in the left sidebar.
+2.  Tick `Launch without a passing score` at the top of the panel. The checkbox only appears while a spam check grade is blocking launch, and it's unchecked by default.
+3.  Click `Launch campaign`, then `Confirm and launch` in the `Launch campaign` modal.
+
+The checkbox skips only the spam check. Every other launch check — lead list, sender accounts, empty steps, and the rest — still has to pass. Emails with a low score are more likely to land in spam.
+
+**Note:** `Launch without a passing score` isn't saved on the campaign. It resets to unchecked when you reload the page, so tick it again if you reload before launching.
 
 ### What launch locks
 
