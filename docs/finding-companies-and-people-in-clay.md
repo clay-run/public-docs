@@ -409,6 +409,10 @@ When you open and edit an existing Find People source — for example, to update
 
 **To verify the full count of matching contacts** (for example, to check that your exclusion list is working correctly): create a new Find People search with the same filters and exclusion list. Since the new search starts fresh, the preview shows the complete matching universe — the total matching contacts minus your exclusion list.
 
+### "This search is too large to run" error
+
+If Find People or Find Companies shows this error, simplify the criteria or split the search into smaller searches. If the preview offers **Rewrite with Sculptor**, review its proposed changes before applying them.
+
 ### Preview count is much higher than the number of rows actually imported
 
 The **preview count** shown before you run a search reflects the total number of matching people across all companies — it does not account for the **Limit per company** setting. Once you run the search, the per-company cap is applied and the actual row count will be substantially lower.
