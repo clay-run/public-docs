@@ -828,20 +828,6 @@ Manual triggers and CSV Upload triggers do not have a per-trigger Pause option. 
 
 There is no single button to make an entire workflow "not live." To stop a workflow from processing new runs, pause each active trigger individually using the steps above.
 
-**Seeing which workflows are attached to a segment**
-
-To see which workflows are connected to a segment, open the segment and check the **Workflows** section of the sidebar. To check the same thing from the Clay CLI (or have an agent check it) without running any workflow, use `clay workflows triggers list`. The command requires the Clay CLI, signed in with `clay login`; see [Retrying failed workflow runs via the CLI](https://university.clay.com/docs/run-progress#retrying-failed-workflow-runs-via-the-cli) for CLI setup.
-
-    clay workflows triggers list --segment-id <segmentId>
-
-`clay workflows triggers list` options:
-
--   `--segment-id <id>` — only triggers assigned to that segment. It matches triggers explicitly assigned to that segment, so a trigger that monitors **All People** or **All Companies** isn't returned.
--   `--workflow-id <id>` — only triggers on that workflow.
--   `--scope draft` (default) or `--scope live` — list the draft trigger assignments or the published ones. Paused triggers are included, with status `paused`.
-
-Filters combine, so `--workflow-id` and `--segment-id` together return only triggers that match both. With no filters, the command lists every workflow trigger in the workspace. Each trigger in the output includes its trigger type, settings (such as the segment ID), and status (`draft`, `live`, or `paused`). The command only reads trigger settings: it doesn't run a workflow or query any records.
-
 ### **Syncing audiences to ad platforms**
 
 **The Send panel:** Clicking `Send` on a saved Audiences segment opens the `Send` panel, which lists the exports already set up from that segment. Click `Export action` at the bottom of the panel to choose one of the following export options (when only one option is available in your workspace, the button shows that option's name instead of `Export action`):
@@ -1762,7 +1748,7 @@ With **Always write**, Clay replaces an existing Salesforce value only with a no
 
 The Audiences workflow **Write rule** options (**Write unless blank**, **Write if empty**, and **Always write**) are available only on Audiences write steps whose **Field mapping** (**Save your data to Audiences**) has a **Write rule** column. Audiences write steps that set write rules in the step's side panel instead of the **Field mapping** view may still show the same three rules under their previous names: **If workflow value is present** (now **Write unless blank**), **If Audience field is empty** (now **Write if empty**), and **Always** (now **Always write**). Audiences write steps added to a workflow before write rules were introduced have no write rules. These older write steps always skip blank values, even with **Ignore blank values** turned off, so they can't clear a field on an Audience record.
 
-The **Update Audiences record** workflow step also has no per-field write rules. Instead, it has an **Ignore blank values** setting, which is on by default. With **Ignore blank values** on, a blank workflow value is skipped and the Audience record keeps its current value. Turn **Ignore blank values** off to let a blank workflow value erase the existing value in the mapped Audience field.
+**Clearing a field with the Update Audiences record step:** The **Update Audiences record** workflow step has no per-field write rules. Instead, it has an **Ignore blank values** setting, which is on by default. With **Ignore blank values** on, a blank workflow value is skipped and the Audience record keeps its current value. To clear a field with **Update Audiences record**, map a blank workflow value to the Audience field and turn **Ignore blank values** off. The blank value then erases the existing value in that Audience field.
 
 An older Audiences workflow step can't be upgraded in place. To get write rules, for example to clear a field by setting its write rule to **Always write** and mapping it to a blank value:
 
@@ -1977,33 +1963,31 @@ This means: if you clear or change a field in Salesforce that was previously pop
 
 ### How do I clear (blank out) a field on Audience records, like the professional network URL?
 
-To blank out a field on Audience records, use a workflow that writes an empty value to the field with the **Always write** write rule, or an **Update Audiences record** workflow step with **Ignore blank values** turned off. Clearing the value in Salesforce (or another connected source), or writing a blank from a Clay table, does not empty the field in Audiences.
+To blank out a field on Audience records, use a workflow that writes an empty value to the field with the **Always** write rule. Clearing the value in Salesforce (or another connected source), or writing a blank from a Clay table, does not empty the field in Audiences.
 
 **Why clearing the field in Salesforce doesn't blank it in Audiences:** When Audiences decides which value to show for a field, it ignores empty values from every source. If any other source (or another record from the same source, such as a second Salesforce Contact) still has a value for that field, Audiences keeps showing that value. A value written by a workflow or a table action also outranks Salesforce. For more on that, see [I changed a field value in Salesforce but it's not updating in Clay](#i-changed-a-field-value-in-salesforce-but-its-not-updating-in-clay). For person fields such as the professional network URL, Audiences can also fill the field from Clay's people data when your own sources leave it empty. See [Why does a contact in my audience show a professional network URL for a different person?](#why-does-a-contact-in-my-audience-show-a-professional-network-url-for-a-different-person). There is no setting that makes blanks from Salesforce or another source clear the field in Audiences automatically.
 
-**Why turning off "Ignore blank values" in a table doesn't clear the field:** When you write to Audiences from a Clay table or workbook with **Ignore blank values** turned off, Clay sends the blank values, but a blank sent from a table still doesn't clear the Audience field. Audiences keeps the existing value. The table action has no per-field write rule. The **Always write** write rule that clears fields is available only in workflows.
+**Why turning off "Ignore blank values" in a table doesn't clear the field:** When you write to Audiences from a Clay table or workbook with **Ignore blank values** turned off, Clay sends the blank values, but a blank sent from a table still doesn't clear the Audience field. Audiences keeps the existing value. The table action has no per-field write rule. The **Always** write rule that clears fields is available only in workflows.
 
 **To clear a field with a workflow:**
 
 1.  Create a workflow that runs on the records you want to update. For example, [connect a workflow to a segment](#connecting-a-workflow-to-a-segment) containing those records.
 2.  Add a step that outputs an empty value for the field, for example a code step that returns a blank value.
 3.  In the step that writes to Audiences, open **Field mapping** and map the blank workflow field to the Audience field you want to clear (for example, the person's professional network URL field).
-4.  Set the **Write rule** for that mapping to **Always write**, then click **Save**.
+4.  Set the **Write rule** for that mapping to **Always**, then click **Save**.
 5.  Run the workflow. On each record's **Fields** tab, the cleared field now shows **—** (empty).
 
-If the field still shows a value after the run, check that the mapping's write rule is **Always write**. The default write rule, **Write unless blank**, skips blank values.
+If the field still shows a value after the run, check that the mapping's write rule is **Always**. The default write rule skips blank values.
 
-**Clearing a field with Update Audiences record:** If your workflow uses an **Update Audiences record** step, map the blank workflow field to the Audience field you want to clear, turn off **Ignore blank values** in the step's settings, and run the workflow. **Ignore blank values** is on by default, and while it's on, blank values are skipped.
+**A cleared field can fill in again later.** Clearing a field with the **Always** write rule removes every value written to that field before the clear. If any source writes a new value after the clear, Audiences shows that new value. For person fields such as the professional network URL, that includes Clay's people data: when the record syncs again, for example on the next Salesforce sync, Clay's people-data match can fill the field again if it has a value for that person.
 
-**A cleared field can fill in again later.** Clearing a field with the **Always write** write rule removes every value written to that field before the clear. If any source writes a new value after the clear, Audiences shows that new value. For person fields such as the professional network URL, that includes Clay's people data: when the record syncs again, for example on the next Salesforce sync, Clay's people-data match can fill the field again if it has a value for that person.
+The workflow **Write rule** dropdown has three options:
 
-The workflow **Write rule** dropdown in **Write to Audiences** has three options. The following table lists each write rule, its previous name in older step side panels, and what it does:
-
-| Write rule | Previous name | What it does |
-|---|---|---|
-| **Write unless blank** (default) | **If workflow value is present** | Replaces the Audience value, but never with a blank. Existing data is never erased. |
-| **Write if empty** | **If Audience field is empty** | Only fills empty Audience fields. |
-| **Always write** | **Always** | Replaces the Audience value, even with a blank. Mapping a blank input such as `""` clears the field. |
+| Write rule | What it does |
+|---|---|
+| **If workflow value is present** (default) | Overwrites the Audience field, unless the workflow value is empty. Existing data is never erased. |
+| **If Audience field is empty** | Only writes if the Audience field is currently empty. |
+| **Always** | Overwrites the Audience field with any workflow value, blanks included. Existing data may be cleared. |
 
 Clearing a field in Audiences does not clear it in Salesforce, because the Audiences export to Salesforce never sends blank values. See [Will a blank Audience field overwrite my Salesforce value with NULL when the write rule is "Always write"?](#will-a-blank-audience-field-overwrite-my-salesforce-value-with-null-when-the-write-rule-is-always-write).
 
@@ -2317,17 +2301,6 @@ Two behaviors to keep in mind:
 -   **Empty fields count as non-matches.** If a field value in your Audience record is empty (null), it will not match any filter condition on that field — including equality checks. For example, filtering by `Profile URL = <value>` will not return records that have an empty Profile URL field, even if the Email matches.
 
 If you need to look up a record that may be missing one of your identifier fields, filter by the field most likely to be populated (typically `Email` or `Profile URL`), and use a single-field filter rather than combining multiple conditions.
-
-### How do I check whether a record is in a segment with Look up in Audiences?
-
-`Look up in Audiences` has a **Segments to filter by** setting that limits the lookup to records in specific segments. Use it in a workflow to check segment membership mid-workflow, for example to branch on whether a contact is already in a "Customers" segment. It's also available on the `Look up in Audiences` table action.
-
-How **Segments to filter by** works:
-
--   **Pick up to 20 segments.** The picker lists segments for the **Object type** you chose (People or Companies).
--   **A record must be in at least one selected segment.** Selected segments use OR logic: a record in any one of them is returned. This is different from **Fields to filter by**, which uses AND logic.
--   **Membership is based on each segment's last refresh.** Segment membership is checked as of the segment's most recent refresh, not in real time.
--   **Leave it blank to search all records.** With no segments selected, `Look up in Audiences` searches every record of that object type.
 
 ### Can I delete a source from All People or All Companies?
 
