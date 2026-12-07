@@ -1086,18 +1086,7 @@ No. Audiences has no option to merge two fields into one. You can delete a custo
 
 **Re-pushing with a corrected mapping updates records — it doesn't create duplicates.** `Upsert Audiences Record` matches each row to an existing Audience record using the **Lookup fields** you choose (for example, Domain for Companies or Email for People) and updates that record. A new record is created only when no match is found. See [Adding enrichments](#adding-enrichments) above for the full list of lookup fields.
 
-**Blank cells don't clear existing values.** `Upsert Audiences Record` and `Update Audiences Record` have an **Ignore blank values** setting that is on by default — an empty cell in your table is skipped, and the Audience record keeps its current value for that field. So fixing a mapping and re-pushing doesn't remove values already written to the wrong field; those values stay until you overwrite them, clear them, or delete the field. A field you map also fills in only on rows where the source column has data. To clear values, see [How do I clear a field value on Audience records?](#how-do-i-clear-a-field-value-on-audience-records) below.
-
-### How do I clear a field value on Audience records?
-
-By default, Clay never writes a blank over an existing Audience value. To let a blank input erase a field, change the blank-handling setting on the step that writes to Audiences:
-
--   **`Create or update Audiences record` or `Update Audiences Record`:** open the column or step settings and turn off **Ignore blank values**. With the setting off, a blank input overwrites the existing value in the mapped Audience field. **Ignore blank values** is on by default.
--   **`Write to Audiences` workflow step:** each field mapping has a write mode. Set the field to **Always write** ("Replaces the Audience value, even with a blank"), and a mapped blank input, including an empty string `""`, clears that field on the record. The other two write modes never clear a field:
-    -   **Write unless blank** (the default) replaces the Audience value, but never with a blank.
-    -   **Write if empty** only fills Audience fields that are empty.
-
-Test on a few records first. With blanks allowed, every record whose mapped input is empty loses that field's current value.
+**Blank cells don't clear existing values.** `Upsert Audiences Record` and `Update Audiences Record` have an **Ignore blank values** setting that is on by default — an empty cell in your table is skipped, and the Audience record keeps its current value for that field. So fixing a mapping and re-pushing doesn't remove values already written to the wrong field; those values stay until you overwrite them or delete the field. A field you map also fills in only on rows where the source column has data.
 
 ### How do I fill an Audience field with AI (for example, classify companies by channel) without using a table?
 
