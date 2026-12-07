@@ -544,6 +544,12 @@ Valid inputs for the company identifier field:
 
 To fix this, replace the person profile URLs in your column with the corresponding company LinkedIn URLs. You can use the **Find Company** or **Enrich Company** enrichments to retrieve a company URL from a company name or domain, then pass that URL into **Find Contacts at Company**.
 
+### Enrich Company returns an unexpected match for a personal email domain
+
+If you derive a company identifier from an email address, a personal email domain such as `gmail.com` can produce an unrelated match. Use the person’s company website or company profile URL when you have it.
+
+To screen an email column before enriching, add **Identify email type and extract domain**. Use its **Domain** output as the identifier and set **Only run if** to run Enrich Company when **Is Likely Company Email** is true. This check is a heuristic. Verify the company identifier where a match matters.
+
 ### Getting "Invalid company identifier." error from Enrich Company
 
 If the **Enrich Company** column shows **"Invalid input: Invalid company identifier."**, the value mapped to the **Company Identifier** field is a company name (for example, "Mayo Clinic" or "Acme Corp") rather than a supported identifier type. Enrich Company does not accept bare company names — the field requires one of:
