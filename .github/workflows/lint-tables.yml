@@ -1,0 +1,28 @@
+name: Lint Markdown tables
+
+on:
+  pull_request:
+    paths:
+      - "docs/**.md"
+      - "scripts/lint_tables.py"
+      - ".github/workflows/lint-tables.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  lint-tables:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      # Only lint docs this PR adds or modifies, so existing problems in
+      # untouched files don't block unrelated PRs.
+      - name: Lint tables in changed docs
+        env:
+          BASE_REF: ${{ github.base_ref }}
+        run: |
+          git diff -z --name-only --diff-filter=AM "origin/${BASE_REF}...HEAD" -- 'docs/*.md' \
+            | xargs -0 -r python3 scripts/lint_tables.py
