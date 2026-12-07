@@ -141,8 +141,8 @@ If your Clay table shows only a small subset of your Salesforce record's fields 
 
 To get a missing field into Clay, use one of these approaches:
 
-1.  **Get the field for rows already in your Clay table.** Add a [Lookup record](#action-lookup-record) column and match on the imported Salesforce Object ID. The lookup returns fields the connected Salesforce user can read, including custom fields. For a field on a related object, look up the related record using its ID (for example, use a contact's `AccountId` to look up the Account).
-2.  **Include the field when setting up future imports.** Add the field as a column in the Salesforce list view before configuring the source. For a field on a related object, you can first create a formula field on the source object that copies the related value (for example, a Contact formula field with the expression `Account.Name`). Then add the formula field to the list view.
+1.  **Add a Lookup record column in Clay (fastest).** Use the **Lookup record** enrichment to fetch the full record by its Salesforce Object ID (which is always imported). This returns **all** fields on the object — including any custom fields — regardless of what was in your list view. For cross-object fields, use the related object's ID (e.g., `AccountId` on Contact) to look up the related record and pull any field from it.
+2.  **Include the field in future imports.** Add the missing column to your Salesforce list view before setting up the source. For cross-object fields, first create a formula text field on the object that copies the related value (for example, a formula field on Contact with the expression `Account.Name`). Once added to the list view in Salesforce, Clay imports it as a direct field. This is useful when you need the value available in multiple Clay tables without a per-row lookup step.
 
 ### `Source` Import records from a Salesforce report
 
@@ -166,7 +166,7 @@ To get a missing field into Clay, use one of these approaches:
 
 ### `Action` Lookup records via SOQL
 
-Look up records in Salesforce using a custom SOQL query. Use this when the standard **Lookup record** action returns too many matches, when you need custom filters (for example, grouping several conditions), when you need more than 5 results per lookup (for example, all contacts linked to a given account), or when the Lookup record action returns **"Error: Bad Request"** (which occurs when the object's schema has more than 15 cross-object field references — see [Salesforce integration FAQs](salesforce-integration-faqs.md) for details).
+Look up records in Salesforce using a custom SOQL query. Use this when the standard **Lookup record** action returns too many matches, when you need to filter on multiple fields at once (e.g., website AND country code), when you need more than 5 results per lookup (for example, all contacts linked to a given account), or when the Lookup record action returns **"Error: Bad Request"** (which occurs when the object's schema has more than 15 cross-object field references — see [Salesforce integration FAQs](salesforce-integration-faqs.md) for details).
 
 **Inputs:**
 
@@ -255,17 +255,16 @@ To post a Chatter note on any Salesforce record (such as an Account, Contact, or
 
 ### `Action` Lookup record
 
-Use this action to find existing records in Salesforce. It returns all fields on matching records that the connected Salesforce user can read. Open a result cell to add individual fields as Clay columns.
+Use this action to find existing records in Salesforce.
 
 **Inputs:**
 
 -   **Salesforce object:** The object type to look for in your Salesforce.
--   **Object Field(s):** The Salesforce fields to match on. For each field you select, map a Clay column or enter a value in the corresponding **[field name] to search for** input.
--   **Exact Match? (optional):** When enabled, the lookup compares each field against its search value using exact matching. When disabled (the default), it uses contains matching for text fields, so a search for `Acme` also returns `Acme Corp`. Searches on Salesforce ID fields always use an exact match.
+-   **Exact Match? (optional):** When enabled, the lookup only returns records whose values exactly match your search values, in every search field. When disabled (the default), it does a contains search instead, so a search for `Acme` also returns `Acme Corp`. Searches on the `Id` field always use an exact match.
 
 **How matching works**
 
-With multiple match fields, use **Search Operator** to require a match on all fields (**AND**) or any field (**OR**). The **Exact Match?** toggle controls how Clay compares each search value with its Salesforce field:
+The **Exact Match?** toggle controls how Clay queries Salesforce:
 
 -   **Exact match ON:** Clay uses an equality filter (`field = 'value'`). Only records whose field value matches your Clay value exactly are returned.
 -   **Exact match OFF (default):** Clay uses a contains filter (`field LIKE '%value%'`). Salesforce returns records where the field value **contains** your Clay value as a substring. This is **not** fuzzy matching — there is no tolerance for typos or partial words.
