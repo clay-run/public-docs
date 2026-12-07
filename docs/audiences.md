@@ -620,7 +620,7 @@ In the `Add enrichment` picker, `Upsert Audiences Record` is listed as **Create 
 -   In any Clay table, click `Add enrichment` and search for:
     -   `Create or update Audiences record` (previously named `Upsert Audiences Record`) pushes records from a table into your Audience — creating a new record if no match exists, or updating an existing one if a match is found. The **Lookup fields** dropdown controls how Clay finds the matching record: for **Companies**, the available options are **Domain** and the company's professional network URL; for **People**, the options are **Email**, the person's professional network URL, and **Phone**. Use it to commit data from integrations not yet natively supported in Audiences, qualify event lists in a table before adding them to your Audience, or migrate enrichment work already done in a table.
     -   `Update Audiences Record` writes data from a table row to one or more fields on an existing Audience record. Unlike `Create or update Audiences record`, it does not create a new record if no match is found. Both actions write only to fields that already exist in your Audience — to create a new custom field first, see [How do I create a custom Audience field that isn't tied to Salesforce?](#how-do-i-create-a-custom-audience-field-that-isnt-tied-to-salesforce) below.
-    -   `Lookup in Audiences` pulls data from your Audience into a table row. Use it to reference enriched or signal data in a table workflow without making Salesforce API calls. By default, signal data is returned for the past **90 days** and the action returns **5 signal results** per record by default — adjust the **Signal data to include (days)** setting in the column settings to retrieve older signals, or increase the result limit (up to 50) when you need more results per record. Use `Get Audiences Activity` when you need a larger set of results.
+    -   `Lookup in Audiences` pulls data from your Audience into a table row. Use it to reference enriched or signal data in a table workflow without making Salesforce API calls. By default, signal data is returned for the past **90 days** and the action returns **5 signal results** per record by default — adjust the **Signal data to include (days)** setting in the column settings to retrieve older signals, or increase the result limit (up to 50) when you need more results per record. Use `Get Audiences Activity` when you need a larger set of results. To return only records that belong to particular segments, choose up to **20** segments in **Segments to filter by** (the field appears after you pick the record type). `Lookup in Audiences` then returns a record only if it's in at least one of the selected segments, based on each segment's last refresh; leave **Segments to filter by** blank to search all records. The same setting is on the `Look up in Audiences` workflow step, so you can check segment membership partway through a workflow. If a selected segment hasn't refreshed yet, the step fails with `Segment membership snapshot is not available yet. Retry after the next segment refresh.`
     -   `Get Audiences Activity` retrieves signal and activity data for an Audiences record — including signal events and, if Gong is connected to your workspace, Gong call records. Use it when you need more results or want to query a longer time window than `Lookup in Audiences` provides by default. Set **Object type** (People or Companies) and map the Audiences **Record ID**; optionally filter by **Activity types** — for example, select `Job posting` to retrieve only job posting events, or leave it empty to return all types. Configure **Max activities per type** (default 5, max 200) and **Days lookback** (default 90, max 365). For job posting signals, each event includes the job title, URL, location, posted date, seniority, description, company name, and company domain — data you can parse in downstream columns to qualify and route companies based on the specific roles they are hiring for.
 
 **How `Upsert Audiences Record` finds the existing record**
@@ -770,8 +770,22 @@ If a segment-triggered workflow never started for a contact or company, check th
 
 -   **The direction doesn't match the event.** Check **Run when a record** on the trigger. Select **Enters** for records joining the segment or **Leaves** for records leaving it.
 -   **The membership change happened before the trigger went live.** Membership events that precede activation don't start runs. To process current members, use the **Run** dropdown on the trigger card, or enable **Run workflow after publishing** and select **Entire segment** when you publish.
--   **The segment has no published workflow connected.** Open the segment and check the **Workflows** section of the sidebar.
+-   **The segment has no published workflow connected.** Open the segment and check the **Workflows** section of the sidebar, or list the segment's triggers from the Clay CLI (see **Listing the workflows attached to a segment from the CLI** below).
 -   **The segment was deleted.** If the segment a workflow trigger points to is deleted, the trigger stops firing. The trigger card in the workflow editor shows **"Segment not found. It may have been deleted."** To fix it, open the workflow, select a different segment on the trigger, and publish the workflow again.
+
+**Listing the workflows attached to a segment from the CLI**
+
+The Clay CLI command `clay workflows triggers list` shows which workflows are attached to a segment and the status of each trigger, without running any workflow. It's read-only and doesn't read any Audience records, so you or an agent can use it to check a segment's workflows before changing the segment. It requires the [Clay CLI](https://university.clay.com/docs/clay-api-cli).
+
+    clay workflows triggers list --segment-id <segmentId>
+
+Options for `clay workflows triggers list`:
+
+-   `--segment-id <id>` lists only triggers assigned to that segment. Triggers that watch **All People** or **All Companies** don't match a specific segment ID.
+-   `--workflow-id <id>` lists only triggers in that workflow. Combine it with `--segment-id` to narrow by both. With no options, the command lists every trigger in your workspace.
+-   `--scope draft` (the default) shows each trigger's draft settings, including unpublished changes. `--scope live` shows the published settings that are actually running.
+
+Each trigger in the JSON output has a `status` of `draft`, `live`, or `paused`. A paused trigger is published but doesn't start runs.
 
 **Why does my workflow's Runs list show many "Segment · 2,500 runs" rows?**
 
@@ -1072,7 +1086,18 @@ No. Audiences has no option to merge two fields into one. You can delete a custo
 
 **Re-pushing with a corrected mapping updates records — it doesn't create duplicates.** `Upsert Audiences Record` matches each row to an existing Audience record using the **Lookup fields** you choose (for example, Domain for Companies or Email for People) and updates that record. A new record is created only when no match is found. See [Adding enrichments](#adding-enrichments) above for the full list of lookup fields.
 
-**Blank cells don't clear existing values.** `Upsert Audiences Record` and `Update Audiences Record` have an **Ignore blank values** setting that is on by default — an empty cell in your table is skipped, and the Audience record keeps its current value for that field. So fixing a mapping and re-pushing doesn't remove values already written to the wrong field; those values stay until you overwrite them or delete the field. A field you map also fills in only on rows where the source column has data.
+**Blank cells don't clear existing values.** `Upsert Audiences Record` and `Update Audiences Record` have an **Ignore blank values** setting that is on by default — an empty cell in your table is skipped, and the Audience record keeps its current value for that field. So fixing a mapping and re-pushing doesn't remove values already written to the wrong field; those values stay until you overwrite them, clear them, or delete the field. A field you map also fills in only on rows where the source column has data. To clear values, see [How do I clear a field value on Audience records?](#how-do-i-clear-a-field-value-on-audience-records) below.
+
+### How do I clear a field value on Audience records?
+
+By default, Clay never writes a blank over an existing Audience value. To let a blank input erase a field, change the blank-handling setting on the step that writes to Audiences:
+
+-   **`Create or update Audiences record` or `Update Audiences Record`:** open the column or step settings and turn off **Ignore blank values**. With the setting off, a blank input overwrites the existing value in the mapped Audience field. **Ignore blank values** is on by default.
+-   **`Write to Audiences` workflow step:** each field mapping has a write mode. Set the field to **Always write** ("Replaces the Audience value, even with a blank"), and a mapped blank input, including an empty string `""`, clears that field on the record. The other two write modes never clear a field:
+    -   **Write unless blank** (the default) replaces the Audience value, but never with a blank.
+    -   **Write if empty** only fills Audience fields that are empty.
+
+Test on a few records first. With blanks allowed, every record whose mapped input is empty loses that field's current value.
 
 ### How do I fill an Audience field with AI (for example, classify companies by channel) without using a table?
 
