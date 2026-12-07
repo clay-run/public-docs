@@ -46,7 +46,7 @@ One prompt can turn into more than one charged operation, though. The AI tool de
 
 To reset a user’s spend, find their row in `Agent users`, click **Reset credit spend to zero**, and confirm with **Reset spend**. The reset restores room under the user’s existing credit limit. Their assigned budget has its own balance and reset control.
 
-Credit limits cap how many Clay credits a rep can spend through ChatGPT, Claude, or Glean in a given month. Credit spend automatically resets on the 1st of each month at midnight UTC.
+An MCP user credit limit caps how many Clay credits a user can spend through connected AI tools such as ChatGPT, Claude, and Glean in a UTC calendar month. Spend under this cap resets at 00:00 UTC on the first day of each month. Clay counts Find People and Find Companies results under a separate [rolling workspace search limit](finding-companies-and-people-in-clay.md#your-workspace-has-reached-its-30-day-limit-for-search-results-error-in-find-people-or-find-companies).
 
 There are two levels of control:
 
@@ -179,7 +179,7 @@ To apply the same ICP check every time a rep uses Clay from Claude, put your ICP
 
 ### When do credits reset?
 
-The MCP user credit limit is a rolling monthly limit. Credit spend automatically resets on the 1st of each month at midnight UTC.
+MCP spend under the per-user credit limit resets at 00:00 UTC on the first day of each calendar month.
 
 ### What happens when a rep hits their credit limit?
 
