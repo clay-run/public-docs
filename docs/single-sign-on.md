@@ -79,6 +79,15 @@ Clay's SSO routing is domain-based: when a user enters their email on the Clay l
 
 **Note:** If an external collaborator's email address happens to share your SSO-configured domain (for example, a contractor using your company email addresses), they will be routed through SSO and must be added to your identity provider. If you are unsure how to handle that case, contact Clay support.
 
+### Keeping a backup admin account that doesn't use SSO
+
+Clay doesn't support a per-user SSO exception for an account on your SSO-enforced domain. If you want a service or backup admin account that can still reach your Clay workspace settings without going through SSO, use an email address on a **different domain** that isn't configured for SSO:
+
+1.  Create the account's email address on a domain that is not your SSO-configured domain.
+2.  Invite that email address to your Clay workspace via `Settings` > `Team` > `+ Invite`, and give it the admin role you need.
+3.  Accept the workspace invite from that email address.
+4.  The account signs in with email and password or Sign in with Google. Users on your SSO domain keep signing in through your identity provider.
+
 ## User provisioning
 
 Signing in through SSO can create a Clay account. Workspace access is managed separately. For manual invitations and recovery if someone lands in a personal workspace, see [Add a team member to your workspace](./workspace-administration-documentation.md#add-a-team-member-to-your-workspace). Enterprise workspaces can also use [Trusted domain access](./trusted-domain-access.md) or [SCIM provisioning](./scim-provisioning.md).
