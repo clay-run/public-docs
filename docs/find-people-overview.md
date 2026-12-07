@@ -314,6 +314,8 @@ If Upgraded search is enabled on your workspace, click the **gear icon** (⚙ **
 
 If you have a saved Sales Navigator search and want to pull those results into Clay, use the **Find people from external search** source — not the standard Find People source described above.
 
+Add this source from a workbook. If you’re in the **Find leads** view for Audiences, switch to a workbook to find it. The source sends the search to a data partner. It uses the URL and does not require you to connect your Sales Navigator account in Clay.
+
 1.  In a workbook, click `+ Add` at the bottom.
 2.  Search for `external search`.
 3.  Select **Find people from external search**.
