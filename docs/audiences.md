@@ -473,6 +473,8 @@ To create a new audience segment:
 
 **Filtering by CRM and data warehouse properties:** All fields synced from your CRM (Salesforce, HubSpot) or data warehouse are available as filter options alongside Clay's built-in fields — you are not limited to Clay's native properties. When you click **+ Filter**, type the property name in the search box to find it. For example, to build a Companies segment of your existing customers, add a filter on the field in your CRM that tracks account type (such as **Account Type** in Salesforce) and set the value to `Customer`. Any field included in your import field mapping appears in the filter picker after the next sync completes. If a CRM field isn't showing up in the filter list, see [A Salesforce field isn't appearing in my audience filters — how do I add it?](#a-salesforce-field-isnt-appearing-in-my-audience-filters--how-do-i-add-it) in the FAQs below.
 
+**Filtering People by Country ISO:** In a People audience, you can filter by **Country ISO**, a country code stored on the person record (for example, `US`). Country ISO isn't shown as a column in the People table or on the person's record details, but it's available when you click **+ Filter**. Not every person record has a Country ISO value, so a Country ISO filter only matches people whose record has one.
+
 If a managed segment shows **Populated by** above its filters, click the workflow name to open the node that writes to that segment. If several workflows populate the segment, select one from the dropdown.
 
 ### Saving filter changes to a segment
