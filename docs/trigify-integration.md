@@ -1,12 +1,14 @@
 ---
 title: Trigify integration
-description: Find prospects on social media.
+description: Trigify's sources and enrichments are deprecated in Clay and can no longer be added to new tables, columns, or workflows.
 last_synced: 2026-04-26T01:40:49.319Z
 ---
 
 # Trigify integration
 
 Find prospects on social media.
+
+> **Deprecated:** The Trigify integration is deprecated in Clay and can no longer be added to new tables, columns, or workflows. Trigify sources, such as **Find prospects engaging with professional posts**, no longer appear when you search for a source to create a table, and they're no longer offered as workflow triggers. Trigify enrichments are also deprecated and can't be added as new columns. Trigify actions in Clay are now named **"Deprecated: …"** and described as **"This action is no longer supported."** The setup steps below are kept for reference only.
 
 Trigify is a social media monitoring tool.
 
