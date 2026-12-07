@@ -213,6 +213,8 @@ The filter is not a recency filter — it does not narrow results by when a comp
 
 The **Annual revenue ranges** filter in Find Companies uses estimated revenue from third-party sources stored in Clay's company database — the figure on file at search time.
 
+The filter offers these estimated brackets: $0–$500K, $500K–$1M, $1M–$5M, $5M–$10M, $10M–$25M, $25M–$75M, $75M–$200M, $200M–$500M, $500M–$1B, $1B–$10B, $10B–$100B, and $100B+.
+
 When you enrich revenue afterward — using Clay's built-in enrichments, Clearbit, Owler, or other providers — those values come from each provider's own methodology and data pipeline, which is completely independent from Clay's search index. Because revenue for private companies is not publicly disclosed and must be estimated, different providers can reach materially different figures for the same company.
 
 As a result, filtering for revenue above a threshold (for example, above $500M) and then enriching can surface a significant share of companies where the enriched value falls below that threshold — this is expected behavior, not a data error. Treat **Annual revenue ranges** as a broad directional signal for initial scoping and use your post-enrichment provider's figures as the source of truth for final qualification.
