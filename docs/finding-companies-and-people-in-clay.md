@@ -695,7 +695,7 @@ Clay's company and people search relies on snapshot data that may lag behind rea
 
 ### Why am I finding people with unexpected job titles?
 
-First, check that you're filtering on **Job title keywords** (not just function or seniority). If you're using **Is similar to** mode, you may get some fuzzy matches — filter those out with a formula or AI after the fact.
+First, check that you're filtering on **Job title keywords** (not just function or seniority). If you're using **Is similar to** mode, you may get some fuzzy matches — filter those out with a formula or AI after the fact. If titles are still too broad, combine **Contains** with seniority in the same experience group. See [how all and any work](find-people-overview.md#how-do-all-and-any-work-in-upgraded-find-people-search).
 
 ### Can I prioritize certain job titles over others in a people search?
 
