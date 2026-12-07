@@ -107,6 +107,8 @@ To recover runs that ended because a node failed, fix the underlying issue (for 
 
 In Clay Workflows, an action node that calls an outside provider — for example, adding a lead to an Instantly campaign, finding a personal email, or looking up a phone number — times out if the provider doesn't respond within **100 seconds**. 100 seconds is the default limit for action nodes; some actions have longer limits. A timed-out node shows an error such as `Tool execution failed with status: ERROR_TIMEOUT`.
 
+Audiences write steps have a longer limit. `Create or update Audiences record` (also called `Upsert Audiences Record`) and `Update Audiences Record` steps wait up to **12 hours** for Audiences to finish a queued write before they time out. Audiences writes can wait in a queue behind large imports, so one of these steps can stay running for several hours and still succeed.
+
 A timed-out node is marked **Failed** like any other node error, so the run ends at that node and the nodes after it don't run. A timeout means the provider took longer than 100 seconds to answer that node's request, so changing how the node is batched doesn't change the timeout limit. Workflows don't have a setting to skip a node that times out and continue the run.
 
 To recover runs that failed with a timeout:
