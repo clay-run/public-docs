@@ -21,7 +21,7 @@ Open **Find leads** in the left sidebar or on your home page and choose **Compan
 
 Use **Find with filters** when available, or describe the companies you want in the search assistant and review its suggested search. Clay's built-in search is separate from the deprecated **Find AI** integration. **People** and **Companies** under Audiences show records already in your workspace; filtering those records does not discover new prospects.
 
-For advanced query syntax, use [Find with query](finding-companies-and-people-in-clay.md#find-with-filters-and-find-with-query) inside the built-in search, if your workspace has access.
+For advanced query syntax, open the [query editor](finding-companies-and-people-in-clay.md#find-with-filters-and-the-query-editor) if upgraded search is available in your workspace.
 
 ## **Creating a table with Find Companies**
 
@@ -39,7 +39,7 @@ For advanced query syntax, use [Find with query](finding-companies-and-people-in
     -   **Description keywords to include** and **Description keywords to exclude** — Filter companies by keywords that appear in their description.
         -   **Exact phrase matching:** Wrap multi-word terms in double quotes to match that exact phrase. For example, `"Google Cloud"` finds companies with that phrase in their description — not just companies that mention Google and cloud separately. Note: Special characters (#, +, !) and stopwords ('a', 'an', 'of', 'the') are stripped out even with quoted phrases.
     -   **Semantic company description** — Enter a free-text description to help rank results based on how closely they match your ideal company profile (e.g., "B2B fintech company selling to mid-market banks").
-    -   **Location** — Filter by company office location. Sub-filters: **Country**, **City**, **State or province**, **Region** (EMEA, NAM, APAC, or LATAM), and **Postal code**. Use **Is Headquarters** to restrict results to companies whose primary office is in the specified location. All sub-filters support include and exclude.
+    -   **Location** — In upgraded search, use the dropdown in the Location group to choose which offices count. New groups default to **HQ**. Choose **Office** to match any office or **Non-HQ** to match a branch or satellite office. Narrow the location by **Country**, **City**, **State or province**, **Region** (EMEA, NAM, APAC, or LATAM), or **Postal code**.
     -   **Estimated employee count** — Filter by a numeric count of estimated employees (enter a minimum and/or maximum). This is a separate field from **Company size** — see the [FAQ below](#why-do-company-sizes-and-estimated-employee-count-return-different-results-for-the-same-range) for why the same numeric range can surface different companies.
     -   **AI filters** — Clay-generated attributes applied to company profiles:
         -   **Industries** and **Subindustries** (include or exclude) — see [the FAQ below](#what-are-the-available-ai-subindustry-filter-values) for the full list of AI Subindustry values
@@ -56,13 +56,11 @@ For advanced query syntax, use [Find with query](finding-companies-and-people-in
         -   **Domain is live** — Whether the company's domain is currently active.
         -   **Domain redirects to another domain** — Whether the domain redirects elsewhere.
     -   **Exclude companies:** Exclude up to 3 different sets of companies from your search using Clay tables, CSVs, or manual lists. You can exclude up to 300,000 companies total (100,000 per source). Exclusions require a company domain or professional network company URL. Available on Launch plan and above.
-    -   **Limit results** — Defaults to 10,000. Maximum 10,000.
-2.  Click `Preview companies` and `Import to new table` when the results look good.
-3.  Select import options:
-    -   Add additional enrichments like `Company Headcount Growth` or `Most Recent News`. Any enrichments you select here run on import and **consume Data Credits** (the wizard shows the estimated cost per row). To avoid credit spend at this step, skip optional enrichments and add them as table columns after the table is created instead.
-    -   **For trial accounts:** The **Enrich Company** enrichment is pre-selected and cannot be removed during import.
-    -   Enable or disable auto-update and auto-dedupe.
-4.  Click `Continue`.
+    -   **Result limits** (also labeled **Limit results**) — Set how many companies to import. For a table import, check the limit shown in the search panel or see [search source limits](finding-companies-and-people-in-clay.md#your-source-has-exceeded-your-plans-limit-error-on-find-companies-or-find-people). If your workspace offers Audiences as a destination, check the separate limit shown for that destination.
+2.  Review the preview as you adjust your filters. In the workbook source wizard, the preview shows up to 50 companies.
+3.  In upgraded search, click **Continue** and choose **Save to new table**.
+
+If the wizard offers enrichment options, review the Data Credit estimate before importing. Optional enrichments such as **Company Headcount Growth** can also be added after import. On a trial, **Enrich Company** may be preselected and required.
 
 **Outputs:**
 
@@ -113,7 +111,9 @@ However, `Find Companies` automatically includes a **Founded** column in your ta
 Clay returns location data at two levels of detail — choose based on what you need:
 
 **For city/state/country-level headquarters identification (most reliable):**
-Use **Structured Locations** in the cell details. A company may have multiple Structured Location entries — one per known office. The **Is Headquarters** field is `true` for the company's primary office, so looking at entries where `Is Headquarters = true` pinpoints the HQ. These fields are geocoded and normalized (they handle informal names like "Greater Chicago Area") but do not include a full street address. The **Is Headquarters** filter in the Location section of Find Companies uses this same flag — enabling it restricts search results to companies whose HQ matches your location criteria.
+Use **Structured Locations** in the cell details. A company can have several entries, one for each known office. Look for **Is Headquarters** set to `true` to identify the headquarters. These fields give you a normalized city, state, and country. If you searched with **Office**, a company can match through a branch while its primary location is in a different country.
+
+The imported **Country** column is based on the company’s primary location. To narrow an existing table by primary location, filter **Country** to the countries you want.
 
 **For a raw street-level address:**
 Each company record also includes a **Locations** section in the cell details with a raw **Address** string per office (for example, "Brooklyn, NY 11222, US") and an **Is Primary** flag. When **Is Primary** is `true`, that entry is the designated primary office — the closest native field to a full street address. Two caveats:
@@ -154,15 +154,15 @@ You can't use a Companies audience segment to limit which companies a Find Compa
 
 ### Why does my table show fewer rows than the preview count?
 
-**The import may still be in progress.** Find Companies imports process asynchronously — rows are added in batches. If you check right after clicking Import, the row count will be lower than the final total. Wait a minute and refresh to see the complete count.
+**The import may still be in progress.** After you choose **Save to new table**, rows are added in batches. Check the row count again after the import finishes.
 
 If the count still doesn't match after the import finishes, the **preview count** (e.g., "Showing 50 of ~39,869 results") is an approximate figure — the `~` tilde prefix in the UI indicates the total is estimated using a fast approximate count, not an exact query. The actual import can return a slightly different total, and this is normal.
 
-Also check your **Limit results** setting: the import won't exceed whatever limit you've configured (default 10,000).
+Also check **Result limits**. The import stops at the number you entered or the limit for your destination, whichever is lower.
 
-### My search preview shows more than 10,000 results — how do I import all of them?
+### My search preview shows more results than I can import — how do I import all of them?
 
-Find Companies caps imports at 10,000 results per search. When your filters match more than 10,000 companies, the import stops at that limit — there is no way to raise it within a single search.
+If your matches exceed your table import limit, split the search into smaller segments. You can also check the separate limit for Audiences if that destination is available.
 
 To capture the full universe, split your search into smaller segments so each import stays under the cap. Use any filter dimension to divide the space:
 

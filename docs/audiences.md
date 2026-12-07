@@ -716,7 +716,7 @@ In a **Companies** audience, columns written by a Claygent display a four-diamon
 
 ### Connecting a workflow to a segment
 
-Connect a Clay workflow to a named audience segment — or to the entire workspace audience (**All People** or **All Companies**) — to automatically run it on every new member that enters. When a contact or company matches the segment's filters, the connected workflow starts after Clay's next scheduled segment check: within about 20 minutes on Enterprise plans, and within about 60 minutes on Growth and other plans. See **How long does it take for a segment-triggered workflow to start?** below. To run a workflow across your full workspace audience instead of a specific segment, open the trigger segment picker and select **All People** or **All Companies** from the top of the **All** tab — the workflow then triggers for every new person or company entering the workspace-wide audience.
+Connect a Clay workflow to a named audience segment to run it automatically when a person or company enters or leaves. **Enters** is the default. To monitor your entire workspace audience, open the trigger segment picker and select **All People** or **All Companies** from the top of the **All** tab.
 
 **To connect a workflow:**
 
@@ -726,7 +726,7 @@ Connect a Clay workflow to a named audience segment — or to the entire workspa
 
 **Activating the workflow**
 
-The workflow card shows the current status — **Draft**, **Live**, or **Paused**. To activate it, click the **⋮** (three-dot) menu on the workflow card and select **Open in Workflows**, then click **Publish** in the top toolbar of the workflow editor. A dialog appears where you can name this version. For an audience segment trigger, enable **Run workflow after publishing** and select **Entire segment** to process existing members, or choose a smaller number of records. Leave **Run workflow after publishing** off to publish without starting that run. Publishing the workflow activates all connected triggers — new segment members will run through the workflow automatically once it is live.
+The workflow card shows the current status — **Draft**, **Live**, or **Paused**. To activate it, click the **⋮** (three-dot) menu on the workflow card and select **Open in Workflows**, then click **Publish** in the top toolbar of the workflow editor. A dialog appears where you can name this version. For an audience segment trigger, enable **Run workflow after publishing** and select **Entire segment** to process existing members, or choose a smaller number of records. Leave **Run workflow after publishing** off to publish without starting that run. Publishing the workflow activates all connected triggers. The segment trigger then runs on entries or exits, depending on your **Run when a record** setting.
 
 **Running a workflow on existing segment members**
 
@@ -737,9 +737,25 @@ To manually run the workflow on segment members already in the segment, open the
 
 For a connected segment trigger, the **Run** button is available in any trigger state — draft, live, or paused — so you can run the workflow on existing members before or after publishing.
 
+**Running a workflow when a record leaves a segment**
+
+A segment trigger can start the workflow when a record leaves a segment, instead of when it enters. To choose the direction for a segment trigger:
+
+1.  Open the workflow in the editor and click the **Trigger** node.
+2.  Select the **Source** trigger and **On event** type, then **Add trigger**.
+3.  Select the segment to monitor.
+4.  Under **Run when a record**, select **Enters** or **Leaves**. The setting saves immediately, and the trigger node header changes to "When a record enters" or "When a record leaves".
+
+How the **Enters** / **Leaves** setting works on a segment trigger:
+
+-   **One setting for the whole trigger node.** With **Leaves** selected, the workflow runs when a record leaves any of the segments selected on the node. Segments you add to the node later use the same setting.
+-   **Enters is the default.** Segment triggers created before this setting existed keep running when a record enters the segment.
+-   **Leaves are detected when segments refresh,** on the same schedule as entries — see **How long does it take for a segment-triggered workflow to start?** below. A record leaves a segment when it stops matching the segment's filters, or when it's archived, deleted, or merged into another record.
+-   **Permanently deleted records pass only their ID.** Their field values are no longer available.
+
 **How long does it take for a segment-triggered workflow to start?**
 
-A workflow connected to an audience segment does not start the instant a contact or company joins the segment. Clay re-checks segment membership on a recurring schedule, and the segment-triggered workflow starts only for members that are new since the previous check. How often Clay checks a segment depends on your plan:
+Clay checks segment membership on a recurring schedule. At each check, an **Enters** trigger starts runs for records that entered since the previous check, and a **Leaves** trigger starts runs for records that left. How often Clay checks a segment depends on your plan:
 
 -   **Enterprise plan:** every 20 minutes.
 -   **Growth plan (and other non-Enterprise plans):** about every 60 minutes.
@@ -752,20 +768,21 @@ If you need a workflow to start closer to real time, use a webhook trigger or a 
 
 If a segment-triggered workflow never started for a contact or company, check the following:
 
--   **The member joined before the workflow was connected and published.** A segment trigger only fires for members that join the segment after the trigger is live. Members already in the segment are not run automatically — use the **Run** dropdown on the trigger card, or enable **Run workflow after publishing** and select **Entire segment** when you publish, to run the workflow on them.
--   **The segment has no workflow connected.** Contacts joining a segment only start a workflow if a published workflow uses that segment as its trigger. Open the segment and check the **Workflows** section of the sidebar.
+-   **The direction doesn't match the event.** Check **Run when a record** on the trigger. Select **Enters** for records joining the segment or **Leaves** for records leaving it.
+-   **The membership change happened before the trigger went live.** Membership events that precede activation don't start runs. To process current members, use the **Run** dropdown on the trigger card, or enable **Run workflow after publishing** and select **Entire segment** when you publish.
+-   **The segment has no published workflow connected.** Open the segment and check the **Workflows** section of the sidebar.
 -   **The segment was deleted.** If the segment a workflow trigger points to is deleted, the trigger stops firing. The trigger card in the workflow editor shows **"Segment not found. It may have been deleted."** To fix it, open the workflow, select a different segment on the trigger, and publish the workflow again.
 
 **Why does my workflow's Runs list show many "Segment · 2,500 runs" rows?**
 
-An **On event** segment trigger (shown as **New member in segment** in the trigger picker) delivers new segment members to the workflow in groups of up to **2,500 records**. Each group appears as its own row in the workflow's **Runs** list, labeled **Segment · 2,500 runs**. The last group from a segment check can be smaller, for example **Segment · 1,318 runs**.
+With **Enters** selected, an **On event** segment trigger delivers new segment members to the workflow in groups of up to **2,500 records**. Each group appears as its own row in the workflow's **Runs** list, labeled **Segment · 2,500 runs**. The last group from a segment check can be smaller, for example **Segment · 1,318 runs**.
 
 When many records join a segment between two segment checks, every one of them is delivered after that check. For example, if 150,000 companies join a segment at once because a field used in the segment's filters was filled in for all of them, the Runs list shows 60 rows of **Segment · 2,500 runs** close together. This is expected behavior, and every new member runs through the workflow.
 
 How On event segment triggers handle large segments:
 
 -   **The 2,500-record group size is fixed.** You can't change it on an On event trigger.
--   **Updating records already in the segment doesn't start new runs.** The On event segment trigger fires only for records that join the segment. Changing a field on a record that is already a member, for example through a workflow write-back or a CRM sync, doesn't start the workflow again for that record. There is no "on change" setting on the trigger.
+-   **Edits that leave segment membership unchanged don't start runs.** For example, a CRM sync that changes a field without moving the record into or out of the segment doesn't start a run.
 -   **To control how many records run at a time,** use a **Segment on a schedule** trigger (the **Scheduled** trigger type) with batch processing turned on. See **Processing audience members in batches** below.
 
 **Testing a workflow on specific records**

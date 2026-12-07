@@ -26,13 +26,13 @@ Choose one result type at a time: **People**, **Companies**, or **Jobs**. A peop
 
 **Already in Audiences?** The **People** and **Companies** lists there contain records already in your workspace. Segment filters organize those records. To discover additional prospects, start a **Find leads** search and import its results. See [Creating an audience](audiences.md#creating-an-audience).
 
-## Find with filters and Find with query
+## Find with filters and the query editor
 
-Start with **Find with filters** when it is available, or describe what you want in the search assistant. For example: “Find sales leaders at software companies with at least 500 employees.” Review the criteria and preview before importing.
+Start with **Find with filters** when it is available, or describe what you want in the search assistant. Review the criteria and preview before importing.
 
-For an advanced query such as `select from people ...` or `select from companies ...`, open **Find people** or **Find companies**, then use the mode menu in the search panel header to switch from **Find with filters** to **Find with query**, if offered. Enter the query in that mode's query editor. Query syntax is not a table formula or a Find AI input.
+To enter an advanced query such as `select from people ...` or `select from companies ...`, open **Find people** or **Find companies** with upgraded search on. In **Criteria**, open the **Filters** dropdown and choose **Query**. Some layouts use a code icon labeled **Query mode**. The mode menu at the top of the panel switches between search types such as **Find with filters** and **Find lookalikes**.
 
-**Find with query is in beta, and pricing is subject to change.** Availability and the layout of the filter/query controls vary by workspace. Some workspaces open directly in the query experience; others do not offer it. If you do not see the option, use the available filters or search assistant rather than looking for Find AI. The **Jobs** search UI uses filters and does not offer **Find with query**.
+If the query control is missing, [check whether upgraded search is on](#how-do-i-check-if-upgraded-search-is-on) or use the available filters. The **Jobs** search uses filters. Enter search query syntax in the query editor.
 
 Standard people and company table searches do not have a per-search Data Credit charge. Paid options, such as technographics in the standard company import flow, and enrichments can add charges. Workflow search execution can also use Actions. Review the displayed estimate before importing or running a Workflow; do not assume that every search option or follow-up action is free.
 
@@ -67,11 +67,7 @@ A common TAM sourcing mistake is pulling a large list and then running enrichmen
 
 ### Filter by location with structured fields
 
-The **Location** filter in company search supports structured sub-filters — **Country**, **City**, **State or province**, **Region**, and **Postal code** — each with include and exclude modes. These fields match against geocoded, normalized location data, so you get accurate results rather than relying on free-text string matching.
-
-Enable **Headquarters only** to restrict results to companies whose *primary* office is in the specified location. Without it, any matching office — branch, satellite, or headquarters — qualifies a company for inclusion.
-
-For the full filter spec and a list of the structured location fields returned in each result's cell details, see [Find Companies](find-companies.md).
+Use the [Location filter in Find Companies](find-companies.md#source-find-companies) to search by structured location and choose which offices count.
 
 ### Understand how filters combine
 
@@ -413,6 +409,10 @@ When you open and edit an existing Find People source — for example, to update
 
 **To verify the full count of matching contacts** (for example, to check that your exclusion list is working correctly): create a new Find People search with the same filters and exclusion list. Since the new search starts fresh, the preview shows the complete matching universe — the total matching contacts minus your exclusion list.
 
+### "This search is too large to run" error
+
+If Find People or Find Companies shows this error, simplify the criteria or split the search into smaller searches. If the preview offers **Rewrite with Sculptor**, review its proposed changes before applying them.
+
 ### Preview count is much higher than the number of rows actually imported
 
 The **preview count** shown before you run a search reflects the total number of matching people across all companies — it does not account for the **Limit per company** setting. Once you run the search, the per-company cap is applied and the actual row count will be substantially lower.
@@ -671,17 +671,25 @@ The per-source limit for Find People and Find Companies sources varies by plan a
 
 **Note:** this limit is separate from the 50,000-row table limit. A source can hit its plan-based record limit even when the table shows fewer visible rows — the source tracks every record it has ever introduced, including rows you've since deleted from the table.
 
-### "Your workspace has reached its monthly limit for search results" error in Find People or Find Companies
+### "Your workspace has reached its 30-day limit for search results" error in Find People or Find Companies
 
-If a Find People or Find Companies search shows **Enter a valid query** with the message **"Your workspace has reached its monthly limit for search results."**, your workspace has used its monthly allowance of search results. Some workspaces have a monthly cap on how many people and company results Clay searches can return. Workspaces without a cap never see this error.
+If a Find People or Find Companies search shows the message **"Your workspace has reached its 30-day limit for search results."** or the alert **"This workspace has reached its search results limit"**, your workspace has used its allowance of search results for the last 30 days. Some workspaces have a cap on how many people and company results Clay searches can return over a rolling 30-day window. Workspaces without a cap never see this error.
 
--   **What counts toward the monthly search results limit:** people and company results returned to you, including search previews, results added to tables, and exports. Checking how many records match your filters doesn't count.
--   **When the monthly search results limit resets:** on the 1st of each calendar month at 00:00 UTC. This is a calendar-month reset, not a rolling 30-day window. For example, results returned on October 20 stop counting on November 1.
--   **Your filters aren't the problem:** "Enter a valid query" is the header Clay shows above every search error. The message under it is the actual cause, and the same search works again once the monthly limit resets.
--   **The monthly search results limit is separate from the Search API quota:** the **Search usage** section on the **API and CLI** page tracks only results returned through Clay's Public API and CLI. It doesn't include Find People or Find Companies searches in the app, so it can show low usage while this error appears.
--   **The monthly search results limit is separate from the per-source limit** described in the section above.
+-   **What counts toward the 30-day search results limit:** people and company results returned to you, including search previews, results added to tables, and exports. Checking how many records match your filters doesn't count.
+-   **How the 30-day search results limit resets:** the limit counts results returned over the last 30 days (720 hours) on a rolling basis. There's no single monthly reset date. Results stop counting exactly 30 days after they were returned. For example, results returned on October 20 at 14:00 UTC stop counting on November 19 at 14:00 UTC. Searches work again once enough older results have aged out of the window to bring your workspace back under its limit.
+-   **Warning before you reach the limit:** once your workspace has used 80% or more of its 30-day search results limit, the search shows an alert such as **"[N] search results left for this workspace"**.
+-   **Your filters aren't the problem:** "Enter a valid query" is the header Clay shows above every search error. The message under it is the actual cause, and the same search works again once your workspace is back under its 30-day limit.
+-   **The 30-day search results limit is separate from the Search API quota:** the **Search usage** section on the **API and CLI** page tracks only results returned through Clay's Public API and CLI. It doesn't include Find People or Find Companies searches in the app, so it can show low usage while this error appears.
+-   **The 30-day search results limit is separate from the per-source limit** described in the section above.
 
-To review your workspace's monthly search results limit, or to ask about more results before it resets, [contact Clay support](https://www.clay.com/contact-form).
+To get more search results, use the button on the search results limit alert. The button depends on your role and plan:
+
+-   **View upgrade options** — opens the plan picker. Shown to billing managers on Free, Trial, or Flex plans with the standard limit.
+-   **Contact Growth Strategist** — shown to billing managers on Enterprise plans.
+-   **Contact admin** — shown to workspace members who aren't billing managers.
+-   **Contact Clay** — opens a chat with Clay support. Shown to all other billing managers.
+
+You can also [contact Clay support](https://www.clay.com/contact-form) to review your workspace's 30-day search results limit.
 
 ## FAQs
 
@@ -691,11 +699,11 @@ Clay's company and people search relies on snapshot data that may lag behind rea
 
 ### Why am I finding people with unexpected job titles?
 
-First, check that you're filtering on **Job title keywords** (not just function or seniority). If you're using **Is similar to** mode, you may get some fuzzy matches — filter those out with a formula or AI after the fact.
+First, check that you're filtering on **Job title keywords** (not just function or seniority). If you're using **Is similar to** mode, you may get some fuzzy matches — filter those out with a formula or AI after the fact. If titles are still too broad, combine **Contains** with seniority in the same experience group. See [how all and any work](find-people-overview.md#how-do-all-and-any-work-in-upgraded-find-people-search).
 
 ### Can I prioritize certain job titles over others in a people search?
 
-No. A single Find People search (in **Find with filters** or **Find with query**) can't rank one job title above another. For example, you can't tell it to return Head of People or Head of HR first and CEO or COO only after that. Find with query doesn't support `order by` either.
+No. A single Find People search (using filters or the query editor) can't rank one job title above another. For example, you can't tell it to return Head of People or Head of HR first and CEO or COO only after that. The query editor doesn't support `order by` either.
 
 **Why CEOs and founders fill the slots first:** When you set **Limit per company** (or `limit N by clay_company_id` in a query), the search ranks every matching person at each company by their estimated audience size, largest first. How closely their job title matches your list doesn't change the order. CEOs and founders often have large audiences, so with a low limit such as 3 per company they tend to take every slot.
 
@@ -712,9 +720,11 @@ When using the experience filter with a "job title doesn't contain" exclusion �
 
 For example: someone who is simultaneously a "Technical Project Manager" at their main employer and a "Founder" at a side company passes a "Project Manager" exclusion because their Founder role satisfies "doesn't contain Project Manager" — even though their primary role matches the excluded term.
 
-There is no built-in option to require that *all* current experiences satisfy an exclusion condition.
+In the standard search filters, there is no built-in option to require that *all* current experiences satisfy an exclusion condition.
 
-**Workaround:** After importing your results, add a **Use AI** column that reviews all of the person's current roles and flags anyone whose active titles include the excluded terms. Use a prompt such as:
+**If you have Advanced Search (Search DSL mode, currently in closed beta):** set the experience group's quantifier to **no** and flip the condition to *contains*: `no current experience where job title contains "Project Manager"`. This excludes anyone who holds any current role containing that term. For a related example, see [How do I exclude out-of-scope people, like famous executives, from a broad Find People search?](find-people-overview.md#how-do-i-exclude-out-of-scope-people-like-famous-executives-from-a-broad-find-people-search). Contact support to request access to the closed beta.
+
+**Workaround in the standard search:** After importing your results, add a **Use AI** column that reviews all of the person's current roles and flags anyone whose active titles include the excluded terms. Use a prompt such as:
 
 *"The person's current job titles are: {{Experiences}}. Does any current role contain any of these terms: [your excluded terms]? Answer Yes if any match, No if none do."*
 

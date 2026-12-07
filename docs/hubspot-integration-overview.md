@@ -531,6 +531,8 @@ You only need to enable these scopes if you're specifically using Clay to enroll
 
 This error comes from HubSpot when your organization has **App Governance** (also called App Permissions) enabled and the Clay app has not been approved to use one or more of the scopes listed in the error. App Governance is a HubSpot feature that lets super admins control which OAuth scopes third-party apps are permitted to access — even when your HubSpot plan supports those scopes. Until the scopes are approved for the Clay app in App Governance, the HubSpot OAuth connection fails with this error. Being a HubSpot super admin doesn't bypass App Governance: the scopes still have to be approved for the Clay app in HubSpot's App Governance settings before the connection succeeds.
 
+A missing scope can also show up when a **Create object** or **Update object** action runs, even if lookups still work. Check that the connection has the write scope for the object you’re updating, such as `crm.objects.contacts.write` for contacts. If your organization uses App Governance, ask a HubSpot super admin to approve the required scope for Clay, then reconnect with that scope selected.
+
 The scopes in the error message are the ones Clay requested during that connection attempt. Common examples:
 
 -   `crm.export` — used to export CRM records in bulk (for example, when importing records via the HubSpot source or the Audiences HubSpot import). Enabled by default in Clay's HubSpot connection.
