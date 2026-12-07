@@ -65,6 +65,22 @@ A provider's **Provider output** and **Validator output** in **All waterfall ste
 
 A waterfall in Clay Workflows picks up the **All waterfall steps** output when the waterfall is saved. If a waterfall you built earlier doesn't offer **All waterfall steps** when you map from it, open its Enrich node and save the waterfall again.
 
+### Waterfall output fields in Clay Workflows
+
+Waterfalls in Clay Workflows are currently in beta and available only to some workspaces. When a waterfall runs in a workflow, its `result` contains the fields below. You can map these fields into downstream nodes, and you'll see them in the run's details:
+
+-   `status` — how the waterfall finished: `accepted`, `continue`, or `exhausted`.
+-   `output` — the winning value the waterfall returned.
+-   `outputProvider` — the name of the provider that supplied `output` (for example, `dealroom.co`).
+-   `attempts` — a list with one entry per provider the waterfall tried. Each entry has:
+    -   `provider` — the provider's name (for example, `Crunchbase`).
+    -   `outcome` — `accepted`, `rejected`, `previously_rejected`, `no_data`, `missing_inputs`, or `provider_error`.
+    -   `validation` — `passed`, `failed`, or `not_run`.
+    -   `reason` — why the attempt got that outcome.
+    -   `candidate` — the value Clay extracted from that provider's response, when the provider returned one. A `candidate` can appear on rejected attempts too, not only on the accepted one.
+
+Provider fields show the provider's display name, not an internal provider ID. Earlier versions of the waterfall result used `value`, `sourceProviderId`, and `attempts[].providerId` instead of `output`, `outputProvider`, and `attempts[].provider`. A waterfall node set up before this change keeps returning the old fields until you open the waterfall node and save its settings again. After you save it, map `output`, `outputProvider`, and `attempts[].provider` in your downstream nodes.
+
 ## Editing an existing waterfall
 
 To add, remove, or reorder providers in a waterfall you've already saved:
