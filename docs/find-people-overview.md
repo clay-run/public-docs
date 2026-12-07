@@ -22,7 +22,7 @@ Open **Find leads** in the left sidebar or on your home page and choose **People
 
 Use **Find with filters** when available, or describe the people you want in the search assistant and review its suggested search. Clay's built-in search is separate from the deprecated **Find AI** integration. **People** and **Companies** under Audiences show records already in your workspace; filtering those records does not discover new prospects.
 
-For advanced query syntax, use [Find with query](finding-companies-and-people-in-clay.md#find-with-filters-and-find-with-query) inside the built-in search, if your workspace has access.
+For advanced query syntax, open the [query editor](finding-companies-and-people-in-clay.md#find-with-filters-and-the-query-editor) if upgraded search is available in your workspace.
 
 ## **Creating a table with Find People**
 
@@ -55,7 +55,7 @@ To add more profiles from the same search to an existing people table without cr
     -   **Months in current role:** Set a minimum and/or maximum number of months a person has been in their current position.
     -   **Number of experiences:** Set a minimum and/or maximum count of separate job entries listed on a person's profile. **This counts individual roles, not total years of career experience.** For example, setting Max = 2 returns people with two or fewer job entries, which is a useful proxy for early-career candidates. To approximate total career experience without a direct filter, combine this with a cap on **Months in current role**, or import results and use a **Use AI** column to analyze each person's full work history.
     -   **Experience description keywords:** Return only people whose experience descriptions include specific keywords (e.g., "construction", "machine learning").
-    -   **Years of experience** *(Advanced Search — currently in closed beta):* Set a minimum and/or maximum number of estimated full-time years of experience based on the person's profile. This filter is part of the Advanced Search (Search DSL) mode. Contact support to request access to the closed beta.
+    -   **Years of experience** *(upgraded search)*: Set a minimum or maximum number of estimated full-time years of experience based on the person’s profile. See [how to check whether upgraded search is on](finding-companies-and-people-in-clay.md#how-do-i-check-if-upgraded-search-is-on).
 -   **Location:** Include or exclude specific regions, countries, or cities. Distance-based filtering (for example, "within 35 miles of a location") is not available — location filters accept named regions, countries, and cities only.
 -   **Profile:** Filter by names, connection count, or follower count ranges.
     -   **Bio keywords:** Return only people whose profile mentions at least one of your keywords (searches across headline, bio, experience descriptions, and languages). Multiple keywords use OR logic — entering `Python, CPA` returns profiles mentioning either term, not only profiles that mention both.
