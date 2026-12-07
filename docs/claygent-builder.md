@@ -150,15 +150,15 @@ Clay's parallel models differ in power and cost:
 
 **For multi-step web research tasks** — such as finding contacts by searching Google and then visiting each profile page to verify details — prefer **clay-argon** or **clay-neon**. Clay's parallel models route to a dedicated research engine; within that engine, Argon handles the most thorough research and Neon covers moderately complex tasks. If a Claygent output explains that it could not complete all required research steps within its available budget, switching from Helium or a lightweight third-party model to Argon resolves the issue.
 
-**For classification and categorization tasks** (assigning a contact or record to a fixed list of labels using data already in your table), lighter models such as **clay-helium**, **GPT 5.4 Mini**, or **Claude Haiku** work better than Argon. Argon is designed for deep research and complex reasoning — on a simple "pick one label from this list" task, it tends to return multi-sentence explanations and reasoning traces rather than a clean single-value response. Lighter models follow concise output instructions more reliably and cost less per run.
+**For classification and categorization tasks** (assigning a contact or record to a fixed list of labels using data already in your table), lighter models such as **clay-helium**, **GPT-4o mini**, or **Claude Haiku** work better than Argon. Argon is designed for deep research and complex reasoning — on a simple "pick one label from this list" task, it tends to return multi-sentence explanations and reasoning traces rather than a clean single-value response. Lighter models follow concise output instructions more reliably and cost less per run.
 
 To get a clean single-value response (for example, "Sales" rather than "This contact is best categorized as Sales because their title indicates..."):
 
-1.  Switch the model to **clay-helium**, **GPT 5.4 Mini**, or **Claude Haiku**.
+1.  Switch the model to **clay-helium**, **GPT-4o mini**, or **Claude Haiku**.
 2.  Define a JSON output schema (see **Output schema** below) with a single `string` field for the category name.
 3.  Add one or two examples in your prompt showing the expected output format — for example: _"Example output: Sales"_. The **Sculptor** tool can generate these automatically.
 
-**Note:** For classification based on data already in your table, select a model with optional web search, such as GPT 5.4 Mini or Claude Haiku, and turn off **Web search**.
+**Note:** Switching to a non-parallel model (GPT-4o mini, Claude Haiku, etc.) also disables mandatory web search, which keeps runs faster and more consistent when classifying from data already in your table.
 
 **Reasoning effort**: Claygent runs all model calls with a fixed **low** reasoning effort level. This applies to all models — including third-party OpenAI models you connect with your own API key — and is not configurable in the Claygent interface. There is no option to set the reasoning level to medium or high. When comparing models for research or analysis tasks, the primary control over reasoning depth is the model you select.
 
@@ -180,7 +180,7 @@ Common errors when writing schema by hand:
 
 -   **Trailing comma in the JSON.** Standard JSON does not allow a comma after the last property in an object or array. A stray trailing comma — for example `"items": { "type": "string" },` when `items` is the last property — causes a parse error displayed as: `Your JSON Schema configuration is invalid. Please try using the "Generate from prompt" button in the column config to create a valid schema, or check your JSON Schema for formatting errors.` Note: if you see the "array schema missing items" error but `items` is already present, a trailing comma elsewhere in that object is the likely cause — the in-app AI debugger may point to the wrong issue. When you save the column or run a test preview, Clay catches a trailing comma before the column runs: it shows `Your output JSON schema isn't valid JSON.` followed by the parser's error message, and won't save the column until you fix the JSON.
 
--   **Numeric enum with integer type (Grok models).** Grok models have stricter structured output requirements than other providers. Combining `"type": "integer"` with a numeric `"enum"` array — for example `"enum": [1000, 500, 100]` — causes a `Bad Request` (400) error that surfaces as `Error: Bad Request` on every row. If you need to keep the numeric enum, test the schema with a model from another provider. Two fixes:
+-   **Numeric enum with integer type (Grok models).** Grok models have stricter structured output requirements than other providers. Combining `"type": "integer"` with a numeric `"enum"` array — for example `"enum": [1000, 500, 100]` — causes a `Bad Request` (400) error that surfaces as `Error: Bad Request` on every row. Other providers (Claude, GPT-4o, Gemini) accept this combination without error. Two fixes:
     -   **Remove the enum**: delete the `"enum"` array and keep only `"type": "integer"`, letting the model return any integer.
     -   **Switch to strings**: change `"type"` to `"string"` and quote the enum values (`"1000"`, `"500"`, `"100"`).
 
@@ -349,13 +349,13 @@ To prevent cells that already have results from being re-run automatically when 
 
 ### How much does it cost to run a Claygent in production?
 
-Claygent's fixed web research rates include **Helium** at **1**, **Neon** at **2**, and **Argon** at **3 Data Credits per row**. See the [model pricing reference](ai-pricing.md#select-model-pricing-reference) for more fixed and variable examples.
+Fixed web research rates include **Helium** at **1**, **Neon** at **2**, and **Argon** at **3 Data Credits per row**. For more model prices, see [How AI is priced](ai-pricing.md#select-model-pricing-reference).
 
-New Claygents in Claygent builder start on **Auto**. Each row is billed at the rate of the model that ran it.
+**Note:** New Claygents you build in Claygent builder start on **Auto**. Under Auto, per-row cost varies — each row is billed at the rate of whichever model ran it. See [How AI is priced](ai-pricing.md) for model rates.
 
 If your goal is to find people associated with companies at scale — rather than open-ended web research — **Find People** is significantly more cost-effective: the **Find Contacts at Company** action costs 0.5 credits per row on current pricing plans (1 credit per row on legacy plans), versus 3 credits per row for Argon-based Claygent. Use Claygent when you need judgment-based research (summarizing company news, scoring leads, writing personalized outreach). Use Find People when you need structured contact lookups at scale.
 
-With a **Clay-managed account**, third-party models can have fixed or variable prices. A flat per-row price is the fixed Data Credit charge. A `~` prefix indicates an estimate for a variable charge, which Clay reconciles after each row completes. To use your own Anthropic, OpenAI, or Gemini API key, click **Account** → **+ Add account**. Each Claygent row using your key counts as **1 Action** and uses **0 Data Credits**.
+When selecting a third-party model in Claygent, the **Account** dropdown in your column settings or workflow node configuration controls how billing works. With the default **Clay-managed account**, Data Credit charges can be fixed or variable depending on the model. A `~` prefix on the cost estimate (for example, `~4.8`) indicates a variable charge that Clay reconciles after each row completes. To avoid spending Data Credits on AI, click **Account** → **+ Add account** to connect your own Anthropic, OpenAI, or Gemini API key; with your own key, each Claygent row counts as **1 Action** but no Data Credits are charged.
 
 **Note:** The **Account** dropdown and the option to use your own API key are available in both **table columns** and **Workflow Claygent nodes**. In a Workflow, the account selection is in the step's configuration panel — click the Claygent step node in the workflow canvas to open it. The **Select [provider] account** dropdown (for example, **Select OpenAI account**) appears there. This is a separate panel from the Claygent Builder's Configuration panel, which shows Model, Inputs, Outputs, Skills, and Tools but does not include account selection. After connecting your own API key in a Workflow Claygent node, run a single test record before processing all your contacts to confirm the credit spend shows 0 Data Credits per row.
 
