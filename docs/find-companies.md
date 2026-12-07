@@ -207,6 +207,8 @@ These two filters measure different things:
 
 Because the two values are sourced independently, a company whose reported size band is "51–200" may have a computed employee count of 250 — or vice versa. Filtering on one versus the other can return a different set of companies even when the numbers appear to overlap.
 
+To add the numeric count to your table, run **Enrich Company** with the company’s profile URL or domain and map the **Employee Count** output to its own column. Use **Company size** if you need the self-reported size band.
+
 ### Why does enriched employee count differ from ZoomInfo or other sources?
 
 Large discrepancies between Clay's enriched employee count and another provider's figure typically have two causes.
