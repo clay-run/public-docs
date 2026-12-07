@@ -163,4 +163,4 @@ If you click `Open in Clay`, a table is created in your Clay workspace. For one-
 
 **How does my admin control my credit limit?**
 
-Your workspace admin can set a default credit limit for all reps, or a per-user override, from the `Agent users` page (currently in beta and visible only to workspace admins). If you hit your MCP user credit limit, contact your admin to have it adjusted. Spend under this cap resets at 00:00 UTC on the first day of each calendar month. See [MCP user credit limits](mcp-settings.md#setting-credit-limits).
+Your workspace admin can set a default credit limit for all reps, or a per-user override, from the `Agent users` page (currently in beta and visible only to workspace admins). If you hit your limit, further enrichments will be blocked until the monthly reset on the 1st of each month at midnight UTC. Contact your admin to have your limit adjusted.
