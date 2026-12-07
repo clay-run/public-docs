@@ -130,19 +130,7 @@ An explicit `lookup` replaces the defaults. Each rule maps a field to an identif
 
 An unmatched alias can create a record. The first matching alias can update multiple records if they share that alias. To update one known record, supply its Audiences `recordId` as the only lookup value. For repeat imports, use a stable, source-prefixed identifier such as `crm:contact:123` with the `external_source_id` alias type.
 
-For example, this matches a person by email and fills their title if it is blank.
-
-```bash
-clay audiences records write --entity-type people --input - <<'JSON'
-{
-  "lookup": [{"field": "email", "aliasType": "email"}],
-  "fields": {
-    "email": {"value": "avery@example.com"},
-    "title": {"value": "Sales Operations Manager", "writeMode": "write_if_empty"}
-  }
-}
-JSON
-```
+To fill a title on an existing person, run `clay audiences records write --entity-type people --input ./person.json`. In `person.json`, use `{"recordId":123,"fields":{"title":{"value":"Sales Operations Manager","writeMode":"write_if_empty"}}}` and replace `123` with the person's Audiences record ID.
 
 The underlying request returns HTTP `202 Accepted`, and the CLI output includes `"status": "queued"`. The write can take time to appear. Use `records get` to verify known records or `records search-ids` to find newly created ones before reading their fields. After a timeout or server error, some entries may already be queued. Check which records were updated before retrying. Reusing a batch `key` can enqueue the same write again.
 
@@ -200,11 +188,9 @@ See `clay audiences signals get --help` for the flags, including which of them a
 
 ## Current limitations
 
-The command surface reads and segments Audiences; a few things sit outside it today.
-
--   **Writing a value onto a record isn't a CLI command.** That's the `upsert-audiences-record` workflow action's job, and it covers people and companies only.
+-   **Record writes support people and companies.** Make deal edits in your CRM.
 -   **Activity reads are segment-scoped.** There's no way to pull one person's activity feed on its own — save a segment that selects them instead. Signal events are the exception: those can be read for a single record. Writing an activity isn't possible from the CLI either.
--   **There's no import command.** Records enter Audiences through the app or a sync.
+-   **Use the Audiences app or a source sync for imports.** For people or company data you already have in JSON, `records write --batch` accepts up to 100 records per request.
 -   **Counts follow the query's root.** Counting companies with a won deal tells you how many accounts qualify, not how many won deals exist — an account with three of them counts once. Count `from opportunities` when you want the deals themselves.
 -   **Segments can't be built over deals.** Save the people or companies segment whose filter references deals instead; it stays live as those deals change, the same as any other segment.
 
