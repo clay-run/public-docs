@@ -1,0 +1,29 @@
+name: Vale (advisory)
+
+on:
+  pull_request:
+    paths:
+      - "docs/**.md"
+      - ".vale.ini"
+      - "styles/config/**"
+      - ".github/workflows/vale.yml"
+
+permissions:
+  contents: read
+  pull-requests: write   # review comments on the PR
+  checks: write
+
+jobs:
+  vale:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      # Advisory only: comments on lines this PR adds and never fails the
+      # check. The action runs `vale sync` to fetch the packages in .vale.ini.
+      - uses: errata-ai/vale-action@v2.1.1
+        with:
+          files: docs
+          reporter: github-pr-review
+          filter_mode: added
+          fail_on_error: false
