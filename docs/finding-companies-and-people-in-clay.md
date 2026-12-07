@@ -561,6 +561,10 @@ If the **Enrich Company** column shows **"Invalid input: Invalid company identif
 
 If you have the company's website URL (e.g., `https://www.clay.com`) but not a clean domain, strip the `https://`, `www.`, and any trailing path before mapping it — the identifier field expects a bare domain like `clay.com`.
 
+### Enrich Company returns "Company Not Found" for a domain
+
+A working website can still have no matching company record for that domain, and a stored company match does not tell you whether the website is live. If no company was found, check that you used the company’s primary domain, then retry with its professional network company page URL if you have it. For a name-only list, use a domain lookup to find the primary website and confirm it belongs to the company before rerunning the enrichment.
+
 ### Enrich Company returns the same company for multiple different domains
 
 When you run **Enrich Company** on multiple domains — for example, `allstate.com` and `allstatecorporation.com` — and both rows return the same company record, this is expected behavior. Clay resolves each domain (including subdomains and redirects) to one canonical company record, so any domain associated with a given company maps to the same result.
