@@ -94,6 +94,8 @@ To update a member's role:
 -   Use the dropdown menu next to their name to select the desired role.
 -   Changes are applied immediately.
 
+For a member managed by [SCIM provisioning](./scim-provisioning.md#manage-members-and-roles), the role dropdown is disabled. Change their role through your identity provider.
+
 ## Edit a team member's job title
 
 Each member's job title appears under their name in the team member list in `Settings` > `Team`, next to their email address (for example, `Account Executive · alex@domain.com`). Workspace admins can add, change, or clear a member's job title.

@@ -210,6 +210,8 @@ To update a member's role:
 -   Use the dropdown menu next to their name to select the desired role.
 -   Changes are applied immediately.
 
+For a member managed by [SCIM provisioning](https://university.clay.com/docs/scim-provisioning), the role dropdown is disabled. Change their role through your identity provider.
+
 ## **Remove a team member**
 
 To remove a member from your workspace:
