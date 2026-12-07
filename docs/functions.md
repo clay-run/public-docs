@@ -108,9 +108,9 @@ When a function contains a waterfall, the estimated cost shown (marked with a `~
 
 ### Is there a row limit for functions?
 
-No. As of General Availability, functions support unlimited rows via passthrough. Functions also include a 10x speedup and fair sharding for parallel execution, so large workloads are distributed efficiently instead of queuing. Prior to GA, Functions had a 50,000-row limit.
+A function's live view keeps up to **1,000 completed rows** at a time. When archiving is enabled, completed rows that leave the live view are available in the archive for **30 days**. Functions process rows as they arrive and send results back to the calling table, so they can process more than 1,000 rows over time.
 
-**Note:** The function's live view keeps only the most recent **1,000 completed rows** at a time. This limit is intentional: functions are passthrough tables, and keeping the active row count low ensures there is enough space for new incoming records to be processed. All rows are fully processed and their results returned to the calling table regardless of this limit. When the function is called from multiple tables, the live view allocates up to **50 rows per calling table** (prioritizing the most recently active tables first), with any remaining capacity filled by the globally newest rows. Rows that haven't completed — rows showing **Run stopped**, errored rows, and queued or in-progress rows — aren't removed, so the live view can show more than 1,000 rows in total.
+The live view favors recent completed rows. When the function is called from multiple tables, the live view allocates up to **50 rows per calling table** (prioritizing the most recently active tables first), with any remaining capacity filled by the globally newest rows. Rows that haven't completed — rows showing **Run stopped**, errored rows, and queued or in-progress rows — aren't removed, so the live view can show more than 1,000 rows in total.
 
 To review completed rows that are no longer in the live view, click **View archive** in the function's footer, then click **Export full archive** in the archive table's toolbar to download them as a CSV. The function's row-retention setting isn't editable from the function itself; contact support if you need the function to keep more rows. See [Why does my function show fewer rows than the run count in "View run stats"?](#why-does-my-function-show-fewer-rows-than-the-run-count-in-view-run-stats) for details.
 
@@ -564,7 +564,9 @@ If the function contains a **Run workflow** column, it can't be copied to anothe
 
 ### How do I duplicate a function within my workspace?
 
-To duplicate a function, open the function from your Clay homepage or directly in the function editor, then click the function name at the top. In the dropdown that appears, select **Duplicate function**. Clay creates a new, independent copy in the same workspace — you can rename it and modify it freely without affecting the original.
+Yes. Open the function, click its name in the title bar, and choose **Duplicate function**. You can rename and edit the independent copy in your workspace.
+
+To start from a Clay-managed function you haven't added to your workspace, go to **Functions** → **New** and open **Browse Clay managed functions**. Select the function and choose **Duplicate as custom**.
 
 ### Can a function be enabled for MCP tools like ChatGPT, Claude, or Glean?
 
