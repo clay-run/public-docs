@@ -13,9 +13,9 @@ _Clay uses two pricing structures for AI models—fixed and variable—so you pa
 
 ## **Two pricing structures**
 
-**Fixed AI pricing** charges a flat number of data credits per task. It applies to 80% of models in Clay, including all of Clay's own models (Neon, Helium, Argon). The cost is exact and known before you run.
+**Fixed AI pricing** charges a flat number of data credits per task. Fixed-price models include Clay Helium, Neon, and Argon. The cost is exact and known before you run.
 
-**Variable AI pricing** charges data credits based on the actual cost of each run, with **0% markup**. It applies to 20% of models—the most advanced reasoning models available in Clay, typically used for sophisticated web-research tasks with multi-step reasoning—where the underlying compute cost can vary significantly from one prompt to the next. You'll see the exact cost per row in your Clay table once the run is completed. Rather than setting a flat rate high enough to cover the most expensive use cases—which would overcharge most users—variable pricing ensures each task is priced according to what it actually costs to run. This blended model of fixed and variable pricing results in customers paying less overall for AI in Clay.
+**Variable AI pricing** charges data credits based on the actual cost of each run, with **0% markup**. It applies to select Claygent models whose costs can vary with the work a run performs. You'll see the exact cost per row in your Clay table once the run is completed. Rather than setting a flat rate high enough to cover the most expensive use cases—which would overcharge most users—variable pricing ensures each task is priced according to what it actually costs to run. This blended model of fixed and variable pricing results in customers paying less overall for AI in Clay.
 
 You can always see which pricing structure applies when selecting a model in the product.**‍**
 
@@ -32,18 +32,14 @@ The table below lists the data credit cost per task for select AI models availab
 | Provider | Model | Content Generation | Web Research |
 | --- | --- | --- | --- |
 | Clay | Helium | — | 1 |
-| Argon | — | 3 |
-| OpenAI | GPT-4o | 1 | variable |
-| GPT-4.1 | 1 | variable |
-| GPT-5.1 | 2 | variable |
-| GPT-5 Mini | 0.4 | 1 |
-| GPT-5 Nano | 0.2 | 0.5 |
-| Anthropic | Claude 4.5 Haiku | 1 | variable |
-| Claude 4.5 Sonnet | 1.5 | variable |
-| Claude 4.6 Sonnet | 1 | variable |
-| Claude 4.6 Opus | 7.5 | variable |
+| Clay | Neon | — | 2 |
+| OpenAI | GPT 5.4 Mini | 1 | 2.5 |
+| Clay | Argon | — | 3 |
+| Anthropic | Claude Haiku 5.5 | 1 | Variable |
+| Anthropic | Claude 4.6 Sonnet | 1 | Variable |
+| Anthropic | Claude Opus 5.5 | 6 | Variable |
 
-_Costs are in data credits._
+Costs are in Data Credits. Fixed web research prices are listed from lowest to highest. Open the model picker and check the run estimate for the models available in your workspace. For variable-priced models, the final cost depends on each run.
 
 ## **How variable pricing works**
 
