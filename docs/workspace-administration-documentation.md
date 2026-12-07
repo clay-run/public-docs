@@ -134,6 +134,18 @@ You can permanently delete your Clay workspace through workspace settings. This 
 
 **Important:** Workspace deletion is permanent and cannot be undone. All workspace data, tables, and configurations will be permanently removed.
 
+## Set up and manage single sign-on
+
+Contact Clay Support to set up single sign-on (SSO). Include the workspace and the work email domains you want to use. To check who already has workspace access, review the member list in `Settings` > `Team`.
+
+1.  Clay Support sends your IT contact a WorkOS setup link.
+2.  In WorkOS, follow the instructions for your identity provider, verify your email domains, and test the connection. WorkOS provides provider-specific instructions, including [OneLogin SAML](https://workos.com/docs/integrations/onelogin-saml).
+3.  Clay activates SSO automatically for verified domains after the identity provider connection becomes active. To check activation, open Clay in a private browser window and enter your work email. Clay should redirect you to your identity provider. If it doesn't, confirm that your domain is verified and the connection is active in WorkOS, then contact Clay Support if the issue persists.
+
+The WorkOS setup link expires. Contact Clay Support for a fresh link if you need to revisit the configuration, for example to renew a SAML certificate. Manage app assignments directly in your identity provider.
+
+After SSO is active for your domain, password sign-in, password resets, and Google sign-in (including Google One Tap) are unavailable for that domain. Sign in by entering your work email on the Clay login page or opening the Clay app from your configured identity provider dashboard. If an identity provider outage prevents sign-in, contact Clay Support for help restoring access.
+
 # **Managing team members**
 
 ## **Roles and permissions**
