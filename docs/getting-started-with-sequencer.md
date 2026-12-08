@@ -1,7 +1,7 @@
 ---
 title: Getting started with Sequencer
 description: Overview of Sequencer, Clay's cold email tool, covering sending infrastructure, lead preparation, building and launching campaigns, analytics, deliverability, and plan limits.
-last_synced: 2026-11-18T19:11:32.745Z
+last_synced: 2026-12-08T16:34:41.297Z
 ---
 
 # Getting started with Sequencer
@@ -39,7 +39,7 @@ Before anything can send, you need email accounts. There are two ways to get the
 
 **Buy them in Clay.** This is the recommended path, and buying email accounts is available on Growth and Enterprise plans. Clay sets up brand-adjacent domains and official Google Workspace or Microsoft Outlook accounts, gets the DNS records right, and manages warmup for you. Because Clay controls these accounts, it can also debug them end to end if something goes wrong.
 
-**Bring your own.** Use this when you're on Launch, when you want to send from your real main domain, or when you're migrating accounts you already bought elsewhere. It takes more setup — including a one-time authorization by your Google Workspace or Microsoft administrator — and the ongoing account health is yours to monitor.
+**Bring your own.** Use this when you're on Flex or Launch, when you want to send from your real main domain, or when you're migrating accounts you already bought elsewhere. It takes more setup — including a one-time authorization by your Google Workspace or Microsoft administrator — and the ongoing account health is yours to monitor.
 
 Either way, warmup is what makes a new account safe to send from. See [Buying email accounts in Clay](https://university.clay.com/docs/buying-email-accounts), [Connect your own email accounts](https://university.clay.com/docs/connect-your-own-email-accounts), and [Email warmup](https://university.clay.com/docs/email-warmup).
 
