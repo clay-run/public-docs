@@ -2,7 +2,7 @@
 title: Plans & billing
 description: We'll walk through each of our pricing plans and information around
   billing your workspace.
-last_synced: 2026-11-24T08:11:25.411Z
+last_synced: 2026-12-08T16:33:53.128Z
 ---
 
 # Plans & billing
@@ -50,9 +50,11 @@ Your new plan will activate immediately, and any applicable charges will be appl
 ### Free plan
 
 -   **Best for:** Exploring the platform and experimenting with small-scale workflows
+-   **Actions:** 500 per month
 -   **Data credits:** 100 per month (rollover cap: 200 credits)
 -   **Monthly pricing:** $0
 -   **Table limit:** 200 rows per table
+-   **Features:** List building, multi-provider waterfalls, and Claygent enrichment
 -   **Key limitations:**
     -   Source record limit: up to **100 records total** per source across all runs (compared to 15,000+ on paid plans). Once a source reaches this limit, it stops adding new records — create a new source to continue.
     -   Scheduled source runs are not available
@@ -65,6 +67,16 @@ Your new plan will activate immediately, and any applicable charges will be appl
 When your 14-day trial ends, your workspace automatically moves to the Free plan — you won't be charged unless you upgrade. See [Trials](#trials) for what happens to your trial data credits at that point.
 
 Looking for Starter, Explorer, or Pro? These are [legacy plans](legacy-plans.md#faqs) that existing subscribers can keep. For plans available to new subscribers, see [current pricing](https://www.clay.com/pricing).
+### Flex plan
+
+-   **Best for:** Individuals and small teams doing search and enrich, or small campaigns under 1,000 records
+-   **Actions:** 3,000 per month
+-   **Data credits:** 500 per month
+-   **Monthly pricing:** $50/month, monthly billing only
+-   **Table limit:** 50,000 rows per table
+-   **Search results:** 50,000 per rolling 30 days
+-   **Sequences:** Segment-based sequences, for up to 1,000 active leads per month
+-   **Features:** Data marketplace, waterfalls, Claygent, the global agent, bring your own API key, phone enrichment, CLI/API, MCP, workflows, functions
 
 ### Launch plan
 
@@ -83,6 +95,8 @@ Looking for Starter, Explorer, or Pro? These are [legacy plans](legacy-plans.md#
 -   **Monthly pricing:** Starting at $495/month (includes 6,000 credits and 40,000 actions)
 -   **Table limit:** 50,000 rows per table
 -   **Features:** Webhooks, CRM integrations, HTTP API, web intent signals, advanced automation, audiences
+
+The [HTTP API integration](http-api-integration-overview.md) sends requests from Clay to external services. To call Clay programmatically, see [Clay API and CLI](clay-api-cli.md#plan-availability-and-limits).
 
 ### Enterprise plan
 
@@ -103,6 +117,8 @@ To downgrade your Clay workspace plan:
 **How downgrade billing works:** Plan downgrades are deferred to the end of your current billing cycle — your existing plan stays active until then, and you keep receiving its current Actions and Data Credit allocation. At renewal, your workspace switches to the new plan and your monthly Actions and Data Credit allocation resets to the new plan's level.
 
 **What happens to your Data Credits:** When the plan change takes effect, your credit balance is reduced to the applicable rollover cap of your new plan. For a monthly plan, that is 2× its monthly credit limit. For the free plan (100 credits/month), that cap is 200 credits. Any credits above the cap are forfeited. If you have a large balance, spend it down before the change takes effect.
+
+To move a self-serve workspace to the Free plan, use [Cancel plan](#cancel-your-plan). The paid plan stays active until the end of the current billing period, when the workspace moves to Free.
 
 ### Cancel your plan
 
@@ -150,7 +166,7 @@ To update your billing address, payment method, or billing email:
 
 ### Trials
 
-Clay offers a 14-day free trial with 1,000 data credits, giving you access to webhooks, CRM integrations, email sequencers, and HTTP API capabilities.
+Clay offers a 14-day free trial with 1,000 data credits and 5,000 actions, giving you access to webhooks, CRM integrations, email sequencers, and HTTP API capabilities.
 
 Phone number enrichments aren't available on free or trial plans — this restriction applies even if you have unused data credits. To access this feature, upgrade to a paid plan. This also affects some waterfall templates: if a waterfall includes a provider that can return phone numbers (such as PDL or Bytemine), free and trial users will see "Your subscription does not allow this integration to be added" even if the goal of the waterfall is something other than a phone number (for example, a profile URL). To work around this, remove the phone-number providers from the waterfall sequence. See [Waterfalls](https://university.clay.com/docs/building-a-data-waterfall) for details.
 
@@ -226,6 +242,7 @@ If you're unsure whether you need a higher tier, check your current usage in `Se
 
 ### How many actions and data credits do I need?
 
+-   **Flex plan:** Suitable for search and enrich on small lists, or campaigns under 1,000 records
 -   **Launch plan:** Suitable for enriching less than 1,000 records per month
 -   **Growth plan:** Suitable for enriching 1,000 to 10,000 records per month
 -   **Enterprise plan:** Suitable for enriching 10,000+ records per month

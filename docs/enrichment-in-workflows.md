@@ -1,7 +1,7 @@
 ---
 title: Enrichment in Workflows
 description: Guided workflow for enriching an Audiences segment with third-party data, with pre-configured trigger and write-back steps, test panel, and scheduling options.
-last_synced: 2026-12-02T14:51:15.462Z
+last_synced: 2026-12-08T18:11:11.124Z
 ---
 
 # Enrichment in Workflows
@@ -10,7 +10,7 @@ Enrich an Audiences segment through a guided workflow that opens with its trigge
 
 Enrichment in Workflows is the guided way to add third-party data to a segment in Audiences. Because the trigger and the write-back are already in place when you start from a segment, the first thing you do is pick an enrichment — and you can test it on real records before it touches the whole segment.
 
-**Note:** The guided enrichment experience is in beta and requires access to Audiences. If you open a segment's `Enrichments` panel and don't see `Create enrichment workflow` under the `+` button, it isn't switched on for your workspace yet.
+**Note:** The guided enrichment experience is in beta and comes with Audiences. If a segment's `Enrichments` panel has no `+` button, or `+` doesn't offer `Create enrichment workflow`, check your role: workspace admins and members can create enrichment workflows, viewers can't.
 
 ## Before you start
 
@@ -73,7 +73,7 @@ What you built is a workflow, so it's reachable from Audiences and from Workflow
 | Where to find it | What you can do there |
 | --- | --- |
 | The segment's Enrichments panel | Read its status at a glance, open View runs or View workflow, rename it, or delete it. Each card also shows which segments it's Operating on. |
-| Data hub → Enrichments | Compare every enrichment across Audiences in one table, with Status, Audiences, Fields, Credit spend (30d), and Run cadence. |
+| Data hub → Workflows | See every workflow that runs on a segment, enrichment workflows included, in one table with its Status and Segments. |
 | Workflows | Everything the standard editor gives you: the Graph, and Runs for tracing a single record across every step. |
 
 See [Workflows](https://university.clay.com/docs/workflows) for how runs, versions, and publishing work more generally.
@@ -92,7 +92,7 @@ Yes, and nothing has to be rebuilt. Reopen the workflow from the segment, go bac
 
 They become steps rather than column settings, but you don't have to build them on the canvas. For a run condition, open the enrichment's setup panel and go to `Run settings`. Under `Run condition`, describe when the step should run or choose `Build manually` — either way, Clay adds a `Conditional` in front of that step and connects it, and records that don't meet the condition stop there rather than running the enrichment. Come back to the same section later and it offers `Edit run condition` instead.
 
-A formula becomes a `Run code` step returning the value you want mapped. It's the same logic expressed a different way, so give yourself a bit more time on the first one than a table column would take.
+A formula becomes a `Code` step returning the value you want mapped. It's the same logic expressed a different way, so give yourself a bit more time on the first one than a table column would take.
 
 ### Is this the same as bulk enrichment?
 

@@ -156,7 +156,7 @@ If a batch fails, the error message will include **"Note: Try reducing the batch
 
 ### `Action` Update row
 
-Update existing rows in a Snowflake table. The Snowflake Update row action runs an `UPDATE` statement that changes only the rows already in your Snowflake table that match the **Where Clause** (for example, `WHERE EMAIL = '<Email column>'`). Update row never inserts new rows: if no rows in the Snowflake table match the Where Clause, nothing is written.
+Update existing rows in a Snowflake table. The Snowflake Update row action runs an `UPDATE` statement that changes only the rows already in your Snowflake table that match the **Where Clause** (for example, `WHERE EMAIL = '<Email column>'`). Update row never inserts new rows: if no rows in the Snowflake table match the Where Clause, nothing is written. If several rows match, the action updates all of them.
 
 **Inputs**
 
@@ -176,6 +176,8 @@ The Update row action also supports **Run in batches** mode: up to 1,000 rows ar
 #### Why is my Snowflake table still empty after running Update row?
 
 The Snowflake Update row action only changes rows that already exist in the Snowflake table and match the Where Clause. If the Snowflake table is new or empty, or none of its rows match (for example, none of the emails in your Clay table are in Snowflake yet), Update row writes nothing. The cell still shows a success result rather than an error — usually **⚠️ Completed, 0 rows matched**, and in some cases **✅ Update completed**. When rows do match, the cell shows **✅ Updated 1 row** (or the number of rows updated).
+
+When Snowflake returns a row count, use `rowsUpdated` to read it in a later column or workflow step. With a known count, `updateCompleted` is `true` when at least one row was updated and `false` when zero rows matched. If the action reports **✅ Update completed** without a count, `updateCompleted` can be `true` without `rowsUpdated`.
 
 To add rows to Snowflake instead:
 

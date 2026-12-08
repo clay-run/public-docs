@@ -32,16 +32,11 @@ The table below lists the data credit cost per task for select AI models availab
 | Provider | Model | Content Generation | Web Research |
 | --- | --- | --- | --- |
 | Clay | Helium | — | 1 |
-| Argon | — | 3 |
-| OpenAI | GPT-4o | 1 | variable |
-| GPT-4.1 | 1 | variable |
-| GPT-5.1 | 2 | variable |
-| GPT-5 Mini | 0.4 | 1 |
-| GPT-5 Nano | 0.2 | 0.5 |
+| Clay | Neon | — | 2 |
+| OpenAI | GPT 5.4 Mini | 1 | 2.5 |
+| Clay | Argon | — | 3 |
 | Anthropic | Claude 4.5 Haiku | 1 | variable |
-| Claude 4.5 Sonnet | 1.5 | variable |
-| Claude 4.6 Sonnet | 1 | variable |
-| Claude 4.6 Opus | 7.5 | variable |
+| Anthropic | Claude 4.6 Sonnet | 1 | variable |
 
 _Costs are in data credits._
 

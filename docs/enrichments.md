@@ -1,7 +1,7 @@
 ---
 title: Enrichments
 description: Learn how to run enrichments in Clay, including how enrichment search works, run settings, delay options, and custom rate limits.
-last_synced: 2026-11-18T19:16:01.156Z
+last_synced: 2026-12-08T18:17:38.642Z
 ---
 
 # Enrichments
@@ -120,7 +120,7 @@ The Save button stays disabled until all required configuration is in place. The
 
 ### "Is there a way to make one enrichment (column) run only after another has finished?"
 
-You can use a boolean formula to check if an enrichment has finished, then use that in a conditional formula to control when another enrichment runs. [Learn more here](https://www.notion.so/Sources-1577e66eb01480eba5f5dd85343aeb07?pvs=21).
+You can use a boolean formula to check if an enrichment has finished, then use that in a conditional formula to control when another enrichment runs. See [conditional runs](conditional-runs.md).
 
 ### "How can I tell how my credits are being used?"
 
