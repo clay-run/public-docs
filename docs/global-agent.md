@@ -1,7 +1,7 @@
 ---
 title: Clay (global agent)
 description: Chat with Clay's global agent (Beta) to plan, build, and run go-to-market work across Workflows, Audiences, Search, Sequencer, and Signals, including permissions and credit usage.
-last_synced: 2026-12-08T16:34:23.649Z
+last_synced: 2026-12-08T18:08:58.530Z
 ---
 
 # Clay (global agent)
@@ -25,7 +25,7 @@ Our global agent allows you to easily interact with Clay’s existing products.
 | Workflows | Reads, builds, and updates workflows, adds enrichment steps, and can run an Account Agent as a step. |
 | Audiences | Reads and analyzes your records, and creates and updates segments and fields. |
 | Find leads | Finds net-new companies and people in Clay’s own dataset, edits searches you’ve already built, and can leave out accounts you already have. |
-| Sequencer | Reads campaigns, creates them, edits their copy and settings, runs a spam check, and sends one test email. You launch the campaign yourself. |
+| Sequencer | Reads sequences, creates them, edits their copy and settings, runs a spam check, and sends one test email. Under `Ask for approval`, launching or resuming a sequence — including one that publishing a workflow with an `Add person to sequence` step launches — waits for your approval. |
 | Signals | Creates the common signal types — job changes, promotions, new hires, job posts, and news — on records in Audiences, and reads what they pick up. A signal the global agent creates stays paused until you resume it. |
 | Workbooks & tables | Reads, queries, and analyzes a table, and can rebuild one as a workflow. Building or editing the table itself stays with Sculptor. |
 
@@ -164,7 +164,7 @@ The global agent works through a task without stopping for approval at each step
 -   **Publishing a workflow can launch a sequence.** When the global agent publishes a workflow whose `Add person to sequence` step adds people to a draft sequence, publishing launches that sequence too. Under `Ask for approval`, each launch waits for you on a `Launch sequence` card. Pausing the workflow’s last live trigger, or deleting the workflow, pauses those sequences. It’s rolling out gradually, so you may not see it in your workspace yet.
 -   **A signal it creates starts paused**, so you can read it back before it starts checking records and spending credits. It resumes the signal once you confirm, not on its own initiative.
 -   **It won’t create or edit a table.** Ask it to rebuild one as a workflow instead.
--   **It won’t delete a campaign or an ad sync.** It can take a destination off an ad sync that’s paused or still a draft, or off an always-on sync that failed.
+-   **It won’t delete a sequence or an ad sync.** It can take a destination off an ad sync that’s paused or still a draft, or off an always-on sync that failed.
 
 Everywhere else the global agent acts as it goes, and that includes work that spends credits, such as searches. With `Ask for approval` it still pauses before runs, sends, and deletes; with `Allow everything` it doesn’t. So the checkpoint is you reading its work: open the `Artifacts` panel, check the workflow or segment it produced, then approve the run, or run it yourself, once it looks right.
 
