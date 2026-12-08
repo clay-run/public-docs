@@ -361,7 +361,7 @@ To update your billing and payment information:
 
 ### **Trials**
 
-Clay offers a 14-day free trial with 1,000 data credits, giving you access to key features like webhooks, CRM integrations, email sequencers, and HTTP API capabilities.
+Clay offers a 14-day free trial with 1,000 data credits and 5,000 actions, giving you access to key features like webhooks, CRM integrations, email sequencers, and HTTP API capabilities.
 
 **Note:** Phone number enrichments are not available during the trial period. To access this feature, upgrade to a paid plan.
 
