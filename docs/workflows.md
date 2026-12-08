@@ -79,7 +79,7 @@ Some triggers depend on your plan. `Webhook`, `Segment`, and `Sequencer activity
 
 | Node | What it does | When to use it | Cost |
 | --- | --- | --- | --- |
-| Enrichment | Runs one Clay action, like finding an email, enriching a company, or writing to a CRM | Any single data lookup or external action | 1 action + credit cost of enrichment |
+| Enrichment | Runs one Clay action, like finding an email, enriching a company, or writing to a CRM | Any single enrichment, lookup, or external action | Varies by action. Read-only lookups such as Snowflake `Look up row` and Salesforce `Look up record` use 0 Actions. |
 | Function | Calls a reusable Clay function | Reusing governed enrichment or qualification logic | No added credit or action cost — the steps inside it charge as usual |
 | Claygent | Runs a Claygent — an agent with a prompt, a model, and its own tools. New Claygents use Auto, which picks a model per task | Work that needs reasoning or judgment | 1 action + credit cost of AI run |
 | Write to Audiences | Writes results back to a contact or account in Audiences | Persisting what the run produced | Free |
@@ -346,6 +346,8 @@ A scheduled segment trigger that runs in batches shows `Completed` when it has p
 ## Credits and performance
 
 Workflows bills on the same two meters as the rest of Clay. If a node consumes an action or credits, those will be billed per record per node. There's no difference in cost to run the same work through a workflow or a table.
+
+Actions add up across steps and runs. For example, ten Snowflake `Update row` steps that each execute once for every record use ten Actions per record. If the steps update the same rows, mapping all ten fields in one update uses one Action per record. A scheduled run that picks up the same record again is charged for each billable action it executes again. Check the step in the run trace or the `Actions used` column in `Settings` → `Usage` → `Workflows`. [Credit budgets](https://university.clay.com/docs/credit-budgets) cap Data Credits only.
 
 Workflows is available on the Enterprise, Growth, Launch, and Flex plans indefinitely. The Flex plan is rolling out gradually, so it may not be available to your workspace yet. Free and trial plans include it too, and each workflow on those plans can run up to 100 times in total.
 
