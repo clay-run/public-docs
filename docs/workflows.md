@@ -335,7 +335,7 @@ Restoring rewrites your working copy, so it moves the workflow back into `Edit` 
 
 Workflows bills on the same two meters as the rest of Clay. If a node consumes an action or credits, those will be billed per record per node. There's no difference in cost to run the same work through a workflow or a table.
 
-Workflows is available on the Enterprise, Growth, Launch, and Flex plans indefinitely. Free and trial plans include it too, and each workflow on those plans can run up to 100 times in total.
+Workflows is available on the Enterprise, Growth, Launch, and Flex plans indefinitely. The Flex plan is rolling out gradually, so it may not be available to your workspace yet. Free and trial plans include it too, and each workflow on those plans can run up to 100 times in total.
 
 Legacy plans differ by tier. Legacy Enterprise customers keep Workflows indefinitely, with no change to their access. The legacy self-serve plans — Starter, Explorer, and Pro — have access for a limited time, after which Workflows moves to a free-plan experience rather than switching off. See [Workflows FAQs](https://university.clay.com/docs/workflow-faqs) for what changes then.
 
