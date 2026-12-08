@@ -43,7 +43,7 @@ The platform has three core primitives:
 
 -   **Searches** — Find companies and people using structured filters over Clay's GTM dataset. Learn more about Searches in [this video walkthrough](https://www.loom.com/share/6a125988c8b14b89aded2e75b8265d5c).
 -   **Routines** — Run Clay-managed functions, custom functions, and Workflows for enrichment, research, scoring, routing, and other repeatable GTM logic. Learn more about functions in [this video walkthrough](https://www.loom.com/share/7050c0b62b0648a984d6438112d02985).
--   **Tables** — Read structured data from known Clay tables. Available on Enterprise plans only.
+-   **Tables** — Read data from known Clay tables. [Structured queries](https://developers.clay.com/tables) require API table sync, an Enterprise feature.
 
 From the CLI, you can also build and edit [Sequencer](/docs/getting-started-with-sequencer) sequences, run variant tests, and read sequence analytics. Publishing a workflow with the `clay workflows publish` command also launches the draft sequences its `Add person to sequence` steps add people to, unless you pass `--no-launch-sequences`. To launch, pause, or resume a sequence on its own, use the Clay app.
 
@@ -53,14 +53,7 @@ From the CLI, you can also build and edit [Sequencer](/docs/getting-started-with
 
 The developer platform is available on current, legacy, free, and trial Clay plans. Some features have their own plan or workspace requirements.
 
-Search result limits vary by plan:
-
-| Plan | Search results per request | Total search results |
-| --- | --- | --- |
-| Free | 50 | 100/mo |
-| Trial | 50 | 10k per 14 days |
-| Paid self-serve plans | 10,000 | 1M/yr |
-| Enterprise | 10,000 | 10M/yr |
+Search results returned through the CLI and Public API count toward a shared workspace quota that is tracked separately from Actions and Data Credits. See [Search result limits](https://developers.clay.com/searches#result-limits) for the per-request, per-search, and per-period limits.
 
 ### Checking your search usage
 
@@ -100,7 +93,7 @@ MCP is used by interactive AI assistants (such as Claude Desktop and ChatGPT) us
 
 ### Can I build or write to Clay tables via CLI or API?
 
-No. The CLI builds logic via Workflows, not tables. The `Tables` primitive in the Public API is read-only and is for querying data that already exists in known Clay tables (Enterprise only). There are no current plans to support table building via the developer platform.
+No. The CLI builds logic via Workflows, not tables. The [structured table query endpoint](https://developers.clay.com/tables) reads data from known, API-synced Clay tables. There are no current plans to support table building via the developer platform.
 
 ### Can I build Workflows with the API or CLI?
 
