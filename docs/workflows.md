@@ -320,8 +320,8 @@ Clay autosaves the whole graph — nodes, edges, prompts, code, and tools — as
 What reaches your live triggers is a version you publish.
 
 1.  Build and test freely. While a published workflow has unpublished changes, the badge next to the version selector reads `Edit` rather than `Live`, and a trigger you haven't published sits in `Draft` and won't fire.
-2.  When it's ready, click `Publish`. Name the version in `Version name` — Clay suggests the next number, like `V4` — and confirm with `Publish`. This sets every trigger on the workflow live at that version. If `Publish` is unavailable, the workflow has no trigger yet.
-3.  For a workflow on a segment, check `Run workflow after publishing` to also run it across the segment's current members, then click `Next`. On `Run after publishing`, Clay shows how many records that covers and a credit estimate before you confirm with `Publish and run`.
+2.  When it's ready, click `Publish` and give the version a `Version name`, such as `V4`. To publish on its own, leave `Run workflow after publishing` unchecked if shown, then confirm with `Publish`. Publishing moves triggers to the new version. Draft triggers go live and paused triggers stay paused.
+3.  To also run the workflow when publishing, select `Run workflow after publishing` and click `Next`. On `Run after publishing`, configure the run. For a segment, choose which members to run and review the record count and any available credit estimate. Confirm with `Publish and run`. If the workflow has reached its run limit, you can still publish on its own.
 
 The `Versions` dropdown in the topbar lists published versions by name or number alongside when each went live. For the full picture, open workflow settings and click `History` to see `Workflow history`, which shows published versions with their autosaves underneath.
 

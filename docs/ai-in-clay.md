@@ -266,6 +266,8 @@ Clay provides access to a wide range of AI models from multiple providers. Below
 | Segmind | SSD 1B |
 | Stability | Stable Diffusion XL 1024 |
 
+GPT 5.6 Terra replaced o4 Mini in Use AI columns and Claygent versions that used the retired model.
+
 ### Model deprecation policy
 
 Clay periodically retires older models from the same class to keep the model selection dropdown manageable — as newer versions are released, their predecessors are deprecated. When a model is deprecated:
