@@ -1,7 +1,7 @@
 ---
 title: Account Agents in Workflows
 description: Run an Account Agent as a node inside a workflow so it decides the next step using the account's full history from Audiences.
-last_synced: 2026-12-08T15:57:24.499Z
+last_synced: 2026-12-08T18:09:22.223Z
 ---
 
 # Account Agents in Workflows
@@ -52,7 +52,7 @@ An Account Agent reads the account from Audiences, so the account layer has to e
 
 ### Building it from a prompt
 
-Clay, our global agent, can also build the whole play from a description. Ask for it from the `What should we build today?` box on a new workflow — _build me a workflow that sends a Slack message with the next best action for an account among my top accounts_ — and it comes back with a couple of questions before it starts: which segment should trigger the run, and which connected account should send the message.
+Clay, our global agent, can also build the whole play from a description. Describe what you want in the prompt box on a new workflow — _build me a workflow that sends a Slack message with the next best action for an account among my top accounts_ — and it comes back with a couple of questions before it starts: which segment should trigger the run, and which connected account should send the message.
 
 Two things to expect. It takes a few minutes on a workflow this size, and the graph it produces often looks different from one you'd wire by hand — different node names, sometimes a different shape for the same result. While you're still learning what each node does, building manually is the faster way to see what you're getting; once you know, the prompt is quicker.
 
@@ -153,4 +153,6 @@ Nearly always thin data rather than a thin prompt. Confirm the node's `Account A
 
 ### Is there a spending cap on the agent inside a workflow?
 
-Not yet — the credit controls built for Account Agents in Audiences don't extend to a workflow run, which goes through a different execution path. Scale the segment in steps rather than all at once and read the per-node cost in the run trace between passes. A fast-changing segment is the case worth planning around: a bulk import that touches thousands of records fires thousands of runs at once, so for a high-churn segment `Segment on a schedule` gives you the same coverage at a pace you set.
+Not on the agent itself — the credit controls built for Account Agents in Audiences don't extend to a workflow run. The workflow's own spend controls do: the agent's spend counts toward the workflow, so a credit limit or credit budget on the workflow caps it along with every other step. Workflow credit limits are available on Enterprise plans, and credit budgets are in open beta for Enterprise workspaces. See [Workflow credit limits](https://university.clay.com/docs/actions-data-credits#workflow-credit-limits) and [Workflows](https://university.clay.com/docs/workflows) for how to set each.
+
+Scale the segment in steps rather than all at once and read the per-node cost in the run trace between passes. A fast-changing segment is the case worth planning around: a bulk import that touches thousands of records fires thousands of runs at once, so for a high-churn segment `Segment on a schedule` gives you the same coverage at a pace you set.
