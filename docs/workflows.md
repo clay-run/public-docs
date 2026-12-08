@@ -1,7 +1,7 @@
 ---
 title: Workflows
 description: "Build Clay workflows: graphs of connected nodes that start on a trigger, branch on your logic, and run once per record, with node types, testing, versioning, and credit guidance."
-last_synced: 2026-12-02T14:50:07.684Z
+last_synced: 2026-12-08T15:57:35.535Z
 ---
 
 # Workflows
@@ -30,7 +30,9 @@ Workflows is the Clay surface built for this; tables can't be created through th
 
 ### Build a workflow from the CLI
 
-**With the in-app assistant.** Sculptor sits in a side panel in the workflow editor and builds or edits the graph from a description of what you want. It runs in a live session, so stay on the page while it works — navigating away ends the session. It tends to reach for `Run Claygent` steps, so read what it produces before you publish.
+**With our global agent.** Open Clay, our global agent, from the workflow editor and describe what you want, and it builds or edits the graph for you. It can see the workflow you have open, so you don't need to name or link it first. Giving it work takes editor or admin access to the workspace. See [Global agent](https://university.clay.com/docs/global-agent) for what else it can do and when it waits for your approval.
+
+**Note: The global agent is in beta.** The step types it can add depend on what your workspace has enabled, so read what it builds before you publish.
 
 ### Build workflows by prompting in Clay
 
@@ -38,7 +40,9 @@ Workflows is the Clay surface built for this; tables can't be created through th
 
 The empty canvas offers three ways in — `Start with a trigger`, `Start with segment`, or `Import a table` to scaffold the graph from a table's schema. From there, add steps from the node library, or drag out from a node's handle, then connect steps by drawing an edge between them.
 
-**Adding nodes from the `Node library` sidebar.** The `Node library` stays open as a sidebar on the right side of the workflow editor, so you can add steps without opening a separate menu. It groups nodes into `Categories` such as `Enrich`, `Waterfalls`, `Functions`, and `Signals`. The `Search nodes...` box searches across individual node types — enrichments, waterfalls, functions, Claygents, and signals — not just the category names. Click a specific enrichment or waterfall and Clay adds the node already set up with it, so you don't need to add a blank node and configure it afterwards. The `Node library` sidebar is rolling out gradually. If you don't see it in your workspace, open the node palette with `Add` to pick from `Triggers` and `Nodes` instead.
+**Adding nodes from the `Node library` sidebar.** The `Node library` stays open as a sidebar on the right side of the workflow editor, so you can add steps without opening a separate menu. It groups nodes into `Categories` such as `Enrich`, `Waterfalls`, `Functions`, and `Signals`. The `Search nodes...` box searches across individual node types — enrichments, waterfalls, functions, Claygents, and signals — not just the category names. Click a specific enrichment or waterfall and Clay adds the node already set up with it, so you don't need to add a blank node and configure it afterwards. The `Node library` sidebar is rolling out gradually. If you don't see it in your workspace, open the node palette with `Add` to pick from `Triggers` and `Nodes` instead — its search finds any step by name.
+
+**From a template.** When someone shares a workflow template link with you, open it while you're in the workspace you want the workflow in. Clay asks `Copy this workflow?`, and `Copy workflow` creates a new workflow there and opens it, leaving the template unchanged. Steps that read Audiences fields come over without those field references, so remap them before you publish.
 
 **Who can do what.** Workspace members can create, edit, and run workflows, and can delete the ones they created. Workspace admins can delete any workflow. To limit who can change a workflow, open workflow settings and set `Edit access` under `Access permissions` to `Admins and invited collaborators only`, then use `Add collaborators`. People with edit access can also run the workflow, and the rest of the workspace can still view it.
 
@@ -75,25 +79,25 @@ Some triggers depend on your plan. `On webhook call`, `New member in segment`, `
 
 | Node | What it does | When to use it | Cost |
 | --- | --- | --- | --- |
-| Run enrichment | Runs one Clay action, like finding an email, enriching a company, or writing to a CRM | Any single data lookup or external action | 1 action + credit cost of enrichment |
-| Run function | Calls a reusable Clay function | Reusing governed enrichment or qualification logic | No added credit or action cost — the steps inside it charge as usual |
-| Run Claygent | Runs a Claygent — an agent with a prompt, a model, and its own tools. New Claygents use Auto, which picks a model per task | Work that needs reasoning or judgment | 1 action + credit cost of AI run |
+| Enrichment | Runs one Clay action, like finding an email, enriching a company, or writing to a CRM | Any single data lookup or external action | 1 action + credit cost of enrichment |
+| Function | Calls a reusable Clay function | Reusing governed enrichment or qualification logic | No added credit or action cost — the steps inside it charge as usual |
+| Claygent | Runs a Claygent — an agent with a prompt, a model, and its own tools. New Claygents use Auto, which picks a model per task | Work that needs reasoning or judgment | 1 action + credit cost of AI run |
 | Update audience members | Writes results back to a contact or account in Audiences | Persisting what the run produced | Free |
 | Add person to sequence | Saves a person to Audiences and adds them to a Clay sequence's lead list | Sending people from a workflow straight into a sequence | See [Costs, plans, and limits](https://university.clay.com/docs/getting-started-with-sequencer) in Sequencer |
-| Conditional | Branches the graph on rules, code, or an AI judgment | Sending a record down one of several paths | Free for Rules and Code; For AI, same as Run Claygent |
+| Conditional | Branches the graph on rules, code, or an AI judgment | Sending a record down one of several paths | Free for Rules and Code; For AI, same as Claygent |
 | Classify | Sorts a record into one of the categories you define | Yes/no or fixed-category decisions on data you already have | Free for a limited time during alpha |
-| Run code | Runs Python for transforms, scoring, and routing logic | Deterministic work between agent and action steps | Free |
+| Code | Runs Python for transforms, scoring, and routing logic | Deterministic work between agent and action steps | Free |
 | Delay | Pauses the branch it sits on before the next node runs | Giving a downstream step time it needs | Free |
 
-### `Run enrichment`
+### `Enrichment`
 
 Runs a single Clay action: find an email, enrich a company or a person, read or write a CRM record, post to Slack. This step has Clay's full action library behind it, and you can choose which connected account runs the action. Its output is wrapped one level deeper than you'd expect — see **Connecting nodes** below.
 
-To try several providers for the same value, pick a waterfall instead of a single action. In the step's picker, `Waterfalls` lists ready-made waterfalls and `New waterfall` builds your own; order the providers under `Providers`, and they run top to bottom, stopping at the first result that passes. If your workspace has the `Node library` sidebar, you can skip the blank step: open `Waterfalls` in the sidebar, pick a waterfall, and Clay adds the node with that waterfall already configured.
+To try several providers for the same value, pick a waterfall instead of a single action. In the step's picker, `Waterfalls` lists ready-made waterfalls and `New waterfall` builds your own; order up to 50 providers under `Providers`, and they run top to bottom, stopping at the first result that passes. If your workspace has the `Node library` sidebar, you can skip the blank step: open `Waterfalls` in the sidebar, pick a waterfall, and Clay adds the node with that waterfall already configured.
 
-**Hide blank inputs on actions with many fields.** When a `Run enrichment` step's action has 10 or more inputs — a CRM `Update object` action, for example — the step's input section shows a `Show only mapped fields` switch. Turn it on to hide every input that doesn't have a value mapped yet, so you can check what the step will send without scrolling past blank fields. Turn it off to see all inputs again. Actions with fewer than 10 inputs don't show the switch.
+**Hide blank inputs on actions with many fields.** When an `Enrichment` step's action has 10 or more inputs — a CRM `Update object` action, for example — the step's input section shows a `Show only mapped fields` switch. Turn it on to hide every input that doesn't have a value mapped yet, so you can check what the step will send without scrolling past blank fields. Turn it off to see all inputs again. Actions with fewer than 10 inputs don't show the switch.
 
-### `Run Claygent`
+### `Claygent`
 
 Points the step at an existing Claygent rather than configuring one inline. Pick the agent, then pick a `Version` — `Current` to follow the agent as it changes, or a pinned `v#` to hold this workflow steady while the agent evolves.
 
@@ -143,7 +147,7 @@ Branches are keyed on the label, so two calls sharing one label collapse into a 
 
 ### `Classify`
 
-Sorts a record into exactly one of the categories you define, so later steps act on a fixed answer instead of free text. Classify doesn't research or reason through several steps. Reach for it when the answer is already in the record, like an ICP fit check or a persona tag, and use `Run Claygent` when the step needs web research.
+Sorts a record into exactly one of the categories you define, so later steps act on a fixed answer instead of free text. Classify doesn't research or reason through several steps. Reach for it when the answer is already in the record, like an ICP fit check or a persona tag, and use `Claygent` when the step needs web research.
 
 **Note:** Classify is in alpha, and during the alpha its results may not always be accurate. Classify is free for a limited time during alpha. Check its output on a few test runs before you publish a workflow that depends on it.
 
@@ -170,7 +174,7 @@ Classify has usage limits. Each record Classify processes counts as one run, and
 
 When a workspace reaches a limit, the step fails and the run's details show `Plan limit reached`, with a message naming which limit was hit. Runs that failed this way don't retry on their own once the limit is raised, so re-run them.
 
-### `Run code`
+### `Code`
 
 Runs a Python `handler(context)` function for deterministic work:
 
@@ -181,12 +185,12 @@ Runs a Python `handler(context)` function for deterministic work:
 -   Iterating over data inside one record.
 -   Joining and matching records you loaded in earlier steps — the closest thing to a table formula.
 
-`Run code` is free to run. It's included on every paid plan; the free plan is the exception, where rules-based conditionals are available but `Run code` and the `Code` and `AI` conditional modes are not.
+`Code` steps are free to run. They're included on every paid plan; the free plan is the exception, where rules-based conditionals are available but `Code` steps and the `Code` and `AI` conditional modes are not.
 
 Code steps run under a fixed set of limits, which is what makes them suited to logic on data the step already holds rather than to fetching anything new:
 
 -   **The Python standard library, and nothing beyond it.** Third-party packages aren't available, and importing one stops the step.
--   **No network access.** Anything that has to reach an external service belongs in a `Run enrichment` step, which is built for it.
+-   **No network access.** Anything that has to reach an external service belongs in an `Enrichment` step, which is built for it.
 -   **One second of run time.** A step that runs longer is stopped, so skip `time.sleep()` and reach for a `Delay` node when a branch genuinely needs to wait.
 
 Parts of the standard library are unavailable too — anything that needs networking, processes, threads, files, or time zone data. `logging` and `pathlib` are the two people reach for most often; use `print()` in place of `logging`, and a fixed UTC offset in place of `zoneinfo`.
@@ -195,7 +199,7 @@ Parts of the standard library are unavailable too — anything that needs networ
 
 Return a dictionary with string keys, like `{'score': 42}`, and that dictionary becomes the step's output for the nodes downstream. Imports and constants outside `handler` are fine, and anything you `print()` is captured in the run's logs — the quickest way to see what the step actually received.
 
-### `Run function`
+### `Function`
 
 Calls a Clay function — a reusable block of logic shared across tables and workflows. The function has to exist before you can add it, and it charges the actions inside it. Use it to keep standard enrichment or qualification logic in one place rather than rebuilding it in each workflow. See [Functions](https://university.clay.com/docs/functions) and [Managed functions](https://university.clay.com/docs/managed-functions).
 
@@ -248,9 +252,9 @@ Combines values from several upstream steps into one set of outputs, which is us
 
 ### Where the deterministic and agentic parts sit
 
-The graph itself is deterministic: the edges are fixed and every run follows the same connections. The judgment happens inside `Run Claygent` steps, `Classify` steps (Classify is in alpha), and `AI` conditionals. That split is the main design lever you have. Keep a step in `Run enrichment`, `Run code`, or a `Rules` conditional when you want it predictable and repeatable, and move it into a Claygent when you want it to adapt.
+The graph itself is deterministic: the edges are fixed and every run follows the same connections. The judgment happens inside `Claygent` steps, `Classify` steps (Classify is in alpha), and `AI` conditionals. That split is the main design lever you have. Keep a step in `Enrichment`, `Code`, or a `Rules` conditional when you want it predictable and repeatable, and move it into a Claygent when you want it to adapt.
 
-A common division of labor is to let a Claygent derive the judgment — scoring weights, say — from a sample, then have a `Run code` step apply it across the full set, so you get reasoning where it helps and repeatable math at scale.
+A common division of labor is to let a Claygent derive the judgment — scoring weights, say — from a sample, then have a `Code` step apply it across the full set, so you get reasoning where it helps and repeatable math at scale.
 
 ## Connecting nodes
 
@@ -267,7 +271,7 @@ Two separate things move data through a workflow, and mixing them up is the most
 
 Pin numbers, IDs, booleans, and anything else that has to be exact: if a scoring step five nodes back produced `score = 87`, pinning `{{score}}` to that node's `$.score` is what guarantees this step sees 87.
 
-**Mapping a tool step's parameters.** `Run enrichment` and `Run function` steps have no prompt, so instead of placeholders you map each of the action's parameters. Each one is either a static value you type — object type = "Contact" — or a reference to an upstream field, like email = the trigger's `Email`.
+**Mapping a tool step's parameters.** `Enrichment` and `Function` steps have no prompt, so instead of placeholders you map each of the action's parameters. Each one is either a static value you type — object type = "Contact" — or a reference to an upstream field, like email = the trigger's `Email`.
 
 **Reference syntax.** A reference is a path into the source step's output:
 
@@ -281,13 +285,13 @@ That last one is worth committing to memory — a missing `toolResult.result` pr
 
 You can see exactly how a workflow reached any result — visually trace the path an individual account or contact took, see which conditions applied at each branch, and read an agent's reasoning where the call wasn't deterministic. That's what turns an unexpected result into something you can reverse-engineer and fix rather than guess at.
 
-The workflow editor has two views, `Graph` and `Runs`.
+The workflow editor has three views: `Graph`, `Results`, and `Runs`.
 
-**Testing as you build.** Hover any node and click its run button to try that one step on its own, either against a recent run's data or with values you type in — `Recent` and `Enter manually`. The panel shows a credit estimate for the selection before you commit.
+**Testing as you build.** To try one step on its own, find a record in the workflow's results table, hover that step's cell, click its play button and choose `Run only this node`. `Run from here` in the same menu continues through the rest of the graph. You can also test a step from its sidebar while you configure it.
 
-This runs the step you started from rather than continuing through the rest of the graph, so use it to prove out a single step's config, and a `Run manually` trigger to prove out a whole path. Runs started this way carry a `Partial` badge in the list so they're easy to tell apart.
+Use a single step to prove out its config, and a `Run manually` trigger to prove out a whole path. Runs started from a step carry a `Partial` badge in the list so they're easy to tell apart.
 
-**Data observability.** Every run is recorded, and the record is fixed once written: it keeps the version it ran against, each step's inputs and outputs, timings, and any error. `Recent runs` on the canvas is the quick view — hovering a run previews its path on the graph, and clicking pins its trace so you can step through it. `View all runs` opens the full history, where `Standard` lists runs chronologically and `Table` lays them out as a grid so you can compare outputs across many at once.
+**Data observability.** Every run is recorded, and the record is fixed once written: it keeps the version it ran against, each step's inputs and outputs, timings, and any error. `Results` lays runs out as a grid so you can compare outputs across many at once — hovering a row previews that run's path on the graph, and clicking pins its trace so you can step through it. `Runs` lists the full history chronologically.
 
 Narrow the list by time (`All`, `1d`, `1w`, `1m`), or by `Status`, `Versions`, and `Triggers`. A run reads as `Pending`, `Running`, `Waiting`, `Paused`, `Done`, or `Failed`.
 
@@ -301,7 +305,7 @@ Select several runs to act on them together with `Pause`, `Resume`, `Stop`, or `
 
 **Reading how a decision was made.** Opening a run lights up the path it actually took on the graph, so you can see which branch each record went down and which steps never fired.
 
-Each conditional shows its own evidence: `Matched rule` for a `Rules` branch, `Script output` for `Code`, and `Reasoning` for `AI`, where the model writes out why it routed the record the way it did. A `Run Claygent` step surfaces its reasoning the same way, alongside a summary of the tools it called.
+Each conditional shows its own evidence: `Matched rule` for a `Rules` branch, `Script output` for `Code`, and `Reasoning` for `AI`, where the model writes out why it routed the record the way it did. A `Claygent` step surfaces its reasoning the same way, alongside a summary of the tools it called.
 
 That's what you work backwards from when a record ends up somewhere you didn't expect — the decision itself, not just its outcome.
 
@@ -337,7 +341,7 @@ Legacy plans differ by tier. Legacy Enterprise customers keep Workflows indefini
 
 Most cost sits in the enrichment and Claygent steps, and a few habits keep it in proportion:
 
--   Do transforms, routing, and formatting in `Run code` rather than asking a model to do them.
+-   Do transforms, routing, and formatting in `Code` steps rather than asking a model to do them.
 -   Reuse a value you already fetched upstream instead of calling the same enrichment twice.
 -   Map an action's parameters yourself so the step doesn't need a model call to fill them in.
 -   Leave a Claygent on `Auto` so simple tasks run on cheaper models and the strongest ones are saved for complex reasoning.
