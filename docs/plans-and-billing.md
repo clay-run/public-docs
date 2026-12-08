@@ -2,7 +2,7 @@
 title: Plans & billing
 description: We'll walk through each of our pricing plans and information around
   billing your workspace.
-last_synced: 2026-11-24T08:11:25.411Z
+last_synced: 2026-12-08T16:33:53.128Z
 ---
 
 # Plans & billing
@@ -63,6 +63,17 @@ Your new plan will activate immediately, and any applicable charges will be appl
     -   Custom API keys for certain third-party providers require a paid plan; the Free plan uses Clay-managed accounts for those providers
 
 When your 14-day trial ends, your workspace automatically moves to the Free plan — you won't be charged unless you upgrade. See [Trials](#trials) for what happens to your trial data credits at that point.
+
+### Flex plan
+
+-   **Best for:** Individuals and small teams doing search and enrich, or small campaigns under 1,000 records
+-   **Actions:** 3,000 per month
+-   **Data credits:** 500 per month
+-   **Monthly pricing:** $50/month, monthly billing only
+-   **Table limit:** 50,000 rows per table
+-   **Search results:** 50,000 per rolling 30 days
+-   **Sequences:** Segment-based sequences, for up to 1,000 active leads per month
+-   **Features:** Data marketplace, waterfalls, Claygent, the global agent, bring your own API key, phone enrichment, CLI/API, MCP, workflows, functions
 
 ### Launch plan
 
@@ -148,7 +159,7 @@ To update your billing address, payment method, or billing email:
 
 ### Trials
 
-Clay offers a 14-day free trial with 1,000 data credits, giving you access to webhooks, CRM integrations, email sequencers, and HTTP API capabilities.
+Clay offers a 14-day free trial with 1,000 data credits and 5,000 actions, giving you access to webhooks, CRM integrations, email sequencers, and HTTP API capabilities.
 
 Phone number enrichments aren't available on free or trial plans — this restriction applies even if you have unused data credits. To access this feature, upgrade to a paid plan. This also affects some waterfall templates: if a waterfall includes a provider that can return phone numbers (such as PDL or Bytemine), free and trial users will see "Your subscription does not allow this integration to be added" even if the goal of the waterfall is something other than a phone number (for example, a profile URL). To work around this, remove the phone-number providers from the waterfall sequence. See [Waterfalls](https://university.clay.com/docs/building-a-data-waterfall) for details.
 
@@ -224,6 +235,7 @@ If you're unsure whether you need a higher tier, check your current usage in `Se
 
 ### How many actions and data credits do I need?
 
+-   **Flex plan:** Suitable for search and enrich on small lists, or campaigns under 1,000 records
 -   **Launch plan:** Suitable for enriching less than 1,000 records per month
 -   **Growth plan:** Suitable for enriching 1,000 to 10,000 records per month
 -   **Enterprise plan:** Suitable for enriching 10,000+ records per month
