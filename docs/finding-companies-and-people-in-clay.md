@@ -682,18 +682,18 @@ If several Find People or Find Companies table sources run together, they can re
 
 ### "Your workspace has reached its 30-day limit for search results" error in Find People or Find Companies
 
-If a Find People or Find Companies search shows the message **"Your workspace has reached its 30-day limit for search results."** or the alert **"This workspace has reached its search results limit"**, your workspace has used its allowance of search results for the last 30 days. Some workspaces have a cap on how many people and company results Clay searches can return over a rolling 30-day window. Workspaces without a cap never see this error.
+If a Find People or Find Companies search shows the message **"Your workspace has reached its 30-day limit for search results."** or an alert such as **"Your workspace has reached its search result limit"** or **"This workspace has reached its search results limit"**, your workspace has used its allowance of search results for the last 30 days. Some workspaces have a cap on how many people and company results Clay searches can return over a rolling 30-day window. Workspaces without a cap never see this error.
 
--   **What counts toward the 30-day search results limit:** people and company results returned to you, including search previews, results added to tables, and exports. Checking how many records match your filters doesn't count.
+-   **What counts toward the 30-day search results limit:** people and company results returned to you, including results added to tables, scheduled searches, exports, and results returned through workflows, the API, and MCP. Search previews in the app don't count toward the 30-day search results limit. Checking how many records match your filters doesn't count.
 -   **How the 30-day search results limit resets:** the limit counts results returned over the last 30 days (720 hours) on a rolling basis. The rolling window continues across calendar months. The [MCP user credit limit](mcp-settings.md#when-do-credits-reset) has its own reset schedule. Results stop counting exactly 30 days after they were returned. For example, results returned on October 20 at 14:00 UTC stop counting on November 19 at 14:00 UTC. Searches work again once enough older results have aged out of the window to bring your workspace back under its limit.
--   **Warning before you reach the limit:** once your workspace has used 80% or more of its 30-day search results limit, the search shows an alert such as **"[N] search results left for this workspace"**.
+-   **Warning before you reach the limit:** once your workspace has used 80% or more of its 30-day search results limit, Find People and Find Companies setup shows the alert **"Your workspace is approaching its search result limit"** with your remaining and total results, for example **"1,200 of 10,000 search results left on a 30-day rolling basis."** Some other screens show a shorter alert such as **"[N] search results left for this workspace"**. The "search results left" count doesn't include search previews.
 -   **Your filters aren't the problem:** "Enter a valid query" is the header Clay shows above every search error. The message under it is the actual cause, and the same search works again once your workspace is back under its 30-day limit.
 -   **The 30-day search results limit is separate from the Search API quota:** the **Search usage** section on the **API and CLI** page tracks only results returned through Clay's Public API and CLI. It doesn't include Find People or Find Companies searches in the app, so it can show low usage while this error appears.
 -   **The 30-day search results limit is separate from the per-source limit** described in the section above.
 
 To get more search results, use the button on the search results limit alert. The button depends on your role and plan:
 
--   **View upgrade options** — opens the plan picker. Shown to billing managers on Free, Trial, or Flex plans with the standard limit.
+-   **Upgrade plan** or **View upgrade options** — opens the plan picker. Shown to billing managers on Free, Trial, or Flex plans with the standard limit.
 -   **Contact Growth Strategist** — shown to billing managers on Enterprise plans.
 -   **Contact admin** — shown to workspace members who aren't billing managers.
 -   **Contact Clay** — opens a chat with Clay support. Shown to all other billing managers.
