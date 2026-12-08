@@ -1,7 +1,7 @@
 ---
 title: Clay (global agent)
 description: Chat with Clay's global agent (Beta) to plan, build, and run go-to-market work across Workflows, Audiences, Search, Sequencer, and Signals, including permissions and credit usage.
-last_synced: 2026-12-02T14:11:39.278Z
+last_synced: 2026-12-08T16:34:23.649Z
 ---
 
 # Clay (global agent)
@@ -12,7 +12,7 @@ Chat with Clay, our global agent, to build and run go-to-market plays: it plans,
 
 You can also open the global agent from the Agent icon in the top right bar, which opens the chat interface within the page you’re working on. Agent is available in Workflows, Search, Audiences, Sequencer, and the home screen.
 
-**Note:** `Agent` is in Beta and available on Enterprise, Growth, and Launch plans, and for a limited time on legacy Starter, Explorer, and Pro plans. Results may not always be accurate while it is in Beta, so check its work before you rely on it.  
+**Note:** `Agent` is in Beta and available on Enterprise, Growth, Launch, and Flex plans, and for a limited time on legacy Starter, Explorer, and Pro plans. Results may not always be accurate while it is in Beta, so check its work before you rely on it.  
 
 Working with the global agent spends data credits. Running what it sets up — enrichments, workflow runs, and other actions — spends credits just as it does when you run them yourself.
 
@@ -205,7 +205,7 @@ Every eligible workspace gets free credits to spend on the global agent’s own 
 
 Free credits are spent first. Every message draws on them until they run out, and after that the global agent spends your workspace’s regular data credits. A charge that uses up your last free credits takes what’s left of them and bills the remainder to your regular balance.
 
-Free credits don’t cover what the global agent runs for you. Enrichments, workflow runs, and other downstream work always spend your regular credits and actions. A workspace on a trial gets no free credits, so the global agent spends the credits the workspace already has.
+Free credits don’t cover what the global agent runs for you. Enrichments, workflow runs, and other downstream work always spend your regular credits and actions. A workspace on Flex or a trial gets no free credits, so the global agent spends the credits the workspace already has.
 
 **Note:** Free credits apply during Beta. Pricing may change before general availability, and we’ll post the change here first.
 
