@@ -97,6 +97,15 @@ Workspace Admins and Editors can create, update, and delete workspace skills —
 
 If you open a skill link from the Clay marketplace without Editor access, Clay shows `Editor access required` instead of adding the skill. Ask a Workspace Admin to give you editor access, then open the link again.
 
+### Adding a marketplace skill your workspace already has
+
+If you open a skill link from the Clay marketplace for a skill your workspace already added from the marketplace, Clay asks before changing it. The screen is titled `Replace '<skill>'?`, where `<skill>` is the skill's current name in your workspace, and explains that replacing it installs the latest version from the marketplace and that any edits made in Clay will be lost.
+
+-   `Replace skill` overwrites your workspace's copy of the skill with the latest marketplace version. Any edits your team made to the skill in Clay are lost. If you renamed the skill, it keeps its current name.
+-   `Keep current version` leaves the workspace skill unchanged and opens the global agent with it.
+
+Clay asks every time you open the link for a marketplace skill your workspace already has, even if the marketplace version hasn't changed. Marketplace skills don't update on their own: to get the latest version of a skill, open its marketplace link again and select `Replace skill`.
+
 ## Permissions and approvals
 
 Every task carries a permission level that decides what the global agent does without stopping to ask. `Ask for approval` is the default. Set it in the message box before you send a task. In the message box, the permission picker shows the current level by its short name: `Ask` for `Ask for approval`, or `Allow` for `Allow everything`.
