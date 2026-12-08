@@ -66,6 +66,7 @@ Your new plan will activate immediately, and any applicable charges will be appl
 
 When your 14-day trial ends, your workspace automatically moves to the Free plan — you won't be charged unless you upgrade. See [Trials](#trials) for what happens to your trial data credits at that point.
 
+Looking for Starter, Explorer, or Pro? These are [legacy plans](legacy-plans.md#faqs) that existing subscribers can keep. For plans available to new subscribers, see [current pricing](https://www.clay.com/pricing).
 ### Flex plan
 
 -   **Best for:** Individuals and small teams doing search and enrich, or small campaigns under 1,000 records
@@ -247,6 +248,10 @@ If you're unsure whether you need a higher tier, check your current usage in `Se
 -   **Enterprise plan:** Suitable for enriching 10,000+ records per month
 
 Each fully enriched record typically costs 6-20 data credits (including company and person profile, email, phone number, and custom AI enrichments). The more private API keys you use, the fewer data credits you'll spend per record.
+
+### Can I pause a self-serve subscription?
+
+The billing menu has no pause option. To stop your next renewal, [cancel your plan](#cancel-your-plan). You can use your current plan until the end of the billing period.
 
 ### How do I cancel my subscription?
 
