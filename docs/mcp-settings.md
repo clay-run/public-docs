@@ -179,7 +179,7 @@ To apply the same ICP check every time a rep uses Clay from Claude, put your ICP
 
 ### When do credits reset?
 
-The MCP user credit limit is a rolling monthly limit. Credit spend automatically resets on the 1st of each month at midnight UTC.
+MCP user credit spend resets on the first day of each calendar month at 00:00 UTC. Find People and Find Companies use a separate [rolling 30-day workspace search results limit](finding-companies-and-people-in-clay.md#your-workspace-has-reached-its-30-day-limit-for-search-results-error-in-find-people-or-find-companies).
 
 ### What happens when a rep hits their credit limit?
 
