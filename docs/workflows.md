@@ -331,7 +331,15 @@ From any version there you can:
 -   `Create new workflow` to spin it off rather than replace what you have.
 -   `Copy version ID`.
 
-Restoring rewrites your working copy, so it moves the workflow back into `Edit` until you publish again. Pausing and resuming a single trigger stays available independently, and a later publish resumes it.
+Restoring rewrites your working copy, so it moves the workflow back into `Edit` until you publish again.
+
+### Pausing a trigger
+
+On the trigger's card, click `Pause`. The card changes from `Live` to `Paused`, and the workflow stays published. A paused trigger stops starting runs, and runs it already started that are still in progress pause too. Other triggers keep running.
+
+When you click `Resume`, new runs use the latest published version. Select `Also resume all paused runs from this trigger` to continue the runs it previously paused.
+
+A scheduled segment trigger that runs in batches shows `Completed` when it has processed all members. Click `Restart` on its card to process the segment again.
 
 ## Credits and performance
 
