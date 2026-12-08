@@ -79,7 +79,7 @@ Listing tables and reading rows need a paid or trial plan. Queries that combine 
 
 ### Sequencer
 
-Build and edit campaign sequences in Sequencer, Clay's email outreach tool. You can check copy for spam triggers, send a test email, run variant tests, and read analytics, and ChatGPT can show the campaign in the chat after an edit. If your workspace has the `Add person to sequence` workflow step (it isn't available in every workspace yet), publishing a workflow from ChatGPT also launches the draft sequences its `Add person to sequence` steps add people to, unless you ask it not to. You can also launch a draft sequence, pause an active sequence, or resume a paused sequence from the chat. Before launching or resuming, Clay checks that the sequence has at least one step and at least one active sender account.
+Build and edit campaign sequences in Sequencer, Clay's email outreach tool. You can check copy for spam triggers, send a test email, run variant tests, and read analytics, and ChatGPT can show the campaign in the chat after an edit. If your workspace has the `Add person to sequence` workflow step (availability depends on your workspace's plan and action settings), publishing a workflow from ChatGPT also launches the draft sequences its `Add person to sequence` steps add people to, unless you ask it not to. You can also launch a draft sequence, pause an active sequence, or resume a paused sequence from the chat. Before launching or resuming, Clay checks that the sequence has at least one step and at least one active sender account.
 
 -   _"Draft a 3-step sequence for the VP of Sales list we just built."_
 -   _"How is the Q4 outbound campaign performing?"_
