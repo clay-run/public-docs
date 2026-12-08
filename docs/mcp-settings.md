@@ -94,7 +94,7 @@ If your workspace uses Clay Audiences, two additional workspace-level toggles ap
 
 ### How do I hide Clay’s default Functions and enrichments?
 
-On the `Agent users` page, turn on **Hide default functions from agents**. This hides Clay-managed Functions and preset enrichment data points from the reps connector, and Clay refuses requests for those hidden items. Contact and company search remain available, along with workspace Functions you’ve enabled for reps. This control applies across the workspace. The `Sales rep` role setting controls access to individual Functions and Workflows. To manage an individual managed Function, see [Functions](https://university.clay.com/docs/functions).
+The `Agent users` page no longer has a **Hide default functions from agents** toggle, so there is no workspace-wide switch for hiding Clay-managed Functions from reps. Instead, control rep access one Function at a time: open the Function’s **Integrations** settings, select **Configure**, and clear `Users` to stop reps running it from Claude, ChatGPT, or Glean. Only workspace admins and editors can change these settings. The same `Users` setting controls access to Workflows. To manage an individual managed Function, see [Functions](https://university.clay.com/docs/functions).
 
 ### Can I manage Audiences segments or fields through MCP for Reps?
 
@@ -175,7 +175,7 @@ To apply the same ICP check every time a rep uses Clay from Claude, put your ICP
 4.  Have reps run the ICP Function first, and only go on to enrichment or outreach when `is_icp` is true.
 5.  For reps who only use Clay through AI tools, assign the **Sales Rep** role (currently in beta). This role gives them MCP access without access to tables, workbooks, or other workspace resources (see [What role should I assign to team members who will only use Clay through MCP?](#what-role-should-i-assign-to-team-members-who-will-only-use-clay-through-mcp)).
 
-**Limitation:** Reps can still search for people and companies directly through MCP. Workspace admins can turn on **Hide default functions from agents** to hide Clay-managed Functions and preset enrichment data points. Set a credit limit in `Agent users` to cap a rep’s spend. Searches that don’t add paid data points can still run at a credit limit of `0`.
+**Limitation:** Reps can still search for people and companies directly through MCP. To stop reps running a Clay-managed Function, clear `Users` in that Function’s **Integrations** settings. Set a credit limit in `Agent users` to cap a rep’s spend. Searches that don’t add paid data points can still run at a credit limit of `0`.
 
 ### When do credits reset?
 

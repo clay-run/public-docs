@@ -700,7 +700,7 @@ Columns inside the function that reference this input by name continue to work w
 
 To control one Function, open its **Integrations** settings, select **Configure**, and set `Users`. That setting also controls access through the Clay public API and CLI. Changing it keeps the Function attached to Clay’s managed updates.
 
-Workspace admins can turn on **Hide default functions from agents** from `Agent users` to hide every Clay-managed Function from the reps connector. To let reps use only selected managed Functions, turn the workspace control off and adjust `Users` on individual Functions. See [MCP settings](https://university.clay.com/docs/mcp-settings).
+There is no workspace-wide toggle for hiding every Clay-managed Function from reps — the **Hide default functions from agents** toggle has been removed from `Agent users`. To let reps use only selected managed Functions, adjust `Users` on each Function. See [MCP settings](https://university.clay.com/docs/mcp-settings).
 
 ### What happens when I try to edit a Clay-managed function?
 
