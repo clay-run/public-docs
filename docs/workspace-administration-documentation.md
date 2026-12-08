@@ -1,7 +1,7 @@
 ---
 title: Account and workspace settings
 description: How to manage your Clay account and workspace settings, team member roles, integration connections, plans and billing, and referrals.
-last_synced: 2026-11-18T19:26:35.358Z
+last_synced: 2026-12-08T16:34:14.887Z
 ---
 
 # Account and workspace settings
@@ -317,6 +317,13 @@ Clay's pricing is built on two separate usage meters:
 ## **Plans**
 
 Clay's paid plans scale with how many records you enrich each month. For current pricing, the actions and data credits each plan includes, and the full list of plans, visit our [**pricing page**](https://www.clay.com/pricing).
+
+### **Flex plan**
+
+-   **Best for:** Individuals and small teams doing search and enrich, or occasional campaigns under 1,000 leads
+-   **Billing:** Monthly only
+-   **Table limit:** 50,000 rows per table
+-   **Features:** Data marketplace, waterfalls, Claygent, bring your own API key, phone enrichment, Clay from the CLI, API or MCP, workflows, functions, and segment-based sequences
 
 ### **Launch plan**
 
