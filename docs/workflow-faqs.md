@@ -1,7 +1,7 @@
 ---
 title: Workflow FAQs
 description: "Answers to common questions about Clay Workflows, including access and plans, run failures, costs and credit limits, pausing triggers, list handling, and how Workflows works with Audiences and tables."
-last_synced: 2026-12-08T15:56:21.730Z
+last_synced: 2026-12-08T16:34:37.603Z
 ---
 
 # Workflow FAQs
