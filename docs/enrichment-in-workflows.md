@@ -1,7 +1,7 @@
 ---
 title: Enrichment in Workflows
 description: Guided workflow for enriching an Audiences segment with third-party data, with pre-configured trigger and write-back steps, test panel, and scheduling options.
-last_synced: 2026-12-02T14:51:15.462Z
+last_synced: 2026-12-08T15:56:51.828Z
 ---
 
 # Enrichment in Workflows
@@ -92,7 +92,7 @@ Yes, and nothing has to be rebuilt. Reopen the workflow from the segment, go bac
 
 They become steps rather than column settings, but you don't have to build them on the canvas. For a run condition, open the enrichment's setup panel and go to `Run settings`. Under `Run condition`, describe when the step should run or choose `Build manually` — either way, Clay adds a `Conditional` in front of that step and connects it, and records that don't meet the condition stop there rather than running the enrichment. Come back to the same section later and it offers `Edit run condition` instead.
 
-A formula becomes a `Run code` step returning the value you want mapped. It's the same logic expressed a different way, so give yourself a bit more time on the first one than a table column would take.
+A formula becomes a `Code` step returning the value you want mapped. It's the same logic expressed a different way, so give yourself a bit more time on the first one than a table column would take.
 
 ### Is this the same as bulk enrichment?
 
