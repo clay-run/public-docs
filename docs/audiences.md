@@ -865,6 +865,8 @@ When you have a segment ready, you can sync it to an ad platform to run account-
 
 **Ad syncs require a saved segment.** You can only create an ad sync from a saved segment — **Sync to ad platforms** is disabled when you're viewing the full **All People** or **All Companies** list. If you don't see a way to create an ad sync, save your contacts as a segment first.
 
+If an ad sync fails, open it from **Ads** to review the detailed error. Clay also emails the person who created the sync. See [How do I restart a failed Ad Sync?](https://university.clay.com/docs/clay-ads#how-do-i-restart-a-failed-ad-sync).
+
 **Creating an ad sync from a CSV upload**
 
 Contacts imported into Audiences from a CSV file can be synced to ad platforms like any other contacts — but because ad syncs only run from a saved segment, you first need to put the CSV contacts into a segment:
@@ -1698,7 +1700,7 @@ The professional network requires at least **300 matchable records** before it a
 
 **What counts as matchable:** Not every record in your segment counts toward the 300. For contact audiences, the professional network matches on email address — contacts without a mapped email value are excluded from the matchable count. For company audiences, the professional network matches on company name, company domain, company website, or professional network company page URL — companies missing all of these identifiers are not counted.
 
-**To resolve this:** Widen your segment to include more contacts or companies, or map additional identifier fields so more records qualify as matchable, then sync again.
+**To resolve this:** Widen your segment to include more contacts or companies, or map additional identifier fields so more records qualify as matchable. Then follow the steps to [restart the failed sync](https://university.clay.com/docs/clay-ads#how-do-i-restart-a-failed-ad-sync).
 
 ### Will my Salesforce Account ID appear on web visitor records?
 

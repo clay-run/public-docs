@@ -239,11 +239,11 @@ To target contacts at your company accounts on those platforms, use **Find peopl
 
 You can edit field mapping on an **Always-on** Ad Sync if you have permission to manage ads.
 
-1. Open the sync from **Ads**. If it is running, click **Pause to edit**. An always-on sync that is **Paused** or **Failed** is already editable.
+1. Open the sync from **Ads**. If it is running, click **Pause to edit**. An always-on sync that is **Paused** is already editable. If it shows **Failed**, [start from Setup](#how-do-i-restart-a-failed-ad-sync).
 2. Open **Match** and update the mapped fields.
 3. Click **Continue** and confirm **Enrich and sync** if Enhanced Matching is enabled. Otherwise, click **Sync**. This runs the sync with your updated mapping and resumes its schedule.
 
-An **Exported** or **Failed** one-time sync is read-only. To try again with different mapping, duplicate the source segment and create a new sync from the copy. To reuse the original segment, [delete the old sync](#can-i-permanently-delete-an-ad-sync) before creating the replacement.
+A one-time sync that shows **Exported** is read-only. To use different mapping after an export, duplicate the source segment and create a new sync from the copy. To reuse the original segment, [delete the old sync](#can-i-permanently-delete-an-ad-sync) before creating the replacement.
 
 ### **Can I pause or edit a recurring Ad Sync?**
 
@@ -269,7 +269,7 @@ Deleting an Ad Sync also does not delete the audiences Clay already created in y
 
 Yes — you can change the destinations on an existing Ad Sync using **Pause to edit**. Open the sync and click **Pause to edit**. To add a platform, add it under **Sync destinations**. To remove a destination, click **...** on its card and choose **Remove**. Then continue to **Enrich and sync**.
 
-**Pause to edit** is available when a sync is active, processing, or in a warning state. A **Paused** Ad Sync, or a recurring (always-on) Ad Sync that has **Failed**, can be edited straight away without pausing. A one-time sync that has finished (shown with the **Exported** status on the Ads page) or failed can't be edited, and the **Add sync destinations** option no longer appears on it. For those syncs, delete the current sync and create a new Ad Sync with all desired destinations included from the start. **Deletion is permanent — a deleted sync cannot be restored or reactivated.** Deleting the sync does not affect your underlying audience segment; your segment and its contacts remain intact, and you can create a new Ad Sync from the same segment immediately. See [Can I permanently delete an Ad Sync?](#can-i-permanently-delete-an-ad-sync) for how to delete and [Will I be charged again if I deactivate and recreate an Ad Sync?](#will-i-be-charged-again-if-i-deactivate-and-recreate-an-ad-sync) for credit implications.
+**Pause to edit** is available when a sync is active, processing, or in a warning state. A **Paused** Ad Sync is already editable. For a **Failed** sync, [start from Setup](#how-do-i-restart-a-failed-ad-sync). A one-time sync that shows **Exported** is read-only. To add a destination after a one-time export, [delete the existing sync](#can-i-permanently-delete-an-ad-sync) and create a new Ad Sync from the same segment with all the destinations you want. See [Will I be charged again if I deactivate and recreate an Ad Sync?](#will-i-be-charged-again-if-i-deactivate-and-recreate-an-ad-sync) for credit implications.
 
 **Notes:**
 
@@ -475,7 +475,7 @@ This error means LinkedIn Ads rejected the upload because your segment produced 
 -   **Widen your segment** — add more contacts so the segment has at least 300 people with matchable identifiers.
 -   **Map more identifier fields** — email is the primary identifier LinkedIn Ads uses to match contacts; ensuring an email column is mapped increases the number of matchable entries Clay can send.
 
-You do not need to delete and recreate the ad sync. Once you've addressed the segment size, run the sync again from the Sync destinations panel.
+Once you've addressed the segment size, follow the steps to [restart the failed sync](#how-do-i-restart-a-failed-ad-sync).
 
 **Note:** This error is distinct from the "too small for use in campaigns" status. The "Audience failed to sync to Ad destination" error means the sync failed before LinkedIn Ads created the audience at all. For the related case where LinkedIn creates the audience but cannot activate it for ad serving, see [Why does my ad audience show "too small for use in campaigns"?](#why-does-my-ad-audience-show-too-small-for-use-in-campaigns).
 
@@ -506,6 +506,16 @@ When you see the Timed out status, Clay shows the message: **"Audience synced. N
 
 The **Timed out** status can appear on any ad platform, although LinkedIn Ads audiences are the most likely to time out because they can take several days to build. A **Failed** status (red indicator) is different: it means the ad platform returned an error or Clay hit an internal error during the sync.
 
+### **How do I restart a failed Ad Sync?**
+
+When an Ad Sync run fails, Clay shows a detailed error for the failed run and emails the person who created the Ad Sync.
+
+1. Open the sync from **Ads** and review the error for the failed run under **Sync destinations**.
+2. Fix the issue described in the error. For example, you may need to reconnect an ad account or update the source segment.
+3. Go back to **Setup**, the first step of the sync. Make any needed changes as you go through setup, then continue through **Match** and **Sync** and confirm to start a new run.
+
+A failed always-on sync is already editable. If **Setup** is read-only on a failed one-time sync, contact [Clay support](https://www.clay.com/contact) for help with that run.
+
 ### **What does a 0.0% match rate or "—" mean in my ad sync's Sync history?**
 
 In an Ad Sync's **Sync history** panel, each run shows a colored status dot plus **Match rate** and **Audience size** values. A 0.0% match rate does not always mean your contacts failed to match — check the run's status dot to tell an in-progress or timed-out sync apart from a real match result:
@@ -513,7 +523,7 @@ In an Ad Sync's **Sync history** panel, each run shows a colored status dot plus
 -   **Blue dot, "—" for match rate and audience size:** the run is still building. The ad platform hasn't finished processing your audience yet, so Clay doesn't show a match rate. LinkedIn Ads audiences can stay in this state for several days.
 -   **Orange dot (Timed out):** the platform didn't finish processing within Clay's polling window, so the match rate and audience size shown (including 0.0% and 0, or "—" if no data came back) may not be final. Check your campaign manager on the ad platform for the current numbers. See [Why does my LinkedIn Ads sync show a "Timed out" status?](#why-does-my-linkedin-ads-sync-show-a-timed-out-status) for the polling window on each platform.
 -   **Green dot (Ready):** the sync completed and match rate and audience size are available when the platform has provided the data Clay needs to display them. A completed run can still be below the platform's minimum audience size for serving ads — see [Why does my ad audience show "too small for use in campaigns"?](#why-does-my-ad-audience-show-too-small-for-use-in-campaigns)
--   **Red dot (Failed):** the platform returned an error or the sync hit an internal error.
+-   **Red dot (Failed):** the platform returned an error or the sync hit an internal error. See [how to review the error and restart the sync](#how-do-i-restart-a-failed-ad-sync).
 
 "—" means no value is available for that run — either the run is still building or the platform never returned a value. A 0 or 0.0% value means the available data produced a zero result.
 
