@@ -66,7 +66,7 @@ A sequence gets its leads one of two ways, and you choose which when you create 
 |  | Attach a segment | Enroll from a workflow |
 | --- | --- | --- |
 | How leads arrive | Clay pulls from the attached segment on a repeating enrollment run | A workflow pushes one person at a time, when its own logic decides to |
-| How you create it | New sequence then People, then pick a segment | New sequence then Workflow then Create workflow sequence, or from an `Add person to sequence` node |
+| How you create it | New sequence then People, then pick a segment | From an `Add person to sequence` node: choose `Create sequence` in its `Sequence` picker, or pick an existing sequence without a lead list |
 | What Lead setup shows | The segment and its lead count | Enrolled by a workflow, plus a card listing the workflow nodes enrolling into it |
 | Best for | A list you have already defined, sent at volume | Enrolling off the back of a signal, a form, or an enrichment result |
 
@@ -85,7 +85,7 @@ Eligibility is checked at each run rather than frozen at launch. A lead is enrol
 
 ### Enroll from a workflow
 
-Choose `Workflow` in the `New sequence` modal and Clay creates a sequence with no lead list attached — you write the emails there, then point a workflow at it. You can also create and edit the sequence from inside the workflow, in the `Add person to sequence` node.
+To enroll from a workflow, create the sequence from inside the workflow, in the `Add person to sequence` node. In the node's `Sequence` picker, choose `Create sequence`: Clay creates an empty draft sequence named after the workflow (for example, `<workflow name> sequence`) and selects it on the node. You write the emails in the sequence, and the node fills it with people from the workflow. The `New sequence` modal in Sequencer no longer has a `Workflow` option — its lead sources are `People` and `Tables`.
 
 ### Add people with the `Add person to sequence` node
 
@@ -104,12 +104,14 @@ The `Add person to sequence` node returns its outcome to the workflow, including
 
 ### Enroll with the `Enroll in sequence` node
 
-`Enroll in sequence` is the earlier workflow node for enrolling leads. Where `Add person to sequence` is available in your workspace, it replaces `Enroll in sequence` in the node list; workspaces without it keep using `Enroll in sequence`.
+`Enroll in sequence` is the earlier workflow node for enrolling leads, and `Add person to sequence` replaces it. You can no longer add a new `Enroll in sequence` node to a workflow: it isn't in the node list, and duplicating a node, a group of nodes, or a workflow that contains an `Enroll in sequence` step fails with `Enroll in sequence (enroll-lead-in-sequence) can no longer be added to a workflow. Use Add person to sequence (add-person-to-sequence) instead.` Existing `Enroll in sequence` steps stay in your workflows and remain editable. To enroll from a new workflow, use the `Add person to sequence` node.
 
-The `Enroll in sequence` node identifies each lead by an `Entity ID` from Audiences, which you map in from an earlier node's output. Any node upstream of it will do. The ID has to come from somewhere above the enroll node in the graph, but not necessarily from the node immediately above it.
+An existing `Enroll in sequence` node identifies each lead by an `Entity ID` from Audiences, which you map in from an earlier node's output. Any node upstream of it will do. The ID has to come from somewhere above the enroll node in the graph, but not necessarily from the node immediately above it.
 
-1.  In the workflow, add a node that puts the person in Audiences — an `Upsert segment records` node or a `Search Audiences` node. This is also how the lead's sequence activity gets tracked back onto their record.
-2.  Somewhere after it, add an `Enroll in sequence` node.
+An existing `Enroll in sequence` node is set up like this:
+
+1.  Upstream in the workflow, a node puts the person in Audiences — an `Upsert segment records` node or a `Search Audiences` node. This is also how the lead's sequence activity gets tracked back onto their record.
+2.  Somewhere after it sits the `Enroll in sequence` node.
 3.  Choose the sequence from the picker. The sequence has to be live, so publish it first — a node pointing at a draft sequence returns `The campaign is not active.` rather than queuing the lead.
 4.  Set the record to enroll, taken from that Audiences node's output.
 
