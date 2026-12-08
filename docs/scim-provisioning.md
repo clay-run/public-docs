@@ -50,8 +50,8 @@ Here's what each change in your identity provider does in Clay.
 
 | In your IdP | In Clay |
 | --- | --- |
-| Assign a user whose email matches an existing Clay account | The user is added to the workspace with their mapped role. |
-| Assign a user who doesn't have a Clay account | Clay creates a pending invite for that email. The user joins the workspace as soon as they sign up for Clay with that email. |
+| Assign a user whose email matches an existing Clay account | The user is added to the workspace with their mapped role, and Clay emails them a link to the workspace. |
+| Assign a user who doesn't have a Clay account | Clay creates a pending invite for that email and emails the user an invite link. The user joins the workspace as soon as they sign up for Clay with that email. |
 | Unassign or deactivate a user | The user is removed from the workspace. Their Clay account isn't deleted. |
 | Change a user's name | Not synced. Members can update their own name in Clay Account settings. |
 | Change a user's email | See Account emails below. |
@@ -59,6 +59,8 @@ Here's what each change in your identity provider does in Clay.
 | Rename a group | The user group's name updates to match. |
 | Add or remove a user in a group | The user is added to or removed from the user group, gaining or losing the access granted through it. |
 | Delete a group | The user group is deleted from Clay. |
+
+**Note:** SCIM provisioning doesn't send an invite email to people who are already members of the workspace or who already have a pending invite to it, such as one you sent manually. If you change the email of an assigned person who hasn't signed up for Clay yet, Clay moves their pending invite to the new address and emails an invite link there.
 
 ## Set up SCIM provisioning
 

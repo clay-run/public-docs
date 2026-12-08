@@ -473,6 +473,8 @@ To create a new audience segment:
 
 **Filtering by CRM and data warehouse properties:** All fields synced from your CRM (Salesforce, HubSpot) or data warehouse are available as filter options alongside Clay's built-in fields — you are not limited to Clay's native properties. When you click **+ Filter**, type the property name in the search box to find it. For example, to build a Companies segment of your existing customers, add a filter on the field in your CRM that tracks account type (such as **Account Type** in Salesforce) and set the value to `Customer`. Any field included in your import field mapping appears in the filter picker after the next sync completes. If a CRM field isn't showing up in the filter list, see [A Salesforce field isn't appearing in my audience filters — how do I add it?](#a-salesforce-field-isnt-appearing-in-my-audience-filters--how-do-i-add-it) in the FAQs below.
 
+**Filtering People by Country ISO:** In a People audience, you can filter by **Country ISO**, a country code stored on the person record (for example, `US`). Country ISO isn't shown as a column in the People table or on the person's record details, but it's available when you click **+ Filter**. Not every person record has a Country ISO value, so a Country ISO filter only matches people whose record has one.
+
 If a managed segment shows **Populated by** above its filters, click the workflow name to open the node that writes to that segment. If several workflows populate the segment, select one from the dropdown.
 
 ### Saving filter changes to a segment
@@ -620,7 +622,7 @@ In the `Add enrichment` picker, `Upsert Audiences Record` is listed as **Create 
 -   In any Clay table, click `Add enrichment` and search for:
     -   `Create or update Audiences record` (previously named `Upsert Audiences Record`) pushes records from a table into your Audience — creating a new record if no match exists, or updating an existing one if a match is found. The **Lookup fields** dropdown controls how Clay finds the matching record: for **Companies**, the available options are **Domain** and the company's professional network URL; for **People**, the options are **Email**, the person's professional network URL, and **Phone**. Use it to commit data from integrations not yet natively supported in Audiences, qualify event lists in a table before adding them to your Audience, or migrate enrichment work already done in a table.
     -   `Update Audiences Record` writes data from a table row to one or more fields on an existing Audience record. Unlike `Create or update Audiences record`, it does not create a new record if no match is found. Both actions write only to fields that already exist in your Audience — to create a new custom field first, see [How do I create a custom Audience field that isn't tied to Salesforce?](#how-do-i-create-a-custom-audience-field-that-isnt-tied-to-salesforce) below.
-    -   `Lookup in Audiences` pulls data from your Audience into a table row. Use it to reference enriched or signal data in a table workflow without making Salesforce API calls. By default, signal data is returned for the past **90 days** and the action returns **5 signal results** per record by default — adjust the **Signal data to include (days)** setting in the column settings to retrieve older signals, or increase the result limit (up to 50) when you need more results per record. Use `Get Audiences Activity` when you need a larger set of results.
+    -   `Lookup in Audiences` pulls data from your Audience into a table row. Use it to reference enriched or signal data in a table workflow without making Salesforce API calls. By default, signal data is returned for the past **90 days** and the action returns **5 signal results** per record by default — adjust the **Signal data to include (days)** setting in the column settings to retrieve older signals, or increase the result limit (up to 50) when you need more results per record. Use `Get Audiences Activity` when you need a larger set of results. To return only records that belong to particular segments, choose up to **20** segments in **Segments to filter by** (the field appears after you pick the record type). `Lookup in Audiences` then returns a record only if it's in at least one of the selected segments, based on each segment's last refresh; leave **Segments to filter by** blank to search all records. The same setting is on the `Look up in Audiences` workflow step, so you can check segment membership partway through a workflow. If a selected segment hasn't refreshed yet, the step fails with `Segment membership snapshot is not available yet. Retry after the next segment refresh.`
     -   `Get Audiences Activity` retrieves signal and activity data for an Audiences record — including signal events and, if Gong is connected to your workspace, Gong call records. Use it when you need more results or want to query a longer time window than `Lookup in Audiences` provides by default. Set **Object type** (People or Companies) and map the Audiences **Record ID**; optionally filter by **Activity types** — for example, select `Job posting` to retrieve only job posting events, or leave it empty to return all types. Configure **Max activities per type** (default 5, max 200) and **Days lookback** (default 90, max 365). For job posting signals, each event includes the job title, URL, location, posted date, seniority, description, company name, and company domain — data you can parse in downstream columns to qualify and route companies based on the specific roles they are hiring for.
 
 **How `Upsert Audiences Record` finds the existing record**
@@ -770,8 +772,22 @@ If a segment-triggered workflow never started for a contact or company, check th
 
 -   **The direction doesn't match the event.** Check **Run when a record** on the trigger. Select **Enters** for records joining the segment or **Leaves** for records leaving it.
 -   **The membership change happened before the trigger went live.** Membership events that precede activation don't start runs. To process current members, use the **Run** dropdown on the trigger card, or enable **Run workflow after publishing** and select **Entire segment** when you publish.
--   **The segment has no published workflow connected.** Open the segment and check the **Workflows** section of the sidebar.
+-   **The segment has no published workflow connected.** Open the segment and check the **Workflows** section of the sidebar, or list the segment's triggers from the Clay CLI (see **Listing the workflows attached to a segment from the CLI** below).
 -   **The segment was deleted.** If the segment a workflow trigger points to is deleted, the trigger stops firing. The trigger card in the workflow editor shows **"Segment not found. It may have been deleted."** To fix it, open the workflow, select a different segment on the trigger, and publish the workflow again.
+
+**Listing the workflows attached to a segment from the CLI**
+
+The Clay CLI command `clay workflows triggers list` shows which workflows are attached to a segment and the status of each trigger, without running any workflow. It's read-only and doesn't read any Audience records, so you or an agent can use it to check a segment's workflows before changing the segment. It requires the [Clay CLI](https://university.clay.com/docs/clay-api-cli).
+
+    clay workflows triggers list --segment-id <segmentId>
+
+Options for `clay workflows triggers list`:
+
+-   `--segment-id <id>` lists only triggers assigned to that segment. Triggers that watch **All People** or **All Companies** don't match a specific segment ID.
+-   `--workflow-id <id>` lists only triggers in that workflow. Combine it with `--segment-id` to narrow by both. With no options, the command lists every trigger in your workspace.
+-   `--scope draft` (the default) shows each trigger's draft settings, including unpublished changes. `--scope live` shows the published settings that are actually running.
+
+Each trigger in the JSON output has a `status` of `draft`, `live`, or `paused`. A paused trigger is published but doesn't start runs.
 
 **Why does my workflow's Runs list show many "Segment · 2,500 runs" rows?**
 
@@ -848,6 +864,8 @@ When you have a segment ready, you can sync it to an ad platform to run account-
 -   **Account-based advertising** — sync company segments to the professional network, which is the only ad platform that supports account-level (company) targeting. Meta, Google Ads, Bing Ads, Reddit Ads, and Vibe.co support People (contact-level) segments only — to use those platforms, sync a People segment instead. Contacts who no longer qualify are automatically removed.
 
 **Ad syncs require a saved segment.** You can only create an ad sync from a saved segment — **Sync to ad platforms** is disabled when you're viewing the full **All People** or **All Companies** list. If you don't see a way to create an ad sync, save your contacts as a segment first.
+
+If an ad sync fails, open it from **Ads** to review the detailed error. Clay also emails the person who created the sync. See [How do I restart a failed Ad Sync?](https://university.clay.com/docs/clay-ads#how-do-i-restart-a-failed-ad-sync).
 
 **Creating an ad sync from a CSV upload**
 
@@ -1682,7 +1700,7 @@ The professional network requires at least **300 matchable records** before it a
 
 **What counts as matchable:** Not every record in your segment counts toward the 300. For contact audiences, the professional network matches on email address — contacts without a mapped email value are excluded from the matchable count. For company audiences, the professional network matches on company name, company domain, company website, or professional network company page URL — companies missing all of these identifiers are not counted.
 
-**To resolve this:** Widen your segment to include more contacts or companies, or map additional identifier fields so more records qualify as matchable, then sync again.
+**To resolve this:** Widen your segment to include more contacts or companies, or map additional identifier fields so more records qualify as matchable. Then follow the steps to [restart the failed sync](https://university.clay.com/docs/clay-ads#how-do-i-restart-a-failed-ad-sync).
 
 ### Will my Salesforce Account ID appear on web visitor records?
 
@@ -1746,7 +1764,9 @@ With **Always write**, Clay replaces an existing Salesforce value only with a no
 
 ### Why doesn't my Audiences workflow step show a Write rule option?
 
-The Audiences workflow **Write rule** options (**Write unless blank**, **Write if empty**, and **Always write**) are available only on Audiences write steps whose **Field mapping** (**Save your data to Audiences**) has a **Write rule** column. Audiences write steps that set write rules in the step's side panel instead of the **Field mapping** view may still show the same three rules under their previous names: **If workflow value is present** (now **Write unless blank**), **If Audience field is empty** (now **Write if empty**), and **Always** (now **Always write**). Older Audiences workflow steps have no write rules. These include the **Update Audiences record** step and Audiences write steps added to a workflow before write rules were introduced. Older Audiences steps always skip blank values, even with **Ignore blank values** turned off, so they can't clear a field on an Audience record.
+The Audiences workflow **Write rule** options (**Write unless blank**, **Write if empty**, and **Always write**) are available only on Audiences write steps whose **Field mapping** (**Save your data to Audiences**) has a **Write rule** column. Audiences write steps that set write rules in the step's side panel instead of the **Field mapping** view may still show the same three rules under their previous names: **If workflow value is present** (now **Write unless blank**), **If Audience field is empty** (now **Write if empty**), and **Always** (now **Always write**). Audiences write steps added to a workflow before write rules were introduced have no write rules. These older write steps always skip blank values, even with **Ignore blank values** turned off, so they can't clear a field on an Audience record.
+
+**Clearing a field with the Update Audiences record step:** The **Update Audiences record** workflow step has no per-field write rules. Instead, it has an **Ignore blank values** setting, which is on by default. With **Ignore blank values** on, a blank workflow value is skipped and the Audience record keeps its current value. To clear a field with **Update Audiences record**, map a blank workflow value to the Audience field and turn **Ignore blank values** off. The blank value then erases the existing value in that Audience field.
 
 An older Audiences workflow step can't be upgraded in place. To get write rules, for example to clear a field by setting its write rule to **Always write** and mapping it to a blank value:
 
