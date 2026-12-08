@@ -39,7 +39,7 @@ Because every lead in a segment-based campaign is an Audiences record, campaign 
 | Scale | Bounded by the size of the source table | Up to 500,000 leads per campaign |
 | Activity tracking | Not available | Every event written back to the person and company in Audiences |
 | Lead-level detail | The Leads tab | The Activity tab |
-| Plans | Launch, Growth, Enterprise, legacy Explorer and Pro | Launch, Growth, and Enterprise |
+| Plans | Launch, Growth, Enterprise, legacy Explorer and Pro | Launch, Growth, Enterprise, and Flex |
 | Development | New development goes into segment-based campaigns | Where new features ship |
 
 On the `Campaigns` page, table-based campaigns are labeled `Table` and segment-based campaigns are labeled `People`.
@@ -52,9 +52,9 @@ If you're starting something new, build it as a segment-based campaign. [Table-b
 
 ### Which plans include segment-based campaigns?
 
-Launch, Growth, and Enterprise. Table-based campaigns stay available on Launch, Growth, and Enterprise plans, and on legacy Explorer and Pro plans.
+Launch, Growth, Enterprise, and Flex. Table-based campaigns stay available on Launch, Growth, and Enterprise plans, and on legacy Explorer and Pro plans. Table-based campaigns aren't available on the Flex plan, so Flex workspaces send with segment-based campaigns only.
 
-Buying email accounts in Clay is a step up from there: it needs Growth or Enterprise. On Launch, connect email accounts you already own and send your campaigns from those.
+Buying email accounts in Clay is a step up from there: it needs Growth or Enterprise. On Launch and Flex, connect email accounts you already own and send your campaigns from those.
 
 ### What does Sequencer cost?
 
@@ -72,6 +72,17 @@ Two things are easy to miss:
 Up to 500,000. Enrollment is paced rather than everyone starting at once: each campaign's `Max new leads per day` setting caps how many new leads it contacts on any single day. That cap defaults to 100,000, and you can set it lower to slow a campaign down without changing its schedule.
 
 At the default, your sender accounts' daily limits set the real pace, well below that cap.
+
+### Is there a monthly lead limit on the Flex plan?
+
+Yes. On the Flex plan, a workspace can enroll up to 1,000 leads per billing month, counted across all of its sequences. The limit resets at the start of each billing period.
+
+When a Flex workspace reaches 1,000 enrollments, new leads stop enrolling until the limit resets, and enrollment attempts show: "Your workspace has reached its monthly limit of 1,000 lead enrollments. Upgrade or try again next billing month." Leads already in sequences keep receiving their remaining emails.
+
+Flex workspaces can track the monthly lead limit in two places:
+
+-   **On the Sequencer page:** Clay shows how many of the 1,000 lead enrollments the workspace has used this month and the reset date. At 800 enrollments this becomes a "You’re approaching your monthly lead limit" warning, and at 1,000 it changes to "You’ve reached your monthly lead limit".
+-   **By email:** when the workspace reaches 800 enrollments, every workspace admin gets an email with the subject "You’re approaching your monthly Sequencer lead limit". If the workspace is already at 1,000 when Clay checks, the subject is "You’ve reached your monthly Sequencer lead limit" instead. The email shows usage, the reset date, and a link to your sequences. Admins get at most one of these emails per billing month.
 
 ### What's the difference between a cold lead and a warm lead?
 

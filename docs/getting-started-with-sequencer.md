@@ -86,7 +86,7 @@ For domain strategy, monitoring, and what to do when a domain's reputation slips
 
 ## Costs, plans, and limits
 
-Segment-based sequences are available on Launch, Growth, and Enterprise plans; buying email accounts in Clay needs Growth or Enterprise. Each lead enrolled in a sequence costs 1 action credit, plus variable data credits for any AI snippets in your copy — the sequence editor shows an estimate before you launch.
+Segment-based sequences are available on Launch, Growth, Enterprise, and Flex plans; buying email accounts in Clay needs Growth or Enterprise. Each lead enrolled in a sequence costs 1 action credit, plus variable data credits for any AI snippets in your copy — the sequence editor shows an estimate before you launch.
 
 The hard limits, in one place:
 
@@ -98,6 +98,7 @@ The hard limits, in one place:
 | Message size | 8 KB of text per email |
 | Copy variants per sequence | 2 |
 | Enrollments per lead, per sequence | 1 |
+| Lead enrollments per billing month (Flex plan only) | 1,000 across all sequences |
 | Send limit per email account, per day | 10–500 (30 for accounts bought in Clay) |
 
 How credits are charged, plan differences, and what happens to existing table-based sequences are covered in [Sequencer FAQs and best practices](https://university.clay.com/docs/sequencer-faqs-and-best-practices).
