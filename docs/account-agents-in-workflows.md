@@ -1,7 +1,7 @@
 ---
 title: Account Agents in Workflows
 description: Run an Account Agent as a node inside a workflow so it decides the next step using the account's full history from Audiences.
-last_synced: 2026-12-02T14:52:26.128Z
+last_synced: 2026-12-08T15:57:24.499Z
 ---
 
 # Account Agents in Workflows
@@ -38,7 +38,7 @@ An Account Agent reads the account from Audiences, so the account layer has to e
 
 ## Adding an Account Agent to a workflow
 
-1.  Open your workflow and click `Add`, then choose `Run Claygent` from the `Nodes` section. Account Agents aren't a separate node type — they're a choice you make inside this node.
+1.  Open your workflow and click `Add`, then choose `Claygent` from the `Nodes` section. Account Agents aren't a separate node type — they're a choice you make inside this node.
 2.  Connect the node downstream of something that supplies an account. An account segment trigger is the common path, since it hands the agent its account automatically, but the node works anywhere downstream of a step that passes in an account ID. See **Giving the agent account context** below for which triggers work.
     -   `Start with a segment` on a new workflow is the quickest way to a trigger that carries account context. It opens on `People`, so switch to `Companies` and pick an account segment there.
 3.  In the node's side panel, switch to the `Account Agents` tab and pick an existing agent in your workspace. To build a new one instead, click `Create`, write what the agent should do under `Prompt` or pick one of the suggestions, then click `Continue` to open the agent builder. Starting from a suggestion creates an Account Agent and binds it to the node; with a prompt of your own, turn on `Account context` in the builder to make the agent an Account Agent. `See all agents` opens the full list when the recent ones aren't enough.
