@@ -1,7 +1,7 @@
 ---
 title: Workflows
 description: "Build Clay workflows: graphs of connected nodes that start on a trigger, branch on your logic, and run once per record, with node types, testing, versioning, and credit guidance."
-last_synced: 2026-12-08T16:34:32.257Z
+last_synced: 2026-12-08T18:08:55.759Z
 ---
 
 # Workflows
@@ -205,7 +205,7 @@ Calls a Clay function — a reusable block of logic shared across tables and wor
 
 ### Workflow functions
 
-A workflow function is a function built in Clay Workflows — a workflow graph that other workflows can call as a step. Build the logic once, then reuse it across as many workflows as need it. Workflow functions are separate from table functions, which are built in a table: in the step picker, a workflow function is labeled `Workflow function`, and on the Functions homepage you can filter by `Tables` or `Workflows`.
+A workflow function is a function built in Clay Workflows — a workflow graph that other workflows can call as a step. Build the logic once, then reuse it across as many workflows as need it. Workflow functions are separate from table functions, which are built in a table: in the step picker, a workflow function is labeled `Workflow function`, and on the Functions homepage you can filter by `Tables` or `Workflows`. Workflow functions are in beta and aren't enabled in every workspace yet — if you don't see them, contact support.
 
 **Creating a workflow function.** You can create one in either of these ways:
 
@@ -214,7 +214,7 @@ A workflow function is a function built in Clay Workflows — a workflow graph t
 
 A workflow function has defined inputs and outputs, so each workflow that calls it maps values into its inputs and uses its outputs downstream.
 
-**Calling a workflow function.** Add it to a workflow from the step picker, where it appears with the `Workflow function` label, then map each of its inputs to a static value or an upstream field.
+**Calling a workflow function.** Add it to a workflow from the step picker, where it appears with the `Workflow function` label, then map each of its inputs to a static value or an upstream field. Only published workflow functions appear in the step picker, and a workflow can't add itself as a step. An ordinary workflow can't be called this way — only a workflow created as a workflow function.
 
 **Choosing which version a workflow calls.** Each workflow function step has a `Function version` setting:
 
@@ -318,7 +318,7 @@ Clay autosaves the whole graph — nodes, edges, prompts, code, and tools — as
 What reaches your live triggers is a version you publish.
 
 1.  Build and test freely. While a published workflow has unpublished changes, the badge next to the version selector reads `Edit` rather than `Live`, and a trigger you haven't published sits in `Draft` and won't fire.
-2.  When it's ready, click `Publish`. On `Ready to go live?`, name the version in `Version name` — Clay suggests the next number, like `V4` — and confirm with `Publish`. This sets every trigger on the workflow live at that version. If `Publish` is unavailable, the workflow has no trigger yet.
+2.  When it's ready, click `Publish`. Name the version in `Version name` — Clay suggests the next number, like `V4` — and confirm with `Publish`. This sets every trigger on the workflow live at that version. If `Publish` is unavailable, the workflow has no trigger yet.
 3.  For a workflow on a segment, check `Run workflow after publishing` to also run it across the segment's current members, then click `Next`. On `Run after publishing`, Clay shows how many records that covers and a credit estimate before you confirm with `Publish and run`.
 
 The `Versions` dropdown in the topbar lists published versions by name or number alongside when each went live. For the full picture, open workflow settings and click `History` to see `Workflow history`, which shows published versions with their autosaves underneath.
