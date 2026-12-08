@@ -256,7 +256,7 @@ Clay provides access to a wide range of AI models from multiple providers. Below
 | Provider | Models |
 | :------- | :----- |
 | Clay | Helium, Neon, Argon, Clay Navigator |
-| OpenAI | GPT 6.1 Terra, GPT 6.1 Sol, GPT 6 Sol, GPT 6 Luna, GPT 5.6 Sol, GPT 5.6 Terra, GPT 5.6 Luna, GPT 5.5, GPT 5.4, GPT 5.4 Mini |
+| OpenAI | GPT 6.2 Sol, GPT 6.1 Terra, GPT 6.1 Sol, GPT 6 Sol, GPT 6 Luna, GPT 5.6 Terra, GPT 5.6 Luna, GPT 5.5, GPT 5.4, GPT 5.4 Mini |
 | Anthropic | Claude Opus 5.5, Claude Opus 5, Claude 4.8 Opus, Claude Sonnet 5.5, Claude Sonnet 5, Claude 4.6 Sonnet, Claude Haiku 5.5, Claude 4.5 Haiku |
 | Gemini | 3.1 Pro, 3.8 Flash, 3.7 Flash, 3.5 Flash Lite, 2.5 Pro, Gemini 3.1 Flash Image, Gemini 3.1 Flash-Lite Image |
 | Kimi | Kimi K2.6, Kimi K3 |
@@ -267,6 +267,8 @@ Clay provides access to a wide range of AI models from multiple providers. Below
 | Stability | Stable Diffusion XL 1024 |
 
 GPT 5.6 Terra replaced o4 Mini in Use AI columns and Claygent versions that used the retired model.
+
+GPT 5.6 Sol is deprecated in favor of GPT 6.2 Sol. Use AI columns and Claygents already set to GPT 5.6 Sol keep running, but GPT 5.6 Sol can't be selected for new columns — choose GPT 6.2 Sol instead. See the model deprecation policy below.
 
 ### Model deprecation policy
 
