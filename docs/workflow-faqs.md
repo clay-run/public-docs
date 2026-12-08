@@ -1,7 +1,7 @@
 ---
 title: Workflow FAQs
 description: "Answers to common questions about Clay Workflows, including access and plans, run failures, costs and credit limits, pausing triggers, list handling, and how Workflows works with Audiences and tables."
-last_synced: 2026-12-08T16:34:37.603Z
+last_synced: 2026-12-08T18:08:16.136Z
 ---
 
 # Workflow FAQs
@@ -50,7 +50,7 @@ A few errors have recognizable causes. A tool-not-found error usually means the 
 
 ### Can one workflow call another?
 
-Yes, through workflow functions. A workflow is started by its trigger, but you can build reusable workflow logic as a workflow function and call it as a step from any number of other workflows. Each calling workflow either follows the `Latest` published version of the function or is pinned to a specific version, and the calling workflow's run shows the function's steps as a nested trace. You can also call table functions from a workflow. See [Workflow functions](https://university.clay.com/docs/workflows#workflow-functions).
+Yes, through workflow functions. A workflow is started by its own trigger, so an ordinary workflow can't be called from another workflow, but you can build reusable workflow logic as a workflow function and call it as a step from any number of other workflows. To create a workflow function, choose `Create from scratch` → `Workflow function` when you create a function, build it like any workflow, and publish it. Other workflows can then add it from the step picker, where it's listed as a `Workflow function`. Each calling workflow either follows the `Latest` published version of the function or is pinned to a specific version, and the calling workflow's run shows the function's steps as a nested trace. You can also call table functions from a workflow. Workflow functions aren't enabled in every workspace yet, so if you don't see the `Workflow function` option, contact support. See [Workflow functions](https://university.clay.com/docs/workflows#workflow-functions).
 
 There is one indirect route worth knowing about. A workspace admin or editor can expose a workflow as a routine under `Integrations` in workflow settings, including to `Claygent` — and a `Claygent` step can then reach it as a tool. It's a longer way around than a function, and the calling step is agentic rather than deterministic, so treat a function as the default and this as the exception.
 
