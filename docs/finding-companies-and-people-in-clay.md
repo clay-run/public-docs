@@ -28,9 +28,9 @@ Choose one result type at a time: **People**, **Companies**, or **Jobs**. A peop
 
 ## Find with filters and the query editor
 
-From **Find leads**, choose **People** or **Companies**. Set your criteria in **Filters**. If you see **I’m looking for…**, you can describe what you want there. Select **Build with filters instead** if the filters are hidden and that option is shown. If the search screen has a **Chat** button in the top bar, it opens Sculptor, where you can also ask Clay to build filters from a description. Review the filters and preview before importing.
+Review the filters and preview before importing.
 
-In the **Filters** panel, switch from **Editor** to **Query** to see or edit the search in Clay's query language. For example, you can enter a query that starts with `select from people` or `select from companies`. See [Search](search.md#running-your-first-search) for the full walkthrough.
+See [Search](search.md) for an overview of filters and queries.
 
 Standard people and company table searches do not have a per-search Data Credit charge. Paid options, such as technographics in the standard company import flow, and enrichments can add charges. Workflow search execution can also use Actions. Review the displayed estimate before importing or running a Workflow; do not assume that every search option or follow-up action is free.
 
