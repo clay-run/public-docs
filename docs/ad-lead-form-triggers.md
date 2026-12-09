@@ -25,7 +25,10 @@ Connect an ad account or page once and every lead form on it feeds the workflow,
 
 ## Before you start
 
--   **Admin access to the professional network ad account or Meta page that owns your lead gen forms.** This is what you authenticate with, and it's quicker to confirm now than midway through setup.
+-   **Access to the professional network ad account or Meta page that owns your lead gen forms.** This is what you authenticate with, and it's quicker to confirm now than midway through setup.
+-   **(Professional network) A role on both the ad account and the Company Page.** The profile you connect needs both of these:
+    -   On the ad account: Account Manager or Campaign Manager.
+    -   On the Company Page that owns the lead gen forms: Company Page Admin or Lead Gen Forms Manager.
 -   **A connection with lead gen permissions.** Lead gen reads more from the ad platform than an ad sync does, so an existing professional network or Meta connection usually can't be reused. Clay will ask you to create a new one when that's the case.
 -   **(Meta) Access to Business settings for your Facebook page,** so you can let Clay receive the page's leads. Three things need to be true on the Meta side first:
     -   Your Facebook page belongs to a [business portfolio](https://www.facebook.com/business/help/1710077379203657?id=180505742745347).
@@ -129,6 +132,15 @@ Not for this trigger. A submission has to match what the ad platform actually se
 ### My Meta forms aren't in the list when I pick a page
 
 `Lead forms` reads from the page you selected, not from the whole ad account, so forms that live on a different page won't appear. Confirm your selection under `Page` first. If that page genuinely has no forms yet you'll see `No lead forms on this page`, and the trigger can't be saved until at least one exists.
+
+### Adding the trigger fails with a message that I don't have the required permissions (professional network)
+
+When you add an `Ad lead form` trigger for the professional network, Clay subscribes to new leads on your ad account. If the professional network refuses that request with a permissions error, Clay shows a message that you don't have the required permissions and lists the roles the connected profile needs both of:
+
+-   **Ad account:** Account Manager or Campaign Manager
+-   **Company Page:** Company Page Admin or Lead Gen Forms Manager
+
+Reconnecting the same profile won't fix this, because the connection is working — the profile is missing a role. Ask an admin of the ad account and the Company Page to give the profile both roles, then add the trigger again. If your connection has expired instead, Clay asks you to reconnect your account.
 
 ## Related
 
