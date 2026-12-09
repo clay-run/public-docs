@@ -19,9 +19,9 @@ It's perfect for creating sales prospect lists, identifying competitors, and con
 
 Open **Find leads** in the left sidebar or on your home page and choose **Companies**. In a workbook, use **+ Add → Find companies**. In a Workflow, add a **Find companies** node.
 
-Use **Find with filters** when available, or describe the companies you want in the search assistant and review its suggested search. Clay's built-in search is separate from the deprecated **Find AI** integration. **People** and **Companies** under Audiences show records already in your workspace; filtering those records does not discover new prospects.
+Describe the companies you want in the search assistant and review its suggested search, or choose **Build with filters instead** to set the criteria yourself. Clay's built-in search is separate from the deprecated **Find AI** integration. **People** and **Companies** under Audiences show records already in your workspace; filtering those records does not discover new prospects.
 
-For advanced query syntax, open the [query editor](finding-companies-and-people-in-clay.md#find-with-filters-and-the-query-editor) if upgraded search is available in your workspace.
+For advanced query syntax, open the [query editor](finding-companies-and-people-in-clay.md#find-with-filters-and-the-query-editor).
 
 ## **Creating a table with Find Companies**
 
@@ -40,7 +40,7 @@ For advanced query syntax, open the [query editor](finding-companies-and-people-
     -   **Description keywords to include** and **Description keywords to exclude** — Filter companies by keywords that appear in their description.
         -   **Exact phrase matching:** Wrap multi-word terms in double quotes to match that exact phrase. For example, `"Google Cloud"` finds companies with that phrase in their description — not just companies that mention Google and cloud separately. Note: Special characters (#, +, !) and stopwords ('a', 'an', 'of', 'the') are stripped out even with quoted phrases.
     -   **Semantic company description** — Enter a free-text description to help rank results based on how closely they match your ideal company profile (e.g., "B2B fintech company selling to mid-market banks").
-    -   **Location** — In upgraded search, use the dropdown in the Location group to choose which offices count. New groups default to **HQ**. Choose **Office** to match any office or **Non-HQ** to match a branch or satellite office. Narrow the location by **Country**, **City**, **State or province**, **Region** (EMEA, NAM, APAC, or LATAM), or **Postal code**.
+    -   **Location** — Use the dropdown in the Location group to choose which offices count. New groups default to **HQ**. Choose **Office** to match any office or **Non-HQ** to match a branch or satellite office. Narrow the location by **Country**, **City**, **State or province**, **Region** (EMEA, NAM, APAC, or LATAM), or **Postal code**.
     -   **Estimated employee count** — Filter by a numeric count of estimated employees (enter a minimum and/or maximum). This is a separate field from **Company size** — see the [FAQ below](#why-do-company-sizes-and-estimated-employee-count-return-different-results-for-the-same-range) for why the same numeric range can surface different companies.
     -   **AI filters** — Clay-generated attributes applied to company profiles:
         -   **Industries** and **Subindustries** (include or exclude) — see [the FAQ below](#what-are-the-available-ai-subindustry-filter-values) for the full list of AI Subindustry values
@@ -59,7 +59,7 @@ For advanced query syntax, open the [query editor](finding-companies-and-people-
     -   **Exclude companies:** Exclude up to 3 different sets of companies from your search using Clay tables, CSVs, or manual lists. You can exclude up to 300,000 companies total (100,000 per source). Exclusions require a company domain or professional network company URL. Available on Launch plan and above.
     -   **Result limits** (also labeled **Limit results**) — Set how many companies to import. For a table import, check the limit shown in the search panel or see [search source limits](finding-companies-and-people-in-clay.md#your-source-has-exceeded-your-plans-limit-error-on-find-companies-or-find-people). If your workspace offers Audiences as a destination, check the separate limit shown for that destination.
 2.  Review the preview as you adjust your filters. In the workbook source wizard, the preview shows up to 50 companies.
-3.  In upgraded search, click **Continue** and choose **Save to new table**.
+3.  Click **Continue** and choose **Save to new table**.
 
 If the wizard offers enrichment options, review the Data Credit estimate before importing. Optional enrichments such as **Company Headcount Growth** can also be added after import. On a trial, **Enrich Company** may be preselected and required.
 
