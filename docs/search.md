@@ -1,10 +1,10 @@
 ---
-title: "Search (Beta)"
+title: "Search"
 description: "Run one search across companies, people, and jobs in Clay and save the results to a table or as an always-on Audience."
 last_synced: "2026-12-09T18:38:08.407Z"
 ---
 
-# Search (Beta)
+# Search
 
 Find your ideal customers in one search across companies, people, and jobs — as a one-time list or an always-on Audience.
 
@@ -36,11 +36,7 @@ Search is available across all Clay plans. Cross-entity filters — combining co
 
 ### Can I save any search as an Audience?
 
-Yes — both People and Companies searches can be saved as an Audience for always-on sourcing. Search covers people and companies during open beta; if you need job postings themselves as your list, use the classic filter experience instead. Job criteria are still available as filters in both People and Companies searches.
-
-### What's still coming during the beta?
-
-You can't yet start a search from a job description or a professional profile URL — describe your ICP in plain language instead.
+Yes — both People and Companies searches can be saved as an Audience for always-on sourcing. Job criteria are available as filters in both People and Companies searches.
 
 ### Can I filter by a company's place in a corporate hierarchy?
 
