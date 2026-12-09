@@ -282,6 +282,12 @@ Your tables and previously enriched data are not deleted when you cancel — see
 
 For information on payment refunds after canceling, see [How long does a refund take?](#how-long-does-a-refund-take) below.
 
+### Can I renew my annual plan early?
+
+On eligible annual Launch and Growth plans, go to `Settings` → `Plan & billing` → `Plan options` → `Renew current plan`. Review the credit and Action amounts and the rollover cap, select `Continue to renew`, and complete payment in checkout. Early renewal starts a new annual term. Unused Data Credits can roll over up to your plan's annual rollover cap.
+
+The option requires automatic payment, a Data Credit balance below your rollover cap, and a plan without a pending cancellation or scheduled change. An overdue invoice can also block checkout. If the option is unavailable, contact [Clay support](https://app.clay.com) or your Growth Strategist. Legacy annual plans require assisted renewal.
+
 ### How long does a refund take?
 
 Payment refunds take up to **10 business days** to appear in your account after Clay initiates them. If 10 business days have passed and the refund still hasn't appeared:
