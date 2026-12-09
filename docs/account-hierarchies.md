@@ -66,7 +66,7 @@ Account hierarchies are built from Clay's own company dataset, so a company has 
 -   **Geography and segment:** The action covers the US operating and brand universe, plus the Global 2000 — the list of the world's largest public companies. Non-US companies are mapped less consistently.
 -   **Company size:** Results are most reliable for companies with 50 or more employees. Startups and recently-acquired businesses are less consistently mapped.
 -   **Relationship types:** Every relationship comes back as either a parent or a subsidiary. The data doesn't characterize what kind of relationship it is, so a holding company and an operating parent look the same in a result.
--   **Where hierarchy data appears:** Hierarchy data is available in this action and in Search, Clay's list-building surface for companies and people. It isn't available in the classic filter experience or in the `Find lookalikes` search mode.
+-   **Where hierarchy data appears:** Hierarchy data is available in this action and through the `Hierarchy status` filter in [Companies search](search.md#can-i-filter-by-a-companys-place-in-a-corporate-hierarchy). `Find lookalikes` does not offer this filter.
 
 ## FAQs
 
