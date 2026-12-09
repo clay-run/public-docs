@@ -100,8 +100,10 @@ To update your workspace name:
 
 To update your billing email:
 
--   In `Workspace settings`, edit the `Billing email` field to update the email address used for all billing-related communication.
--   Click `Save` to ensure the new email is recorded.
+-   In `Workspace settings`, edit the `Billing email` field.
+-   Click `Save` to update the workspace record.
+
+For the address shown on checkout and invoices, see [Checkout and invoice email](plans-and-billing.md#checkout-and-invoice-email).
 
 ## Single Sign-On (SSO)
 
