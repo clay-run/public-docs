@@ -16,7 +16,7 @@ Clay has contractual agreements with all AI providers (OpenAI, Anthropic, Google
 
 Clay is committed to transparent and responsible AI use. Here's what you need to know:
 
--   **Model training**: Unless you provide prior express approval, Clay does not use your customer data to train or fine-tune any AI models, except when solely for your benefit and use within your own Clay workspace, for example to build your Knowledge Hub (currently in early access for a limited set of workspaces).
+-   **Model training**: Unless you provide prior express approval, Clay does not use your customer data to train or fine-tune any AI models, except when solely for your benefit and use within your own Clay workspace, for example to build your Knowledge Hub.
 -   **Enterprise-grade security**: Industry-standard encryption for data at rest and in transit, with SOC 2 Type II and ISO 27001 compliance.
 -   **You control your data**: As a data processor, Clay only uses your data to provide services to you.
 -   **Transparent partnerships**: Full list of AI subprocessors available at [trust.clay.com](http://trust.clay.com).
