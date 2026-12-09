@@ -2028,6 +2028,8 @@ To fix wrong Account Name, Type, or Owner values caused by duplicate Salesforce 
 
 Audiences matches each person record to a person in Clay's people data. That match fills in fields that your own sources leave empty, such as the person's professional network URL. If the match lands on a different person, for example someone with the same name, that person's professional network URL can appear on your contact.
 
+When several different people in Clay's people data match a contact equally well, for example when your sources send only the contact's name and email and more than one person has that name, Audiences leaves the contact unmatched instead of picking one of them. In that case, fields such as the professional network URL aren't filled in from Clay's people data for that contact, and values from your own sources still appear as usual.
+
 Values from your own sources take precedence over values from Clay's people data. When your Salesforce import sends a professional network URL for a contact, Audiences shows the Salesforce value. Audiences shows the value from Clay's people data when Salesforce sends no value, either because the professional network URL field isn't mapped in your Salesforce Contacts import or because the Salesforce field is blank for that contact. Fields that Salesforce does send, such as title and email, keep their Salesforce values.
 
 To see which sources contributed to a contact, open the contact and check the **Sources** section of the record's summary pane.
