@@ -328,3 +328,7 @@ Sales tax is calculated based on the taxability of the products you purchased, y
 ### What if my business is tax-exempt?
 
 Certain organizations — such as non-profits and educational institutions — may qualify for sales tax exemptions. If your organization has an exemption certificate, contact [support@clay.com](mailto:support@clay.com) and provide a copy of the certificate.
+
+### Do you offer a nonprofit discount?
+
+Clay offers a 25% discount for eligible 501(c)(3) nonprofits. The [discount FAQ](https://www.clay.com/faq/do-you-offer-any-discounts) explains where to send your 501(c)(3) documentation. For sales tax exemptions, see [What if my business is tax-exempt?](#what-if-my-business-is-tax-exempt).
