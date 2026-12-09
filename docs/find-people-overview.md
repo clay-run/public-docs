@@ -20,9 +20,9 @@ To import contacts from a LinkedIn Sales Navigator people search into Clay, use 
 
 Open **Find leads** in the left sidebar or on your home page and choose **People**. In a workbook, use **+ Add → Find people**. In a Workflow, add a **Find people** node.
 
-Use **Find with filters** when available, or describe the people you want in the search assistant and review its suggested search. Clay's built-in search is separate from the deprecated **Find AI** integration. **People** and **Companies** under Audiences show records already in your workspace; filtering those records does not discover new prospects.
+Clay's built-in search is separate from the deprecated **Find AI** integration. **People** and **Companies** under Audiences show records already in your workspace; filtering those records does not discover new prospects.
 
-For advanced query syntax, open the [query editor](finding-companies-and-people-in-clay.md#find-with-filters-and-the-query-editor) if upgraded search is available in your workspace.
+For advanced query syntax, open the [query editor](finding-companies-and-people-in-clay.md#find-with-filters-and-the-query-editor).
 
 ## **Creating a table with Find People**
 
@@ -51,11 +51,11 @@ To add more profiles from the same search to an existing people table without cr
     -   **Job title must contain exact:** Each result must contain at least one of your search terms, ignoring capitalization and special characters. Synonyms and similar titles are excluded. For example, "Founder/CEO" matches "ceo", but "Frontend Engineer" does not match "Software Developer."
     -   **Job title must match exactly:** Each result must match at least one search term exactly, including capitalization. Special characters are not allowed. For example, neither "Founder/CEO" nor "ceo" will match "CEO."
     -   **Exact phrase matching:** Wrap multi-word terms in quotes to search for exact phrases. For example, "Google Cloud" finds profiles with that specific expertise. Note: Special characters (#, +, !) and stopwords ('a', 'an', 'of', 'the') are removed.
--   **Experience:** Filter by current role duration, number of positions held, and keywords in experience descriptions. The Experience section contains three sub-filters in the standard search UI, with a fourth available in Upgraded search (see note below):
+-   **Experience:** Filter by current role duration, number of positions held, keywords in experience descriptions, or estimated years of experience.
     -   **Months in current role:** Set a minimum and/or maximum number of months a person has been in their current position.
     -   **Number of experiences:** Set a minimum and/or maximum count of separate job entries listed on a person's profile. **This counts individual roles, not total years of career experience.** For example, setting Max = 2 returns people with two or fewer job entries, which is a useful proxy for early-career candidates. To approximate total career experience without a direct filter, combine this with a cap on **Months in current role**, or import results and use a **Use AI** column to analyze each person's full work history.
     -   **Experience description keywords:** Return only people whose experience descriptions include specific keywords (e.g., "construction", "machine learning").
-    -   **Years of experience** *(Upgraded search — currently in beta):* Set a minimum and/or maximum number of estimated full-time years of experience based on the person's profile. This filter is available only in Upgraded search (DSL) mode — contact support to enable Upgraded search for your workspace. Once enabled, click the **gear icon** (⚙ **Search settings**) at the top of the search criteria panel and toggle **Upgraded search** on to access this filter.
+    -   **Years of experience:** Set a minimum, a maximum, or both for estimated full-time years of experience based on the person's profile.
 -   **Location:** Include or exclude specific regions, countries, or cities. Distance-based filtering (for example, "within 35 miles of a location") is not available — location filters accept named regions, countries, and cities only.
 -   **Profile:** Filter by names, connection count, or follower count ranges.
     -   **Bio keywords:** Return only people whose profile mentions at least one of your keywords (searches across headline, bio, experience descriptions, and languages). Multiple keywords use OR logic — entering `Python, CPA` returns profiles mentioning either term, not only profiles that mention both.
@@ -126,7 +126,9 @@ Also check your **Limit results** setting: the import won't exceed whatever limi
 
 **If you're re-running or editing an existing Find People source:** When you reopen a source that has already run, the preview reflects only *net new* records — people who match your filters and aren't already in your table. Contacts imported in previous runs are automatically excluded from the preview count, so the number shown can be much lower than the total matching universe. To see the full unfiltered count, create a new Find People search with the same filters. See [The preview count drops dramatically when editing an existing Find People source](finding-companies-and-people-in-clay.md#the-preview-count-drops-dramatically-when-editing-an-existing-find-people-source) for more detail.
 
-### How do all and any work in upgraded Find People search?
+<a id="how-do-all-and-any-work-in-upgraded-find-people-search"></a>
+
+### How do all and any work in Find People?
 
 Use **all** when every condition in the group must match (AND). Use **any** when one condition is enough (OR). For example, to find library directors, use **all** with a library-related job title and a director seniority filter. With **any**, a director from an unrelated field can qualify through seniority alone.
 
@@ -153,7 +155,7 @@ Expand the company table in **Target companies** to check the selected view and 
 
 A broad Find People search — for example, founders and C-suite in the United States at companies with 51–1,000 employees — can return well-known executives you don't expect. This happens because Find People matches a person if **any one of their current experiences** meets your filters. A famous executive who also currently holds a founder role at a smaller company matches your search through that smaller company, even though they're best known for a role at a much larger one.
 
-**Option 1 — Exclude people whose past experience was at much larger companies (Advanced Search, closed beta).** The experience group filters used below are part of the Advanced Search (Search DSL) mode, which is currently in closed beta. Contact support to request access to the closed beta.
+**Option 1 — Exclude people whose past experience was at much larger companies.** Use a separate experience group for past roles at larger companies.
 
 1.  In your Find People search filters, find the experience group that holds your current-role criteria (for example, `≥ 1 current experience is all of: Company: Company size is 51–200 employees… and Seniority is Founder, Owner, C-suite`).
 2.  Click the **⋮** menu on that experience group and select **Duplicate**. The copy is added as a second group, joined to your other filters with **and**.
@@ -190,7 +192,7 @@ To change the filters, follow the steps in [How do I adjust or refine my search 
 
 ### Why does Find People show "Unknown field 'country_name' in experience expression"?
 
-In upgraded search, **Experience country** filters where the role is based. To filter on the employer’s location inside an experience group, add a **Company location** group and put **Country** inside it. Putting that company field directly in the experience group can produce this error. A person-level **Country** filter outside the group applies to the person’s profile location.
+In a Find People experience group, **Experience country** filters where the role is based. To filter on the employer’s location inside an experience group, add a **Company location** group and put **Country** inside it. Putting that company field directly in the experience group can produce this error. A person-level **Country** filter outside the group applies to the person’s profile location.
 
 ### Why does my Find People table show job titles I excluded, like HR or Intern?
 
@@ -212,9 +214,9 @@ When people are imported, the **Job Title** column shows the person's role **at 
 
 ### Why can the Experiences preview show a different job title?
 
-In upgraded Find People search, **Experiences** shows roles that match your experience conditions. If you put a title filter in one experience group and company size in another, two different roles can satisfy those groups. In the preview, hover over the count next to the displayed role to inspect the matching roles.
+In the Find People preview, **Experiences** shows roles that match your experience conditions. If you put a title filter in one experience group and company size in another, two different roles can satisfy those groups. Hover over the count next to the displayed role to inspect the matching roles.
 
-To require a match from the same role, [put both filters in one experience group set to all](#how-do-all-and-any-work-in-upgraded-find-people-search).
+To require a match from the same role, [put both filters in one experience group set to all](#how-do-all-and-any-work-in-find-people).
 
 ### How do I adjust or refine my search criteria on an existing Find People table?
 
@@ -298,17 +300,6 @@ Here's what happens to people the old Manual trigger already found:
 
 -   **They stay in your audience.** Removing a Find people trigger deletes that trigger's search source and schedule. It doesn't remove any contacts already written to Audiences or to your People segment.
 -   **The new trigger's first run may pull them again.** Each scheduled run of a Find people trigger adds only people that trigger hasn't already pulled. The new trigger has no record of what the old trigger found, so its first run can return people who are already in your segment. To avoid this, add your existing People segment under **Excluded people** in the new trigger's search. Clay re-checks the exclusion on every scheduled run. Audience exclusions match by professional profile URL or email only, so contacts without either can still be pulled again. See "Excluding people (or companies) from your search" under [Importing from people and companies search](audiences.md#importing-from-people-and-companies-search).
-
-### How do I switch to Upgraded search (DSL mode)?
-
-Find People supports two search modes:
-
-- **Standard filters** (default) — form-based filters for job title, company, location, and experience.
-- **Upgraded search** — a DSL query-based mode that unlocks additional capabilities, including a free-text query input and the **Years of experience** filter.
-
-Upgraded search is currently in beta — contact support to enable it for your workspace.
-
-If Upgraded search is enabled on your workspace, click the **gear icon** (⚙ **Search settings**) at the top of the search criteria panel to open the settings popover, then toggle **Upgraded search** on. To return to standard filters, click the gear icon again and toggle **Upgraded search** off. Your mode preference is saved and persists across page refreshes.
 
 ## Importing from a Sales Navigator search URL
 
