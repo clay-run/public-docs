@@ -1,7 +1,7 @@
 ---
 title: Workflow FAQs
 description: "Answers to common questions about Clay Workflows, including access and plans, run failures, costs and credit limits, pausing triggers, list handling, and how Workflows works with Audiences and tables."
-last_synced: 2026-12-02T14:41:36.756Z
+last_synced: 2026-12-08T18:08:16.136Z
 ---
 
 # Workflow FAQs
@@ -24,7 +24,7 @@ Access to Workflows itself is separate from your role, and every plan includes i
 
 ### Which plans include Workflows?
 
-Workflows is available on every plan, including free and trial plans, where each workflow can run up to 100 times in total. On the modern Enterprise, Growth, and Launch plans it's available indefinitely, and legacy Enterprise customers keep it indefinitely as well — the time limit below applies only to the legacy self-serve plans.
+Workflows is available on every plan, including free and trial plans, where each workflow can run up to 100 times in total. On the modern Enterprise, Growth, Launch, and Flex plans it's available indefinitely (the Flex plan is rolling out gradually, so it may not be available to your workspace yet), and legacy Enterprise customers keep it indefinitely as well — the time limit below applies only to the legacy self-serve plans.
 
 What varies by plan is which trigger sources you can use. `Webhook` and `Segment` need a paid plan, but they stay visible with an upgrade badge on their card rather than being hidden.
 
@@ -38,7 +38,7 @@ Tables are still the better fit when you want cell-by-cell visibility on a worki
 
 ### How do Workflows and Audiences work together?
 
-Audiences holds the records and the segments; Workflows acts on them. The usual shape is a loop — a record enters a segment, that starts a run, the run does its work, and `Update audience members` writes the result back to the profile.
+Audiences holds the records and the segments; Workflows acts on them. The usual shape is a loop — a record enters a segment, that starts a run, the run does its work, and `Write to Audiences` writes the result back to the profile.
 
 That write-back is what makes the loop useful. Results land on the record rather than in the run, so a field a workflow produced is immediately available as a filter in every other segment, including segments that trigger other workflows. Keeping Audiences as the source of truth is also what lets separate runs coordinate at all.
 
@@ -50,9 +50,9 @@ A few errors have recognizable causes. A tool-not-found error usually means the 
 
 ### Can one workflow call another?
 
-Yes, through workflow functions. A workflow is started by its trigger, but you can build reusable workflow logic as a workflow function and call it as a step from any number of other workflows. Each calling workflow either follows the `Latest` published version of the function or is pinned to a specific version, and the calling workflow's run shows the function's steps as a nested trace. You can also call table functions from a workflow. See [Workflow functions](https://university.clay.com/docs/workflows#workflow-functions).
+Yes, through workflow functions. A workflow is started by its own trigger, so an ordinary workflow can't be called from another workflow, but you can build reusable workflow logic as a workflow function and call it as a step from any number of other workflows. To create a workflow function, choose `Create from scratch` → `Workflow function` when you create a function, build it like any workflow, and publish it. Other workflows can then add it from the step picker, where it's listed as a `Workflow function`. Each calling workflow either follows the `Latest` published version of the function or is pinned to a specific version, and the calling workflow's run shows the function's steps as a nested trace. You can also call table functions from a workflow. Workflow functions aren't enabled in every workspace yet, so if you don't see the `Workflow function` option, contact support. See [Workflow functions](https://university.clay.com/docs/workflows#workflow-functions).
 
-There is one indirect route worth knowing about. A workspace admin or editor can expose a workflow as a routine under `Integrations` in workflow settings, including to `Claygent` — and a `Run Claygent` step can then reach it as a tool. It's a longer way around than a function, and the calling step is agentic rather than deterministic, so treat a function as the default and this as the exception.
+There is one indirect route worth knowing about. A workspace admin or editor can expose a workflow as a routine under `Integrations` in workflow settings, including to `Claygent` — and a `Claygent` step can then reach it as a tool. It's a longer way around than a function, and the calling step is agentic rather than deterministic, so treat a function as the default and this as the exception.
 
 ### Can a step run once for each item in a list?
 
@@ -60,27 +60,27 @@ Yes. Enrichment, Claygent, and code steps each have a `Run settings` section, wh
 
 By default, a repeating step lets the run continue when some items fail and others succeed. Uncheck `Keep going, even if some items fail` if a partial result shouldn't count.
 
-For pure logic, `Run code` can also work through a list on its own, since it iterates freely over data within a record. It can't call an enrichment or any other Clay action, though — that work belongs in its own step.
+For pure logic, a `Code` step can also work through a list on its own, since it iterates freely over data within a record. It can't call an enrichment or any other Clay action, though — that work belongs in its own step.
 
 ### Can a workflow loop back on itself?
 
-No — the graph runs one way, so there's no cycle or counting loop between steps. Iteration happens inside a step instead, either by setting the step to repeat over a list in its `Run settings` or by looping over the data in `Run code`.
+No — the graph runs one way, so there's no cycle or counting loop between steps. Iteration happens inside a step instead, either by setting the step to repeat over a list in its `Run settings` or by looping over the data in a `Code` step.
 
 If what you want is for something to happen repeatedly over time rather than within one run, that's a trigger question rather than a graph question: a trigger with its `Type` set to `Scheduled`, on a `Segment` source or with `None`, gives you a fresh run on each pass, which is usually what people are reaching for.
 
 ### Can a step query several objects at once, or join across sources?
 
-A step reads from one source at a time, so joins happen a step later rather than inside the query. Load each source in its own step, then use `Run code` to match and merge them in memory. That's also where many-to-many mapping belongs — scoring a set of accounts and assigning each one to a rep is a single code step once both sets are loaded.
+A step reads from one source at a time, so joins happen a step later rather than inside the query. Load each source in its own step, then use a `Code` step to match and merge them in memory. That's also where many-to-many mapping belongs — scoring a set of accounts and assigning each one to a rep is a single code step once both sets are loaded.
 
 ### Can two runs share data?
 
 Each run is fully independent, which is exactly what lets a batch process thousands of records at once without them queueing behind each other. The trade-off is that a run can't read another run's output.
 
-When two runs genuinely need to see the same state, keep that state in Audiences: have the first run write it with `Update audience members`, and have the second read it off the record. Audiences is the shared memory between runs.
+When two runs genuinely need to see the same state, keep that state in Audiences: have the first run write it with `Write to Audiences`, and have the second read it off the record. Audiences is the shared memory between runs.
 
 ### Can I run just part of a workflow?
 
-You can run a single step on its own from its run button on the canvas, against a recent run's data or values you type in. That's the fast way to prove out one step's configuration without paying for the steps around it.
+You can run a single step on its own from that step's settings panel, against a test record, a previous run's data, or values you type in. That's the fast way to prove out one step's configuration without paying for the steps around it.
 
 A step you run this way executes on its own and stops. To carry on from a step through everything downstream of it, find a record that has already run in the workflow's results table, hover that step's cell, click its play button and choose `Run from here`: the new run reuses that run's earlier results and runs the step and everything after it again. A workflow that runs on a segment can also run on a set number of its members instead of the whole segment, which you choose when you start the run. If the workflow has more than one segment, that number applies to each segment.
 
@@ -88,7 +88,7 @@ One thing worth knowing before you publish: a manual run and a triggered run can
 
 ### How much will a run cost before I run it?
 
-Estimates show up in three places: each step's configuration panel as you set it up, the panel when you run a single step, and next to `Run on all members now` when you publish a workflow onto a segment. Between them you can size most things before committing.
+Estimates show up in three places: each step's configuration panel as you set it up, the panel when you run a single step, and on the `Run after publishing` step when you publish with `Run workflow after publishing` selected. Between them you can size most things before committing.
 
 For the whole workflow, hover over `Run` or `Run test` in the toolbar at the upper right of the workflow canvas to see the estimated cost of one run, shown per run (for example, `~2.5 / run`). This per-run estimate prices the whole graph, not just one step: when the workflow has more than one trigger, it uses the most expensive trigger's run, and when a condition splits the path, it counts the most expensive branch. It prices the draft you're editing, or the version you're viewing. The `Credits` row in workflow settings shows the same whole-workflow estimate for the published version. If the estimate can't be calculated, hovering `Run` shows no tooltip, and when the main toolbar button reads `Publish`, it shows no estimate.
 
@@ -109,24 +109,24 @@ To stop a workflow without deleting anything, pause its triggers. Pausing is per
 To pause a workflow trigger:
 
 1.  Open the workflow and select the trigger node on the canvas. Its triggers appear as cards in the side panel.
-2.  On the trigger's card, click the `⋮` menu and choose `Pause`.
+2.  On the trigger's card, click `Pause`.
 3.  The card's status badge changes from `Live` to `Paused`. Once every trigger on the node is paused, the node shows `paused` instead of `live`.
 
 Pausing a trigger also pauses any runs it started that are still in progress. Those runs stop where they are rather than being cancelled.
 
-These triggers can be paused: `New member in segment`, `Segment on a schedule`, `On a schedule`, and `On webhook call`. `Run manually` and `On CSV upload` don't have a `Pause` option because they only run when you start them. A `Clay table` trigger has no `Pause` option in the workflow's side panel either, because Clay table triggers are managed from the table rather than from the workflow.
+You can pause automatic triggers such as segment, schedule, and webhook triggers. Manual and CSV triggers only run when you start them. A `Clay table` trigger has no `Pause` option in the workflow's side panel either, because Clay table triggers are managed from the table rather than from the workflow.
 
 To turn a paused trigger back on:
 
-1.  On the trigger's card, click the `⋮` menu and choose `Resume`.
+1.  On the trigger's card, click `Resume`.
 2.  In the `Resume trigger?` dialog, decide whether to tick `Also resume all paused runs from this trigger`. Ticked, the runs that were paused continue from where they stopped and may use credits. Left unticked, those runs stay paused and only new runs start.
 3.  Click `Resume trigger`. The badge goes back to `Live`.
 
-If you won't need a trigger again, `Remove` in the same `⋮` menu deletes it instead of pausing it.
+If you won't need a trigger again, use `Remove` on its card to delete it.
 
 ### Is every enrichment, source, and signal available in Workflows?
 
-The action library is at parity, so anything you can run as an enrichment in a table you can run in a `Run enrichment` step, and which actions you see depends on your plan exactly as it does in a table. Sources come in as triggers: `Find leads` runs people and company searches, including Google Maps, and `More sources` covers providers like Openmart, Salesforce, and Google Sheets. `More sources` is rolling out gradually, so you may not see it in your workspace yet. Not every table source and signal is available in Workflows.
+The action library is at parity, so anything you can run as an enrichment in a table you can run in an `Enrichment` step, and which actions you see depends on your plan exactly as it does in a table. Sources come in as triggers: `Find leads` runs people and company searches, including Google Maps, and `More sources` covers providers like Openmart, Salesforce, and Google Sheets. `More sources` is rolling out gradually, so you may not see it in your workspace yet. Not every table source and signal is available in Workflows.
 
 When you need one that isn't, build that part where it does exist and meet the workflow at the record: run the source or signal against your data so the results land in Audiences, then trigger the workflow off a segment that filters on them. The workflow reads the record, so it doesn't matter which surface filled the field.
 
@@ -134,4 +134,4 @@ When you need one that isn't, build that part where it does exist and meet the w
 
 Yes. Waterfalls are available in Workflows for every workspace that has Workflows turned on. To add one as its own step, click **+** below the step it should run after and open **Waterfalls** to pick a ready-made one, or click **Create a new waterfall** to choose your own providers. You can also reach waterfalls from an **Enrich** step. In the enrichment panel, click the **Waterfalls** card on the **For you** tab or search for the data point you need, such as `Phone number`. To build your own provider sequence there, click **New waterfall**. A waterfall can have up to 50 providers, which run in the order you set and stop at the first result that passes. See [Adding a waterfall in Clay Workflows](https://university.clay.com/docs/building-a-data-waterfall#adding-a-waterfall-in-clay-workflows) for the full steps.
 
-If you want the same waterfall shared between your workflows and your tables, you can still put it inside a function and call that function with `Run function`: the function runs the waterfall, and the workflow branches on whatever it returns. See [Managed functions](https://university.clay.com/docs/managed-functions).
+If you want the same waterfall shared between your workflows and your tables, you can still put it inside a function and call that function with a `Function` step: the function runs the waterfall, and the workflow branches on whatever it returns. See [Managed functions](https://university.clay.com/docs/managed-functions).

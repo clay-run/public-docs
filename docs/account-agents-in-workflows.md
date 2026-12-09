@@ -1,7 +1,7 @@
 ---
 title: Account Agents in Workflows
 description: Run an Account Agent as a node inside a workflow so it decides the next step using the account's full history from Audiences.
-last_synced: 2026-12-02T14:52:26.128Z
+last_synced: 2026-12-08T18:09:22.223Z
 ---
 
 # Account Agents in Workflows
@@ -38,7 +38,7 @@ An Account Agent reads the account from Audiences, so the account layer has to e
 
 ## Adding an Account Agent to a workflow
 
-1.  Open your workflow and click `Add`, then choose `Run Claygent` from the `Nodes` section. Account Agents aren't a separate node type — they're a choice you make inside this node.
+1.  Open your workflow and click `Add`, then choose `Claygent` from the `Nodes` section. Account Agents aren't a separate node type — they're a choice you make inside this node.
 2.  Connect the node downstream of something that supplies an account. An account segment trigger is the common path, since it hands the agent its account automatically, but the node works anywhere downstream of a step that passes in an account ID. See **Giving the agent account context** below for which triggers work.
     -   `Start with a segment` on a new workflow is the quickest way to a trigger that carries account context. It opens on `People`, so switch to `Companies` and pick an account segment there.
 3.  In the node's side panel, switch to the `Account Agents` tab and pick an existing agent in your workspace. To build a new one instead, click `Create`, write what the agent should do under `Prompt` or pick one of the suggestions, then click `Continue` to open the agent builder. Starting from a suggestion creates an Account Agent and binds it to the node; with a prompt of your own, turn on `Account context` in the builder to make the agent an Account Agent. `See all agents` opens the full list when the recent ones aren't enough.
@@ -52,7 +52,7 @@ An Account Agent reads the account from Audiences, so the account layer has to e
 
 ### Building it from a prompt
 
-Clay, our global agent, can also build the whole play from a description. Ask for it from the `What should we build today?` box on a new workflow — _build me a workflow that sends a Slack message with the next best action for an account among my top accounts_ — and it comes back with a couple of questions before it starts: which segment should trigger the run, and which connected account should send the message.
+Clay, our global agent, can also build the whole play from a description. Describe what you want in the prompt box on a new workflow — _build me a workflow that sends a Slack message with the next best action for an account among my top accounts_ — and it comes back with a couple of questions before it starts: which segment should trigger the run, and which connected account should send the message.
 
 Two things to expect. It takes a few minutes on a workflow this size, and the graph it produces often looks different from one you'd wire by hand — different node names, sometimes a different shape for the same result. While you're still learning what each node does, building manually is the faster way to see what you're getting; once you know, the prompt is quicker.
 
@@ -68,7 +68,7 @@ Account context from Audiences is what makes the node an Account Agent rather th
 
 | Trigger | Carries account context | Use it for |
 | --- | --- | --- |
-| New member in segment | Yes, on an account segment | Plays that fire as accounts meet a condition. The default choice. |
+| New member in segment | Yes, on an account segment | Plays that run when accounts enter a segment by default, or when they exit if you select **Leaves** under **Run when a record**. |
 | Segment on a schedule | Yes, on an account segment | Recurring passes over a whole segment, like a nightly re-score. |
 | Run manually | For testing | Single-record testing while you build. |
 | On a signal | No | Build a segment where the signal is true and trigger on segment membership instead. |
@@ -80,7 +80,9 @@ Three rules to design around:
 
 -   **The trigger has to be on accounts, not contacts.** A segment trigger built on a contact segment won't resolve account context, even though it's an Audiences trigger. Use an account segment.
 -   **Keep one trigger node upstream of the agent.** When more than one trigger node can reach the agent, Clay can't tell which one supplied the account, and context won't resolve. Split the entry points into separate workflows instead.
--   **To act on a signal, make the signal a segment.** Build a segment where the signal is true and trigger on `New member in segment`, so entering the segment _is_ the event. The `On a signal` trigger doesn't carry account context today.
+-   **To act on a signal, make the signal a segment.** Build a segment where the signal is true and select **Enters** under **Run when a record** on the segment trigger. The `On a signal` trigger doesn't carry account context today.
+
+An exit run for a permanently deleted account receives only its record ID. See [Connecting a workflow to a segment](https://university.clay.com/docs/audiences#connecting-a-workflow-to-a-segment).
 
 The agent doesn't have to sit directly next to the trigger. You can put enrichment or code steps in between and the agent will still resolve the account, as long as there's only the one trigger node upstream of it.
 
@@ -151,4 +153,6 @@ Nearly always thin data rather than a thin prompt. Confirm the node's `Account A
 
 ### Is there a spending cap on the agent inside a workflow?
 
-Not yet — the credit controls built for Account Agents in Audiences don't extend to a workflow run, which goes through a different execution path. Scale the segment in steps rather than all at once and read the per-node cost in the run trace between passes. A fast-changing segment is the case worth planning around: a bulk import that touches thousands of records fires thousands of runs at once, so for a high-churn segment `Segment on a schedule` gives you the same coverage at a pace you set.
+Not on the agent itself — the credit controls built for Account Agents in Audiences don't extend to a workflow run. The workflow's own spend controls do: the agent's spend counts toward the workflow, so a credit limit or credit budget on the workflow caps it along with every other step. Workflow credit limits are available on Enterprise plans, and credit budgets are in open beta for Enterprise workspaces. See [Workflow credit limits](https://university.clay.com/docs/actions-data-credits#workflow-credit-limits) and [Workflows](https://university.clay.com/docs/workflows) for how to set each.
+
+Scale the segment in steps rather than all at once and read the per-node cost in the run trace between passes. A fast-changing segment is the case worth planning around: a bulk import that touches thousands of records fires thousands of runs at once, so for a high-churn segment `Segment on a schedule` gives you the same coverage at a pace you set.

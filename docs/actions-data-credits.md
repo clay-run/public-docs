@@ -2,7 +2,7 @@
 title: Actions & Data Credits
 description: Learn about credits, the virtual currency system used for running
   actions in Clay.
-last_synced: 2026-09-14T17:33:55.652Z
+last_synced: 2026-12-08T16:34:19.199Z
 ---
 
 # Actions & Data Credits
@@ -81,6 +81,7 @@ Your Actions capacity is determined by your plan tier. Plan tiers are designed s
 
 | Plan | Actions/month | Best for |
 | --- | --- | --- |
+| Flex | 3,000 | Occasional campaigns under 1,000 records |
 | Launch | 15,000 | Enriching ~10,000 records/year |
 | Growth | 40,000 | Enriching ~50,000 records/year |
 | Enterprise | 100,000+ | Enriching millions of records/year |

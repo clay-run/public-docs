@@ -2,7 +2,7 @@
 title: Plans & billing
 description: We'll walk through each of our pricing plans and information around
   billing your workspace.
-last_synced: 2026-11-24T08:11:25.411Z
+last_synced: 2026-12-08T16:33:53.128Z
 ---
 
 # Plans & billing
@@ -24,23 +24,21 @@ This separation gives you transparency and control over exactly what you're payi
 
 Every AI prompt counts as **one action**. The exception is Classify, which sorts records into categories you define: while it's free for a limited time during alpha, a Classify run doesn't count as an action or use data credits. Data credits are consumed based on the model you select—Clay offers both fixed and variable AI pricing. For details on how AI pricing works, see our guide on [how AI is priced](https://university.clay.com/docs/ai-pricing).
 
-For more details on actions and data credits, see our comprehensive guide on [actions and data credits](https://www.clay.com/university/guide/actions-and-data-credits).
+For more details on actions and data credits, see our comprehensive guide on [actions and data credits](actions-data-credits.md).
 
 ## **Upgrade your plan**
 
 To upgrade your Clay workspace plan:
 
 1.  Click your profile picture in the bottom-left corner of the sidebar and select `Settings`.
-2.  In the left sidebar, navigate to `Plans & billing`, then click `Switch plan`.
+2.  In the left sidebar, navigate to `Plan & billing`, then click `Switch plan`.
 3.  Select the plan you want to upgrade to and review the details.
-4.  Confirm your selection by clicking `Review change → Continue to payment`.
-
-Your new plan will activate immediately, and any applicable charges will be applied.
+4.  Confirm your selection by clicking `Review changes` → `Continue to payment`.
 
 **How upgrade billing works:**
 
--   Upgrades take effect immediately, and your billing cycle resets to the date of the upgrade.
--   You receive the **full** Actions and Data Credits for your new plan right away.
+-   An immediate upgrade takes effect after payment succeeds. Your billing cycle resets to the upgrade date.
+-   You receive the **full** Actions and Data Credits for your new plan after the upgrade payment succeeds.
 -   **Self-serve upgrades are prorated:** if you're on a paid self-serve plan that is charged automatically, the first invoice of your new plan includes a credit for the unused Actions and Data Credits from your current billing period. See [Is upgrading my plan prorated?](#is-upgrading-my-plan-prorated) for how the credit is calculated.
 -   Unused Actions never carry over to the new plan — on a prorated upgrade, their value is credited to your invoice instead.
 -   On a prorated upgrade, your Data Credit balance is reset to your new plan's allotment — unused credits are credited to your invoice rather than carried over.
@@ -50,9 +48,11 @@ Your new plan will activate immediately, and any applicable charges will be appl
 ### Free plan
 
 -   **Best for:** Exploring the platform and experimenting with small-scale workflows
+-   **Actions:** 500 per month
 -   **Data credits:** 100 per month (rollover cap: 200 credits)
 -   **Monthly pricing:** $0
 -   **Table limit:** 200 rows per table
+-   **Features:** List building, multi-provider waterfalls, and Claygent enrichment
 -   **Key limitations:**
     -   Source record limit: up to **100 records total** per source across all runs (compared to 15,000+ on paid plans). Once a source reaches this limit, it stops adding new records — create a new source to continue.
     -   Scheduled source runs are not available
@@ -63,6 +63,18 @@ Your new plan will activate immediately, and any applicable charges will be appl
     -   Custom API keys for certain third-party providers require a paid plan; the Free plan uses Clay-managed accounts for those providers
 
 When your 14-day trial ends, your workspace automatically moves to the Free plan — you won't be charged unless you upgrade. See [Trials](#trials) for what happens to your trial data credits at that point.
+
+Looking for Starter, Explorer, or Pro? These are [legacy plans](legacy-plans.md#faqs) that existing subscribers can keep. For plans available to new subscribers, see [current pricing](https://www.clay.com/pricing).
+### Flex plan
+
+-   **Best for:** Individuals and small teams doing search and enrich, or small campaigns under 1,000 records
+-   **Actions:** 3,000 per month
+-   **Data credits:** 500 per month
+-   **Monthly pricing:** $50/month, monthly billing only
+-   **Table limit:** 50,000 rows per table
+-   **Search results:** 50,000 per rolling 30 days
+-   **Sequences:** Segment-based sequences, for up to 1,000 active leads per month
+-   **Features:** Data marketplace, waterfalls, Claygent, the global agent, bring your own API key, phone enrichment, CLI/API, MCP, workflows, functions
 
 ### Launch plan
 
@@ -82,6 +94,8 @@ When your 14-day trial ends, your workspace automatically moves to the Free plan
 -   **Table limit:** 50,000 rows per table
 -   **Features:** Webhooks, CRM integrations, HTTP API, web intent signals, advanced automation, audiences
 
+The [HTTP API integration](http-api-integration-overview.md) sends requests from Clay to external services. To call Clay programmatically, see [Clay API and CLI](clay-api-cli.md#plan-availability-and-limits).
+
 ### Enterprise plan
 
 -   **Best for:** Teams enriching 10,000+ records per month
@@ -95,12 +109,14 @@ When your 14-day trial ends, your workspace automatically moves to the Free plan
 To downgrade your Clay workspace plan:
 
 1.  Click your profile picture in the bottom-left corner of the sidebar, then select `Settings`.
-2.  Navigate to `Plans & billing` and click `Switch plan`.
+2.  Navigate to `Plan & billing` and click `Switch plan`.
 3.  Choose the plan you'd like to downgrade to and confirm your selection.
 
 **How downgrade billing works:** Plan downgrades are deferred to the end of your current billing cycle — your existing plan stays active until then, and you keep receiving its current Actions and Data Credit allocation. At renewal, your workspace switches to the new plan and your monthly Actions and Data Credit allocation resets to the new plan's level.
 
 **What happens to your Data Credits:** When the plan change takes effect, your credit balance is reduced to the applicable rollover cap of your new plan. For a monthly plan, that is 2× its monthly credit limit. For the free plan (100 credits/month), that cap is 200 credits. Any credits above the cap are forfeited. If you have a large balance, spend it down before the change takes effect.
+
+To move a self-serve workspace to the Free plan, use [Cancel plan](#cancel-your-plan). The paid plan stays active until the end of the current billing period, when the workspace moves to Free.
 
 ### Cancel your plan
 
@@ -137,18 +153,22 @@ For instructions on deleting tables and permanently removing them from Trash, se
 
 ## Billing
 
-To update your billing address, payment method, or billing email:
+To update your billing address or payment method:
 
 1.  Click your profile picture in the bottom-left corner of the sidebar and select `Settings`.
-2.  In the sidebar, navigate to `Plans & billing`.
+2.  In the sidebar, navigate to `Plan & billing`.
 3.  Click the `Edit` dropdown.
-    -   Select `Edit billing info...` to update your name, billing email, and country. If your billing address is in the United States, this modal also lets you edit your address, city, state, and ZIP code.
-    -   Select `Edit payment method...` to update your credit card or payment method. If you are outside the United States and need to update your billing address, use this option — it opens a Stripe-hosted page where you can enter your updated details.
+    -   Select `Edit billing info...` to update your name and country. If your billing address is in the United States, this modal also lets you edit your address, city, state, and ZIP code.
+    -   Select `Edit payment method...` to update your credit card or payment method. If you are outside the United States and need to update your billing address, use this option to open the Stripe-hosted page.
 4.  Enter the updated information and confirm your changes.
+
+#### Checkout and invoice email
+
+In `Plan & billing`, check the email in the `Billing info` card under `Payment method`. This card shows the email on your Stripe customer record. If checkout or an invoice shows the wrong email, contact [Clay support](https://app.clay.com) with the workspace name and the email you want to use for billing.
 
 ### Trials
 
-Clay offers a 14-day free trial with 1,000 Data Credits. You can try list building, data and AI enrichments, webhooks, CRM integrations, email sequencers, and HTTP API capabilities.
+Clay offers a 14-day free trial with 1,000 data credits and 5,000 actions, giving you access to webhooks, CRM integrations, email sequencers, and HTTP API capabilities.
 
 Phone number enrichments aren't available on free or trial plans — this restriction applies even if you have unused data credits. To access this feature, upgrade to a paid plan. This also affects some waterfall templates: if a waterfall includes a provider that can return phone numbers (such as PDL or Bytemine), free and trial users will see "Your subscription does not allow this integration to be added" even if the goal of the waterfall is something other than a phone number (for example, a profile URL). To work around this, remove the phone-number providers from the waterfall sequence. See [Waterfalls](https://university.clay.com/docs/building-a-data-waterfall) for details.
 
@@ -162,13 +182,21 @@ If Clay has enabled a trial of a paid plan for your workspace, the paid plan’s
 
 When your standard free trial ends, your workspace automatically moves to the Free plan — you won't be charged unless you actively choose to upgrade to a paid plan. Clay does not auto-upgrade you. For details on what happens to your trial data credits at that point, see [Actions and data credits](actions-data-credits.md).
 
-**Trial extension:** Clay offers a one-time self-serve extension for workspaces on a trial or free plan. While logged in, visit [https://app.clay.com/extend-my-trial/](https://app.clay.com/extend-my-trial/) to add 14 more days to your trial. If your workspace doesn't immediately reflect the extension, refresh your browser. Each workspace can use this self-serve extension once — if you've already used it and need additional time, contact [Clay support](https://app.clay.com).
+**Trial extension:** Clay offers a one-time self-serve extension for workspaces on a trial or free plan. While logged in, visit [https://app.clay.com/extend-my-trial/](https://app.clay.com/extend-my-trial/) to start a new 14-day trial period and receive 500 additional Data Credits. If your workspace doesn't immediately reflect the extension, refresh your browser. Each workspace can use this self-serve extension once — if you've already used it and need additional time, contact [Clay support](https://app.clay.com).
 
 ## FAQs
 
 ### How do I track my actions and data credits usage?
 
-You can track both actions and data credits usage in the `Usage Dashboard`, which you can access from the `Settings` menu in the app. You can also track usage at the table level via `Table history`.
+You can track both actions and data credits usage in `Usage`, which you can access from the `Settings` menu in the app. You can also track usage at the table level via `Table history`.
+
+### Does Clay charge for seats?
+
+Clay plans include unlimited seats. See [pricing](https://www.clay.com/pricing) for current plan and usage allowances.
+
+### How do I send data to a CRM without a native integration?
+
+Use the [HTTP API integration](http-api-integration-overview.md#send-leads-to-a-crm-without-a-native-integration). On current paid plans, the integration is available on Growth and Enterprise.
 
 ### Do credits roll over?
 
@@ -182,7 +210,7 @@ You can track both actions and data credits usage in the `Usage Dashboard`, whic
 
 **If you cancel or downgrade your plan:** When the plan change takes effect, your Data Credit balance is reduced to the applicable rollover cap of your new plan. The 2× monthly cap applies only when the new plan is monthly. For example, canceling to the free plan (100 credits/month) caps your balance at 200 credits; any credits above 200 are forfeited. You can continue spending your existing credits up until the plan change takes effect.
 
-For more details, see our guide on [actions and data credits](https://www.notion.so/Actions-and-data-credits-2a77e66eb01480b798f2ddca99d45e80?pvs=21).
+For more details, see our guide on [actions and data credits](actions-data-credits.md).
 
 ### Is upgrading my plan prorated?
 
@@ -203,9 +231,11 @@ Yes, for self-serve plans. When you upgrade a paid self-serve plan in the middle
 
 For example, if your current Actions tier costs $200 per month for 40,000 Actions (0.5 cents per Action) and you have 33,000 Actions left when you upgrade, the first invoice of your new plan is reduced by $165 for unused Actions (33,000 × $0.005), plus the value of any unused Data Credits.
 
+If you are on a legacy plan, see [Legacy plans](legacy-plans.md#faqs) for how this applies when you move to a modern plan.
+
 **What happens to your balance after a prorated upgrade:**
 
--   You receive the **full** Actions and Data Credits for your new plan right away, not just the incremental difference over your current plan.
+-   After the upgrade payment succeeds, you receive the **full** Actions and Data Credits for your new plan.
 -   Your Data Credit balance is reset to your new plan's allotment. This includes rolled-over plan credits, one-time top-ups, and referral credits — only the unused credits up to one billing period's allotment are credited to your invoice, and the rest of the balance is not carried over. If you have a large balance (for example, from a top-up), consider spending it before you upgrade.
 -   Unused Actions from your previous plan don't carry over; their value is credited to your invoice instead.
 
@@ -217,27 +247,33 @@ If you're unsure whether you need a higher tier, check your current usage in `Se
 
 ### What if I need more actions or data credits?
 
-**Actions:** Actions cannot be purchased as one-time top-ups — they represent fixed platform capacity tied to your action tier. To increase your Actions limit, you must upgrade to a higher action tier in `Settings` → `Plans & billing`.
+**Actions:** Actions cannot be purchased as one-time top-ups — they represent fixed platform capacity tied to your action tier. To increase your Actions limit, you must upgrade to a higher action tier in `Settings` → `Plan & billing`.
 
-**Data Credits:** You have two options:
+**Data Credits:**
 
 -   **Upgrade your Data Credits tier** (recommended for ongoing needs) — no premium charged.
 -   **Purchase a one-time top-up** — available on paid plans only; not available on the free plan. For emergency needs during your billing cycle at a 30% premium (50% on legacy plans), subject to rollover limits. Go to `Settings` → `Usage` and click `Add one-time data credits`.
+-   **Set up automatic top-ups** — Workspace admins on eligible paid self-serve plans can [configure automatic top-ups](actions-data-credits.md#set-up-automatic-top-ups) in `Settings` → `Usage`.
 
 ### How many actions and data credits do I need?
 
+-   **Flex plan:** Suitable for search and enrich on small lists, or campaigns under 1,000 records
 -   **Launch plan:** Suitable for enriching less than 1,000 records per month
 -   **Growth plan:** Suitable for enriching 1,000 to 10,000 records per month
 -   **Enterprise plan:** Suitable for enriching 10,000+ records per month
 
 Each fully enriched record typically costs 6-20 data credits (including company and person profile, email, phone number, and custom AI enrichments). The more private API keys you use, the fewer data credits you'll spend per record.
 
+### Can I pause a self-serve subscription?
+
+The billing menu has no pause option. To stop your next renewal, [cancel your plan](#cancel-your-plan). You can use your current plan until the end of the billing period.
+
 ### How do I cancel my subscription?
 
 There is no minimum contract commitment — you can cancel at any time. To cancel:
 
 1.  Click your profile picture in the bottom-left corner of the sidebar and select `Settings`.
-2.  Navigate to `Plans & billing`.
+2.  Navigate to `Plan & billing`.
 3.  Click `Cancel plan` and follow the prompts to confirm.
 
 Cancellations take effect at the end of your current billing cycle. Until then, you retain access to your paid plan's features and credit allocation. At the end of the cycle, your workspace moves to the Free plan and your Data Credit balance is reduced to the Free plan's rollover cap (200 credits — see [Do credits roll over?](#do-credits-roll-over) for how the credit cap works). Any credits above that cap are forfeited.
@@ -255,6 +291,10 @@ Payment refunds take up to **10 business days** to appear in your account after 
 
 Note that this applies to payment refunds only. Clay generally does not offer credit refunds — for example, for accidental credit spend or data quality issues. In some cases, a data provider may not charge when no data is found — in those cases, your credits will be refunded automatically.
 
+### Why haven't my Actions or Data Credits updated after an upgrade?
+
+For an immediate self-serve upgrade, Clay adds the new allocation after the upgrade invoice is paid. If you see a failed payment notice in `Settings` → `Plan & billing`, use the notice to update your payment method or retry the payment. If the invoice is paid and the new allocation is still missing, contact [Clay support](https://app.clay.com).
+
 ### Why might my payment fail?
 
 Several common issues can prevent a payment from going through:
@@ -262,7 +302,7 @@ Several common issues can prevent a payment from going through:
 -   **Card issuer block:** Your card issuer may flag or decline the transaction due to security concerns. Contact your card issuer to authorize the charge, or try a different payment method.
 -   **3D Secure authentication:** Some cards require an additional authentication step when completing a purchase. If you don't complete this step when prompted, the payment won't process. Retry the payment and complete the 3D Secure prompt when it appears, or try a card that doesn't require it.
 -   **Card velocity limit:** If your card has been charged too frequently in a short window, your card provider may block further charges. Wait before retrying, or contact your card provider to increase or reset the limit.
--   **Mismatched card details:** Even after updating your payment method, the details you entered may not match what's on file with your card issuer. Double-check the information you entered under `Settings` → `Plans & billing` and verify with your issuer if the problem persists.
+-   **Mismatched card details:** Even after updating your payment method, the details you entered may not match what's on file with your card issuer. Double-check the information you entered under `Settings` → `Plan & billing` and verify with your issuer if the problem persists.
 
 If your payment continues to fail after addressing these issues, contact [Clay support](https://app.clay.com).
 
@@ -300,3 +340,7 @@ Sales tax is calculated based on the taxability of the products you purchased, y
 ### What if my business is tax-exempt?
 
 Certain organizations — such as non-profits and educational institutions — may qualify for sales tax exemptions. If your organization has an exemption certificate, contact [support@clay.com](mailto:support@clay.com) and provide a copy of the certificate.
+
+### Do you offer a nonprofit discount?
+
+Clay offers a 25% discount for eligible 501(c)(3) nonprofits. The [discount FAQ](https://www.clay.com/faq/do-you-offer-any-discounts) explains where to send your 501(c)(3) documentation. For sales tax exemptions, see [What if my business is tax-exempt?](#what-if-my-business-is-tax-exempt).

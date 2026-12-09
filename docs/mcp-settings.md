@@ -1,7 +1,7 @@
 ---
 title: MCP settings
 description: Connect your Clay workspace to AI tools.
-last_synced: 2026-11-19T07:25:33.509Z
+last_synced: 2026-12-08T16:34:26.664Z
 ---
 
 # MCP settings
@@ -16,7 +16,7 @@ From the Clay homepage, select `Agent users` under **Orchestration** in the left
 
 **Note:**  
 
-Credit controls and usage monitoring are available on all modern paid plans (Launch, Growth, Enterprise) and Legacy Enterprise.  
+Credit controls and usage monitoring are available on all modern paid plans (Flex, Launch, Growth, Enterprise) and Legacy Enterprise.  
 
 Audiences controls are available to workspaces with Clay Audiences enabled — contact support if you're unsure whether your workspace qualifies.  
 
@@ -83,7 +83,7 @@ If the budget you want is missing from the dropdown, check whether the member ca
 
 If your workspace uses Clay Audiences, two additional workspace-level toggles appear on the `Agent users` page:
 
--   **Sync user IDs from audiences** — continuously syncs audience data to match MCP users to the Salesforce accounts they own. Updates run incrementally every 15 minutes, with a full sync once a week.
+-   **Sync user IDs from audiences** — continuously syncs audience data to match agent users to the Salesforce accounts they own. Updates run incrementally every 15 minutes, with a full sync once a week.
 -   **Restrict account querying by Salesforce owner** — requires a Salesforce audience connection and is on by default when Salesforce is connected. When on, users with the Sales Rep role can query only the accounts they own in Salesforce. Turning it off lets those users query accounts across the synced audience.
 
 **Troubleshooting — error: "Contact queries are not available in this workspace":** If a rep using Clay through Claude or ChatGPT sees the error `Contact queries are not available when account ownership restriction is enabled. Disable "Restrict account querying by Salesforce owner" in workspace MCP settings to use contact queries`, the **Restrict account querying by Salesforce owner** toggle is on. Click `Agent users` under **Orchestration** in the left sidebar and disable it. The `Agent users` page is only visible to workspace admins — if you don't see it in the sidebar, ask your workspace admin to make the change.
@@ -94,7 +94,7 @@ If your workspace uses Clay Audiences, two additional workspace-level toggles ap
 
 ### How do I hide Clay’s default Functions and enrichments?
 
-On the `Agent users` page, turn on **Hide default functions from agents**. This hides Clay-managed Functions and preset enrichment data points from the reps connector, and Clay refuses requests for those hidden items. Contact and company search remain available, along with workspace Functions you’ve enabled for reps. This control applies across the workspace. The `Sales rep` role setting controls access to individual Functions and Workflows. To manage an individual managed Function, see [Functions](https://university.clay.com/docs/functions).
+The `Agent users` page no longer has a **Hide default functions from agents** toggle, so there is no workspace-wide switch for hiding Clay-managed Functions from reps. Instead, control rep access one Function at a time: open the Function’s **Integrations** settings, select **Configure**, and clear `Users` to stop reps running it from Claude, ChatGPT, or Glean. Only workspace admins and editors can change these settings. The same `Users` setting controls access to Workflows. To manage an individual managed Function, see [Functions](https://university.clay.com/docs/functions).
 
 ### Can I manage Audiences segments or fields through MCP for Reps?
 
@@ -175,11 +175,11 @@ To apply the same ICP check every time a rep uses Clay from Claude, put your ICP
 4.  Have reps run the ICP Function first, and only go on to enrichment or outreach when `is_icp` is true.
 5.  For reps who only use Clay through AI tools, assign the **Sales Rep** role (currently in beta). This role gives them MCP access without access to tables, workbooks, or other workspace resources (see [What role should I assign to team members who will only use Clay through MCP?](#what-role-should-i-assign-to-team-members-who-will-only-use-clay-through-mcp)).
 
-**Limitation:** Reps can still search for people and companies directly through MCP. Workspace admins can turn on **Hide default functions from agents** to hide Clay-managed Functions and preset enrichment data points. Set a credit limit in `Agent users` to cap a rep’s spend. Searches that don’t add paid data points can still run at a credit limit of `0`.
+**Limitation:** Reps can still search for people and companies directly through MCP. To stop reps running a Clay-managed Function, clear `Users` in that Function’s **Integrations** settings. Set a credit limit in `Agent users` to cap a rep’s spend. Searches that don’t add paid data points can still run at a credit limit of `0`.
 
 ### When do credits reset?
 
-The MCP user credit limit is a rolling monthly limit. Credit spend automatically resets on the 1st of each month at midnight UTC.
+MCP user credit spend resets on the first day of each calendar month at 00:00 UTC. Find People and Find Companies use a separate [rolling 30-day workspace search results limit](finding-companies-and-people-in-clay.md#your-workspace-has-reached-its-30-day-limit-for-search-results-error-in-find-people-or-find-companies).
 
 ### What happens when a rep hits their credit limit?
 
@@ -189,7 +189,7 @@ Further actions through ChatGPT, Claude, or Glean are hard-blocked until the mon
 
 The error `ERROR_WORKSPACE_SALES_REP_CREDIT_LIMIT_REACHED` means the Clay user making the request has reached their monthly MCP credit limit — the per-user cap on credits spent through ChatGPT, Claude, Glean, or other AI tools connected to Clay. Inside Clay, the same limit shows as `Monthly user credit limit reached`.
 
-Despite `SALES_REP` in the error name, the MCP credit limit applies to every workspace member who uses Clay through an AI tool — including workspace admins, Members, and Viewers — not only users with the Sales Rep role. The MCP credit limit is available on all modern paid plans (Launch, Growth, Enterprise) and Legacy Enterprise.
+Despite `SALES_REP` in the error name, the MCP credit limit applies to every workspace member who uses Clay through an AI tool — including workspace admins, Members, and Viewers — not only users with the Sales Rep role. The MCP credit limit is available on all modern paid plans (Flex, Launch, Growth, Enterprise) and Legacy Enterprise.
 
 This error is not caused by workbook credit limits under `Settings → Usage → Workbook limits`. The MCP credit limit is managed only on the `Agent users` page.
 

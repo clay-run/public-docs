@@ -1,7 +1,7 @@
 ---
 title: Account and workspace settings
 description: How to manage your Clay account and workspace settings, team member roles, integration connections, plans and billing, and referrals.
-last_synced: 2026-11-18T19:26:35.358Z
+last_synced: 2026-12-08T16:34:14.887Z
 ---
 
 # Account and workspace settings
@@ -134,6 +134,18 @@ You can permanently delete your Clay workspace through workspace settings. This 
 
 **Important:** Workspace deletion is permanent and cannot be undone. All workspace data, tables, and configurations will be permanently removed.
 
+## Set up and manage single sign-on
+
+Contact Clay Support to set up single sign-on (SSO). Include the workspace and the work email domains you want to use. To check who already has workspace access, review the member list in `Settings` > `Team`.
+
+1.  Clay Support sends your IT contact a WorkOS setup link.
+2.  In WorkOS, follow the instructions for your identity provider, verify your email domains, and test the connection. WorkOS provides provider-specific instructions, including [OneLogin SAML](https://workos.com/docs/integrations/onelogin-saml).
+3.  Clay activates SSO automatically for verified domains after the identity provider connection becomes active. To check activation, open Clay in a private browser window and enter your work email. Clay should redirect you to your identity provider. If it doesn't, confirm that your domain is verified and the connection is active in WorkOS, then contact Clay Support if the issue persists.
+
+The WorkOS setup link expires. Contact Clay Support for a fresh link if you need to revisit the configuration, for example to renew a SAML certificate. Manage app assignments directly in your identity provider.
+
+After SSO is active for your domain, password sign-in, password resets, and Google sign-in (including Google One Tap) are unavailable for that domain. Sign in by entering your work email on the Clay login page or opening the Clay app from your configured identity provider dashboard. If an identity provider outage prevents sign-in, contact Clay Support for help restoring access.
+
 # **Managing team members**
 
 ## **Roles and permissions**
@@ -185,6 +197,10 @@ To invite a new member to your workspace:
 
 The invited person will receive an email to join the workspace with the specified role.
 
+With single sign-on (SSO), a first sign-in can create a Clay account. Workspace access is separate. For manual invitations, assign the Clay app to each user in your identity provider if required, then ask them to open the email invite and sign in with the address you invited. Enterprise workspaces can also use [Trusted domain access](https://university.clay.com/docs/trusted-domain-access) for eligible teammates to join, or [SCIM provisioning](https://university.clay.com/docs/scim-provisioning) to sync workspace membership.
+
+If a teammate already signed in and landed in a personal workspace, send or resend the company workspace invite. They can open it and select `Accept invite` while signed in with the invited address. Clay opens the workspace when they accept. They can also select it from the workspace switcher after accepting.
+
 ## **Change a team member's role**
 
 To update a member's role:
@@ -193,6 +209,8 @@ To update a member's role:
 -   Locate the team member whose role you want to update.
 -   Use the dropdown menu next to their name to select the desired role.
 -   Changes are applied immediately.
+
+For a member managed by [SCIM provisioning](https://university.clay.com/docs/scim-provisioning), the role dropdown is disabled. Change their role through your identity provider.
 
 ## **Remove a team member**
 
@@ -300,6 +318,13 @@ Clay's pricing is built on two separate usage meters:
 
 Clay's paid plans scale with how many records you enrich each month. For current pricing, the actions and data credits each plan includes, and the full list of plans, visit our [**pricing page**](https://www.clay.com/pricing).
 
+### **Flex plan**
+
+-   **Best for:** Individuals and small teams doing search and enrich, or occasional campaigns under 1,000 leads
+-   **Billing:** Monthly only
+-   **Table limit:** 50,000 rows per table
+-   **Features:** Data marketplace, waterfalls, Claygent, bring your own API key, phone enrichment, Clay from the CLI, API or MCP, workflows, functions, and segment-based sequences
+
 ### **Launch plan**
 
 -   **Best for:** Teams enriching fewer than 1,000 records per month
@@ -343,7 +368,7 @@ To update your billing and payment information:
 
 ### **Trials**
 
-Clay offers a 14-day free trial with 1,000 data credits, giving you access to key features like webhooks, CRM integrations, email sequencers, and HTTP API capabilities.
+Clay offers a 14-day free trial with 1,000 data credits and 5,000 actions, giving you access to key features like webhooks, CRM integrations, email sequencers, and HTTP API capabilities.
 
 **Note:** Phone number enrichments are not available during the trial period. To access this feature, upgrade to a paid plan.
 

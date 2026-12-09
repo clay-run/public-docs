@@ -1,7 +1,7 @@
 ---
 title: Clay (global agent)
 description: Chat with Clay's global agent (Beta) to plan, build, and run go-to-market work across Workflows, Audiences, Search, Sequencer, and Signals, including permissions and credit usage.
-last_synced: 2026-12-02T14:11:39.278Z
+last_synced: 2026-12-08T18:08:58.530Z
 ---
 
 # Clay (global agent)
@@ -12,7 +12,7 @@ Chat with Clay, our global agent, to build and run go-to-market plays: it plans,
 
 You can also open the global agent from the Agent icon in the top right bar, which opens the chat interface within the page you’re working on. Agent is available in Workflows, Search, Audiences, Sequencer, and the home screen.
 
-**Note:** `Agent` is in Beta and available on Enterprise, Growth, and Launch plans, and for a limited time on legacy Starter, Explorer, and Pro plans. Results may not always be accurate while it is in Beta, so check its work before you rely on it.  
+**Note:** `Agent` is in Beta and available on Enterprise, Growth, Launch, and Flex plans, and for a limited time on legacy Starter, Explorer, and Pro plans. Results may not always be accurate while it is in Beta, so check its work before you rely on it.  
 
 Working with the global agent spends data credits. Running what it sets up — enrichments, workflow runs, and other actions — spends credits just as it does when you run them yourself.
 
@@ -25,7 +25,7 @@ Our global agent allows you to easily interact with Clay’s existing products.
 | Workflows | Reads, builds, and updates workflows, adds enrichment steps, and can run an Account Agent as a step. |
 | Audiences | Reads and analyzes your records, and creates and updates segments and fields. |
 | Find leads | Finds net-new companies and people in Clay’s own dataset, edits searches you’ve already built, and can leave out accounts you already have. |
-| Sequencer | Reads campaigns, creates them, edits their copy and settings, runs a spam check, and sends one test email. You launch the campaign yourself. |
+| Sequencer | Reads sequences, creates them, edits their copy and settings, runs a spam check, and sends one test email. Under `Ask for approval`, launching or resuming a sequence — including one that publishing a workflow with an `Add person to sequence` step launches — waits for your approval. |
 | Signals | Creates the common signal types — job changes, promotions, new hires, job posts, and news — on records in Audiences, and reads what they pick up. A signal the global agent creates stays paused until you resume it. |
 | Workbooks & tables | Reads, queries, and analyzes a table, and can rebuild one as a workflow. Building or editing the table itself stays with Sculptor. |
 
@@ -97,6 +97,15 @@ Workspace Admins and Editors can create, update, and delete workspace skills —
 
 If you open a skill link from the Clay marketplace without Editor access, Clay shows `Editor access required` instead of adding the skill. Ask a Workspace Admin to give you editor access, then open the link again.
 
+### Adding a marketplace skill your workspace already has
+
+If you open a skill link from the Clay marketplace for a skill your workspace already added from the marketplace, Clay asks before changing it. The screen is titled `Replace '<skill>'?`, where `<skill>` is the skill's current name in your workspace, and explains that replacing it installs the latest version from the marketplace and that any edits made in Clay will be lost.
+
+-   `Replace skill` overwrites your workspace's copy of the skill with the latest marketplace version. Any edits your team made to the skill in Clay are lost. If you renamed the skill, it keeps its current name.
+-   `Keep current version` leaves the workspace skill unchanged and opens the global agent with it.
+
+Clay asks every time you open the link for a marketplace skill your workspace already has, even if the marketplace version hasn't changed. Marketplace skills don't update on their own: to get the latest version of a skill, open its marketplace link again and select `Replace skill`.
+
 ## Permissions and approvals
 
 Every task carries a permission level that decides what the global agent does without stopping to ask. `Ask for approval` is the default. Set it in the message box before you send a task. In the message box, the permission picker shows the current level by its short name: `Ask` for `Ask for approval`, or `Allow` for `Allow everything`.
@@ -152,10 +161,10 @@ With `Ask for approval`, building and editing go ahead on their own, and so does
 The global agent works through a task without stopping for approval at each step, so it’s worth knowing where it stops on purpose. The actions that reach people outside your workspace, or that you can’t take back, stay with you:
 
 -   **By default, it won’t launch or resume a sequence without your approval.** The global agent drafts a sequence, edits the copy and settings, runs a spam check, and sends a single test email. Under `Ask for approval`, launching or resuming a sequence waits for you on a `Launch sequence` or `Resume sequence` card; under `Allow everything` it doesn’t wait. The global agent can pause a sequence without asking, and completing a sequence happens in Sequencer, by you.
--   **Publishing a workflow can launch a sequence.** When the global agent publishes a workflow whose `Add person to sequence` step adds people to a draft sequence, publishing launches that sequence too. Under `Ask for approval`, each launch waits for you on a `Launch sequence` card. Pausing the workflow’s last live trigger, or deleting the workflow, pauses those sequences. It’s rolling out gradually, so you may not see it in your workspace yet.
+-   **Publishing a workflow can launch a sequence.** When the global agent publishes a workflow whose `Add person to sequence` step adds people to a draft sequence, publishing launches that sequence too. Under `Ask for approval`, each launch waits for you on a `Launch sequence` card. Pausing the workflow’s last live trigger, or deleting the workflow, pauses those sequences.
 -   **A signal it creates starts paused**, so you can read it back before it starts checking records and spending credits. It resumes the signal once you confirm, not on its own initiative.
 -   **It won’t create or edit a table.** Ask it to rebuild one as a workflow instead.
--   **It won’t delete a campaign or an ad sync.** It can take a destination off an ad sync that’s paused or still a draft, or off an always-on sync that failed.
+-   **It won’t delete a sequence or an ad sync.** It can take a destination off an ad sync that’s paused or still a draft, or off an always-on sync that failed.
 
 Everywhere else the global agent acts as it goes, and that includes work that spends credits, such as searches. With `Ask for approval` it still pauses before runs, sends, and deletes; with `Allow everything` it doesn’t. So the checkpoint is you reading its work: open the `Artifacts` panel, check the workflow or segment it produced, then approve the run, or run it yourself, once it looks right.
 
@@ -196,7 +205,7 @@ Every eligible workspace gets free credits to spend on the global agent’s own 
 
 Free credits are spent first. Every message draws on them until they run out, and after that the global agent spends your workspace’s regular data credits. A charge that uses up your last free credits takes what’s left of them and bills the remainder to your regular balance.
 
-Free credits don’t cover what the global agent runs for you. Enrichments, workflow runs, and other downstream work always spend your regular credits and actions. A workspace on a trial gets no free credits, so the global agent spends the credits the workspace already has.
+Free credits don’t cover what the global agent runs for you. Enrichments, workflow runs, and other downstream work always spend your regular credits and actions. A workspace on Flex or a trial gets no free credits, so the global agent spends the credits the workspace already has.
 
 **Note:** Free credits apply during Beta. Pricing may change before general availability, and we’ll post the change here first.
 
