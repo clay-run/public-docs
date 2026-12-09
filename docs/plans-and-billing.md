@@ -24,23 +24,21 @@ This separation gives you transparency and control over exactly what you're payi
 
 Every AI prompt counts as **one action**. The exception is Classify, which sorts records into categories you define: while it's free for a limited time during alpha, a Classify run doesn't count as an action or use data credits. Data credits are consumed based on the model you select—Clay offers both fixed and variable AI pricing. For details on how AI pricing works, see our guide on [how AI is priced](https://university.clay.com/docs/ai-pricing).
 
-For more details on actions and data credits, see our comprehensive guide on [actions and data credits](https://www.clay.com/university/guide/actions-and-data-credits).
+For more details on actions and data credits, see our comprehensive guide on [actions and data credits](actions-data-credits.md).
 
 ## **Upgrade your plan**
 
 To upgrade your Clay workspace plan:
 
 1.  Click your profile picture in the bottom-left corner of the sidebar and select `Settings`.
-2.  In the left sidebar, navigate to `Plans & billing`, then click `Switch plan`.
+2.  In the left sidebar, navigate to `Plan & billing`, then click `Switch plan`.
 3.  Select the plan you want to upgrade to and review the details.
-4.  Confirm your selection by clicking `Review change → Continue to payment`.
-
-Your new plan will activate immediately, and any applicable charges will be applied.
+4.  Confirm your selection by clicking `Review changes` → `Continue to payment`.
 
 **How upgrade billing works:**
 
--   Upgrades take effect immediately, and your billing cycle resets to the date of the upgrade.
--   You receive the **full** Actions and Data Credits for your new plan right away.
+-   An immediate upgrade takes effect after payment succeeds. Your billing cycle resets to the upgrade date.
+-   You receive the **full** Actions and Data Credits for your new plan after the upgrade payment succeeds.
 -   **Self-serve upgrades are prorated:** if you're on a paid self-serve plan that is charged automatically, the first invoice of your new plan includes a credit for the unused Actions and Data Credits from your current billing period. See [Is upgrading my plan prorated?](#is-upgrading-my-plan-prorated) for how the credit is calculated.
 -   Unused Actions never carry over to the new plan — on a prorated upgrade, their value is credited to your invoice instead.
 -   On a prorated upgrade, your Data Credit balance is reset to your new plan's allotment — unused credits are credited to your invoice rather than carried over.
@@ -111,7 +109,7 @@ The [HTTP API integration](http-api-integration-overview.md) sends requests from
 To downgrade your Clay workspace plan:
 
 1.  Click your profile picture in the bottom-left corner of the sidebar, then select `Settings`.
-2.  Navigate to `Plans & billing` and click `Switch plan`.
+2.  Navigate to `Plan & billing` and click `Switch plan`.
 3.  Choose the plan you'd like to downgrade to and confirm your selection.
 
 **How downgrade billing works:** Plan downgrades are deferred to the end of your current billing cycle — your existing plan stays active until then, and you keep receiving its current Actions and Data Credit allocation. At renewal, your workspace switches to the new plan and your monthly Actions and Data Credit allocation resets to the new plan's level.
@@ -188,7 +186,7 @@ When your trial ends, your account automatically moves to the free plan — you 
 
 ### How do I track my actions and data credits usage?
 
-You can track both actions and data credits usage in the `Usage Dashboard`, which you can access from the `Settings` menu in the app. You can also track usage at the table level via `Table history`.
+You can track both actions and data credits usage in `Usage`, which you can access from the `Settings` menu in the app. You can also track usage at the table level via `Table history`.
 
 ### Do credits roll over?
 
@@ -202,7 +200,7 @@ You can track both actions and data credits usage in the `Usage Dashboard`, whic
 
 **If you cancel or downgrade your plan:** When the plan change takes effect, your Data Credit balance is reduced to the applicable rollover cap of your new plan. The 2× monthly cap applies only when the new plan is monthly. For example, canceling to the free plan (100 credits/month) caps your balance at 200 credits; any credits above 200 are forfeited. You can continue spending your existing credits up until the plan change takes effect.
 
-For more details, see our guide on [actions and data credits](https://www.notion.so/Actions-and-data-credits-2a77e66eb01480b798f2ddca99d45e80?pvs=21).
+For more details, see our guide on [actions and data credits](actions-data-credits.md).
 
 ### Is upgrading my plan prorated?
 
@@ -225,7 +223,7 @@ For example, if your current Actions tier costs $200 per month for 40,000 Action
 
 **What happens to your balance after a prorated upgrade:**
 
--   You receive the **full** Actions and Data Credits for your new plan right away, not just the incremental difference over your current plan.
+-   After the upgrade payment succeeds, you receive the **full** Actions and Data Credits for your new plan.
 -   Your Data Credit balance is reset to your new plan's allotment. This includes rolled-over plan credits, one-time top-ups, and referral credits — only the unused credits up to one billing period's allotment are credited to your invoice, and the rest of the balance is not carried over. If you have a large balance (for example, from a top-up), consider spending it before you upgrade.
 -   Unused Actions from your previous plan don't carry over; their value is credited to your invoice instead.
 
@@ -237,7 +235,7 @@ If you're unsure whether you need a higher tier, check your current usage in `Se
 
 ### What if I need more actions or data credits?
 
-**Actions:** Actions cannot be purchased as one-time top-ups — they represent fixed platform capacity tied to your action tier. To increase your Actions limit, you must upgrade to a higher action tier in `Settings` → `Plans & billing`.
+**Actions:** Actions cannot be purchased as one-time top-ups — they represent fixed platform capacity tied to your action tier. To increase your Actions limit, you must upgrade to a higher action tier in `Settings` → `Plan & billing`.
 
 **Data Credits:**
 
@@ -263,7 +261,7 @@ The billing menu has no pause option. To stop your next renewal, [cancel your pl
 There is no minimum contract commitment — you can cancel at any time. To cancel:
 
 1.  Click your profile picture in the bottom-left corner of the sidebar and select `Settings`.
-2.  Navigate to `Plans & billing`.
+2.  Navigate to `Plan & billing`.
 3.  Click `Cancel plan` and follow the prompts to confirm.
 
 Cancellations take effect at the end of your current billing cycle. Until then, you retain access to your paid plan's features and credit allocation. At the end of the cycle, your workspace moves to the Free plan and your Data Credit balance is reduced to the Free plan's rollover cap (200 credits — see [Do credits roll over?](#do-credits-roll-over) for how the credit cap works). Any credits above that cap are forfeited.
@@ -281,6 +279,10 @@ Payment refunds take up to **10 business days** to appear in your account after 
 
 Note that this applies to payment refunds only. Clay generally does not offer credit refunds — for example, for accidental credit spend or data quality issues. In some cases, a data provider may not charge when no data is found — in those cases, your credits will be refunded automatically.
 
+### Why haven't my Actions or Data Credits updated after an upgrade?
+
+For an immediate self-serve upgrade, Clay adds the new allocation after the upgrade invoice is paid. If you see a failed payment notice in `Settings` → `Plan & billing`, use the notice to update your payment method or retry the payment. If the invoice is paid and the new allocation is still missing, contact [Clay support](https://app.clay.com).
+
 ### Why might my payment fail?
 
 Several common issues can prevent a payment from going through:
@@ -288,7 +290,7 @@ Several common issues can prevent a payment from going through:
 -   **Card issuer block:** Your card issuer may flag or decline the transaction due to security concerns. Contact your card issuer to authorize the charge, or try a different payment method.
 -   **3D Secure authentication:** Some cards require an additional authentication step when completing a purchase. If you don't complete this step when prompted, the payment won't process. Retry the payment and complete the 3D Secure prompt when it appears, or try a card that doesn't require it.
 -   **Card velocity limit:** If your card has been charged too frequently in a short window, your card provider may block further charges. Wait before retrying, or contact your card provider to increase or reset the limit.
--   **Mismatched card details:** Even after updating your payment method, the details you entered may not match what's on file with your card issuer. Double-check the information you entered under `Settings` → `Plans & billing` and verify with your issuer if the problem persists.
+-   **Mismatched card details:** Even after updating your payment method, the details you entered may not match what's on file with your card issuer. Double-check the information you entered under `Settings` → `Plan & billing` and verify with your issuer if the problem persists.
 
 If your payment continues to fail after addressing these issues, contact [Clay support](https://app.clay.com).
 
