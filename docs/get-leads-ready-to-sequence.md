@@ -95,8 +95,8 @@ To set up the `Add person to sequence` node:
 
 1.  In the workflow, add an `Add person to sequence` node.
 2.  Under `Sequence`, choose the sequence to add people to. Only sequences without a lead list of their own are listed. If none qualify, the node shows `No sequences can take leads from this node. Create a new sequence to add people to.`
-3.  Map `Email address` (required). The node uses it to find the person in Audiences, or to create them if they're new.
-4.  Optionally map `Professional profile URL` and `Phone number`, which help the node find the person in Audiences.
+3.  Map `Email address` (required). The `Add person to sequence` node matches existing people in Audiences by email address only. If no person in Audiences has that email address, the node creates a new person.
+4.  Optionally map `Professional profile URL` and `Phone number`. The node saves them on a person it creates, but doesn't use them to find an existing person: someone who shares only a phone number or professional profile URL with a person already in Audiences is added as a new person.
 
 The workflow fills in `Lead data` for you, passing the person's enriched data through to Audiences. If the workflow has enriched data that doesn't line up with an existing Audiences field, the `Add person to sequence` node creates a new field in Audiences for it, so your sequence can reference that field.
 
