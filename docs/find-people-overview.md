@@ -20,7 +20,7 @@ To import contacts from a LinkedIn Sales Navigator people search into Clay, use 
 
 Open **Find leads** in the left sidebar or on your home page and choose **People**. In a workbook, use **+ Add → Find people**. In a Workflow, add a **Find people** node.
 
-Set your criteria in **Filters**. If you see **I’m looking for…**, you can describe what you want there. Select **Build with filters instead** if the filters are hidden and that option is shown. If the search screen has a **Chat** button in the top bar, it opens Sculptor, where you can also ask Clay to build filters from a description. Clay's built-in search is separate from the deprecated **Find AI** integration. **People** and **Companies** under Audiences show records already in your workspace; filtering those records does not discover new prospects.
+Clay's built-in search is separate from the deprecated **Find AI** integration. **People** and **Companies** under Audiences show records already in your workspace; filtering those records does not discover new prospects.
 
 For advanced query syntax, open the [query editor](finding-companies-and-people-in-clay.md#find-with-filters-and-the-query-editor).
 
@@ -300,10 +300,6 @@ Here's what happens to people the old Manual trigger already found:
 
 -   **They stay in your audience.** Removing a Find people trigger deletes that trigger's search source and schedule. It doesn't remove any contacts already written to Audiences or to your People segment.
 -   **The new trigger's first run may pull them again.** Each scheduled run of a Find people trigger adds only people that trigger hasn't already pulled. The new trigger has no record of what the old trigger found, so its first run can return people who are already in your segment. To avoid this, add your existing People segment under **Excluded people** in the new trigger's search. Clay re-checks the exclusion on every scheduled run. Audience exclusions match by professional profile URL or email only, so contacts without either can still be pulled again. See "Excluding people (or companies) from your search" under [Importing from people and companies search](audiences.md#importing-from-people-and-companies-search).
-
-### How do I open the query editor?
-
-In **Find People**, open the **Filters** panel and switch from **Editor** to **Query** to see or edit the search in Clay's query language. Switch back to **Editor** to work with individual filters. See [Search](search.md#running-your-first-search) for the full walkthrough.
 
 ## Importing from a Sales Navigator search URL
 
