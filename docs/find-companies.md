@@ -19,7 +19,7 @@ It's perfect for creating sales prospect lists, identifying competitors, and con
 
 Open **Find leads** in the left sidebar or on your home page and choose **Companies**. In a workbook, use **+ Add → Find companies**. In a Workflow, add a **Find companies** node.
 
-Set your criteria in **Filters**. If you see **I’m looking for…**, you can describe what you want there. Select **Build with filters instead** if the filters are hidden and that option is shown. If the search screen has a **Chat** button in the top bar, it opens Sculptor, where you can also ask Clay to build filters from a description. Clay's built-in search is separate from the deprecated **Find AI** integration. **People** and **Companies** under Audiences show records already in your workspace; filtering those records does not discover new prospects.
+Clay's built-in search is separate from the deprecated **Find AI** integration. **People** and **Companies** under Audiences show records already in your workspace; filtering those records does not discover new prospects.
 
 For advanced query syntax, open the [query editor](finding-companies-and-people-in-clay.md#find-with-filters-and-the-query-editor).
 
