@@ -25,8 +25,8 @@ Connect an ad account or page once and every lead form on it feeds the workflow,
 
 ## Before you start
 
--   **Access to the professional network ad account or Meta page that owns your lead gen forms.** This is what you authenticate with, and it's quicker to confirm now than midway through setup.
--   **(Professional network) A role on both the ad account and the Company Page.** The profile you connect needs both of these:
+-   **Access to the LinkedIn Ads account or Meta page that owns your lead gen forms.** This is what you authenticate with, and it's quicker to confirm now than midway through setup.
+-   **(LinkedIn Ads) A role on both the ad account and the Company Page.** The profile you connect needs both of these:
     -   On the ad account: Account Manager or Campaign Manager.
     -   On the Company Page that owns the lead gen forms: Company Page Admin or Lead Gen Forms Manager.
 -   **A connection with lead gen permissions.** Lead gen reads more from the ad platform than an ad sync does, so an existing professional network or Meta connection usually can't be reused. Clay will ask you to create a new one when that's the case.
@@ -133,9 +133,9 @@ Not for this trigger. A submission has to match what the ad platform actually se
 
 `Lead forms` reads from the page you selected, not from the whole ad account, so forms that live on a different page won't appear. Confirm your selection under `Page` first. If that page genuinely has no forms yet you'll see `No lead forms on this page`, and the trigger can't be saved until at least one exists.
 
-### Adding the trigger fails with a message that I don't have the required permissions (professional network)
+### Adding the trigger fails with a message that I don't have the required permissions (LinkedIn Ads)
 
-When you add an `Ad lead form` trigger for the professional network, Clay subscribes to new leads on your ad account. If the professional network refuses that request with a permissions error, Clay shows a message that you don't have the required permissions and lists the roles the connected profile needs both of:
+When you add an `Ad lead form` trigger for LinkedIn Ads, Clay subscribes to new leads on your ad account. If LinkedIn Ads refuses that request with a permissions error, Clay shows a message that you don't have the required permissions and lists both the roles the connected profile needs:
 
 -   **Ad account:** Account Manager or Campaign Manager
 -   **Company Page:** Company Page Admin or Lead Gen Forms Manager
