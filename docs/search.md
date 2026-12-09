@@ -1,7 +1,7 @@
 ---
 title: "Search (Beta)"
 description: "Run one search across companies, people, and jobs in Clay and save the results to a table or as an always-on Audience."
-last_synced: "2026-10-23T20:15:53.260Z"
+last_synced: "2026-12-09T18:38:08.407Z"
 ---
 
 # Search (Beta)
@@ -9,8 +9,6 @@ last_synced: "2026-10-23T20:15:53.260Z"
 Find your ideal customers in one search across companies, people, and jobs — as a one-time list or an always-on Audience.
 
 Clay's Search lets you describe your entire ICP in a single query — across companies, the people inside them, and the jobs they're hiring for — instead of pulling a broad list and enriching every row just to filter it down. This guide covers what Search does and how to run your first one.
-
-**Note:** Search is in open beta ahead of general availability, and it's the default experience in `Find leads`. To go back to the classic filter experience, open search settings and switch `Upgraded search` off.
 
 **What you can do with Search:**
 
