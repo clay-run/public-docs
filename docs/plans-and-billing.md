@@ -176,9 +176,11 @@ If phone number enrichment doesn't appear immediately after upgrading, refresh t
 
 If your team wants to do a trial, each team member can create their own trial account to explore Clay independently.
 
-Trial tables can hold up to **1,000 rows each**. The table view also displays only the first **50 rows** — rows beyond that are blurred in the UI until you upgrade to a paid plan. When you export to CSV, only these first 50 rows are included in the download. Sending data through third-party integrations (such as Google Sheets) is not subject to this row limit.
+On the standard free trial, tables can hold up to **1,000 rows each**. The table view displays the first **50 rows** and blurs the rest. When you export to CSV, only these first 50 rows are included in the download. Sending data through third-party integrations (such as Google Sheets) is not subject to this row limit.
 
-When your trial ends, your account automatically moves to the free plan — you won't be charged unless you actively choose to upgrade to a paid plan. Clay does not auto-upgrade you. For details on what happens to your trial data credits at that point, see [Actions and data credits](actions-data-credits.md).
+If Clay has enabled a trial of a paid plan for your workspace, the paid plan’s table-view limits apply while those features are active. If you expect paid access and still see the 50-row cap, use the [workspace switcher](workspace-settings.md#switching-between-workspaces) to check the workspace that owns the table.
+
+When your standard free trial ends, your workspace automatically moves to the Free plan — you won't be charged unless you actively choose to upgrade to a paid plan. Clay does not auto-upgrade you. For details on what happens to your trial data credits at that point, see [Actions and data credits](actions-data-credits.md).
 
 **Trial extension:** Clay offers a one-time self-serve extension for workspaces on a trial or free plan. While logged in, visit [https://app.clay.com/extend-my-trial/](https://app.clay.com/extend-my-trial/) to start a new 14-day trial period and receive 500 additional Data Credits. If your workspace doesn't immediately reflect the extension, refresh your browser. Each workspace can use this self-serve extension once — if you've already used it and need additional time, contact [Clay support](https://app.clay.com).
 
