@@ -188,6 +188,14 @@ When your trial ends, your account automatically moves to the free plan — you 
 
 You can track both actions and data credits usage in `Usage`, which you can access from the `Settings` menu in the app. You can also track usage at the table level via `Table history`.
 
+### Does Clay charge for seats?
+
+Clay plans include unlimited seats. See [pricing](https://www.clay.com/pricing) for current plan and usage allowances.
+
+### How do I send data to a CRM without a native integration?
+
+Use the [HTTP API integration](http-api-integration-overview.md#send-leads-to-a-crm-without-a-native-integration). On current paid plans, the integration is available on Growth and Enterprise.
+
 ### Do credits roll over?
 
 **Monthly plans:** When your plan refreshes, unused data credits will roll over and accumulate. The maximum accumulation is capped at 2× your plan's monthly credit limit — and this cap includes the newly added renewal credits. For example, if your plan includes 50,000 credits per month, your maximum balance is 100,000. If you already have 82,000 credits when your plan renews, you will end up with 100,000 credits, not 132,000.
