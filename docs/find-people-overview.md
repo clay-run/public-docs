@@ -20,7 +20,7 @@ To import contacts from a LinkedIn Sales Navigator people search into Clay, use 
 
 Open **Find leads** in the left sidebar or on your home page and choose **People**. In a workbook, use **+ Add → Find people**. In a Workflow, add a **Find people** node.
 
-Describe the people you want in the search assistant and review its suggested search, or choose **Build with filters instead** to set the criteria yourself. Clay's built-in search is separate from the deprecated **Find AI** integration. **People** and **Companies** under Audiences show records already in your workspace; filtering those records does not discover new prospects.
+Set your criteria in **Filters**. If you see **I’m looking for…**, you can describe what you want there. Select **Build with filters instead** if the filters are hidden and that option is shown. If the search screen has a **Chat** button in the top bar, it opens Sculptor, where you can also ask Clay to build filters from a description. Clay's built-in search is separate from the deprecated **Find AI** integration. **People** and **Companies** under Audiences show records already in your workspace; filtering those records does not discover new prospects.
 
 For advanced query syntax, open the [query editor](finding-companies-and-people-in-clay.md#find-with-filters-and-the-query-editor).
 
