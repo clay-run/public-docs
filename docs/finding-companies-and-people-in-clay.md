@@ -28,30 +28,11 @@ Choose one result type at a time: **People**, **Companies**, or **Jobs**. A peop
 
 ## Find with filters and the query editor
 
-Start with **Find with filters** when it is available, or describe what you want in the search assistant. Review the criteria and preview before importing.
+From **Find leads**, choose **People** or **Companies**. Describe what you want in the search assistant, or click **Build with filters instead** to set up your criteria yourself. Review the filters and preview before importing.
 
-To enter an advanced query such as `select from people ...` or `select from companies ...`, open **Find people** or **Find companies** with upgraded search on. In **Criteria**, open the **Filters** dropdown and choose **Query**. Some layouts use a code icon labeled **Query mode**. The mode menu at the top of the panel switches between search types such as **Find with filters** and **Find lookalikes**.
-
-If the query control is missing, [check whether upgraded search is on](#how-do-i-check-if-upgraded-search-is-on) or use the available filters. The **Jobs** search uses filters. Enter search query syntax in the query editor.
+In the **Filters** panel, switch from **Editor** to **Query** to see or edit the search in Clay's query language. For example, you can enter a query that starts with `select from people` or `select from companies`. See [Search](search.md#running-your-first-search) for the full walkthrough.
 
 Standard people and company table searches do not have a per-search Data Credit charge. Paid options, such as technographics in the standard company import flow, and enrichments can add charges. Workflow search execution can also use Actions. Review the displayed estimate before importing or running a Workflow; do not assume that every search option or follow-up action is free.
-
-## How do I check if upgraded search is on?
-
-Upgraded search (also called advanced search) is Clay's newer search experience in **Find leads**, described in the product as "Custom queries across people, companies, & jobs." **Upgraded search is currently in beta and is turned on per workspace by Clay, so not every workspace has it.** Pricing for upgraded search is subject to change while it is in beta.
-
-To check whether upgraded search is on in your workspace:
-
-1.  In the left sidebar, click **Find leads**.
-2.  Choose **Companies** or **People**.
-3.  At the top of the sidebar, click the **gear icon** (Search settings).
-4.  The dropdown shows the upgraded search toggle with a **Beta** badge:
-    -   **Upgraded search is on** — "Custom queries across people, companies, & jobs." You're using upgraded search.
-    -   **Upgraded search is off** — "Less filtering, limited flexibility." Click the toggle to turn upgraded search on.
-
-You can use the same toggle to switch upgraded search off and go back to the standard search. Clay remembers your choice the next time you open Find leads.
-
-**If you don't see the gear icon or the upgraded search toggle:** your workspace either doesn't have upgraded search yet, or is set up to always use upgraded search, in which case there's no toggle to switch it off. If a Clay course or your Clay contact asked you to confirm you have upgraded search and you can't tell, contact Clay support.
 
 ## Company search
 
@@ -730,15 +711,7 @@ When using the experience filter with a "job title doesn't contain" exclusion �
 
 For example: someone who is simultaneously a "Technical Project Manager" at their main employer and a "Founder" at a side company passes a "Project Manager" exclusion because their Founder role satisfies "doesn't contain Project Manager" — even though their primary role matches the excluded term.
 
-In the standard search filters, there is no built-in option to require that *all* current experiences satisfy an exclusion condition.
-
-**If you have Advanced Search (Search DSL mode, currently in closed beta):** set the experience group's quantifier to **no** and flip the condition to *contains*: `no current experience where job title contains "Project Manager"`. This excludes anyone who holds any current role containing that term. For a related example, see [How do I exclude out-of-scope people, like famous executives, from a broad Find People search?](find-people-overview.md#how-do-i-exclude-out-of-scope-people-like-famous-executives-from-a-broad-find-people-search). Contact support to request access to the closed beta.
-
-**Workaround in the standard search:** After importing your results, add a **Use AI** column that reviews all of the person's current roles and flags anyone whose active titles include the excluded terms. Use a prompt such as:
-
-*"The person's current job titles are: {{Experiences}}. Does any current role contain any of these terms: [your excluded terms]? Answer Yes if any match, No if none do."*
-
-Then add a view filter showing only rows where the AI returned "No." This catches mismatches from people with multiple concurrent roles, regardless of how many active positions they hold.
+Set the experience group's quantifier to **no** and use **contains** for the title condition, as in `no current experience where job title contains "Project Manager"`. This excludes anyone who holds a current role containing that term. See [the example on excluding out-of-scope people](find-people-overview.md#how-do-i-exclude-out-of-scope-people-like-famous-executives-from-a-broad-find-people-search) for more on experience groups.
 
 ### Why isn't someone I found on LinkedIn showing in Clay?
 
