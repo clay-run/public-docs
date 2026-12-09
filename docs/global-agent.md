@@ -108,14 +108,14 @@ Clay asks every time you open the link for a marketplace skill your workspace al
 
 ## Permissions and approvals
 
-Every task carries a permission level that decides what the global agent does without stopping to ask. `Ask for approval` is the default. Set it in the message box before you send a task. In the message box, the permission picker shows the current level by its short name: `Ask` for `Ask for approval`, or `Allow` for `Allow everything`.
+Every task carries a permission level that decides what the global agent does without stopping to ask. `Ask for approval` is the default. Set it in the message box before you send a task. In the message box, the permission picker shows the current level by its short name: `Ask` for `Ask for approval`, or `Allow` for `Allow with limits`.
 
 The two permission levels you can pick are:
 
 | Level | Subtitle in the picker | What it allows |
 | --- | --- | --- |
 | Ask for approval (default) | Pauses before runs, sends, and deletes | The global agent builds and edits freely. It waits for your approval before most runs, sends, publishes, and deletes — including test data runs. See the lists below for exactly what waits and what doesn’t. |
-| Allow everything | Won’t stop to ask permission | Nothing waits for approval, including workflow runs, sends, and deletions. |
+| Allow with limits | Only pauses for big or permanent changes | The global agent builds, edits, and runs most work without asking. It still waits for your approval before big or permanent changes: deletes, sends, bulk runs, and turning on triggers, such as publishing a workflow or launching a sequence. |
 
 **Note: a task set up before `View only` was retired still shows it.** Nothing breaks, and changing it means picking one of the two levels above.
 
@@ -160,13 +160,13 @@ With `Ask for approval`, building and editing go ahead on their own, and so does
 
 The global agent works through a task without stopping for approval at each step, so it’s worth knowing where it stops on purpose. The actions that reach people outside your workspace, or that you can’t take back, stay with you:
 
--   **By default, it won’t launch or resume a sequence without your approval.** The global agent drafts a sequence, edits the copy and settings, runs a spam check, and sends a single test email. Under `Ask for approval`, launching or resuming a sequence waits for you on a `Launch sequence` or `Resume sequence` card; under `Allow everything` it doesn’t wait. The global agent can pause a sequence without asking, and completing a sequence happens in Sequencer, by you.
+-   **By default, it won’t launch or resume a sequence without your approval.** The global agent drafts a sequence, edits the copy and settings, runs a spam check, and sends a single test email. Under `Ask for approval`, launching or resuming a sequence waits for you on a `Launch sequence` or `Resume sequence` card; under `Allow with limits` it still waits, because launching a sequence sends outside Clay. The global agent can pause a sequence without asking, and completing a sequence happens in Sequencer, by you.
 -   **Publishing a workflow can launch a sequence.** When the global agent publishes a workflow whose `Add person to sequence` step adds people to a draft sequence, publishing launches that sequence too. Under `Ask for approval`, each launch waits for you on a `Launch sequence` card. Pausing the workflow’s last live trigger, or deleting the workflow, pauses those sequences.
 -   **A signal it creates starts paused**, so you can read it back before it starts checking records and spending credits. It resumes the signal once you confirm, not on its own initiative.
 -   **It won’t create or edit a table.** Ask it to rebuild one as a workflow instead.
 -   **It won’t delete a sequence or an ad sync.** It can take a destination off an ad sync that’s paused or still a draft, or off an always-on sync that failed.
 
-Everywhere else the global agent acts as it goes, and that includes work that spends credits, such as searches. With `Ask for approval` it still pauses before runs, sends, and deletes; with `Allow everything` it doesn’t. So the checkpoint is you reading its work: open the `Artifacts` panel, check the workflow or segment it produced, then approve the run, or run it yourself, once it looks right.
+Everywhere else the global agent acts as it goes, and that includes work that spends credits, such as searches. With `Ask for approval` it still pauses before runs, sends, and deletes; with `Allow with limits` it pauses only for big or permanent changes — deletes, sends, bulk runs, and turning on triggers. So the checkpoint is you reading its work: open the `Artifacts` panel, check the workflow or segment it produced, then approve the run, or run it yourself, once it looks right.
 
 It does come back to you mid-task when a decision is genuinely yours and would change the outcome — which list to start from, which of two scoring approaches to take. It gathers those onto one card rather than interrupting you repeatedly.
 
