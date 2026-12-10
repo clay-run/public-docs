@@ -12,6 +12,8 @@ If you need to allocate credits to specific workbooks, teams, or projects — tr
 
 Credit budgets appear at `Settings` → `Budgets`. Only workspace admins can create and manage budgets.
 
+Each budget belongs to one workspace. Its limit covers only spend in that workspace.
+
 ## How credit budgets work
 
 A **budget** is a named credit pool with:
@@ -91,7 +93,7 @@ Each budget has an access rule that controls which workspace members can assign 
 -   **All workspace members (default):** Any member can use this budget. Useful for shared cost pools.
 -   **Only specific users or groups:** Only the users or user groups listed on the budget can assign resources to it. Members not on the list will see "You don't have access to any budgets" when they try to assign a workbook. Useful for team-specific budgets.
 
-To update access for an existing budget, open it from `Settings` → `Budgets`, click **Edit**, and adjust the access settings.
+To update access for an existing budget, open it from `Settings` → `Budgets`, click **Edit**, and adjust the access settings. To give a new member access from the invite window, see [Grant budget access when inviting members](roles-and-permissions.md#grant-budget-access-when-inviting-members).
 
 **Adding a member to a budget's access list only grants them permission to assign workbooks to that budget — it does not move any of their existing workbooks into it.** Workbook budget assignments are always an explicit, per-workbook action.
 
