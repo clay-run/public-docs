@@ -533,6 +533,10 @@ There is no per-row force-stop for cells in Awaiting Callback. To halt all proce
 -   Add a **run condition** on downstream columns in the calling table so they only run once the function column has returned a value (e.g., only run if `{{Function Column}}` is not empty).
 -   Use `Clay.getCellStatus({{field_name}})` in a formula column to check the function column's status, then use that formula as a run condition on dependent columns.
 
+### Why does Send data back say the data was already sent?
+
+**Data already sent successfully, cannot send again** usually means the **Send data back** cell no longer has a pending callback for that invocation. Check the function cell in the calling table for the result. If you need a fresh result, re-run that cell to start a new invocation.
+
 ### My enrichment data appears missing after a function ran against those columns — where did it go?
 
 The data hasn't been deleted. When a function column runs, it receives data from any Claygent or enrichment columns wired as its inputs, processes it, and stores the results in the **function result column** in your main table. The original Claygent or enrichment column cells may appear empty or replaced — the processed data now lives in the function result column.
