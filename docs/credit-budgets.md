@@ -82,7 +82,9 @@ Workspace admins can route a member's MCP spend to a named budget from the [Agen
 
 ## Tracking spend by resource on the Budgets page
 
-Open a budget from `Settings` → `Budgets` to see its spend over time. Use the **Breakdown** option to see that budget's spend split by resource — **Workflows** and **Workbooks** — so you can tell how much of a budget's credits went to workflows versus workbooks.
+Open a budget from `Settings` → `Budgets` to see its spend over time. Use the spend breakdown to compare categories such as workbooks and workflows.
+
+The **Resources** tab lists items assigned to the budget. Use the resource-type filter to narrow the list. You can also see which workspace members' AI-tool usage draws from the budget. Depending on your workspace's layout, members appear alongside the other resources or on a separate **MCP users** tab.
 
 ## Managing budget access
 
