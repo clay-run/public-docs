@@ -16,7 +16,7 @@ Credit budgets appear at `Settings` → `Budgets`. Only workspace admins can cre
 
 A **budget** is a named credit pool with:
 
--   A **credit limit** — the maximum number of credits the budget can spend in its lifetime (limits do not auto-reset on a billing cycle).
+-   A **credit limit** — the maximum number of credits the budget can spend before its usage is reset.
 -   A **current balance** — how many credits remain (limit minus spend so far).
 -   An **access rule** — whether all workspace members can draw from the budget by default, or only members explicitly granted access.
 -   An optional list of **users** or **user groups** with explicit access.
@@ -34,7 +34,8 @@ Credit budgets cap Data Credits only. Actions do not count against the balance. 
     -   **All workspace members** — any member can assign their workbooks to this budget.
     -   **Only specific users or groups** — only members you explicitly add can use the budget.
 5.  Optionally, add specific **users** or **user groups** who should have access.
-6.  Click **Save**.
+6.  If **Reset frequency** is available in your workspace, choose when the budget resets. The default is **Never**.
+7.  Click **Create budget**.
 
 ## Assigning resources to a budget
 
@@ -107,7 +108,18 @@ Alerts fire once per threshold crossing. They reset when an admin increases the 
 
 ## Resetting and adjusting budgets
 
-Admins can increase or decrease a budget's credit limit at any time from `Settings` → `Budgets`. If you need to restart tracking spend from zero, you can reset the budget's spend when editing it.
+Admins can increase or decrease a budget's credit limit at any time from `Settings` → `Budgets`. To reset spend, edit the budget and click **Reset usage**. You can click **Undo** before saving. The reset takes effect when you click **Save changes** and leaves the next scheduled reset date in place.
+
+### Scheduling automatic resets
+
+If your workspace shows **Reset frequency**, you can set it when creating or editing a budget.
+
+-   **Never** (default) leaves resets to a workspace admin.
+-   **Monthly** resets on the first day of every month.
+-   **Quarterly** resets on January 1, April 1, July 1, and October 1.
+-   **Annual** resets on January 1.
+
+Scheduled resets occur at midnight UTC. A reset clears the budget's usage and restores its full limit. Unused credits don't carry over, and there is no weekly option. The **Reset** column shows the frequency and next reset date. Changing the frequency updates the schedule and keeps current usage in place until the next reset.
 
 ## Deleting a budget
 
