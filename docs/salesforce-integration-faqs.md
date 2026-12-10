@@ -21,7 +21,7 @@ To connect Clay to Salesforce, your Clay user needs:
 2.  Manage User Data via APIs
 3.  Perform Requests Anytime (refresh\_token, offline\_access)
 
-An OAuth user must set up the initial connection. After that, any user in your Clay workspace can use the integration.
+An OAuth user must set up the initial connection. After that, by default, any member of your Clay workspace can use that Salesforce connection. On Enterprise plans, workspace admins and the member who added the connection can limit a Salesforce connection to specific people and groups — see [Can I give some Clay users read-only Salesforce access and others write access?](#can-i-give-some-clay-users-read-only-salesforce-access-and-others-write-access)
 
 **Connection Scope and Permissions**
 
@@ -53,6 +53,26 @@ You cannot restrict individual tables to specific Salesforce objects or fields. 
 If you need different tables to have different levels of access — for example, one table that can only read and another that can write — create separate Salesforce connections authenticated as different Salesforce users, each with the appropriate Salesforce permissions. Then select the correct connection when setting up each table's actions.
 
 For guidance on creating a Salesforce integration user with scoped access, see [Creating a restricted Salesforce user](https://university.clay.com/docs/creating-a-restricted-salesforce-user).
+
+## Can I give some Clay users read-only Salesforce access and others write access?
+
+Yes, by combining two controls. A Salesforce connection in Clay has no read-only or read/write setting of its own:
+
+-   **What a Salesforce connection can read or write** is set in Salesforce, by the permissions of the Salesforce user the connection authenticates as (the signed-in user for **User Sign In**, or the **Run As** user for **Client Credentials**).
+-   **Which Clay users can use a Salesforce connection** is set in Clay, by the connection's access setting in `Settings` → `Connections`. By default, every Salesforce connection is shared with `Anyone in the workspace`.
+
+A workspace can have more than one Salesforce connection, so you can set up one Salesforce connection for read-only Clay users and another for Clay users who are allowed to write to Salesforce:
+
+1.  **In Salesforce, set up two Salesforce users** — one whose profile or permission sets grant only **Read** on the objects and fields Clay uses, and one that also grants **Edit** (and **Create**, if Clay should create records). See [Creating a restricted Salesforce user](creating-a-restricted-salesforce-user.md).
+2.  **In Clay, add a Salesforce connection for each Salesforce user** in `Settings` → `Connections`. Give each connection a clear name, such as "Salesforce – read only" and "Salesforce – read/write".
+3.  **Restrict the read/write Salesforce connection (Enterprise plans).** In `Settings` → `Connections`, find the read/write Salesforce connection, choose `Specific people and groups` under access settings, add the members or user groups who are allowed to write to Salesforce, and click `Save`.
+4.  **Leave the read-only Salesforce connection set to `Anyone in the workspace`**, so every member can look up and import Salesforce records.
+
+Members who aren't on a Salesforce connection's access list don't see that connection when they set up Salesforce columns, sources, or workflows. For the full list of what restricted members can and can't do — including running existing columns that already use the connection — see [Access settings for connections](access-settings-for-connections.md).
+
+**Connection access settings are available on Enterprise plans.** In workspaces on other plans, every Salesforce connection is shared with `Anyone in the workspace`: all members can select either Salesforce connection, and Salesforce enforces what each connection can actually read or write. If you're on an Enterprise plan and don't see access settings on your Salesforce connections, contact Clay support.
+
+**Salesforce license cost:** You don't need a full Salesforce user license for each Clay connection. **Client Credentials** connections work with Salesforce Integration User and API-only licenses — see [What Salesforce license type is required to connect Clay?](#what-salesforce-license-type-is-required-to-connect-clay)
 
 ## How much data does Clay read from Salesforce, and can I limit it to only the records I enrich?
 
@@ -193,16 +213,16 @@ Once the value is in a filterable Text field, it will appear in the Clay Lookup 
 
 ## Why are some Salesforce fields missing from the Object Field(s) selector in the Lookup Record action?
 
-If a Salesforce field is visible in your Salesforce UI but doesn't appear in the **Object Field(s)** list in Clay's Lookup Record action — the list of fields you can select to *return* from the lookup — the most common cause is **field-level security (FLS)**.
+**Object Field(s)** lists the Salesforce fields you can match on. For each field you select, map a Clay column or enter a value in the corresponding **[field name] to search for** input.
 
-Clay populates the Object Field(s) list by calling Salesforce's object describe API with the connected Salesforce user's credentials. Salesforce's describe API respects FLS: fields that the connected user does not have **Read** access to are not returned, so they never appear as selectable options in Clay. This is distinct from the [search-field picker issue above](#why-is-a-salesforce-field-not-appearing-in-the-lookup-record-field-picker), which is a data-type restriction; the Object Field(s) selector is filtered by what the connected user can actually access.
+The lookup returns all fields on each matching record that the connected Salesforce user can read. Open a result cell and add the returned field you need as a column.
+
+Clay populates the Object Field(s) list by calling Salesforce's object describe API with the connected Salesforce user's credentials. Salesforce's describe API respects field-level security (FLS): fields that the connected user does not have **Read** access to are not returned, so they never appear as selectable options in Clay. The picker also applies [field-type and filterability restrictions](#why-is-a-salesforce-field-not-appearing-in-the-lookup-record-field-picker).
 
 **How to fix it:**
 
 1. **Update field-level security in Salesforce.** Ask a Salesforce admin to go to `Setup` → `Profiles` (or `Permission Sets`) → find the profile or permission set assigned to the connected Salesforce user → `Object Settings` → select the relevant object (for example, `Contact`) → `Field Permissions`. Enable **Read** access for each field that should appear in Clay.
 2. **Refresh the field list in Clay.** After the permission change is saved, open the Lookup Record column in your Clay table and click **Refresh fields**. This re-fetches the object's field definitions from Salesforce and adds the newly accessible fields to the Object Field(s) selector.
-3. **Add the fields to your lookup.** Once the fields appear in the **Object Field(s)** dropdown, select each one you want returned. Fields not added here are not returned by the lookup, even if the connected user now has access to them.
-
 **To confirm which Salesforce user your connection is authenticated as**, go to `Settings` → `Connections` → `Salesforce`, click `…` next to your connection, and select `Test Connection`. Clay displays that user's email address — confirm the user has the correct FLS permissions for the fields you need.
 
 ## Why are some Salesforce fields missing from the Map fields panel in the Update Record or Create Record action?
@@ -498,7 +518,7 @@ The Salesforce **Lookup Record** action, when given the Salesforce Object ID of 
 
 1. In your Clay table, click **Add enrichment** and search for **Salesforce Lookup record**.
 2. Set **Salesforce Object** to match the object type you imported (for example, **Contact** or **Account**).
-3. Under **Object Field(s)**, select **Salesforce Object ID** (or any specific fields you want returned).
+3. Under **Object Field(s)**, select **Salesforce Object ID**.
 4. Under **Salesforce Object ID to search for**, select the `Id` column from your Clay table.
 5. Save and run the column. Click into any cell in the Lookup Record column to see and extract individual fields.
 
@@ -508,9 +528,15 @@ Make sure the Lookup Record column uses the **same Salesforce connection** as yo
 
 The connected Salesforce user may not have Read access to those fields. Salesforce field-level security (FLS) controls which fields the integration user can read — fields without Read permission are not returned by the lookup regardless of whether they exist in Salesforce. See [Why are some Salesforce fields missing from the Object Field(s) selector in the Lookup Record action?](#why-are-some-salesforce-fields-missing-from-the-object-fields-selector-in-the-lookup-record-action) for instructions on granting the necessary permissions.
 
-**Alternative: add the missing fields to your Salesforce list view**
+**For future imports: add the missing fields to your Salesforce list view**
 
-In Salesforce, edit the list view to include the fields you need, then re-run the source in Clay — new columns will be picked up on the next sync. For fields stored on a related object (such as Account Name on a Contact record), create a formula field on the Contact object that copies the related value, then add that formula field to the list view. See [Fields not in your Salesforce list view](salesforce-integration-overview.md#source-import-records-from-a-salesforce-list) in the Salesforce integration overview for details.
+Include the fields you need in the Salesforce list view before setting up the source. For fields stored on a related object (such as Account Name on a Contact record), create a formula field on the Contact object that copies the related value, then add that formula field to the list view. See [Fields not in your Salesforce list view](salesforce-integration-overview.md#source-import-records-from-a-salesforce-list) in the Salesforce integration overview for details.
+
+## How do I route form submissions from a webhook table to Salesforce?
+
+Send form submissions as JSON to a [Monitor webhook](webhook-integration-guide.md#creating-a-table-with-webhook). In the table, map the fields you need, add enrichment columns, then add a Salesforce **Create Record**, **Update Record**, or **Create or Update Record** action. Reference the enrichment results in the Salesforce action so it waits for the data it needs. Enable Auto-run for the table and the relevant columns.
+
+The time from form submission to Salesforce write depends on the enrichment steps. If the write fails, open the Salesforce cell’s error details and check the connected user’s permissions, the object’s required fields, and Salesforce duplicate rules. To monitor recurring column errors, see [Table alerts](table-alerts.md).
 
 ## Will Clay create duplicate records in Salesforce?
 
@@ -747,8 +773,8 @@ Add a **conditional run** to your Update Record column to skip records that matc
 
 A run condition on an Update Record column evaluates values already present in your Clay table — it cannot read Salesforce field values directly at run time. If the field you want to gate on (such as Account Status) is not already a column in your table, add a **Lookup record** column to pull it in:
 
-1.  In the Lookup record column settings, select the Salesforce object (for example, Account) and add the field to **Object Field(s)**.
-2.  Run the column to populate values for each row.
+1.  In the Lookup record column settings, select the Salesforce object (for example, Account) and match on **Salesforce Object ID** using your record ID column.
+2.  Run the column, open a result cell, and add the field you want to check as a column.
 
 If your table already imports the field from a Salesforce list source, skip this step — the value is already in your table.
 
@@ -999,7 +1025,14 @@ To connect to a Salesforce sandbox:
 2.  Click `Add connection` and search for `Salesforce`.
 3.  Under `User Sign In`, click `Sign in with Salesforce sandbox` and complete the OAuth sign-in flow.
 
-Once connected, select your sandbox connection when adding any Salesforce enrichment or source in your Clay tables.
+Once connected, select your sandbox connection when adding any Salesforce enrichment or source in your Clay tables. When you're ready to go live, switch the account selected in each Salesforce action column from your sandbox connection to your production Salesforce connection.
+
+**Keeping Salesforce sandbox test data out of Audiences:** Using your Salesforce sandbox connection in Salesforce actions in your Clay tables (such as Lookup record, Create record, or Update record) does not import anything into Clay Audiences and does not change which Salesforce account Audiences syncs from. Audiences only imports records from the one Salesforce account connected as its Salesforce source. To test Salesforce workflows in your sandbox without syncing sandbox test data into your production audiences, use the sandbox connection only in your Clay tables and connect your production Salesforce org as the Audiences Salesforce source.
+
+If you do connect your Salesforce sandbox as the Audiences Salesforce source, keep the following in mind:
+
+-   **Switching Audiences from sandbox to production means rebuilding your imports.** Audiences uses one connected Salesforce account at a time, and an existing Audiences Salesforce import can't be moved to a different Salesforce org. To move to production, disconnect the sandbox from Audiences, then set up your imports and field mappings again on the production account — see [How do I switch the Salesforce account connected to Audiences?](audiences.md#how-do-i-switch-the-salesforce-account-connected-to-audiences-for-example-from-a-sandbox-to-production).
+-   **Sandbox records stay in Audiences after you disconnect.** People, companies, and other records imported from the sandbox remain in Audiences, marked as unsynced, until you archive them — see [How do I remove records from an audience?](audiences.md#how-do-i-remove-records-from-an-audience).
 
 **Can Clay be connected to a Salesforce sandbox and Salesforce production at the same time?** Yes, for Clay tables. Your Salesforce sandbox connection and your Salesforce production connection are separate connections in `Settings` → `Connections`, and both can be active in the same workspace at the same time. A common testing setup is one table that pulls sandbox data using the sandbox connection, and a separate table that pulls production data using the production connection. Choose the connection for each Salesforce action or source from its account dropdown. Two things to keep in mind:
 
@@ -1295,6 +1328,21 @@ In Salesforce, open the App Launcher and search for **Enrichment Menus**. Create
 5.  Save the layout.
 
 The **Launch Enrichment** button now appears on records of that object type. When a Salesforce user clicks it, the record is sent to your Clay webhook table for enrichment, and results are written back to Salesforce.
+
+## Can I install the Clay Salesforce package in a Salesforce sandbox?
+
+Yes. You can install the Clay Salesforce managed package in a Salesforce sandbox org as well as in production. The Clay Salesforce package is available on **Enterprise plans**, and a Salesforce admin needs to run the install.
+
+The Clay package installation link you get from your Clay account team or Clay support usually points to Salesforce's production login (`login.salesforce.com`). If you open that link while you're signed in to a sandbox, the install won't land in your sandbox. To install the Clay Salesforce package in a sandbox:
+
+1.  Take the installation link and replace `login.salesforce.com` with `test.salesforce.com`. Keep the rest of the link, including the `p0=` package ID, exactly the same. If you're not sure you have the right link, ask Clay support for the sandbox installation link.
+2.  Open the edited link and sign in with your **sandbox** credentials.
+3.  Confirm you're in the correct sandbox org, then click **Install**.
+4.  Continue with Step 2 onward in [How do I install the Clay Salesforce package to get the Launch Enrichment button on records?](#how-do-i-install-the-clay-salesforce-package-to-get-the-launch-enrichment-button-on-records) (permission sets, webhook table, Enrichment Menu, and page layouts) inside the sandbox.
+
+**If your sandbox uses a custom domain:** if the `test.salesforce.com` link doesn't open your sandbox, swap in your sandbox's own My Domain URL (for example, `yourcompany--sandboxname.sandbox.my.salesforce.com`) in place of `test.salesforce.com`, again keeping the `p0=` package ID the same.
+
+If the sandbox installation still fails, send Clay support the exact error message Salesforce shows.
 
 ## Why aren't enrichment notifications being sent after I use the Launch Enrichment button in Salesforce?
 

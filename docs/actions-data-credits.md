@@ -2,7 +2,7 @@
 title: Actions & Data Credits
 description: Learn about credits, the virtual currency system used for running
   actions in Clay.
-last_synced: 2026-05-11T17:47:40.000Z
+last_synced: 2026-12-08T16:34:19.199Z
 ---
 
 # Actions & Data Credits
@@ -73,6 +73,7 @@ Features that use an Action:
 -   Using formulas for scoring and normalization.
 -   Sculptor.
 -   Creating audiences (only the export counts).
+-   Sending or copying rows to another Clay table with **Send table data** (enrichments that run on those rows in the destination table are charged as usual).
 
 ### How many Actions do I need?
 
@@ -80,6 +81,7 @@ Your Actions capacity is determined by your plan tier. Plan tiers are designed s
 
 | Plan | Actions/month | Best for |
 | --- | --- | --- |
+| Flex | 3,000 | Occasional campaigns under 1,000 records |
 | Launch | 15,000 | Enriching ~10,000 records/year |
 | Growth | 40,000 | Enriching ~50,000 records/year |
 | Enterprise | 100,000+ | Enriching millions of records/year |
@@ -106,7 +108,16 @@ Clay connects to 150+ data and AI providers. When you purchase data from these p
 
 If you already subscribe to data providers (ZoomInfo, Apollo, Clearbit, etc.) or AI providers (Anthropic, Claude, ChatGPT), connecting your API keys to Clay will eliminate the **Data Credit** cost. Note that an Action will still be consumed.
 
-When you use your own external API key in Clay, the AI usage and costs are billed directly by that external provider — not through Clay credits. Clay does not track the dollar amounts charged by the provider — to see how much you've spent with Anthropic, OpenAI, or another provider, go directly to your console or dashboard in that provider's platform. What Clay does show is how many **Actions** and Data Credits your keys consumed: go to **Settings → Usage → Integrations tab** and expand any integration to see a breakdown by individual API key (Clay-managed or personal).
+When you use your own external API key in Clay, the AI usage and costs are billed directly by that external provider — not through Clay credits. Clay does not track the dollar amounts charged by the provider — to see how much you've spent with Anthropic, OpenAI, or another provider, go directly to your console or dashboard in that provider's platform. AI runs that use your own AI provider key don't consume Data Credits. The Integrations tab (`Settings` → `Usage` → `Integrations`) only lists usage that consumed Data Credits or Actions. If a run on your own key consumed neither on your plan, it doesn't appear there at all. If it consumed Actions, it appears under the **Artificial Intelligence** integration. Either way, the Integrations tab doesn't show how many requests Clay sent to your provider or what the provider charged.
+
+#### Tracing an unexpected bill from your own OpenAI or Anthropic key
+
+If your AI provider (such as OpenAI or Anthropic) bills you more than you expected for usage from Clay, use these steps to find where the requests on your key came from:
+
+1.  **Find every table that uses the key.** Go to `Settings` → `Connections` and find the connection for your key. The **Resources** column shows how many resources use each connection. Click the `…` menu next to the account and select **View resources** to see the full list of workbooks, tables, functions, and Claygents that use it. The **View resources** option only appears when at least one resource uses the connection.
+2.  **Compare the same scope.** A connection is shared across the workspace, so your provider's usage dashboard for that key includes requests from every table, workflow, and Claygent in the workspace that uses the connection — not just one table. Make sure you're comparing the same date range on both sides.
+3.  **Expect more requests than rows.** A single row can send more than one request to your provider: a Claygent run can make up to 20 model calls per row (one per step), and requests rejected for rate limits are retried automatically. Each attempt counts as a separate request on your provider's dashboard.
+4.  **Check the dollar amount with your provider.** Clay doesn't show the amount your provider billed. Open your provider's usage page, filter it to the same date, and break it down by model to see which model drove the charge.
 
 #### Clay-managed providers vs. accounts you must bring
 
@@ -174,19 +185,19 @@ Two options:
 
 ### Data Credits for AI
 
-Data Credit pricing varies for AI models in [Use AI](https://www.clay.com/university/guide/use-ai-integration-overview), with rates determined by which model you select. Find out more in [AI pricing](https://university.clay.com/docs/ai-pricing) doc.
+Data Credit pricing varies for AI models in [Use AI](https://university.clay.com/docs/use-ai-integration-overview), with rates determined by which model you select. Find out more in [AI pricing](https://university.clay.com/docs/ai-pricing) doc.
 
 -   Data Credit costs are based on prompt and token usage.
 -   You can control spending by setting custom budgets for each run.
 
 ## Action and Data Credit usage
 
-To see detailed Data Credit consumption across your workspace, workbooks, and tables, visit the **credit usage** dashboard:
+To see detailed Data Credit consumption across your workspace, workbooks, and tables, open the `Usage` page:
 
 1.  Click your account name in the corner
 2.  Go to `Settings` → `Usage`.
 
-For a complete guide on tracking and analyzing your Data Credit spend, see [this doc](https://www.clay.com/university/guide/credit-usage).
+For a complete guide on tracking and analyzing your Data Credit spend, see [this doc](https://university.clay.com/docs/credit-usage).
 
 ### Workbook credit limits (Enterprise only)
 
@@ -196,8 +207,8 @@ Admins can set **Data Credit spend limits** for individual workbooks to control 
 
 **How to enable workbook credit limits:**
 
-1.  Open your workbook. In the settings panel, under `Credit spend limit`, click `Manage`.
-2.  Toggle `Enabled credit spend limit` and add a number to `Workbook limit`.
+1.  Open your workbook. In the settings panel, under `Workbook credit limit`, click `Manage`.
+2.  Toggle `Enable workbook credit limit` and add a number to `Workbook limit`.
 3.  Click `Save changes`.
 
 Once enabled, all Actions run within that workbook will contribute to the workbook's Data Credit spend. When the limit is reached, you'll see an error message preventing further Actions from running.
@@ -205,6 +216,22 @@ Once enabled, all Actions run within that workbook will contribute to the workbo
 **Note:** Only workspace admins can modify workbook Data Credit limits. Editors and Viewers cannot manage Data Credit limits, even if they have editing access to the workbook.
 
 For complete documentation on credit spend limits—including default workspace limits, notifications, and behavior when limits are reached—see the [Credit spend limits FAQ](https://university.clay.com/docs/credit-spend-limits-faq).
+
+### Workflow credit limits
+
+_Workflow credit limits are available on Enterprise plans._
+
+A credit limit can also be set on an individual workflow, capping the Data Credits that workflow's runs can spend.
+
+**How to set a workflow credit limit:**
+
+1.  Open the workflow and go to `Workflow settings`.
+2.  Under `Credit limit`, switch the setting on and enter the number of credits in the `Credit limit` field.
+3.  Click `Save changes`.
+
+Spend builds up across that workflow's runs, and `Credits spent` in the same section shows the running total. When the limit is reached, credit-consuming steps stop and the run reports that the workflow has reached its limit — the workflow itself stays editable. `Reset spend` returns the counter to zero without changing the limit; click `Save changes` afterward to apply the reset.
+
+**Note: A workflow started from a Clay table spends against that table's limit rather than the workflow's.** Spend from a function or subworkflow the workflow calls counts against the workflow that started the run.
 
 ### Credit budgets (Enterprise, open beta)
 
@@ -253,16 +280,16 @@ _Note: Renewal is scheduled for the subscription’s billing timestamp, shown in
 
 ## Managing your plan and credits
 
-You can adjust your Clay plan, Actions, and Data Credits at any time to match your usage needs. For complete details on plan features, pricing, and billing management, see [Plans & billing](https://www.notion.so/Plans-billing-1537e66eb014807e86a3e586aeb7c164?pvs=21).
+You can adjust your Clay plan, Actions, and Data Credits at any time to match your usage needs. For complete details on plan features, pricing, and billing management, see [Plans & billing](https://university.clay.com/docs/plans-and-billing).
 
 ### Upgrade your plan or add more credits
 
 If you need ongoing increases in capacity:
 
 1.  Go to `Settings` → `Plan & billing`.
-2.  Click `Upgrade` (on a free plan) or `Switch plan` (on a paid plan) to upgrade your plan tier, or adjust your Actions and Data Credits limits.
+2.  Open `Plan options` and select `Switch plan`. On a Free or trial plan, select `Upgrade` from the same menu.
 3.  Select the higher tier or credit amount that fits your needs.
-4.  Click `Upgrade` to confirm.
+4.  Click `Review changes`. For an immediate self-serve upgrade, select `Continue to payment` and complete checkout.
 
 Your new plan or credit limits will activate immediately, and any applicable charges will be applied to your billing cycle.
 
@@ -281,12 +308,36 @@ Credits are added to your balance immediately upon purchase. Top-ups do not chan
 
 **Note:** One-time top-ups have a **30% premium** on modern plans (**50% premium** on legacy plans). Top-up credits are subject to your plan’s rollover rules. On monthly plans, the 2× cap applies: at your next renewal, your total balance cannot exceed 2× your monthly credit limit, and any credits above that cap are dropped — including credits you purchased. For example, on a plan with 2,500 credits/month, your maximum balance at renewal is 5,000; if you buy a 15,000-credit top-up and don't spend it all before renewal, only up to 5,000 credits carry over. Check your current balance and upcoming renewal date before purchasing a large top-up. For regular needs, upgrading your Data Credits tier is more cost-effective.
 
+### **Set up automatic top-ups**
+
+Automatic top-ups buy Data Credits for you whenever your balance falls to or below a threshold you choose, so a run in progress keeps going instead of stopping when the balance empties. They're available to workspace admins on any paid self-serve plan (not on Free, Trial, or Enterprise plans), and they charge the default credit card on your account.
+
+To turn them on:
+
+1.  Go to `Settings` → `Usage`.
+
+2.  Click `Set up auto top-ups`.
+
+3.  Set your trigger threshold — the balance at or below which a top-up fires. It needs to be at least 15% of the Data Credits your plan includes each subscription cycle.
+
+4.  Set the amount to buy per top-up, in Data Credits. The minimum is 250 credits on every plan, the same as a one-time top-up.
+
+5.  Optionally, set a daily spend limit to cap how much automatic top-ups can charge in a rolling 24-hour period.
+
+You can edit any of these settings, or turn automatic top-ups off, from the same place at any time.
+
+Charges go through as soon as your balance crosses the threshold. If your threshold sits above your current balance when you enable it, Clay tops up repeatedly until the balance clears the threshold, staying within your daily spend limit.
+
+One-time and automatic top-ups share the same allowance: together they can add up to 4× your monthly Data Credit allocation, or 10× on the Flex plan. Topped-up Data Credits carry the same 30% premium either way (50% on legacy plans), join your main balance, and follow the same rollover and expiry rules as the credits your plan includes.
+
+**Note:** To keep spend predictable, each top-up is capped at $1,000, with a $5,000 maximum across all top-ups in any rolling 7-day window.
+
 ### Downgrade or cancel your plan
 
 To downgrade your Clay workspace plan:
 
-1.  Click your profile picture in the top-right corner and select `Settings`.
-2.  Navigate to `Plan & billing` and click `Switch plan` (or `Upgrade` if you're currently on a free plan).
+1.  Click your profile picture in the bottom-left corner of the sidebar and select `Settings`.
+2.  Go to `Plan & billing` → `Plan options` → `Switch plan`.
 3.  Choose the plan you'd like to downgrade to and confirm your selection.
 
 **If you downgrade:**
@@ -364,6 +415,29 @@ You can either:
 
 You don't need to change your Actions tier.
 
+### What happens to my table if I run out of Data Credits in the middle of a run?
+
+If your workspace's Data Credit balance runs out while an enrichment column is running, the remaining cells in that column don't run. Each of those cells shows the status **Not enough Clay credits 😢**. Click a cell to open the cell details panel, which says "Oh no! Looks like you ran out of credits. Please click the link below to get more." Cells with the "Not enough Clay credits" status count as errored in the column progress bar. You are not charged Data Credits for these cells. Results in cells that finished before your balance ran out stay in your table.
+
+Adding credits — whether through a one-time top-up, a plan upgrade, or your plan's monthly renewal — does not automatically re-run enrichments that were skipped or errored because of insufficient credits. Those cells remain in their errored state and will not retry on their own.
+
+To finish the run after you run out of Data Credits:
+
+1.  Add Data Credits. Either buy a one-time top-up (`Settings` → `Usage` → `Add one-time data credits`, see [Purchase one-time Data Credit top-ups](#purchase-one-time-data-credit-top-ups)) or upgrade your Data Credits tier in `Settings` → `Plan & billing`.
+2.  Right-click the enrichment column header, click **Run column**, and choose **Run [N] empty or out-of-date rows**. This option includes every cell that hasn't run yet or ended in an error, including cells showing "Not enough Clay credits," so you don't need to select those rows by hand.
+
+### Are Data Credits charged for enrichment cells that show an error?
+
+Cells that show **Not enough Clay credits 😢** aren't charged Data Credits. Most other enrichment errors aren't charged either. For example, if an enrichment fails because of a provider or platform problem during the run, the credits held for that cell are returned to your balance automatically.
+
+A few error types are still charged Data Credits:
+
+-   The enrichment returns invalid output data.
+-   The enrichment returns an **Empty response**.
+-   The enrichment can't find the table, row, or column it writes its results to (for example, because it was deleted before the cell ran).
+
+To check what a single cell cost, click the cell and look at **Charged** at the bottom of the cell details panel. To retry errored cells, right-click the column header, click **Run column**, and choose **Run [N] empty or out-of-date rows**.
+
 ### What happens if I run out of Actions but not Data Credits?
 
 You must upgrade to a higher action tier. Actions cannot be topped up separately because they're tied to your action tier's capacity.
@@ -379,6 +453,8 @@ Actions represent fixed platform capacity tied to your action tier. To get more 
 Actions reset each billing cycle and don't roll over, since they reflect the platform capacity your plan includes. Each plan includes enough Actions to cover 90% of customer usage, and if you need more, you can increase your Action tier.
 
 Data Credits work more like a currency and do roll over. The billing interval determines the standard rule, including for legacy Starter, Explorer, and Pro plans. Monthly paid plans have a total balance cap of 2× the monthly allotment, including the new grant. Annual plans can carry unused credits up to 15% of the annual allotment at an eligible renewal. A plan name such as Launch, Growth, or Pro does not establish the billing interval. See [Rollover Data Credits](#rollover-data-credits) for examples and eligibility.
+
+**Free plan:** When you upgrade to a paid plan, your remaining Free plan Data Credits expire and your balance is set to your new plan's Data Credit allotment.
 
 **Trial plans:** Trial Data Credits are handled differently — see the [*I have a trial, when do the Data Credits expire?*](#i-have-a-trial-when-do-the-data-credits-expire) section below for details.
 
@@ -444,6 +520,8 @@ There are two ways to check your credit renewal date:
 
 When your plan renews, Data Credits are updated via a payment-processor webhook and typically appear within a few minutes of your renewal timestamp. If credits haven't updated shortly after the renewal time shown in your billing settings, wait a few minutes and refresh the page.
 
+**If your workspace is set up with "Send invoice" billing:** Credits appear either when your renewal invoice is issued or after it is paid, depending on your billing arrangement with Clay. Invoice billing is configured by Clay's billing team — you cannot change this setting from within your workspace. If credits haven't appeared at renewal and you have an outstanding invoice, paying that invoice will trigger the credit refresh. Contact [Clay support](https://app.clay.com) if you have questions about your billing setup.
+
 ### Why are Data Credits being deducted unexpectedly?
 
 Common causes:
@@ -458,6 +536,22 @@ Common causes:
 -   Turn off `Auto-run` when not needed.
 -   Pause AI columns that aren't providing value.
 -   Check table settings before re-running enrichments.
+
+### Why was I charged for several automatic top-ups in a row?
+
+If automatic top-ups are on (`Auto top-ups` in `Settings` → `Usage`), Clay buys Data Credits every time your Data Credit balance drops below the threshold you set. Automatic top-ups run one at a time: after each one completes, Clay checks your balance again, and if it is still below the threshold — for example, because a large run is still spending credits — another automatic top-up is triggered. Each automatic top-up is a separate charge to your card.
+
+This means one large run can trigger several automatic top-ups within minutes. For example, an AI column run on 1,000+ rows can spend more than a plan's entire monthly allowance in a single run. On a plan with 2,500 Data Credits per month, a threshold of 375 credits, and 250 credits per automatic top-up, a run that keeps spending after your balance falls below 375 triggers a new automatic top-up each time the balance drops below 375 again. If that happens five times, you see five separate charges, adding 1,250 Data Credits in total (5 × 250).
+
+The following limits cap how much automatic top-ups can charge:
+
+-   **Daily spend limit** (optional): the maximum automatic top-ups can charge in any rolling 24-hour period, if you set one in your `Auto top-ups` settings.
+-   **Rolling 7-day limit:** automatic top-ups can't charge more than $5,000 in any rolling 7-day period.
+-   **Monthly purchase limit:** shared with one-time top-ups.
+
+To find what spent the credits, open `Settings` → `Usage` and check which table and column used the most Data Credits. Make sure the date range you select covers your whole billing period — a shorter range (for example, only the last two days) won't include earlier spend that reduced your balance.
+
+To avoid repeated automatic top-up charges from a large run, test new columns on a small batch first, set a daily spend limit, or turn off automatic top-ups in `Settings` → `Usage`.
 
 ### What happens when I downgrade or cancel my plan?
 
@@ -483,7 +577,7 @@ In some situations, Clay's support team can manually restore Data Credits that w
 
 -   **Accidental usage**: If credits were consumed unintentionally (for example, by a run you did not mean to trigger), support may grant a one-time exception.
 -   **Reactivating a paid plan after a lapse**: If you let a subscription lapse and then reactivate a paid plan, credits forfeited during the lapse may be eligible for restoration. Contact support after reactivating to request a review.
--   **Missing rollover credits after a plan upgrade**: If credits you expected to carry over are missing after upgrading your plan, contact support — this can be verified and manually corrected.
+-   **Missing rollover credits after a plan upgrade**: On a self-serve upgrade with a prorated invoice credit, your Data Credit balance is reset to the new plan's allotment and unused credits are credited to your invoice instead of carried over — check the first invoice of your new plan for the credit (see [Is upgrading my plan prorated?](plans-and-billing.md#is-upgrading-my-plan-prorated)). If credits you expected to carry over are missing after any other upgrade, contact support — this can be verified and manually corrected.
 
 **What support cannot restore:**
 
@@ -505,6 +599,10 @@ To get the most out of your trial credits, use them before your trial ends.
 
 No. Exporting data to CSV does not consume an Action or any Data Credits. CSV export is a simple data download operation and does not count as platform usage or GTM execution.
 
+### Does Send table data consume Actions or Data Credits?
+
+No. Using **Send table data** to send a record to another Clay table — copying its existing values into a new or existing row in the destination table — does not consume any Actions or Data Credits. Only enrichments or other action columns that run on the copied rows in the destination table consume Actions and Data Credits. To avoid re-enriching copied rows, turn off auto-run on enrichment columns in the destination table before sending. See [Send table data](send-table-data.md) for details.
+
 ### Does Salesforce Lookup Record consume an Action credit?
 
 No. **Lookup Record** operations — such as `Salesforce > Lookup Record` — read data from your CRM into Clay and are treated as CRM imports. They do not consume Action credits. This holds even when the lookup returns **No Records Found**.
@@ -516,3 +614,7 @@ Only CRM **write** operations consume Actions: Create Record, Update Record, Ups
 Yes. Clay charges **1 Action** (and the associated Data Credits) per enrichment row run, regardless of whether that person has been enriched in another table. There is no cross-table deduplication — each row runs independently. If the same contact appears in two tables and you run an enrichment such as Enrich Person in both, you will be charged for each run separately.
 
 **To avoid double-charging on overlapping lists:** Merge your lists into a single table first and use the **Dedupe** feature (click a text, email, or URL column header → **Dedupe**) to remove duplicate entries based on a unique identifier such as a profile URL or email address. Enriching the merged, deduplicated table ensures each person is processed and charged only once.
+
+### **What happens if an automatic top-up payment fails?**
+
+Data Credits are granted once payment succeeds, so a declined charge won't add credits — and rather than retry the card, Clay turns automatic top-ups off. Update your card in `Settings` → `Plan & billing`, then re-enable automatic top-ups in `Settings` → `Usage`. A missing billing address can also block a top-up, so add one there if your card details are already up to date.

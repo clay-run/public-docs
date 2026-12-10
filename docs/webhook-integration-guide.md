@@ -2,7 +2,7 @@
 title: Webhooks in Clay
 description: Real-time data updates enabling application integrations and
   automated workflows.
-last_synced: 2026-04-26T01:40:54.241Z
+last_synced: 2026-11-19T07:30:15.548Z
 ---
 
 # Webhooks in Clay
@@ -24,6 +24,8 @@ Your table updates instantly with new data, eliminating manual entry. This featu
     -   **cURL:** Paste the cURL command into your command line to send data directly to Clay.
 4.  Optionally, add authentication token. To secure your webhook, you can include an authentication token in the header of your request. Clay's webhook authentication header is named `x-clay-webhook-auth`; each webhook table generates its own unique token.
     -   Make sure to copy the token immediately, as you can only access authentication tokens once.
+5.  Optionally, add an idempotency key. Include a stable ID of 1 to 250 characters, such as an event ID or object ID, under the header key `x-clay-webhook-idempotency-key`. Repeated deliveries with the same idempotency key keep the latest payload instead of adding duplicate rows. For details, see [Use an idempotency key to stop retries from creating duplicate rows](#use-an-idempotency-key-to-stop-retries-from-creating-duplicate-rows).
+    -   Idempotency keys don't work on tables with auto-delete enabled.
 
 ## Limits
 
@@ -76,6 +78,12 @@ Each POST creates one new row in the Clay table. If Auto-run is on for the table
 
 **Do I need a Clay API key to send data from Workato or another middleware tool into a Clay table?** No. Clay webhook URLs don't use a Clay API key — neither the **API key (legacy)** from `Settings` → `Account` → `API key (legacy)` nor a key created on the **API and CLI** page. The only authentication a Clay webhook uses is its optional `x-clay-webhook-auth` token. If you're trying to trigger a Clay table from a middleware tool with an API key, send the data to the table's webhook URL as described in the steps above instead.
 
+### Can a webhook table return enriched data to a web form?
+
+A Monitor webhook table acknowledges receipt. Its response contains no enrichment results. Enrichments run asynchronously. If the form needs data before the visitor submits it, use a separate lookup in the form’s backend for that step.
+
+For enrichment after submission, send the lead to the webhook table and use an HTTP API column to post the processed data back to your system. Reference the required upstream enrichment columns and use an [Only run if condition](conditional-runs.md#running-a-downstream-action-only-after-all-upstream-columns-have-finished) or a per-row formula that marks when the required values are present. If a required result is empty, that row can still need follow-up. See [retrying a missing callback](http-api-integration-overview.md#how-do-i-recover-a-missing-callback) or [routing form submissions to Salesforce](salesforce-integration-faqs.md#how-do-i-route-form-submissions-from-a-webhook-table-to-salesforce).
+
 ### Send enriched data from Clay to a middleware tool
 
 1. In your middleware tool, set up a webhook trigger and copy the endpoint URL it provides.
@@ -106,33 +114,6 @@ There is no way to wait for the workflow to finish or return a custom response b
 **If you need results delivered back to your system:** Build an outbound step into the workflow itself — for example, an HTTP API call or a CRM update action — to push the processed results back to your external system once the run completes.
 
 ## FAQs
-
-### Can a Clay webhook table return enriched data in the same request, for real-time web form enrichment?
-
-No. A **Monitor webhook** table doesn't return enriched data in its webhook response. When your web form or backend POSTs a lead (for example, a work email) to the webhook URL, Clay acknowledges the request with a `200` response before any enrichment columns run, and that response doesn't include enrichment results. The enrichment columns run on the new row after Clay has responded, so a webhook table can't hand company data back to a live form step while the visitor is still filling out the form.
-
-**Recommended pattern for real-time form routing with a webhook table:**
-
-1.  **Before submit:** route the lead with a fast lookup in your own stack, such as a domain lookup on the work email.
-2.  **After submit:** send the lead to your Clay webhook URL for full enrichment.
-3.  **Get the results back:** add an **HTTP API** enrichment column at the end of the table that POSTs the enriched data to your endpoint (see [Send enriched data from Clay to a middleware tool](#send-enriched-data-from-clay-to-a-middleware-tool)). When it arrives, update routing or your CRM.
-
-### Is delivery of enriched results from Clay's HTTP API column to my endpoint guaranteed?
-
-No. When an **HTTP API** enrichment column sends enriched data to your endpoint, Clay retries a failed request only in specific cases:
-
--   **Retried by default:** `408`, `413`, and `429` status codes, plus the network errors `ETIMEDOUT`, `ECONNRESET`, and `ECONNREFUSED`.
--   **Number of retries:** 1 by default, configurable up to 5 with **Retry on failure** (see the [HTTP API guide](http-api-integration-overview.md#step-9-retry-on-failure)).
--   **Not retried by default:** other failures, such as a `500` response. Add them to **Status codes to retry** if you want Clay to retry them.
--   **After the last retry:** the cell shows an error, and Clay doesn't queue the request for later delivery.
-
-**To build your receiving endpoint for occasional missed or repeated deliveries:**
-
-1.  **Make your endpoint idempotent.** Send a key built from the row's own data, such as a lead ID or record ID, so a repeated request is harmless. See [Does Clay send a run ID or event ID with HTTP API requests?](http-api-integration-overview.md#does-clay-send-a-run-id-or-event-id-with-http-api-requests)
-2.  **Return a `2xx` response quickly.** The HTTP API column waits at most 100,000 ms (100 seconds) for a response.
-3.  **Check for missing results.** On your side, run a periodic check that flags leads with no result after your expected window, and re-deliver only those:
-    -   **Re-run the HTTP API cell** on the lead's existing row in Clay to send the request again.
-    -   **Or re-send the lead to the webhook URL.** Without an `X-Clay-Webhook-Idempotency-Key` header, the re-send creates a new row and runs the enrichments again, which consumes credits. With the same idempotency key and an identical body, Clay doesn't create a new row or re-run enrichments. In that case, re-run the HTTP API cell instead (see [Use an idempotency key to stop retries from creating duplicate rows](#use-an-idempotency-key-to-stop-retries-from-creating-duplicate-rows)).
 
 ### How can I see webhook logs?
 
@@ -257,7 +238,7 @@ To start receiving data in the duplicate, add a new webhook source to it: in the
 
 This is different from CRM sources such as HubSpot and Salesforce, which track every record they have ever imported and automatically skip any record they have already seen — even if you delete the row from the table.
 
-**To prevent the same record from being enriched multiple times,** enable [auto-dedupe](https://www.clay.com/university/guide/table-management-settings#auto-dedupe) on a column containing a unique identifier for your records (such as an email address or a CRM contact ID). When a second submission arrives with the same value in that column, auto-dedupe detects and removes the duplicate row.
+**To prevent the same record from being enriched multiple times,** enable [auto-dedupe](https://www.clay.com/university/guide/table-management-settings#auto-dedupe) on a column containing a unique identifier for your records (such as an email address or a CRM contact ID). When a second submission arrives with the same value in that column, auto-dedupe detects and removes the duplicate row. Use the default **Keep oldest row** option: the new duplicate is deleted before its enrichments run. With **Keep newest row**, the existing row is deleted instead, and auto-run enrichment columns run again on the new row, charging credits each time the same record is re-sent. See [Why did my deduplicated table use more credits than its row count?](table-management-settings.md#why-did-my-deduplicated-table-use-more-credits-than-its-row-count)
 
 **Note:** Auto-dedupe may not catch duplicates when two payloads arrive within milliseconds of each other. See the [simultaneous insert limitation](https://www.clay.com/university/guide/table-management-settings#auto-dedupe) in the auto-dedupe docs for details and workarounds.
 

@@ -1,7 +1,7 @@
 ---
 title: Launch and manage a campaign
 description: Set a campaign's schedule and credit budget, launch it, and pause, resume, or complete it as leads move through the sequence.
-last_synced: 2026-11-10T20:23:38.238Z
+last_synced: 2026-12-01T06:43:20.371Z
 ---
 
 # Launch and manage a campaign
@@ -10,7 +10,7 @@ Set a campaign's schedule and credit budget, launch it, and manage sending as le
 
 A campaign is ready to launch once it has a lead list, at least one sequence step, and at least one sender account. Launching starts sending on the schedule you've set and enrolls new leads as they arrive in your segment.
 
-From there, managing a campaign comes down to three controls: pause it to make changes, resume when you're ready, and complete it once you've got what you need. For the reporting side once it's live, see [Campaign analytics and replies](https://university.clay.com/docs/campaign-analytics-and-replies).
+From there, managing a campaign comes down to three controls: pause it to make changes, resume when you're ready, and end it once you've got what you need. For the reporting side once it's live, see [Campaign analytics and replies](https://university.clay.com/docs/campaign-analytics-and-replies).
 
 ## Schedule settings
 
@@ -62,7 +62,7 @@ When a budget hits its limit, campaigns drawing on it stop spending credits, whi
 When the campaign is ready, click `Launch campaign` at the top of the campaign page.
 
 1.  Clay checks the campaign. If anything's missing, it takes you to the tab that needs attention with the field flagged.
-2.  The `Launch campaign` modal opens. It confirms how many leads the campaign includes, flags a warning if the spam check graded your copy poorly, and shows the `Estimated total cost` in action credits and data credits. A campaign fed by a workflow has no lead total to price against, so it shows `Estimated cost per lead` in place of a total.
+2.  The `Launch campaign` modal opens. It confirms how many leads the campaign includes and shows the `Estimated total cost` in action credits and data credits. A campaign fed by a workflow has no lead total to price against, so it shows `Estimated cost per lead` in place of a total.
 3.  Click `Confirm and launch` to start sending.
 
 The checks that have to pass are:
@@ -73,6 +73,19 @@ The checks that have to pass are:
 -   `Message body is required`, and `Subject is required for new threads`, for every step in every variant.
 -   `Add at least one sender account`.
 -   `Select a sender field or set assignment to none` — only when you've set up per-lead sender assignment.
+-   `Improve your spam check score` — every variant that has copy and a share of leads needs a `Spam check` grade of `Looks good`. A variant graded `Needs work` or `High risk` blocks launch: Clay takes you to the `Sequence` tab and names the variant in the error (for example, `Variant B: Improve your spam check score`). Variants set to receive no leads aren't checked. To launch anyway, see [Launching with a low spam check score](#launching-with-a-low-spam-check-score).
+
+### Launching with a low spam check score
+
+If you accept the deliverability risk, you can launch a campaign even when a variant's `Spam check` grade is `Needs work` or `High risk`. Available to anyone launching a campaign from the campaign page.
+
+1.  Open the `Sequence` tab and expand `Spam check` in the left sidebar.
+2.  Tick `Launch without a passing score` at the top of the panel. The checkbox only appears while a spam check grade is blocking launch, and it's unchecked by default.
+3.  Click `Launch campaign`, then `Confirm and launch` in the `Launch campaign` modal.
+
+The checkbox skips only the spam check. Every other launch check — lead list, sender accounts, empty steps, and the rest — still has to pass. Emails with a low score are more likely to land in spam.
+
+**Note:** `Launch without a passing score` isn't saved on the campaign. It resets to unchecked when you reload the page, so tick it again if you reload before launching.
 
 ### What launch locks
 
@@ -94,24 +107,58 @@ From there, an enrolled lead:
 -   Stops early when the lead replies. An out-of-office auto-reply is recognized as such, so it doesn't end the lead's sequence the way a genuine reply does.
 -   Stays in the campaign for good. You can pause it, and pausing is how you stop sending to someone, but you can't remove it.
 
-## Pause, resume, and complete
+### Following a lead's status
+
+Each lead's progress is written to its feed on the `Activity` tab, and the `Lead status` filter narrows the feed to one kind of entry. Before a lead's first email goes out, its feed shows where enrollment stands:
+
+| Status | What it means |
+| --- | --- |
+| Pending enrollment | The lead has been picked up from the segment and is waiting to be added to the campaign. |
+| Enrolled | The lead’s emails are rendered and it’s in the campaign, sending on schedule. |
+| Enrollment failed | The lead couldn’t be added, so it isn’t receiving emails from this campaign. The entry’s Failure reason says why, and the lead is marked with an icon in the lead rail. Once you’ve fixed the cause, you can retry the enrollment — see [Retrying a failed enrollment](#retrying-a-failed-enrollment). |
+| Paused | The lead has stopped receiving emails, for example after leaving the segment. |
+
+Once sending starts, the lead's email events follow in the same feed: `Sent`, `Opened`, `Clicked`, `Replied`, `Bounced`, and `Unsubscribed`. For counts across the whole campaign rather than one lead, the `Lead status snapshot` on the `Analytics` tab groups every lead by where it stands. [Campaign analytics and replies](https://university.clay.com/docs/campaign-analytics-and-replies) walks through its buckets.
+
+### Retrying a failed enrollment
+
+A lead marked `Enrollment failed` has used up its enrollment attempts, so Clay stops trying to add it to the campaign. After you fix whatever the Failure reason points to, you can retry the enrollment from the campaign's `Activity` tab. Retrying makes the lead eligible to enroll again, and Clay attempts the enrollment again on a later run.
+
+To retry one lead:
+
+1.  Open the campaign's `Activity` tab and select the failed lead in the lead rail.
+2.  Click `Retry enrollment` in the header of the lead's feed.
+
+To retry several leads at once:
+
+1.  On the `Activity` tab, tick the checkbox next to each failed lead in the lead rail, or click `Select all failed (N)` to tick every failed lead.
+2.  Click `Retry enrollment` in the footer that shows how many leads are selected. `Clear` unticks them all.
+3.  Confirm in the `Retry enrollment for N leads?` dialog, which shows the exact number of leads.
+
+While Clay processes the retry, the lead shows `Retrying enrollment` until its status changes. A lead that's no longer failed by the time the retry is processed is skipped rather than failing the whole batch, and after a multi-lead retry the toast tells you how many leads were no longer failed.
+
+**Note:** `Select all failed` only ticks the failed leads loaded in the lead rail. If the rail has more leads to load, scroll down to load them before selecting all.
+
+Retry controls only appear for people who can manage the campaign. They aren't shown on `Completed` campaigns, or on campaigns that receive their leads from a workflow, since those leads enroll through the workflow.
+
+## Pause, resume, and end
 
 The controls for a launched campaign sit in the same place as `Launch campaign` did, at the top of the campaign page. Which ones you see depends on where the campaign is in its lifecycle, shown as a badge next to its name.
 
 | State | What you can do | What’s happening |
 | --- | --- | --- |
 | Draft | Configure everything — sequence, leads, senders, schedule, settings. Send test emails once the campaign is valid. | Nothing is sending. |
-| Active | Monitor Analytics, Activity, and Replies. Pause to make changes, or complete the campaign. | Emails are going out on schedule, and new leads are enrolled as they arrive. |
-| Paused | Edit copy, senders, schedule, and settings, then resume or complete. Sequence steps can’t be added, removed, or reordered. | Sending has stopped. Lead data and statuses are preserved. |
+| Active | Monitor Analytics, Activity, and Replies. Pause to make changes, or end the campaign. | Emails are going out on schedule, and new leads are enrolled as they arrive. |
+| Paused | Edit copy, senders, schedule, and settings, then resume or end. Sequence steps can’t be added, removed, or reordered. | Sending has stopped. Lead data and statuses are preserved. |
 | Completed | View Analytics, Activity, and Replies. | The campaign has ended permanently. No new leads are enrolled and no further emails go out. |
 
-Three controls move a campaign between those states. Each one opens a confirmation modal you have to confirm — `Pause campaign`, `Resume campaign`, or `Complete campaign` — so a campaign never changes state on a single click.
+Three controls move a campaign between those states. Each one opens a confirmation modal you have to confirm — `Pause campaign`, `Resume campaign`, or `End sequence` — so a campaign never changes state on a single click.
 
 | Control | What it does |
 | --- | --- |
 | Pause | Stops new emails going out. Leads already in progress finish their current step, and everything else waits until you resume. Pausing is also how you get back into a campaign — it’s the state where copy, senders, schedule, and settings become editable again. |
 | Resume | Starts sending again. New leads get sequenced, and paused leads continue from where they left off. |
-| Complete | Ends the campaign permanently, and it can’t be undone. Leads still in the sequence stop receiving emails and no new leads are enrolled. Analytics, Activity, and Replies all stay available afterwards. |
+| End | Ends the campaign permanently, and it can’t be undone. Leads still in the sequence stop receiving emails and no new leads are enrolled. Analytics, Activity, and Replies all stay available afterwards. |
 
 **Note:** Edits you make while a campaign is paused need `Save` before they take effect. `Save` sits alongside the status buttons and only lights up when there are unsaved changes, so it doubles as a quick check on whether anything is still pending.
 
@@ -140,7 +187,7 @@ Credits are charged when a lead is enrolled, and a lead that's already been sequ
 
 New leads arriving in the segment after you resume are charged as they enroll, at 1 action credit per lead plus any data credits your AI snippets use.
 
-### Can I reuse a campaign after completing it?
+### Can I reuse a campaign after ending it?
 
 `Completed` is a final state. A completed campaign can't be moved back to `Active` and won't enroll new leads, so reaching those people again means building a new campaign and pointing it at the segment you want.
 
