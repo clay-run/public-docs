@@ -300,7 +300,7 @@ Charges begin after you install the tracking snippet and Clay starts receiving e
 
 **Cost:** Each successful IP enrichment consumes 1 action plus the applicable data credits (based on the de-anonymization provider). Results are cached for 30 days to avoid repeat costs.
 
-You can view your credit spend for signals underneath the `Signals` tab of the [credit usage dashboard](https://www.clay.com/university/guide/credit-usage). To access, click on your account name → `Settings` → `Usage`.
+To see what visitor identification spent, open **Settings → Usage → Signals** and find your web intent signal. If the signal triggers a workflow, the workflow’s **Cost** card shows spend from the workflow’s steps. It can show **0 credits** while the signal shows visitor identification spend.
 
 ### Can I track person-level information?
 
