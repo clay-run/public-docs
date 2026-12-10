@@ -29,11 +29,41 @@ In Clay Workflows (the graph editor where you build with nodes), there's no **To
 1.  Click the **+** below the node the waterfall should run after.
 2.  Choose **Enrich**. A node named **New Enrich Node** is added to your workflow, and the enrichment panel opens.
 3.  Find the waterfall in either of these ways:
-    -   In the **For you** tab, click the **Waterfalls** card to see the waterfalls available in your workspace. The **Waterfalls** card only appears when your workspace has waterfalls available to workflows.
+    -   In the **For you** tab, click the **Waterfalls** card to see the waterfalls available in your workspace.
     -   Type the data point you need, for example `Phone number`, in the search bar (**Search providers, enrichments, owners...**).
 4.  Select the waterfall you want to run. It's set up in your Enrich node.
 
-**Can't find a "Waterfalls" tab?** In both Clay tables and Clay Workflows, **Waterfalls** is a card inside the **For you** tab, not a tab of its own. In a table, click **Tools** and stay on the **For you** tab to see the **Waterfalls** card. In a workflow, the **Waterfalls** view is marked **Beta**.
+**Can't find a "Waterfalls" tab?** In both Clay tables and Clay Workflows, **Waterfalls** is a card inside the **For you** tab, not a tab of its own. In a table, click **Tools** and stay on the **For you** tab to see the **Waterfalls** card. In a workflow, add an **Enrich** node and look on its **For you** tab for the **Waterfalls** card.
+
+### Adding waterfalls while setting up a Find leads trigger in Clay Workflows
+
+When a workflow starts from a **Find people** or **Find companies** search (the Find leads trigger), you can add waterfalls right in the trigger setup, so you don't have to add Enrich nodes one by one after saving the trigger. To add waterfalls from the Find leads trigger:
+
+1.  Set up your **Find people** or **Find companies** search as the workflow's trigger.
+2.  In the **Enrich to add more data?** section, check the waterfalls you want to run. The waterfalls offered are:
+    -   **Find people:** **Work email**.
+    -   **Find companies:** **News**, **Latest Funding**, **Job Openings**, and **Competitors**.
+3.  Review the estimated credit cost shown for each waterfall, which is the cost per run.
+4.  Click **Save**. Clay adds each selected waterfall to the workflow as its own node after the Find leads trigger, with the waterfall's inputs mapped from the Find leads record.
+
+The waterfalls in **Enrich to add more data?** only include providers your workspace can use. Providers that are turned off in your workspace, or that don't have a connected account you can access, are left out. If none of a waterfall's providers are available, that waterfall isn't offered. To add a waterfall that the Find leads trigger setup doesn't offer, use an **Enrich** node as described above.
+
+### Mapping each provider's output from a waterfall in Clay Workflows
+
+In a table, every provider in a waterfall has its own sub-column, so you can reference any field a provider returned. In Clay Workflows, a waterfall's Enrich node gives you the same access through its **All waterfall steps** output. When you map from a waterfall's Enrich node in a later step, you can choose from:
+
+-   **The waterfall's result** — named after the data point the waterfall finds, or **Custom waterfall** for a custom waterfall. Map this when you want the value the waterfall returned.
+-   **All waterfall steps** — one entry per provider in the waterfall sequence, in the order you configured them. Each entry contains:
+    -   **Provider name**
+    -   **Provider outcome** — one of `accepted`, `rejected`, `previously_rejected`, `no_data`, `missing_inputs`, `provider_error`, or `not_run` for providers after the one whose result was accepted.
+    -   **Provider output** — the full response that provider returned, including fields the waterfall's result doesn't include.
+    -   **Validator output** — the validation step's full output, when the waterfall has a validator.
+
+If the same provider appears more than once in the waterfall sequence, its entries in **All waterfall steps** are numbered, for example **Findymail (1 of 2)** and **Findymail (2 of 2)**.
+
+A provider's **Provider output** and **Validator output** in **All waterfall steps** are empty for any record where the waterfall never reached that provider. Map the waterfall's result for the main value, and use **All waterfall steps** only for an extra field the waterfall's result doesn't return.
+
+A waterfall in Clay Workflows picks up the **All waterfall steps** output when the waterfall is saved. If a waterfall you built earlier doesn't offer **All waterfall steps** when you map from it, open its Enrich node and save the waterfall again.
 
 ## Editing an existing waterfall
 

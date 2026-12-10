@@ -77,6 +77,12 @@ _Note: Sequences must be "Active" in Outreach for a lead to be successfully adde
 -   **Sequence ID**
 -   **Mailbox ID** — Outreach's internal numeric ID for the sending mailbox, not the mailbox's email address. The Mailbox ID dropdown in Clay displays each mailbox by its email address but stores the underlying numeric ID. If you need to select a mailbox dynamically based on a sender email column, use the **Lookup mailbox by email address** action first to retrieve the ID — see [Selecting a mailbox dynamically](#selecting-a-mailbox-dynamically) below.
 
+#### Sequence or mailbox missing from the dropdown
+
+Clay caches the **Sequence ID** and **Mailbox ID** dropdown lists in the Outreach `Add to sequence` action for each workspace and connected Outreach account, so the dropdowns open quickly after the first load. When a cached list is more than 15 minutes old, Clay still shows it and reloads it from Outreach in the background. Because of this, a sequence or mailbox you just created in Outreach may not appear in the dropdown right away.
+
+To load the latest list from Outreach immediately, click **Refresh fields** in the header of the **Setup Inputs** section of the action settings panel. The button reads "Refreshing fields..." while it loads, and the new sequence or mailbox appears in the dropdown once it finishes.
+
 #### Selecting a mailbox dynamically
 
 If you have a formula column that outputs a sender email address and want to use it to control which Outreach mailbox sends the sequence, you cannot token the email address directly into the Mailbox ID field — Outreach requires the internal numeric ID, not the email address, and will return an error if you pass an email there instead.

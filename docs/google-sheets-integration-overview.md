@@ -2,8 +2,8 @@
 title: Google Sheets integration
 description: Cloud-based spreadsheet for real-time collaboration. Covers using
   Google Sheets as a Clay table source (including dedup fields and import
-  history), enrichment actions, and pushing rows from Google Sheets into Clay
-  using Apps Script.
+  history), enrichment actions, pushing rows from Google Sheets into Clay
+  using Apps Script, and why rows written from a workflow land out of order.
 last_synced: 2026-04-26T01:40:04.431Z
 ---
 
@@ -235,6 +235,18 @@ If you open a Google Sheets action or source and the **Sheet ID** or column mapp
 
 **To fix:** In Clay, go to your workspace `Settings` → `Connections`, remove the Google Sheets connection, and reconnect with the Google account that has access to the spreadsheet. Once reconnected, the Sheet ID and column mapping fields will appear.
 
+### "Only [name] can select files with this account" when selecting a spreadsheet
+
+If you see the message `Only [name] can select files with this account. Connect your own Google account to select a spreadsheet.` under the **Select a spreadsheet** button (or under the spreadsheet you already selected), the Google account chosen in the account dropdown was connected by a teammate and only lets Clay open files picked through Clay. Google's file picker only works for the person who connected that kind of Google account, so you can't pick a spreadsheet with a teammate's account.
+
+**To fix:**
+
+1.  Click **Manage accounts** in the message to open your workspace's account settings for Google Sheets.
+2.  Connect your own Google account.
+3.  Return to the Google Sheets source or enrichment, select your own Google account in the account dropdown, then select your spreadsheet.
+
+If Clay can't load the teammate's name, the message reads `Only the person who connected this account can select files with it.` The same message appears on Google Docs, Google Slides, and folder pickers, with "document", "presentation", or "folder" in place of "spreadsheet".
+
 ### Lookup rows are slow or return errors
 
 If rows using a **Look up row** or **Update rows** enrichment run slowly or fail with errors, the Google Sheets API rate limit is the most likely cause. According to Google's published API documentation, the Google Sheets API enforces a default limit of 300 read requests per minute per project. When Clay's integration exceeds this limit, Google temporarily blocks further requests until the quota resets — typically after one minute.
@@ -249,3 +261,19 @@ The **Lookup, Add, or Update Row** enrichment is deprecated and is no longer ava
 2. Add an **Add row** enrichment column. In its **Run settings**, add a conditional run so it fires only when the **Update rows** column returns `updated_rows` equal to `0`.
 
 With this setup, each record is updated if it already exists in the sheet, or added as a new row if it doesn't — never both. If you have existing columns using the old **Lookup, Add, or Update Row** enrichment, they will continue to work. Use the two-column approach above for any new add-or-update workflows.
+
+### Rows written to Google Sheets from a workflow are out of order or mixed together
+
+If you write rows to a Google Sheet at the end of a Clay workflow with the Google Sheets **Add row** step, rows can appear in a different order than you sent them, or one person's rows (for example, their work and education history) can be interleaved with another person's. It can look like rows are being overwritten, but the **Add row** action never overwrites existing rows: it uses Google's append operation with the insert-rows option, which adds each new row after the last row of the table Google detects on the sheet. Clay never picks a row number.
+
+Rows written by **Add row** end up out of order or mixed together for these reasons:
+
+-   **Parallel writes:** In a workflow, records run up to 5 at a time in parallel, and separate workflow runs can overlap. Each row lands in the order its write finishes, not the order it was sent.
+-   **Sheet layout:** Google finds "the end of the table" by scanning from cell A1 of the sheet. Blank rows or columns, headers that aren't in row 1, or other content below your data can make new rows land in unexpected places.
+-   **Header changes during a run:** **Add row** matches values to columns by exact header name, and Clay caches the sheet's header row for 3 minutes. Renaming or reordering headers while a run is in progress can put values in the wrong columns.
+
+To keep rows written by the **Add row** step together and in order:
+
+1.  **Keep the sheet as one clean table.** Put headers in row 1, leave no blank rows or columns, keep nothing below the data, and don't rename or reorder headers while runs are active. After changing headers, wait at least 3 minutes before writing again.
+2.  **Map a sort key.** Add a column such as a row number or a unique person ID (for example, email address or profile URL) to the sheet and map it in the **Add row** step, so you can sort the sheet back into input order and group each person's rows together.
+3.  **Turn on batching in the workflow.** On the Google Sheets **Add row** step, turn on **Run in batches** and set **Number of runs per batch** (up to 100). Records in the same batch are written in a single append, so they land together as one block of rows. Separate batches and overlapping workflow runs can still arrive in any order, so keep the sort key from step 2 if you need strict ordering.

@@ -21,7 +21,7 @@ A **budget** is a named credit pool with:
 -   An **access rule** — whether all workspace members can draw from the budget by default, or only members explicitly granted access.
 -   An optional list of **users** or **user groups** with explicit access.
 
-When a workbook (or other resource) is assigned to a budget, all credit-consuming actions in that resource count against the budget's balance. If a budget runs out of credits, processing in assigned resources stops until an admin increases the limit or resets the spend.
+Credit budgets cap Data Credits only. Actions do not count against the balance. When a workbook or other resource is assigned to a budget, Data Credits spent by that resource count against the budget's balance. If a budget runs out of credits, processing in assigned resources stops until an admin increases the limit or resets the spend.
 
 **Function calls and budget attribution:** When a workbook assigned to a budget calls a Function, the credits consumed by that Function run count against the **calling workbook's budget** — not against the Function itself or the Function creator's workbook. For example, if a marketing team's workbook calls a Function built by RevOps, those credits count against the marketing workbook's budget. This means that assigning a user's workbook to a budget automatically captures all spend from that workbook, including any Function calls it makes. Note: this attribution is one level deep — if a Function calls another Function, the inner Function's spend is attributed to the outer Function rather than the original calling workbook.
 
@@ -76,6 +76,10 @@ The Clay CLI and Clay's Agent have the same workflow budget controls as the Clay
 -   **Create a workflow with a budget:** `clay workflows create --budget-id <budget-id>`
 -   **Change an existing workflow's budget:** `clay workflows update <workflow-id> --budget-id <budget-id>`
 
+## Assigning a budget to MCP usage
+
+Workspace admins can route a member's MCP spend to a named budget from the [Agent users page](https://university.clay.com/docs/mcp-settings#assigning-an-agent-user-to-a-credit-budget). A user's personal credit limit is managed on that same page.
+
 ## Tracking spend by resource on the Budgets page
 
 Open a budget from `Settings` → `Budgets` to see its spend over time. Use the **Breakdown** option to see that budget's spend split by resource — **Workflows** and **Workbooks** — so you can tell how much of a budget's credits went to workflows versus workbooks.
@@ -105,7 +109,33 @@ Alerts fire once per threshold crossing. They reset when an admin increases the 
 
 Admins can increase or decrease a budget's credit limit at any time from `Settings` → `Budgets`. If you need to restart tracking spend from zero, you can reset the budget's spend when editing it.
 
-When a budget is deleted, you can reassign all of its resources to a different budget — or leave them without a budget.
+## Deleting a budget
+
+Only workspace admins can delete a credit budget. Go to `Settings` → `Budgets` and delete the budget. If workbooks, workflows, or other resources are still assigned to the budget, Clay asks you to choose where they go: reassign them to a different budget, or pick **No budget** to leave them without one. The confirm button reads **Reassign & delete** when resources need to be moved, or **Delete budget** when nothing is assigned.
+
+### Will deleting a budget unpause my workflows?
+
+No. Deleting (removing) a credit budget doesn't unpause, resume, or turn on anything. Workflows, workflow triggers, signals, and tables you paused stay paused until you turn them back on yourself.
+
+### What happens to spend after a budget is deleted?
+
+Deleting a credit budget removes that budget's credit limit. Anything that was assigned to the budget and is still active can start spending credits again:
+
+-   Resources you reassigned to a different budget now count against that budget's credit limit.
+-   Resources left with **No budget** spend from your workspace's credits, subject to any other limits (such as credit spend limits) that still apply.
+-   Runs already in progress keep running. Any credits they use after the deletion are no longer capped by the deleted budget.
+
+If a resource was stopped only because the budget ran out of credits, it can start processing again once the budget is deleted.
+
+### Before you delete a budget to set up a new run
+
+If you want everything to stay stopped while you delete a budget (for example, before setting up a new budget for a fresh run), check the following first:
+
+1.  Every trigger on the workflows assigned to the budget is paused.
+2.  No workflow runs are still in progress.
+3.  Nothing else assigned to the budget — such as tables set to auto-run — is still on.
+
+Once those are off, you can safely delete the budget and set up the new run.
 
 ## Credit budgets vs. credit spend limits
 
