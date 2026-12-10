@@ -10,6 +10,8 @@ Send data between tables to create simple multi-table setups.
 
 Send data between tables in Clay lets you route records between tables, making multi-table setups simple to manage and intuitive to use.
 
+**Cost:** Send Table Data does not consume Actions or Data Credits — sending or copying a row to another Clay table is free, on all plans. Only enrichments or other action columns that run on the copied rows in the destination table consume Actions and Data Credits.
+
 **Important:** Send Table Data is a point-in-time push — it captures each row's values at the moment the action runs, not a live sync. If source values change after a row has been sent, the destination row won't update automatically. Re-run the Send step with **Update existing rows on re-run** on (the default) to push the current values to the destination table.
 
 **Note:** Send Table Data replaces the deprecated [Write to Other Table](https://university.clay.com/docs/write-to-table-integration-overview) action. If you previously used Write to Other Table, use Send Table Data for all new multi-table workflows going forward.
@@ -72,6 +74,20 @@ This is useful for **flattening lists**. For example, if you run Find Active Job
 **Note:** This method sends a maximum of **20 items per row** per run. If the list has more than 20 items, only the first 20 will be sent—there is no setting to increase this limit. For workflows that need to process more than 20 items per row, use [Lookup Multiple Rows](https://university.clay.com/docs/lookup-rows) to query the destination table directly instead.
 
 You can also select additional data to send along with the flattened list, just like with `Send row`.
+
+**Getting each contact's details (name, email, title) into columns in the destination table**
+
+When you use `Send row for each item in a list`, each new row in the destination table holds that one list item's own fields. For example, if you flatten a `records` or `People` list of contacts, each destination row holds one contact's name, email, title, and profile URL. These fields are stored in the destination table's leftmost **"rows from: [source table name]"** cell. Any additional data you selected (such as the account name or account ID) is stored in the same cell under a `parent` field.
+
+**Auto-extract new columns** only creates destination columns for the additional data you selected. It doesn't create columns for the list item's own fields. So after the first send, you may see your account-level columns in the destination table but no columns for each contact's details. To add a list item's fields as columns in the destination table:
+
+1.  Open the destination table and click a **"rows from: [source table name]"** cell.
+2.  In the cell details panel, hover over the field you want (for example, the contact's email).
+3.  Click **Add to column**.
+4.  Name the column and click **Create column**, or select a column under **Map to an existing column**.
+5.  Repeat for each contact field you need.
+
+Each new column pulls that field from its row's **"rows from"** cell, so every row shows its own contact's details.
 
 **Tip: Use "Take action on list" to set this up automatically**
 
@@ -139,7 +155,7 @@ To add a second Send table data column, click **Tools > Export** and select **Se
 
 ### Can I export to a table from Clay Workflows?
 
-Send Table Data is only available inside a Clay table, where you open it from **Tools → Export → Send table data**. Clay Workflows (currently in beta) doesn't have a Send table data node or any other node that writes rows directly into a Clay table. If you search the **Export** tab of a workflow node, or open the **Send and export** menu on the workflow canvas, you won't find an "export to table" option. This applies to every workflow, including workflows that start from a segment or run a lookalike search like **Find company lookalikes**.
+Send Table Data is only available inside a Clay table, where you open it from **Tools → Export → Send table data**. Clay Workflows doesn't have a Send table data node or any other node that writes rows directly into a Clay table. If you search the **Export** tab of a workflow node, or open the **Send and export** menu on the workflow canvas, you won't find an "export to table" option. This applies to every workflow, including workflows that start from a segment or run a lookalike search like **Find company lookalikes**.
 
 To get workflow results into a Clay table, send them to a table's webhook URL:
 
@@ -161,6 +177,8 @@ This setting controls row-level behavior only. It is separate from the column-le
 
 Automatically creates new columns in the destination table for any that don't already exist.
 
+Auto-extract new columns checks the destination table's [column limit](table-columns-overview.md#column-limits) against every new column a Send table data column needs to create at once, not one column at a time. If the new columns would put the destination table over its column limit, none of them are created. See "A mapped column never appears in the destination table" under [Best practices & troubleshooting](#best-practices--troubleshooting).
+
 **Include column colors**
 
 When on (default), copies the source column's [view-level color](table-columns-overview.md#color-column-headers) to each new destination column created by **Auto-extract new columns**. Turn this off if you prefer auto-created destination columns to start without any color.
@@ -173,7 +191,7 @@ Automatically maps incoming fields to existing destination columns that share th
 
 When you send data to a destination table, it appears in the leftmost column as **"rows from: \[source table name\]"**. The data is stored within this cell and needs to be extracted into individual columns to use it in your workflow.
 
-**Tip:** `Auto-extract new columns` is **on by default** and automatically creates a new column for each sent field — but only for fields that don't already have a matching column in the destination table. If your destination table already has columns with plain-text (non-formula) data, those columns won't be updated automatically. Use **Add to column** below to map those fields manually, or enable `Auto-map existing columns` in the advanced settings.
+**Tip:** `Auto-extract new columns` is **on by default** and automatically creates a new column for each sent field — but only for fields that don't already have a matching column in the destination table. If your destination table already has columns with plain-text (non-formula) data, those columns won't be updated automatically. Use **Add to column** below to map those fields manually, or enable `Auto-map existing columns` in the advanced settings. With `Send row for each item in a list`, `Auto-extract new columns` only creates columns for the additional data you selected, not for each list item's own fields (such as a contact's name or email). Use **Add to column** to extract those fields — see [Using Send row for each item in a list](#using-send-row-for-each-item-in-a-list).
 
 To manually map data from the source column to columns in the destination table:
 
@@ -261,7 +279,7 @@ Scheduled column re-runs force-run every row in the selected columns regardless 
 
 ## Best practices & troubleshooting
 
--   **Enrichment columns in the destination table will run on rows you send there.** When rows arrive in a destination table via Send Table Data, they are brand-new rows from that table's perspective — even if those records were already enriched in the source table. Any enrichment columns with **auto-run enabled** will fire on every incoming row and consume credits. This is a common source of unexpected credit spend when moving or reorganizing data across tables. Send Table Data itself costs 0 credits — only the destination enrichments that auto-run afterward consume credits.
+-   **Enrichment columns in the destination table will run on rows you send there.** When rows arrive in a destination table via Send Table Data, they are brand-new rows from that table's perspective — even if those records were already enriched in the source table. Any enrichment columns with **auto-run enabled** will fire on every incoming row and consume credits. This is a common source of unexpected credit spend when moving or reorganizing data across tables. Send Table Data itself consumes 0 Actions and 0 Data Credits — only the destination enrichments that auto-run afterward consume Actions and Data Credits.
 
     **To prevent unintended enrichments:** Before running Send Table Data, open the destination table and disable auto-run on any enrichment columns you don't want to re-run. You can re-enable auto-run selectively once the rows have arrived. Clay also shows a **"Send data to table with auto-run on"** confirmation dialog before sending — check the estimated cost displayed there before confirming.
 
@@ -342,7 +360,17 @@ Scheduled column re-runs force-run every row in the selected columns regardless 
     4. **Extract only the specific keys you need from large JSON or object fields.** Rather than sending a whole object, pull just the keys your destination actually uses into individual formula columns and send those.
     5. **Pass a reference instead of the full content.** If the large field already lives in an external system (Salesforce, Airtable, etc.), send only the record ID or a URL — the destination can look it up when needed.
 
--   **"✅ Sent" means Clay dispatched the data — not that individual columns in the destination table have been populated.** The `Sent At` timestamp and `Number Of Rows Sent` confirm that Clay placed those rows into the **"rows from: [source table]"** column in the destination table. For fields that don't yet have a matching column, `Auto-extract new columns` (on by default) creates them automatically. However, if the destination table already has columns with plain-text data — for example, rows filled in manually or imported from a CSV — those existing columns won't be updated automatically. In that case, open the destination table, click the source cell, and use **Add to column** to map each field. See [Mapping table data in the destination table](#mapping-table-data-in-the-destination-table) above.
+-   **"✅ Sent" means Clay dispatched the data — not that individual columns in the destination table have been populated.** The `Sent At` timestamp and `Number Of Rows Sent` confirm that Clay placed those rows into the **"rows from: [source table]"** column in the destination table. For fields that don't yet have a matching column, `Auto-extract new columns` (on by default) creates them automatically — except for each list item's own fields when you use `Send row for each item in a list`, which you extract with **Add to column**. Also, if the destination table already has columns with plain-text data — for example, rows filled in manually or imported from a CSV — those existing columns won't be updated automatically. In that case, open the destination table, click the source cell, and use **Add to column** to map each field. See [Mapping table data in the destination table](#mapping-table-data-in-the-destination-table) above.
+-   **A mapped column never appears in the destination table even though `Auto-extract new columns` is on, while other mapped columns work:** The destination table has most likely hit its column limit. `Auto-extract new columns` checks the column limit against the total number of new columns a Send table data column needs to create, not one column at a time. If the destination table's current column count plus those new columns is more than the table's column limit (**100** by default, or a higher custom limit if Clay support raised it for your workspace), **none** of the new columns are created, and no error message appears. Mapped fields that already have a matching column in the destination table still receive data, which is why some columns keep working while the new ones are missing.
+
+    **Example:** A destination table has 111 columns and a custom column limit of 120. A Send table data column maps 63 fields, and 51 of them don't have a matching destination column yet. 111 + 51 = 162, which is over 120, so none of the 51 new columns are created. A Send table data column that needs only 1 new column gives 111 + 1 = 112, which is within 120, so that column is created.
+
+    **To get the missing column into the destination table:**
+
+    1.  Count the destination table's columns (including hidden ones) and compare the count with the table's column limit. See [Column limits](table-columns-overview.md#column-limits).
+    2.  In the source table, select **Tools → Export → Send table data**, choose the same destination table, and select only the field (or fields) that are missing.
+    3.  Keep the number of new columns small enough that the destination table's current column count plus the new columns stays at or under the column limit, then run the new Send table data column.
+    4.  If the destination table has no room left, delete unused columns in the destination table first.
 -   **The column shows "✅ Sent" after re-running, but rows you deleted from the destination table do not reappear:** When destination rows are deleted, Clay removes the internal tracking records associated with those rows. However, each Send Table Data cell in the source table retains a cached record of the last inputs it sent. On a re-run, if the source data being sent has not changed since the previous send, the cell detects no difference and skips execution entirely — keeping its old "✅ Sent" display without actually sending anything. No new rows are created in the destination.
 
     Using the column-level **Run column** or **Force run** option from the column header does not resolve this — those options only target cells that are empty or out of date, not cells that already have a result. To bypass the input-hash check, you must right-click an **individual cell** and select **Force run this cell**. This re-sends that row's data and creates a new row in the destination table.
