@@ -21,7 +21,7 @@ Build and sync contact and account lists to LinkedIn, Meta, Google Ads, Bing Ads
 
 ## Legacy table ad syncs
 
-Table ads (Ad Sync tables created directly from a Clay table) are deprecated. In the `New Ad Sync` menu on the Ads page, the **Table** option is labeled **Deprecated**, all existing table-based ad syncs show a deprecation notice, and creating new recurring table ad syncs is no longer supported. Table ads are scheduled to be fully retired at the end of October 2026; after that, table-based ad syncs stop exporting to ad platforms. Ad syncing now runs from Clay Audiences — see [Syncing audiences to ad platforms](https://university.clay.com/docs/audiences#syncing-audiences-to-ad-platforms).
+Table ads (ad syncs created directly from a Clay table) are deprecated and in maintenance mode. Existing table-based ad syncs show a deprecation notice. To set up a new sync, use a segment from [Clay Audiences](https://university.clay.com/docs/audiences#syncing-audiences-to-ad-platforms). To move an existing sync, follow the [migration steps](#how-do-i-migrate-from-a-table-based-ad-sync-to-an-audience-based-sync).
 
 ### How do I sync a list I already built in a Clay table to an ad platform?
 
@@ -184,7 +184,7 @@ Note that data source restrictions apply depending on the platform — see [Why 
 
 ### **Why don't I see Reddit Ads (or Bing Ads) as an option on my table ad sync?**
 
-Reddit Ads and Bing Ads are only available in Ad Syncs created from the **Ads** page — they aren't offered in legacy Table ads (ad syncs run from the panel next to a Clay table). The legacy Table ads panel, including its **Expand your reach** list, never lists Reddit Ads or Bing Ads. You can tell a sync is a legacy Table ads sync by the banner at the top of its panel: "Table ads will be sunset end of November. To migrate your sync, watch this video."
+Reddit Ads and Bing Ads are available when you create an ad sync from an Audiences segment on the **Ads** page. The legacy Table ads panel shows a deprecation banner.
 
 To send your contacts to Reddit Ads or Bing Ads:
 

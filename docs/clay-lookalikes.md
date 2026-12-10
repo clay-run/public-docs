@@ -80,4 +80,4 @@ Find people similar to a seed person. In addition to the standalone **Find Peopl
 
 ## Migrating from Ocean.io
 
-Clay Lookalikes replaces Ocean.io's lookalike enrichments and sources. Ocean.io's lookalike features have been removed from Clay — see [Ocean.io integration](ocean-io-integration-overview.md) for migration guidance.
+If you used Ocean.io to build a table, recreate the search with the [Find Company Lookalikes source](#source-find-company-lookalikes-clustered). To replace an Ocean.io enrichment column, add [Find Company Lookalikes](#action-find-company-lookalikes) or [Find People Lookalikes](#action-find-people-lookalikes) and map the inputs from your table.
