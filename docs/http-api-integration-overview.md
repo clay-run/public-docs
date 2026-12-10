@@ -17,9 +17,9 @@ An **HTTP API** uses HTTP methods (GET, POST, PUT, DELETE) to enable communicati
 These are two different things that are easy to mix up:
 
 -   **HTTP API integration (this page)** — a column or source *inside a Clay table* that calls **other tools' APIs**. Requests go **from Clay to an external service** (your CRM, a data provider, your own endpoint). You bring the external API's endpoint URL and credentials.
--   **Calling Clay programmatically** — sending data **into Clay from your own systems**, searching Clay's data, or triggering Clay from code. Clay doesn't have a traditional REST API for this, but there are several supported patterns (webhooks, the People & Company Search API, MCP). See [Does Clay have an API?](https://university.clay.com/docs/using-clay-as-an-api).
+-   **Calling Clay programmatically** — use the [Clay Public API](https://developers.clay.com/) to search Clay's data or run enrichments from code. To send data into a Clay table, use a [webhook](webhook-integration-guide.md).
 
-If you were told to "use Clay's API" to push leads into Clay or query Clay from your app, you do **not** want the HTTP API integration — start with [Does Clay have an API?](https://university.clay.com/docs/using-clay-as-an-api) instead.
+If your app needs to push leads into Clay or query Clay data, see [Webhooks in Clay](webhook-integration-guide.md) or the [Clay developer docs](https://developers.clay.com/).
 
 ### Common use cases
 
@@ -29,6 +29,10 @@ If you were told to "use Clay's API" to push leads into Clay or query Clay from 
 -   Access public datasets (NYC Open Data, government APIs).
 -   Connect to custom tools without native Clay integrations.
 -   Push enriched records to a data warehouse or data lake (e.g., POST to an AWS API Gateway endpoint that writes to S3).
+
+### Send leads to a CRM without a native integration
+
+Use an HTTP API column to send each lead to the CRM's API. You can also send the lead to a middleware webhook, such as [Zapier](clay-to-zapier.md), and have that tool create or update the CRM record.
 
 ## Choose your path
 
@@ -896,7 +900,7 @@ This error appears when you set the **Response timeout** field to a value above 
 
 No. The HTTP API integration sends requests **from your Clay table to external services** — it's how Clay calls someone else's API. It is not an API for Clay itself, and it doesn't let outside systems read or write your Clay data.
 
-If you want to call Clay from your own systems — push records into a table, search Clay's people and company data, or trigger enrichments from code — see [Does Clay have an API?](https://university.clay.com/docs/using-clay-as-an-api) That guide covers webhooks (send data into a table), the People & Company Search API (beta), and MCP for AI tools.
+Use [Webhooks in Clay](webhook-integration-guide.md) to send records into a table. For searches and enrichments from your own code, see the [Clay developer docs](https://developers.clay.com/).
 
 ### Does using HTTP API consume Data Credits?
 
@@ -938,6 +942,22 @@ Yes. Use the **HTTP API enrichment** with a **POST** method to send enriched rec
 
 **Note:** HTTP API enrichment processes one row at a time — each cell sends a separate POST request to your endpoint. There is no native batch mode.
 
+### Does Clay send a run ID or event ID with HTTP API requests?
+
+No. When an HTTP API enrichment column calls your service, Clay doesn't include a run ID, event ID, row ID, or request ID in the request. The run ID you may see in Clay is only available on Clay's side — it can't be inserted into the HTTP API URL, query parameters, body, or headers. The only values you can insert with the `/` picker are your table's columns, and Clay doesn't add an ID header of its own. The headers Clay sends are the ones you enter in the column plus any from a selected HTTP API (Headers) account.
+
+**Workaround — send your own unique key for de-duplication:** If your service needs an ID to match or de-duplicate the requests it receives from Clay, build one from the row's own data and send it with each request:
+
+1.  Add a formula column that combines values that don't change for each row — for example, the company domain and the person's email, or a record ID that already comes from your own source data.
+2.  In the HTTP API enrichment column, insert that formula column (using the `/` picker) into the request body or into a custom header, such as `X-Event-Id`.
+
+Because the key is built from the row's data, it stays the same when the row is re-run. It also stays the same when Clay resends a failed request because **Retry on failure** is turned on (see [Step 9: Retry on failure](#step-9-retry-on-failure)), so your service can recognize the repeat as the same request. Keep these points in mind:
+
+-   **Don't use random values in the key formula.** A retry or re-run would generate a different key, which defeats de-duplication.
+-   **Build the key from fields that stay fixed.** If someone later edits a column the key is built from, the key changes too.
+
+**If your service starts the run instead:** When your service triggers a Clay Workflow by calling its webhook URL, the `202 Accepted` response to that call includes a `workflowRunId` you can store on your side. This only applies when your system calls Clay, not when an HTTP API column calls your system. See [Webhooks as Workflow triggers](webhook-integration-guide.md#webhooks-as-workflow-triggers).
+
 ### Can I paste a cURL request directly into Clay?
 
 There is no "paste cURL" button, but you can replicate any cURL request by manually mapping its components to the HTTP API configuration fields.
@@ -966,3 +986,14 @@ Map each part as follows:
 
 -   **Pulling records in as rows** (e.g. fetching a list from an API to start a table): use **HTTP API as source** (Tools → View all sources → Import data from an HTTP API).
 -   **Calling an API once per row** (e.g. enriching existing records): use the **HTTP API enrichment column** (Add enrichment → HTTP API).
+
+### Does Clay's HTTP API support OAuth 2.0 Client Credentials flow?
+
+No. Neither the standard HTTP API action nor the HTTP API with JWT Authentication action performs an OAuth 2.0 `client_credentials` grant. The standard HTTP API action requires static auth inputs — a fixed API key or a permanent bearer token. The JWT Authentication action fetches a fresh token from your endpoint, but its request body contains only `username` and `password` — it does not include `grant_type=client_credentials`. Endpoints that require this parameter will reject the request.
+
+**Workarounds:**
+
+-   **Chained HTTP API columns:** Use a standard HTTP API column to POST `grant_type=client_credentials`, `client_id`, and `client_secret` to your token endpoint and store the resulting access token. Reference that token in a second HTTP API column for your actual API call. Note that fetching a new token per row can affect table run performance and may hit rate limits on the auth endpoint — for large tables, the recommended pattern is to centralize the token in a dedicated single-row cache table that refreshes on a schedule, then look up that token in your main table. See [Token-fetch HTTP API column skipping rows](#token-fetch-http-api-column-skipping-rows----bearer-undefined-or-401-on-new-rows) for full setup steps including the cache table pattern.
+-   **Middleware proxy:** Use an external service (such as a serverless function) to handle the OAuth 2.0 token exchange, then have it return a ready-to-use bearer token to Clay or proxy the downstream API request on Clay's behalf.
+
+For full technical detail on the JWT Authentication action's incompatibility with `client_credentials`, see [Does HTTP API with JWT Authentication support OAuth 2.0 client_credentials?](https://university.clay.com/docs/http-api-with-jwt-authentication-integration-overview).
