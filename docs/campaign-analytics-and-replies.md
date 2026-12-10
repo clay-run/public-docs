@@ -1,6 +1,6 @@
 ---
 title: Campaign analytics and replies
-description: Read a live campaign's lead funnel, reply sentiment, and per-lead activity feed, answer replies from Clay, and manage the workspace blocklist.
+description: Read a live campaign's lead funnel, reply sentiment, and per-lead activity feed, export a sequence's events to CSV, answer replies from Clay, and manage the workspace blocklist.
 last_synced: 2026-11-17T20:56:43.909Z
 ---
 
@@ -128,6 +128,33 @@ Two filters sit above the feed.
 Every activity also writes back onto the person's record in Audiences, with company-level rollups alongside it. That means anything you see in this feed is also available for segment building, workflows, and reporting outside the sequence — see [Audiences](https://university.clay.com/docs/audiences).
 
 A sequence writes its events to a Clay table as well, which is where automations get built on top of them. The `Events` button on the `Sequencer` page opens that table, covering the sequences built from a segment; for a table-based sequence, open the table linked to the sequence instead. [Automate campaign events](https://university.clay.com/docs/automate-campaign-events) covers the table itself, the actions available on it, and the automations worth setting up.
+
+## Exporting sequence events to CSV
+
+You can download every event from a sequence — each send, open, click, reply, bounce, unsubscribe, and reply category change — as a CSV file. Use a sequence events export to answer questions the `Analytics` tab doesn't, such as which leads opened a specific step or which links were clicked, without filing a support ticket or building a custom report.
+
+### Export sequence events from the Analytics tab
+
+1.  Open a live sequence and select `Analytics`. Draft sequences don't show the export option.
+2.  Select `Export events` in the filter row, next to the date, `Variant`, and `Compare` filters.
+3.  In the `Export sequence events` modal, set the following:
+    -   `Start date` and `End date` — default to the date range currently selected on the `Analytics` tab.
+    -   `Variants` — optional. Leave it empty to export every variant, or pick up to 50 variants.
+    -   `Event types` — required. Choose any of `Sent`, `Opened`, `Clicked`, `Replied`, `Bounced`, `Unsubscribed`, and `Category changed`.
+    -   `Include email and reply text` — check this to add the email body and the lead's reply text to the file.
+4.  Start the export. The button reads `Preparing export…` while the sequence events export runs in the background, and you can keep working in other tabs of the sequence.
+5.  Download the CSV when the export is ready. Finished exports are also listed in the `Exports` tab on your workspace home page.
+
+The download link for a sequence events export expires 24 hours after the export finishes. To get the file after that, run the export again.
+
+### What the sequence events CSV contains
+
+Each row in the sequence events CSV is one event, so a lead who opened an email twice appears in two `Opened` rows. Columns include the event time, event type, sequence, step, variant, lead email, sender mailbox, subject, reply category, sentiment, bounce reason, and clicked URLs.
+
+### Sequence events export limits
+
+-   A single sequence events export can include up to 1,000,000 rows. If your selection is larger, the export doesn't start and asks you to narrow the date range or remove event types — the file is never cut off partway.
+-   You can also export sequence events from the [Clay CLI](https://university.clay.com/docs/clay-api-cli) with `clay sequences events export start`.
 
 ## Replying to leads
 
