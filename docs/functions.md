@@ -192,6 +192,12 @@ Viewing a function in "Live" mode provides visibility to current/past function r
 -   If you want to edit/test your function logic, click `Edit function` to safely change, test, and publish your changes.
 -   If you want to re-run past rows in a function, re-run the function column/cells in the origin table that called the function itself. This will generate a new row in your function which will be automatically run on the latest configurations.
 
+### How do I re-run function rows that stopped when I ran out of credits?
+
+Once your workspace has enough [data credits](actions-data-credits.md), open the calling table. Filter or select the affected rows, then re-run their cells in the function column. Start with a small batch if you want to check the result and credit use before re-running the rest.
+
+Each re-run starts a fresh invocation on the published configuration. It can run paid enrichment steps again and use more credits.
+
 ### How do I avoid re-running contacts through a function they've already been processed by?
 
 You cannot look up directly into a function's background table — the **Lookup single row** action only shows regular Clay tables in its "Table to search" dropdown, and function tables don't appear there. A function's result lives in the function column of whichever table called it, so that's the table you look up against.
@@ -388,7 +394,7 @@ Every function includes a built-in **"Send data back"** column — the final ste
 5.  Check each column whose values you want returned to the calling table.
 6.  Click **Review changes**, then click **Publish to function** to apply.
 
-If a column's data is not appearing in the calling table, check whether that column is selected here — it may exist in the function but be unchecked in this list.
+If a column's data is not appearing in the calling table, check whether that column is selected here — it may exist in the function but be unchecked in this list. Publishing an output change applies it to future runs. To return the field for rows that already ran, re-run their function cells in the calling table. A fresh run can use additional credits.
 
 ### Why does my function output a field like "Website (2)", and how do I get that value into my "Website" column?
 
