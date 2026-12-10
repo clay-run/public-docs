@@ -10,7 +10,7 @@ description: Create and manage named credit budgets to organize spend, prevent
 
 If you need to allocate credits to specific workbooks, teams, or projects — tracking and capping each group's spend separately — credit budgets is the feature you need. Credit budgets give workspace admins a way to organize credit spend across teams and workflows — think company cards for GTM infrastructure. Instead of a single workspace-wide credit pool with no visibility, admins create named budgets (for example, "Sales Team" or "Marketing Ops"), assign workbooks and other resources to each budget, and set credit limits per budget. This helps prevent overspend, makes it easy to attribute costs to the right team or project, and gives enterprises the governance controls they need to expand Clay usage with confidence.
 
-Credit budgets appear at `Settings` → `Budgets`. Only workspace admins can create and manage budgets.
+Credit budgets appear at `Settings` → `Budgets`. Workspace admins can see and manage all budgets. Editors and Viewers can see the budgets they have access to. Admins also need access to a budget to assign it to a resource.
 
 ## How credit budgets work
 
@@ -31,8 +31,8 @@ Credit budgets cap Data Credits only. Actions do not count against the balance. 
 2.  Click **Create**.
 3.  Enter a budget **name** and set a **credit limit**.
 4.  Choose a **default access** setting:
-    -   **All workspace members** — any member can assign their workbooks to this budget.
-    -   **Only specific users or groups** — only members you explicitly add can use the budget.
+    -   **Anyone in the workspace** — any member can assign their workbooks to this budget.
+    -   **Specific people and groups** — only members you explicitly add can use the budget.
 5.  Optionally, add specific **users** or **user groups** who should have access.
 6.  Click **Save**.
 
@@ -78,7 +78,7 @@ The Clay CLI and Clay's Agent have the same workflow budget controls as the Clay
 
 ## Assigning a budget to MCP usage
 
-Workspace admins can route a member's MCP spend to a named budget from the [Agent users page](https://university.clay.com/docs/mcp-settings#assigning-an-agent-user-to-a-credit-budget). A user's personal credit limit is managed on that same page.
+Workspace admins can route a member's MCP spend to a named budget from the [Agent users page](https://university.clay.com/docs/mcp-settings#assigning-an-agent-user-to-a-credit-budget). For usage charged to that member, the workspace balance, the assigned budget, and the member's personal credit limit can each cap spend independently. See [which credit limit blocked a request](mcp-settings.md#which-credit-limit-blocked-a-request).
 
 ## Tracking spend by resource on the Budgets page
 
@@ -88,12 +88,18 @@ Open a budget from `Settings` → `Budgets` to see its spend over time. Use the 
 
 Each budget has an access rule that controls which workspace members can assign their workbooks to it:
 
--   **All workspace members (default):** Any member can use this budget. Useful for shared cost pools.
--   **Only specific users or groups:** Only the users or user groups listed on the budget can assign resources to it. Members not on the list will see "You don't have access to any budgets" when they try to assign a workbook. Useful for team-specific budgets.
+-   **Anyone in the workspace (default):** Any member can use this budget. Useful for shared cost pools.
+-   **Specific people and groups:** Only the users or user groups listed on the budget can assign resources to it. Members not on the list will see "You don't have access to any budgets" when they try to assign a workbook. Useful for team-specific budgets.
 
 To update access for an existing budget, open it from `Settings` → `Budgets`, click **Edit**, and adjust the access settings.
 
 **Adding a member to a budget's access list only grants them permission to assign workbooks to that budget — it does not move any of their existing workbooks into it.** Workbook budget assignments are always an explicit, per-workbook action.
+
+### Do users share a budget's credit limit?
+
+All resources assigned to a budget draw from one balance. If five people can use a 1,000-credit team budget, their assigned resources share those 1,000 credits. A budget caps spend against the workspace's credits and leaves them available to the workspace until they are used.
+
+To cap someone's resource spend separately, create a budget with **Specific people and groups** access, grant access to that person, and assign the workbooks and workflows that should draw from it. For an individual monthly limit on AI-tool usage, see [Setting credit limits for agent users](mcp-settings.md#setting-credit-limits).
 
 ## Email alerts for budget usage
 
@@ -146,6 +152,6 @@ Clay has two distinct credit governance features for Enterprise workspaces:
 | **Credit budgets** | Named credit pools — assign workbooks and workflows to a budget and track spend across teams. | `Settings` → `Budgets` |
 | **Credit spend limits** | Per-workbook credit caps — set a maximum spend for a single workbook or table. | `Settings` → `Usage` → `Workbook limits` |
 
-These features are complementary. You can use spend limits to cap individual workbooks while also assigning them to a budget for team-level cost attribution.
+These features are complementary. You can use spend limits to cap individual workbooks while also assigning them to a budget for team-level cost attribution. For the per-row cap in eligible Use AI columns, see [Clay Credit Budget in Use AI](use-ai-integration-overview.md#cells-showing-this-request-exceeds-your-budget-limit-clay-credit-budget).
 
 **Note:** Neither credit budgets nor credit spend limits can be applied directly to a Function. Credit limits apply to a workbook as a whole — including all Function calls that workbook makes. There is no per-Function credit cap. To limit how much a specific workbook spends (including its Function calls), assign it to a budget with a credit limit or set a per-workbook credit spend limit on it.
