@@ -45,7 +45,7 @@ The platform has three core primitives:
 -   **Routines** — Run Clay-managed functions, custom functions, and Workflows for enrichment, research, scoring, routing, and other repeatable GTM logic. Learn more about functions in [this video walkthrough](https://www.loom.com/share/7050c0b62b0648a984d6438112d02985).
 -   **Tables** — Read data from known Clay tables. [Structured queries](https://developers.clay.com/tables) require API table sync, an Enterprise feature.
 
-From the CLI, you can also build and edit [Sequencer](/docs/getting-started-with-sequencer) sequences, run variant tests, and read sequence analytics. Publishing a workflow with the `clay workflows publish` command also launches the draft sequences its `Add person to sequence` steps add people to, unless you pass `--no-launch-sequences`. To launch, pause, or resume a sequence on its own, use the Clay app.
+From the CLI, you can also build and edit [Sequencer](/docs/getting-started-with-sequencer) sequences, run variant tests, read sequence analytics, and export a sequence's events to a CSV file with `clay sequences events export start` (check on a running export with `clay sequences events export get`). See [Exporting sequence events to CSV](/docs/campaign-analytics-and-replies#exporting-sequence-events-to-csv). Publishing a workflow with the `clay workflows publish` command also launches the draft sequences its `Add person to sequence` steps add people to, unless you pass `--no-launch-sequences`. To launch, pause, or resume a sequence on its own, use the Clay app.
 
 **Note:** The CLI and API are currently supported on Mac and Linux. Windows is not supported in open beta.
 
