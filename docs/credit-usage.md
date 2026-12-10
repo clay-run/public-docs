@@ -196,6 +196,12 @@ Available on Enterprise plans. Clay continuously monitors workspace credit spend
 
 If you receive an "Elevated Credit Usage Alert" email, go to `Settings → Usage` to review the spike marker on the graphs and identify which workbook, table, or integration was responsible for the unusual spend.
 
+## Reporting on credit usage
+
+Use the **Overview** chart for workspace-wide spend over a period. For downloadable breakdowns, use **Export** where available in the workspace Usage dashboard, or download a CSV from the **Time**, **Column**, or **Run** view in [table Usage history](#understanding-table-specific-credit-usage). For workflow step inputs, outputs, and credit usage, see [Workflows run history](workflows.md#testing-and-observability).
+
+To report how many rows you enriched, track processed rows separately. A row can spend credits in several columns or across multiple runs. A [table CSV](csv-import-overview.md#exporting-downloading-your-clay-table-as-csv) gives you the current cell values. For reporting over time, [capture processed records as they change](send-table-data.md#guide-tracking-enrichment-data-changes-over-time).
+
 ## Credit estimates before running
 
 Clay provides transparent cost estimates before you run enrichments or actions in your tables. This helps you understand and manage your credit usage.
