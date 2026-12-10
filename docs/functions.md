@@ -212,6 +212,8 @@ You cannot look up directly into a function's background table — the **Lookup 
 
 Yes. Functions can be nested — a function can call another function as part of its enrichment sequence, letting you compose complex workflows from smaller, validated building blocks.
 
+To use a table function's outputs in a standalone workflow, start in Workflows. Add a **Table function** step and map its outputs into later steps. Clay blocks adding a new **Run workflow** column to a table function when the column targets a standalone workflow. See [Functions in Workflows](workflows.md#function).
+
 ### Can I call a Workflow Function from a table?
 
 Yes, in workspaces where workflow functions are enabled. Workflow functions aren't enabled in every workspace yet — if you don't see them, contact support. A Workflow Function (a function built in Clay Workflows) can be called from a table column as well as from inside another workflow:
