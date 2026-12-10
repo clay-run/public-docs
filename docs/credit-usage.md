@@ -134,7 +134,7 @@ Clay automatically monitors workspace credit spend and proactively notifies work
 
 ## **Credit usage breakdown**
 
-The credit usage dashboard is organized into tabs, each covering a different slice of your workspace spend. Use the `When` dropdown and `Apply filters` to scope each tab to a specific time period.
+The credit usage dashboard is organized into tabs, each covering a different slice of your workspace spend. Use the `When` dropdown and `Apply filters` to scope each tab to a specific time period. On plans that meter [Actions](actions-data-credits.md), **Overview** shows the Actions balance and the breakdown tabs include an **Actions used** column. Legacy plans show Data Credits.
 
 -   **Overview** — the default tab when you open `Settings → Usage`. Shows a chart of your workspace credits over time that includes all credit activity, including spend that isn't tied to a table (such as paid Audiences imports). See [Reading the Overview chart](#reading-the-overview-chart).
 -   **Workbooks** — shows credit spend broken down by folder, workbook, and table. Click the dropdown next to any folder or workbook to drill into its contents. Sort by `Name` or `Credits used`. Click `Export` to download a CSV for offline analysis.
