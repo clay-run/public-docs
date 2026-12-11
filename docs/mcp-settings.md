@@ -191,7 +191,7 @@ The error `ERROR_WORKSPACE_SALES_REP_CREDIT_LIMIT_REACHED` means the Clay user m
 
 Despite `SALES_REP` in the error name, the MCP credit limit applies to every workspace member who uses Clay through an AI tool — including workspace admins, Members, and Viewers — not only users with the Sales Rep role. The MCP credit limit is available on all modern paid plans (Flex, Launch, Growth, Enterprise) and Legacy Enterprise.
 
-This error is not caused by workbook credit limits under `Settings → Usage → Workbook limits`. The MCP credit limit is managed only on the `Agent users` page.
+This error refers to the personal credit limit managed on the `Agent users` page. Workbooks have [separate credit spend limits](credit-spend-limits-faq.md).
 
 To remove the error, a workspace admin raises the user's MCP credit limit:
 

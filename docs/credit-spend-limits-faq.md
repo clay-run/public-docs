@@ -49,15 +49,9 @@ Credit limits aren't available for legacy tables created before the workbook arc
 
 **Can Admins set default limits for all workbooks?**
 
-Yes. Admins can set a workspace default limit so that every new workbook created will automatically have that limit upon creation. You can change or update this default at any time.
+Yes. A workspace default limit applies when a new workbook is created. Setting or changing the default leaves existing workbooks' limits as they are, including workbooks without a limit. Workflows do not inherit this default.
 
-To set a default limit:
-
-1.  Go to `Settings` → `Usage` → `Workbook limits` tab.
-2.  Click `Manage Default Limit`.
-3.  Set your desired default credit limit.
-
-Previously, admins had to manually set the limit for each individual workbook. With default limits, all new workbooks automatically inherit the workspace default limit, streamlining credit management across your workspace.
+To set a default limit, go to `Settings` → `Budgets` → `Resource limits`, click `Manage default limit`, and enter the new limit. This tab may be unavailable in your workspace. You can still set limits on individual workbooks as described below.
 
 **How do I set a limit on a single workbook?**
 
@@ -65,7 +59,7 @@ Workspace admins can set a credit limit on an individual workbook: open the work
 
 **Can limits be increased or decreased after they're set?**
 
-Yes. Admins can adjust limits up or down at any time for both workbooks and legacy tables.
+Yes. Admins can adjust workbook credit limits up or down at any time.
 
 **How long does a credit limit last?**
 
@@ -81,7 +75,7 @@ Limits don't automatically reset or reapply when billing cycles reset. Admins ma
 
 **Are limits set as a percentage or fixed number of credits?**
 
-Limits are set as a fixed number of credits rather than a percentage. This provides clearer control since credits don't reset, and all new workbooks are automatically assigned predetermined limits by the Admin.
+Set the limit as a fixed number of credits. When a workspace default is configured, newly created workbooks inherit that amount.
 
 **Do function calls count against a workbook's credit limit?**
 
