@@ -213,8 +213,8 @@ Error 606 (`Max rate limit '100' exceeded with in '20' secs`) means Marketo rece
 
 ### Clay returns a 429 error when Marketo sends leads via webhook
 
-When a Marketo smart campaign or Flow Action triggers for many leads at once, Marketo fires a separate HTTP POST to Clay's webhook endpoint for each lead. Clay's webhook endpoint accepts **10 requests per second per workspace**, with a burst of up to 20. When more than 20 requests arrive in rapid succession, Clay returns a `429 Too Many Requests` error — dropped records are **not** queued or retried by Clay, so those leads will not appear in your table.
+When a Marketo smart campaign calls Clay’s webhook for many leads at once, requests can exceed the shared [Clay webhook throughput limit](webhook-integration-guide.md#limits). Clay returns `429 Too Many Requests` for rejected requests. Those leads will have no new row from that delivery.
 
-There is no "batch size" setting for Clay webhooks: each POST creates exactly one row. The practical limit is how many leads Marketo fires within a single second. To avoid data loss, add a **Wait** step between leads in your Marketo campaign flow to pace requests to 10 or fewer per second. If your workflow consistently requires a higher throughput, contact Clay support to request a rate limit increase for your workspace.
+Check Marketo’s activity log for rejected deliveries. Pace and retry those deliveries from your sending system after the delay in Clay’s `Retry-After` header.
 
 For full details on Clay's webhook rate limits and retry guidance, see [Webhooks in Clay](https://www.clay.com/university/guide/webhook-integration-guide).

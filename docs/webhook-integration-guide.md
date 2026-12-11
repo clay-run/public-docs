@@ -29,18 +29,18 @@ Your table updates instantly with new data, eliminating manual entry. This featu
 
 ## Limits
 
-The following limits apply to all webhook sources in your workspace:
+The following defaults apply to Monitor webhook table sources:
 
 | Limit | Value |
 |---|---|
-| Throughput | 10 requests/second, burst up to 20 requests |
-| Rate limit scope | Per workspace — all active webhook sources share this budget |
+| Throughput | 50 requests/second, burst up to 100 requests |
+| Rate limit scope | Shared per workspace by default |
 | Max payload size | 100 KB per request |
 | Max records | 50,000 records held by each webhook source at one time |
 
-**Throughput:** Clay accepts up to 10 incoming HTTP requests per second per workspace. A burst of up to 20 requests is allowed when capacity is available — after a burst, throughput returns to the sustained 10-per-second rate. Each POST counts as one request against this limit, regardless of how many fields or records the payload contains. Exceeding the limit returns a `429 Too Many Requests` response with a `Retry-After: 1` header and this body: `{"type":"TooManyRequests","message":"Too many requests. Wait a bit and retry.","details":null}` — records are dropped and Clay does not queue them. For event-driven integrations where you cannot control the send rate directly (for example, a webhook triggered by a form submission), implement retry logic with exponential backoff on your sending system: wait at least 1 second after receiving a `429` before retrying. To avoid data loss when sending in bulk, pace your requests to 10 per second or fewer. Multiple active webhook sources in the same workspace share this limit.
+**Throughput:** Monitor webhook sources share a default budget of 50 requests per second per workspace. When capacity is available, the workspace can accept a burst of up to 100 requests. Each POST counts as one request. When the budget is exhausted, Clay rejects the request with `429 Too Many Requests` and a `Retry-After: 1` header. On your sending system, wait at least the indicated time before retrying with exponential backoff.
 
-**Need a higher throughput limit?** If 10 requests/second is too restrictive for your workflow, contact Clay support to request an increase — rate limits can be adjusted for your workspace on request.
+**Need a higher throughput limit?** Contact Clay support about workspace-specific throughput settings.
 
 **Payload size:** Each HTTP POST to Clay's webhook endpoint must be 100 KB or smaller.
 
@@ -89,7 +89,7 @@ For a complete example using Zapier, see [Send Clay data to Zapier](https://www.
 
 **Rate limits and retry for outbound calls:** Clay applies a default rate limit of **100 requests per second per workspace** on outbound HTTP API enrichment calls. If the receiving service enforces a stricter limit, configure the **Custom rate limit** setting inside your HTTP API column settings to match it. By default, the HTTP API enrichment **retries failed requests automatically** when the receiving service returns a `408`, `413`, or `429` status code, or a network-level connection error — up to 1 retry by default, configurable up to 5. For details on both settings, see the [HTTP API guide](https://www.clay.com/university/guide/http-api-integration-overview).
 
-**Note:** The 10 requests/second throughput limit in the [Limits](#limits) section above applies only to data *arriving at* Clay through a webhook source. It does not apply to outbound HTTP API calls your table makes to external services.
+**Note:** The [Monitor webhook throughput limit](#limits) applies to requests your sender makes to Clay. The HTTP API enrichment has its own outbound limit.
 
 ## Webhooks as Workflow triggers
 
@@ -127,7 +127,7 @@ The table node shows the **current number of rows** in your table.
 
 If your webhook source displays more rows than your table view (for example, 162 vs. 92), check for **table filters**. If a filter is active on your table, only the rows matching that filter are shown in the table count. The webhook source count always reflects all stored records, regardless of any filters.
 
-**Note:** Records that Clay rejected with a `429` rate limit error were never stored and do not appear in either count. See the [Limits](#limits) section above for guidance on keeping requests within the 10/second throughput limit to avoid dropped records.
+**Note:** Records Clay rejects with a `429` do not appear in either count. See [Monitor webhook limits](#limits) for pacing and retry guidance.
 
 ### My webhook is sending data successfully but new rows aren't visible in my table
 
@@ -272,11 +272,11 @@ See [Auto-run](auto-run.md) for full details on table-level and column-level con
 
 ### Why did my webhook table receive fewer records than I sent?
 
-If you sent records to a Clay webhook in bulk (for example, from a custom script pushing thousands of records) and your webhook table has fewer rows than you sent, the most common cause is the webhook rate limit. Clay accepts up to 10 webhook requests per second per workspace, with a burst of up to 20 requests. Any request above that limit gets a `429 Too Many Requests` response. Clay doesn't store, queue or retry rejected requests, so those records never become rows. If your sending system doesn't retry on `429`, the records are lost and have to be re-sent from your side.
+If you sent records to a Clay webhook in bulk and some are missing, check the sender’s delivery logs for `429 Too Many Requests`. Clay does not queue requests it rejects for exceeding the [webhook rate limit](#limits). Re-send rejected records from your sending system.
 
 **To get the missing records into your webhook table:**
 
-1.  **Slow down the sending.** Send one record per request at a steady pace of 10 requests per second or fewer, rather than sending everything at once. All webhook sources in your workspace share this limit, so don't send to other webhook tables in the same workspace at the same time.
+1.  **Slow down the sending.** Pace requests across your workspace’s active webhook sources to stay within the [shared throughput budget](#limits).
 2.  **Retry on `429`.** When Clay responds with `429`, wait at least 1 second (the response includes a `Retry-After: 1` header) and re-send that same record, increasing the wait on each retry. A `200` response means Clay accepted the record.
 3.  **Avoid duplicating the records already in the table.** Unless your requests include an [idempotency key](#use-an-idempotency-key-to-stop-retries-from-creating-duplicate-rows), every webhook request creates a new row, so re-sending your full list would duplicate the rows that already arrived. Choose one of these options:
     -   Send only the records that aren't in the table yet.
