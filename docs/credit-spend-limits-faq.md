@@ -28,6 +28,10 @@ No. To maintain clear governance, only Admins can set credit limits. If an Edito
 
 Since Viewers can't create workbooks, an Admin must create one on their behalf and set a spending limit for their use.
 
+**Can I cap workbook spend by user or workspace role?**
+
+Workbook credit limits apply to the workbook as a whole. Clay has no separate per-person or per-role cap for workbook usage. To cap several workbooks together, assign them to a shared [credit budget](credit-budgets.md). For usage billed to an individual through an AI tool, admins can [set a monthly credit limit in Agent users](mcp-settings.md#setting-credit-limits).
+
 ## What can have credit limits?
 
 **What resources can have credit limits applied?**
