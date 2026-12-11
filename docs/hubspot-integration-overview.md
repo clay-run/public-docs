@@ -462,6 +462,8 @@ HubSpot companies can have multiple domains on a single record — one primary d
 
 You can also update the company's **Company domain name** in HubSpot to match the domain you are searching by, or use the HubSpot Object ID to look up the record directly.
 
+**Alternative: search the domains in a Clay table.** Import HubSpot companies and check whether the source result includes the **Additional domains** property (`hs_additional_domains`). Combine the primary and additional domains in a Formula column. Trim and lowercase each domain, and separate and wrap the values with semicolons (for example, `;example.com;example.net;`). In your contacts table, use [Lookup Rows](lookup-rows.md) with **Contains** and search using the normalized contact domain wrapped in the same delimiters (for example, `;example.net;`). Skip rows without a domain and review any multiple matches before writing to HubSpot.
+
 ### Why do I get an `INVALID_OWNER_ID` or `INVALID_INTEGER` error when setting `hubspot_owner_id`?
 
 HubSpot uses two separate identifiers for each user who can own a contact:
