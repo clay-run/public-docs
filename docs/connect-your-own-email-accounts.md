@@ -1,6 +1,6 @@
 ---
 title: Connect your own email accounts
-description: How to connect Google Workspace, Microsoft 365, or SMTP mailboxes you already own as Sequencer sending accounts via OAuth, manual SMTP, or bulk CSV upload, how to reconnect or bulk-delete accounts with auth errors, and what happens to connected accounts when you downgrade to the Free plan.
+description: How to connect Google Workspace, Microsoft 365, personal Gmail, or SMTP mailboxes you already own as Sequencer sending accounts via OAuth, a Personal Gmail app password, manual SMTP, or bulk CSV upload, how to reconnect or bulk-delete accounts with auth errors, and what happens to connected accounts when you downgrade to the Free plan.
 last_synced: 2026-11-19T19:10:36.670Z
 ---
 
@@ -27,6 +27,7 @@ Domain deliverability monitoring is available for accounts purchased through Cla
 | --- | --- | --- |
 | Gmail (OAuth) | Google Workspace mailboxes on a domain you administer | Yes — once per Workspace |
 | Outlook (OAuth) | Microsoft 365 mailboxes on a domain you administer | Yes — once per organization |
+| Personal Gmail | A personal Gmail mailbox ending in `@gmail.com` or `@googlemail.com`, connected with a Google app password | No |
 | Manual SMTP setup | A single mailbox on any provider that supports SMTP and IMAP | No |
 | Bulk CSV upload | Migrating many mailboxes you already bought elsewhere | No |
 
@@ -84,9 +85,31 @@ Microsoft follows the same shape, with one difference: instead of configuring th
 
 If the consent page returns a server error, that's usually a temporary hiccup rather than a sign the consent failed. Try connecting through OAuth anyway — and if the connection doesn't go through either, have your admin open the URL again a few minutes later.
 
+## Connect a personal Gmail account
+
+Use the `Personal Gmail` method to connect a personal Gmail mailbox — an address ending in `@gmail.com` or `@googlemail.com` — to Sequencer with a Google app password. Clay sets up the Gmail mail servers for you, so you don't enter any SMTP or IMAP settings, and there's no admin authorization step. For a Google Workspace address on your own domain, use `Gmail (OAuth)` instead.
+
+Google only offers app passwords once 2-Step Verification is turned on for the Google account, so turn it on before you start if it isn't already.
+
+1.  Select `Personal Gmail` and click `Continue`.
+2.  On the `Connect personal Gmail` step, fill in `Sender name` and `Gmail address`. If you signed in to Clay with a Gmail address, both fields are prefilled with your name and email, and you can still edit them.
+3.  Create an app password in your Google account. The `How to get an app password` guide next to the form links to each Google page:
+    1.  Turn on 2-Step Verification (skip this if it's already on).
+    2.  Open Google's `App passwords` page.
+    3.  Name the app password `Clay` and click `Create`. The name helps you find and revoke it later.
+    4.  Copy the 16-character app password. Google shows it only once.
+4.  Paste the app password into `App password`. It works with or without the spaces Google shows.
+5.  Decide who can see the account using the `Only show to me and workspace admins` toggle. On — the default — means `This email account will only be visible to you and workspace admins`; switching it off means `This email account will be visible to all workspace editors`.
+6.  Click `Connect account`.
+7.  Finish on the `Enable email warming to improve deliverability` step. The personal Gmail account you just connected is already checked for warming; uncheck it if you don't want to warm it. [Email warmup](https://university.clay.com/docs/email-warmup) covers how warmup works.
+
+If Google rejects the login, the form shows `Google didn’t accept the password. Use a 16-character app password, not your Gmail password.` This usually means the normal Gmail password was entered instead of an app password — create an app password with the steps above and try again. Any other failure shows `Couldn’t connect this Gmail account. Try again.`
+
+If you can't find the `App passwords` page in your Google account, check that 2-Step Verification is on. If you change your Google password, create a new app password for Clay.
+
 ## Connect via SMTP
 
-SMTP is the most hands-on of the four methods and the one to reach for when OAuth isn't an option: a provider without an OAuth path, or a batch of mailboxes you're migrating in. There's no admin authorization step, because you supply the mail server details and credentials yourself. Where Google or Microsoft OAuth is available, it's the easier route.
+SMTP is the most hands-on of the connection methods and the one to reach for when OAuth isn't an option: a provider without an OAuth path, or a batch of mailboxes you're migrating in. There's no admin authorization step, because you supply the mail server details and credentials yourself. Where Google or Microsoft OAuth is available, it's the easier route.
 
 ### Add one account manually
 
@@ -170,7 +193,9 @@ The practical upside is that it's a single step per Workspace or organization. O
 
 ### Can I connect a personal Gmail or Outlook account?
 
-OAuth connections are for business mailboxes on a domain you administer, through Google Workspace or Microsoft 365. A personal address — a Gmail or Hotmail mailbox, for example — can't be connected this way.
+Yes for personal Gmail. A personal Gmail mailbox — an address ending in `@gmail.com` or `@googlemail.com` — connects through the `Personal Gmail` method with a Google app password, as described in [Connect a personal Gmail account](#connect-a-personal-gmail-account).
+
+Personal Outlook or Hotmail mailboxes can't be connected. OAuth connections (`Gmail (OAuth)` and `Outlook (OAuth)`) are for business mailboxes on a domain you administer, through Google Workspace or Microsoft 365, so a personal address can't be connected through OAuth.
 
 That lines up with what works for cold outbound anyway: a domain you control is what lets you set DNS records, spread sending across several mailboxes, and protect your reputation over time.
 
