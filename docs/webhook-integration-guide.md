@@ -58,7 +58,7 @@ Eligible tables can display the warning **This table is receiving data continuou
 
 **One record per POST:** Each HTTP POST to Clay's webhook endpoint creates exactly one new row in your table — Clay does not split array payloads. If you send a JSON array (`[{...}, {...}]`), the entire array becomes the data for a single row rather than one row per element.
 
-**JSON shape:** Any valid JSON object structure is accepted. Both nested objects and flat key structures work — Clay creates columns based on whatever top-level keys you send:
+**JSON shape:** Clay stores flat or nested JSON fields in the webhook cell. Use [field mapping](#map-webhook-fields-to-columns) to put individual fields into their own columns:
 
 - Nested: `{"contact": {"name": "Jane", "email": "jane@example.com"}}`
 - Flat: `{"contact.name": "Jane", "contact.email": "jane@example.com"}`
@@ -78,7 +78,7 @@ Clay's webhook URL works with any platform that can send HTTP POST requests in J
 3. In your middleware tool, configure your flow or recipe to send an HTTP POST request with a JSON body to that Clay webhook URL, including the header `Content-Type: application/json`. In Workato, for example, use an HTTP POST step.
 4. If your webhook has an authentication token, add it to the same request as a header named `x-clay-webhook-auth`.
 
-Each POST creates one new row in the Clay table. If Auto-run is on for the table, its enrichment columns run on the new row automatically.
+Incoming payloads can trigger enrichment on new rows. When you add a webhook to an existing table, the **Import and run** prompt refers to enrichments that may run on newly imported rows. Adding the source alone does not re-run rows already in the table. See [Auto-run](auto-run.md) for table and column settings.
 
 **Do I need a Clay API key to send data from Workato or another middleware tool into a Clay table?** No. Clay webhook URLs don't use a Clay API key — neither the **API key (legacy)** from `Settings` → `Account` → `API key (legacy)` nor a key created on the **API and CLI** page. The only authentication a Clay webhook uses is its optional `x-clay-webhook-auth` token. If you're trying to trigger a Clay table from a middleware tool with an API key, send the data to the table's webhook URL as described in the steps above instead.
 
@@ -225,7 +225,7 @@ Clay records which webhook source sent each row at ingestion time, so you can fi
 2. Set the field to **Webhook**, the condition to **is from source**, then pick a source from the dropdown. The dropdown lists every webhook source connected to this table by name.
 3. The table now shows only the rows that arrived from that source. Switch the dropdown to a different source to see its rows instead.
 
-**To show the source on each row as a column (optional):** Add a field to the payloads you send — for example, `"source": "webhook_a"`. That field will arrive as its own column in the table, so you can see the source directly on every row without needing to filter.
+**To show the source on each row as a column (optional):** Include a field such as `"source": "webhook_a"` in the payload and [map it to a column](#map-webhook-fields-to-columns).
 
 ### How do I find which table a webhook URL belongs to?
 
@@ -318,16 +318,22 @@ To recover events that were acknowledged by Clay but did not appear as rows in y
 
 **To prevent data loss going forward,** pace requests within Clay's [throughput limits](#limits) and ensure your source system implements retry logic with exponential backoff for `429` responses.
 
+### Map webhook fields to columns
+
+Open a webhook cell and hover over a field in **Cell details**. Click **Add to column** (or **Add as column**) and create a column or map the field to an existing one. Check the [overwrite behavior](#what-happens-when-i-map-a-webhook-field-to-an-existing-column--and-why-did-my-data-disappear) before choosing an existing column. You can also send a test payload and map its fields from **Edit source** → **Setup mapping** on the webhook column.
+
+A mapped formula column reads the field from each new webhook row. If rows arrive but enrichments are idle, check table-level and column-level **Auto-run** and the enrichment’s [run conditions](conditional-runs.md). If Auto-run was paused, choose **Update cells** to process out-of-date cells when you turn it back on. See [Auto-run](auto-run.md) for the available controls.
+
 ### What happens when I map a webhook field to an existing column — and why did my data disappear?
 
-When you click a cell in your webhook column, open **Cell details**, hover over a field, and select **Add as column → Map to an existing column**, Clay changes the destination column's formula to pull from the webhook source. What happens next depends on what was already in that column:
+When you click a cell in your webhook column, open **Cell details**, hover over a field, and select **Add to column → Map to an existing column**, Clay changes the destination column's formula to pull from the webhook source. What happens next depends on what was already in that column:
 
 -   **Manually-entered data** (typed directly or imported from a CSV): Clay shows a "Data overwrite" warning before proceeding. If you confirm, all existing values in that column are permanently replaced — the column becomes formula-driven by the webhook field, and rows that didn't arrive via the webhook will show as empty.
 -   **Enrichment-based data** (already driven by an enrichment formula): No overwrite occurs. Clay appends the webhook source as a fallback, so the column formula becomes `{{EnrichmentResult}} || {{WebhookField}}`. Existing enrichment-based values are preserved; the webhook fills in where the enrichment is empty.
 
 **To keep existing data while also bringing in webhook data,** don't map to the original column. Instead:
 
-1.  Use **Add as column → Create new column** to extract the webhook field into a separate new column (for example, "Email from webhook").
+1.  Use **Add as column** to extract the webhook field into a separate new column (for example, "Email from webhook").
 2.  Add a [Merge column](https://university.clay.com/docs/table-columns-overview#merge-columns) that references both the original column and the new webhook column — it returns the first non-empty value per row, preserving your original data for older rows while populating from the webhook for new arrivals.
 
 **Note:** Clay's Table Versioning feature can restore a table's column schema and formula configuration from a previous snapshot, but it cannot recover lost manually-entered or CSV-imported cell data values. If you confirmed the overwrite and lost that underlying data, re-import the original source and use the approach above going forward.
@@ -346,7 +352,7 @@ You can confirm this is the case if the field appears in the webhook column's **
 
 Once the field is selectable in your prompt, you can remove the temporary filter or sort to restore your original view.
 
-**Alternative:** If you frequently need to reference a webhook sub-field in prompts across multiple columns, extract it as a standalone column. Click a cell in the webhook column, open **Cell details**, hover over the field, and select **Add as column → Create column**. The extracted column is then always available in the `/` picker without needing to sort the view first.
+**Alternative:** If you frequently need to reference a webhook sub-field in prompts across multiple columns, extract it as a standalone column. Click a cell in the webhook column, open **Cell details**, hover over the field, and select **Add as column**. The extracted column is then always available in the `/` picker without needing to sort the view first.
 
 ### My Salesforce sandbox is sending test data to my live Clay webhook table — how do I prevent this?
 
