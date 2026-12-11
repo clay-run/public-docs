@@ -119,6 +119,14 @@ Workspace admins can invite up to 1,000 people at once by uploading a CSV file, 
 
 **If sending stops partway through:** Clay stops at the failed batch and shows a `Retry` button with the number of invites still to send — click it to send the rest. If you close the window while invites are sending, the remaining invites are not sent and Clay shows how many were invited (for example, "Invited 30 of 100. The rest were not sent."). You can re-upload the same file — people who were already invited are skipped as existing members.
 
+### Grant budget access when inviting members
+
+You can enter up to 15 email addresses at a time on the **Invite** tab. If your workspace has credit budgets and you can manage credit controls, use the **Budgets** dropdown in each invitee's row to grant access to one or more restricted budgets. If you also add the invitee to a group from the **Groups** dropdown, budgets they inherit appear selected and show the group name.
+
+**None available** means there are no restricted budgets to choose from. Budgets open to everyone are already available to workspace members. To offer a restricted budget, create one in `Settings` → `Budgets` with **Specific people and groups** access, then reopen the invite. The invitee gets access when they join. Assign their workbooks and workflows separately.
+
+In a workspace with credit budgets, admins can review budget access in the **Budgets** column on `Settings` → `Team` → **Members**. Hover over the budget count to see the names. **None assigned** means the member has access to no budgets. To update an existing member's access, edit the budget in `Settings` → `Budgets`.
+
 ### **Change a team member's role**
 
 To update a member's role:
