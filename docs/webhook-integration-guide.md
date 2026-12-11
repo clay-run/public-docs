@@ -107,6 +107,8 @@ There is no way to wait for the workflow to finish or return a custom response b
 
 **If you need results delivered back to your system:** Build an outbound step into the workflow itself — for example, an HTTP API call or a CRM update action — to push the processed results back to your external system once the run completes.
 
+For throughput and retry guidance for Workflow triggers, see [Webhook trigger limits](workflows.md#webhook-trigger-limits).
+
 ## FAQs
 
 ### How can I see webhook logs?

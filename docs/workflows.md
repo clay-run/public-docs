@@ -75,6 +75,16 @@ Some triggers depend on your plan. `Webhook`, `Segment`, and `Sequencer activity
 -   `Find leads` — a people or company search, run manually or on a schedule, with one run for each record it returns. Choose `Find people` or `Find companies` to build a new search, or start from a saved one; each time it runs, the search can return up to 5 million records. Best for sourcing a whole market into one workflow instead of splitting it across tables. `Find companies` can also search Google Maps for local businesses by location and category. This option is rolling out gradually, so you may not see it in your workspace yet.
 -   `More sources` — one run for each record a provider's source returns, run manually or on a schedule, like OpenMart's local business search, a Salesforce report, or a Google Sheets sheet. Best when the list you want to act on lives in another tool. `More sources` is rolling out gradually, so you may not see it in your workspace yet.
 
+### Webhook trigger limits
+
+The URL for a published **Webhook** trigger accepts 100 requests per second per webhook stream, with a burst of up to 100 requests. Each trigger URL has its own budget.
+
+If the stream exceeds that limit, Clay returns `429 Too Many Requests` without enqueueing a run for that request. Wait at least the number of seconds in the response body’s `retryAfter` field before retrying from your sending system.
+
+```json
+{"error":"TooManyRequests","message":"Rate limit exceeded. Too many webhook requests.","retryAfter":1}
+```
+
 ## Node types
 
 | Node | What it does | When to use it | Cost |
