@@ -21,7 +21,7 @@ A **budget** is a named credit pool with:
 -   An **access rule** — whether all workspace members can draw from the budget by default, or only members explicitly granted access.
 -   An optional list of **users** or **user groups** with explicit access.
 
-Credit budgets cap Data Credits only. Actions do not count against the balance. When a workbook or other resource is assigned to a budget, Data Credits spent by that resource count against the budget's balance. If a budget runs out of credits, processing in assigned resources stops until an admin increases the limit or resets the spend.
+Credit budgets cap Data Credits only. Actions do not count against the balance. When a workbook or other resource is assigned to a budget, Data Credits spent by that resource count against the budget's balance. When a budget runs out of credits, credit-consuming runs that draw from it are blocked. Workbooks and workflows remain editable. To run the blocked work again, wait for a scheduled reset if configured, ask an admin to raise the limit or reset usage, or reassign the resource to a budget with available credits if you have access. Rerun blocked enrichments once credits are available.
 
 **Function calls and budget attribution:** When a workbook assigned to a budget calls a Function, the credits consumed by that Function run count against the **calling workbook's budget** — not against the Function itself or the Function creator's workbook. For example, if a marketing team's workbook calls a Function built by RevOps, those credits count against the marketing workbook's budget. This means that assigning a user's workbook to a budget automatically captures all spend from that workbook, including any Function calls it makes. Note: this attribution is one level deep — if a Function calls another Function, the inner Function's spend is attributed to the outer Function rather than the original calling workbook.
 
@@ -104,7 +104,7 @@ Clay sends email alerts to workspace admins when a budget reaches specific usage
 
 -   **75%** of the credit limit used — early warning.
 -   **90%** of the credit limit used — approaching the limit.
--   **100%** of the credit limit used — budget exhausted, processing in assigned resources has stopped.
+-   **100%** of the credit limit used — budget exhausted, credit-consuming runs that draw from it are blocked.
 
 Alerts fire once per threshold crossing. They reset when an admin increases the credit limit or resets the budget's spend.
 
