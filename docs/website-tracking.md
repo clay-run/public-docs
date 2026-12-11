@@ -39,7 +39,7 @@ This tracking provides insights into how visitors engage with your content and h
         1.  Visit [this link](https://app.segment.com/goto-my-workspace/destinations/catalog/actions-clay) to add the Clay integration as a new destination in Segment.
         2.  Select the website data source in Segment you want to connect to Clay.
         3.  In your Clay website connection, click the **Twilio Segment** tab. Your `Connection key` is shown there automatically. If you haven't generated a `Secret key` yet, click **Create secret key** to generate one. Copy both keys and paste them into the Segment destination settings.
-        4.  Enable your Clay destination to begin sending events.
+        4.  Enable your Clay destination and send website page views as Segment **Page** events. See [Does Clay connect natively to Segment?](#does-clay-connect-natively-to-segment) if the destination reports deliveries but visits are missing.
 4.  Configure which de-anonymization providers you'd like to use. Clay provides a recommended selection or you can manually choose your own provider settings.
     -   **Note:** Pricing is based on unique IP addresses that successfully retrieve data. You'll be charged at most once per 30-day period for each visitor with the same IP address who visits your website.
 5.  Add filters for specific countries or pages.
@@ -274,7 +274,9 @@ To connect Segment to Clay web intent:
 3.  Click the **Twilio Segment** tab. Your `Connection key` is shown automatically. If you haven't generated a `Secret key` yet, click **Create secret key**. Copy both keys.
 4.  Paste the `Connection key` and `Secret key` into the Clay destination settings in Segment, then enable the destination.
 
-Using the Segment tag and Clay's own JavaScript snippet are equivalent — you get the same web intent data and features either way.
+Web intent builds Segment sessions from **Page** events (for example, `analytics.page()`). Segment also offers a separate **Track** action, but delivered Track events do not create Web intent sessions. If Segment shows deliveries and Clay shows no visits, confirm your website source sends Page events and your [Clay destination](https://www.twilio.com/docs/segment/connections/destinations/catalog/actions-clay) routes them through **Page Visit**. Check for new visits after completed sessions are processed.
+
+Segment sessions can finalize after 15 minutes without another Page event or earlier at the session’s size or age limit. Table updates also depend on processing and matching.
 
 ### Does the tracking script work on single-page apps (SPAs)?
 
@@ -282,7 +284,7 @@ Yes. The Claydar tracking script fires on SPA history changes using `pushState` 
 
 ### Is visitor tracking data shown in real-time?
 
-No. Clay waits for a visitor's session to finish before processing and delivering the data. The session inactivity timeout is 30 minutes — after 30 minutes with no new page views, Claydar finalizes the session and passes it to the processing pipeline. This timeout is fixed and cannot be configured. Data can be delayed up to 30 minutes after a visitor's last page view.
+No. Clay waits for a visitor's session to finish before processing and delivering the data. For visits collected by the Clay snippet, the session inactivity timeout is 30 minutes — after 30 minutes with no new page views, Claydar finalizes the session and passes it to the processing pipeline. This timeout is fixed and cannot be configured. Data can be delayed up to 30 minutes after a visitor's last page view.
 
 This means **same-session personalization is not supported** — if a visitor hits your website and you immediately query your Clay table, that session's data won't be there yet. The information only becomes available after the session ends and the pipeline has processed it.
 
