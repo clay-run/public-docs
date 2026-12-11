@@ -98,9 +98,21 @@ To set up the `Add person to sequence` node:
 3.  Map `Email address` (required). The `Add person to sequence` node matches existing people in Audiences by email address only. If no person in Audiences has that email address, the node creates a new person.
 4.  Optionally map `Professional profile URL` and `Phone number`. The node saves them on a person it creates, but doesn't use them to find an existing person: someone who shares only a phone number or professional profile URL with a person already in Audiences is added as a new person.
 
-The workflow fills in `Lead data` for you, passing the person's enriched data through to Audiences. If the workflow has enriched data that doesn't line up with an existing Audiences field, the `Add person to sequence` node creates a new field in Audiences for it, so your sequence can reference that field.
+By default, the `Add person to sequence` node maps the workflow's enriched data to Audiences fields automatically, and the node's footer reads `Auto-maps fields to Audiences.` With automatic mapping, the node picks up new upstream steps as you add them, and if the workflow has enriched data that doesn't line up with an existing Audiences field, the `Add person to sequence` node creates a new field in Audiences for it, so your sequence can reference that field. To choose the fields yourself, see [Edit the Audiences field mapping in the `Add person to sequence` node](#edit-the-audiences-field-mapping-in-the-add-person-to-sequence-node).
 
 The `Add person to sequence` node returns its outcome to the workflow, including `Result`, `New person` (whether the person was newly created in Audiences), `Missing required fields`, and `Error message`, so you can branch on what happened.
+
+### Edit the Audiences field mapping in the `Add person to sequence` node
+
+You can see and change which workflow outputs the `Add person to sequence` node saves to which Audiences fields:
+
+1.  In the `Add person to sequence` node's footer, click `Edit mapping`. The field mapping editor opens with the node's automatic mapping filled in.
+2.  Change a mapping's source, remove a mapping, or add another one. `Record type` (People) and `Match field` (Email) are shown but can't be changed. `Email` isn't in the field picker, because the node's `Email address` input fills it.
+3.  Save your changes. The node switches to your custom mapping, and its footer reads `Uses your Audiences field mapping.`
+
+With a custom mapping, the `Add person to sequence` node writes only the fields in your mapping, to existing Audiences fields. It no longer creates new Audiences fields or picks up new upstream steps on its own. If you open the editor and close it without changing a field or a source, the node stays on automatic mapping.
+
+The `Add person to sequence` node decides how each value is written, with automatic or custom mapping: a field Clay created for the node is overwritten with the new value, and any other Audiences field is filled only if it's empty.
 
 ### Enroll with the `Enroll in sequence` node
 
