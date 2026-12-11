@@ -344,7 +344,7 @@ Each Web Intent session record includes the following top-level fields: `session
 
 `startTime` is always the timestamp when the session began and is always reported in UTC (ISO 8601 format).
 
-The payload tracks page views only. Resource downloads, form submissions, and other on-page interactions (such as clicks on pricing pages) are not tracked and do not appear as distinct fields in the payload.
+The Web intent payload reports page views. Downloads, clicks, and form submissions do not appear as distinct events. It has no separate field for browser search history or the text a visitor enters into a form. If your site puts a search term in a page URL, such as `/search?q=pricing`, the term can appear in that page view’s `url`. The `path` field omits the query string, and referrer data contains the referring domain and path. A supplied `utm_term` can be reported separately as campaign metadata.
 
 ### What do "Total Time On Page" and "Engaged Time On Page" mean, and what are the units?
 
