@@ -56,6 +56,8 @@ Each submission starts its own workflow run.
 
 **Note:** A lead gen trigger runs on a connection that's shared with your workspace, so a private connection won't be accepted. Share the one you want to use from your connection settings, or add a new shared connection — either way the trigger keeps working when the person who created it is away.
 
+For Meta lead gen forms, choose a Meta connection made with **Sign in with Facebook**. The `Connection` picker disables system user token connections and shows `System user tokens can’t be used for lead gen forms`. These tokens are issued by your own Meta app, so Meta sends leads to that app. If you use a system user token for [Meta ad syncs](clay-ads.md), add a separate **Sign in with Facebook** connection for lead forms.
+
 ## Step 3: Let Clay receive your page's leads (Meta)
 
 Clay registers with your page as soon as you add the trigger, so there's nothing to publish first. Meta still needs you to grant Clay access to the page's leads.
