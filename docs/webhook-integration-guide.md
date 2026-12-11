@@ -36,7 +36,7 @@ The following defaults apply to Monitor webhook table sources:
 | Throughput | 50 requests/second, burst up to 100 requests |
 | Rate limit scope | Shared per workspace by default |
 | Max payload size | 100 KB per request |
-| Max records | 50,000 records held by each webhook source at one time |
+| Record capacity | 50,000 records per table webhook source by default |
 
 **Throughput:** Monitor webhook sources share a default budget of 50 requests per second per workspace. When capacity is available, the workspace can accept a burst of up to 100 requests. Each POST counts as one request. When the budget is exhausted, Clay rejects the request with `429 Too Many Requests` and a `Retry-After: 1` header. On your sending system, wait at least the indicated time before retrying with exponential backoff.
 
@@ -44,13 +44,15 @@ The following defaults apply to Monitor webhook table sources:
 
 **Payload size:** Each HTTP POST to Clay's webhook endpoint must be 100 KB or smaller.
 
-**Record limit:** Each webhook source can hold up to 50,000 records at one time. The webhook record limit counts the records the source currently holds, not every submission the webhook has ever received. Every accepted payload adds one record to the count, and deleting rows from the webhook's table removes the matching webhook records and lowers the count by the same amount. Deleting rows frees up capacity: for example, a webhook source holding 50,000 records that has 10,000 rows deleted from its table can accept 10,000 more payloads.
+**Record limit:** The default cap is 50,000 records currently held by each table webhook source. Deleting table rows that came from that source frees capacity. Filtering rows changes what you see in the table and keeps those records in the source.
 
-**What happens at the limit:** Once a webhook source holds 50,000 records, Clay rejects every new request with a `403 Forbidden` response and the message `Record limit reached for webhook`. The webhook doesn't fail silently: your sending system receives the `403` error, and no row is created for the rejected payload. Clay doesn't queue or retry rejected payloads, so re-send them from your sending system after you've freed up capacity. To start accepting data again, delete rows from the webhook's table or create a new webhook.
+**What happens at the limit:** Clay rejects new requests with `403 Forbidden` and the message `Record limit reached for webhook`. Set an alert on that response in your sending system’s delivery logs. To resume, delete matching rows, use a new webhook URL, or enable auto-delete on an eligible intake table. Re-send rejected payloads after you restore capacity.
 
-**Monitor the webhook record limit:** The row count on the webhook source card in your workbook (for example, **673 rows**) shows how many records the source currently holds — this is the number that counts toward the 50,000 limit. The card shows **No data yet** when the source holds no records, including after you delete every row from the table. Tables that receive data continuously from a webhook without auto-delete turned on also show a warning recommending that you enable auto-delete to avoid reaching the 50,000 record limit.
+**Monitor the webhook record limit:** Use the count on the webhook source card to see how many records that source currently holds. The card shows **No data yet** when the source holds no records. If you have access to [Table alerts](table-alerts.md), you can configure **Row count limit** to warn you as the table fills up. Its default threshold is 45,000 table rows. A table-wide alert measures all rows in the table, which can include records from several sources.
 
-**Enterprise Plan — run a webhook indefinitely:** Enable [auto-delete](https://www.clay.com/university/guide/auto-delete) (also called passthrough tables). When passthrough mode is active, the webhook source takes a separate code path that **bypasses the 50,000 record limit entirely** — a single webhook URL can keep accepting data indefinitely without ever hitting the cap. This is the recommended approach for automated enrichment pipelines. Auto-delete is available on Enterprise plans and only works for webhook, send-table-data, and signal sources. Learn more in [table management settings](https://www.clay.com/university/guide/table-management-settings).
+**Bypass the source record cap with auto-delete:** Enable [auto-delete](auto-delete.md) on the eligible table that directly receives the webhook. When the webhook feeds a single source column on that table, its existing URL can accept new payloads in passthrough mode even if the source previously reached its record limit. Export rows you want to keep before enabling it.
+
+Eligible tables can display the warning **This table is receiving data continuously without auto-delete enabled.** It can appear at any row count. A user with permission to update the table can choose **Set up auto-delete**.
 
 ## Request body format
 
@@ -179,7 +181,7 @@ If your webhook isn't creating rows — even on a brand-new webhook that has nev
 
 3. **Missing or wrong authentication token** — If the webhook source requires a token, Clay returns `401 Unauthorized` when the request omits the `x-clay-webhook-auth` header or sends the wrong token. To replace a lost token, use **Refresh auth token** in the webhook source settings and update the sending system.
 
-4. **Record limit reached** — See the [Limits](#limits) section. Once a webhook source holds 50,000 records, Clay returns a `403 Record limit reached for webhook` error and stops creating rows. The limit counts the records the webhook source currently holds, so deleting rows from the table frees up capacity and the webhook starts accepting new payloads again. **Enterprise plan:** Enable [auto-delete](https://www.clay.com/university/guide/auto-delete) to bypass this limit entirely — when passthrough mode is active, the 50,000 cap is skipped and the webhook can accept data indefinitely.
+4. **Record limit reached** — Check your sending system’s delivery log for a `403 Forbidden` with the message `Record limit reached for webhook`. See [Limits](#limits) for ways to resume delivery.
 
 **Quick isolation test:** To confirm whether the issue is in your request or on Clay's side, try the simplest possible payload:
 
