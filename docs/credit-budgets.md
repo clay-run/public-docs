@@ -175,7 +175,7 @@ Clay has two distinct credit governance features for Enterprise workspaces:
 | Feature | What it does | Where to find it |
 |---|---|---|
 | **Credit budgets** | Named credit pools — assign workbooks and workflows to a budget and track spend across teams. | `Settings` → `Budgets` |
-| **Credit spend limits** | Per-workbook credit caps — set a maximum spend for a single workbook or table. | `Settings` → `Usage` → `Workbook limits` |
+| **Credit spend limits** | Per-workbook credit caps — set a maximum spend for a single workbook or table. | [Workbook credit limit settings](credit-spend-limits-faq.md#how-do-credit-limits-work) |
 
 These features are complementary. You can use spend limits to cap individual workbooks while also assigning them to a budget for team-level cost attribution. For the per-row cap in eligible Use AI columns, see [Clay Credit Budget in Use AI](use-ai-integration-overview.md#cells-showing-this-request-exceeds-your-budget-limit-clay-credit-budget).
 
