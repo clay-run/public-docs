@@ -82,6 +82,12 @@ Incoming payloads can trigger enrichment on new rows. When you add a webhook to 
 
 **Do I need a Clay API key to send data from Workato or another middleware tool into a Clay table?** No. Clay webhook URLs don't use a Clay API key — neither the **API key (legacy)** from `Settings` → `Account` → `API key (legacy)` nor a key created on the **API and CLI** page. The only authentication a Clay webhook uses is its optional `x-clay-webhook-auth` token. If you're trying to trigger a Clay table from a middleware tool with an API key, send the data to the table's webhook URL as described in the steps above instead.
 
+### Can a webhook table return enriched data to a web form?
+
+A Monitor webhook table acknowledges receipt. Its response contains no enrichment results. Enrichments run asynchronously. If the form needs data before the visitor submits it, use a separate lookup in the form’s backend for that step.
+
+For enrichment after submission, send the lead to the webhook table and use an HTTP API column to post the processed data back to your system. Reference the required upstream enrichment columns and use an [Only run if condition](conditional-runs.md#running-a-downstream-action-only-after-all-upstream-columns-have-finished) or a per-row formula that marks when the required values are present. If a required result is empty, that row can still need follow-up. See [retrying a missing callback](http-api-integration-overview.md#how-do-i-recover-a-missing-callback) or [routing form submissions to Salesforce](salesforce-integration-faqs.md#how-do-i-route-form-submissions-from-a-webhook-table-to-salesforce).
+
 ### Send enriched data from Clay to a middleware tool
 
 1. In your middleware tool, set up a webhook trigger and copy the endpoint URL it provides.

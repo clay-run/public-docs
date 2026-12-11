@@ -532,6 +532,12 @@ The connected Salesforce user may not have Read access to those fields. Salesfor
 
 Include the fields you need in the Salesforce list view before setting up the source. For fields stored on a related object (such as Account Name on a Contact record), create a formula field on the Contact object that copies the related value, then add that formula field to the list view. See [Fields not in your Salesforce list view](salesforce-integration-overview.md#source-import-records-from-a-salesforce-list) in the Salesforce integration overview for details.
 
+## How do I route form submissions from a webhook table to Salesforce?
+
+Send form submissions as JSON to a [Monitor webhook](webhook-integration-guide.md#creating-a-table-with-webhook). In the table, map the fields you need, add enrichment columns, then add a Salesforce **Create Record**, **Update Record**, or **Create or Update Record** action. Reference the enrichment results in the Salesforce action so it waits for the data it needs. Enable Auto-run for the table and the relevant columns.
+
+The time from form submission to Salesforce write depends on the enrichment steps. If the write fails, open the Salesforce cell’s error details and check the connected user’s permissions, the object’s required fields, and Salesforce duplicate rules. To monitor recurring column errors, see [Table alerts](table-alerts.md).
+
 ## Will Clay create duplicate records in Salesforce?
 
 Clay does not create duplicate records by default. However, you can allow duplicates by enabling the "Duplicate Rule Override" in the Create Record enrichment.

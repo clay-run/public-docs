@@ -437,6 +437,10 @@ To disable all retry logic for a column, toggle **Retry on failure** OFF.
 
 **Note:** Retry on failure responds to HTTP status codes and network errors only — not to values inside the response body. For example, if your API returns `{"status": "processing"}` in a 200 response, there is no built-in way to retry on that field value. To re-run a column based on a response field value, use **Conditional runs** ("Only run if") instead — see the Advanced options section below.
 
+### How do I recover a missing callback?
+
+Use a stable event or record key in each callback so your receiver can recognize repeats. If a result is missing after the time you expect it, check the HTTP API cell for that row. After correcting the failure, re-run that cell to send the callback again. Review [Retry on failure](#step-9-retry-on-failure) for failures Clay can retry automatically.
+
 ## Advanced options
 
 ### Using integration templates
