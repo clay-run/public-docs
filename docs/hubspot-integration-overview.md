@@ -232,6 +232,10 @@ The update frequency is set by the run schedule you configure in Clay — not by
 
 To pull the latest HubSpot data immediately without waiting for the next scheduled run, click the source column title, select your source, and click **Run now**. This triggers a fresh source execution and updates your table with the current state of the HubSpot list.
 
+### Why did my HubSpot source succeed without adding contacts?
+
+The HubSpot source can find records upstream that it has already added to your table. Running the same source again skips those records, including rows you deleted. Check [the Source history counts and how to run a fresh import](sources.md#i-deleted-rows-from-my-table-and-re-ran-the-source-but-they-didnt-reappear).
+
 ### When I schedule my HubSpot list source to refresh, does it pick up removals from the list?
 
 **No — scheduled refreshes are additive only.** When a HubSpot list source runs on a schedule, it adds new records from the list to your Clay table but does not remove records that have since been dropped from the list. Records stay in your table even after they are no longer members of the HubSpot list in HubSpot.
