@@ -25,7 +25,7 @@ What you can do:
 
 ## Connecting LinkedIn Ads to Clay
 
-1. Go to `Ads` in Clay, click `Create`, and pick `People` or `Companies`. This is where the audience's record type is set — `Companies` is only worth choosing for professional-network ads, since no other destination accepts account audiences.
+1. Go to `Ads` in Clay, click `Create`, and pick `People` or `Companies`. This is where the audience's record type is set — `Companies` is only useful for destinations that accept account audiences.
 2. In `Select an audience`, choose your segment from the `People list` or `Company list` tab.
 3. Under `Sync destinations`, add LinkedIn Ads and authenticate when prompted. Grant Clay permission to create and manage matched audiences.
 4. Pick the destination from `Select account`.
