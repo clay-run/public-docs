@@ -416,7 +416,7 @@ If you check for existing HubSpot contacts with a **Lookup object** column and o
 -   A run condition like `!{{Look up contact}}?.totalFound` ("only run if totalFound is zero") is **true** when the lookup has no value. A Missing input lookup therefore passes the condition, the same way a lookup that searched and found nothing does.
 -   **Create object** then creates a new HubSpot contact, with no email, every time the row runs. A person with no email is never matched, so each run adds another contact.
 
-Rows that have an email aren't affected. When the email is present and no contact matches, Lookup object returns `totalFound: 0` and Create object runs once. When a contact matches, `totalFound` is 1 or more and Create object is skipped.
+The blank-input issue affects rows with no email. When the email is present and no contact matches, Lookup object returns `totalFound: 0` and Create object can run. When a contact matches, `totalFound` is 1 or more and Create object is skipped.
 
 **To stop the duplicates:**
 
@@ -427,7 +427,7 @@ Rows that have an email aren't affected. When the email is present and no contac
 
 ### Why does my Lookup Object return no results, but my Create Object still fails with "contact already exists"?
 
-This almost always means the **Lookup Object** and **Create Object** columns are searching and writing to **different email fields**. HubSpot has two separate email properties:
+**Check whether the two actions use the same email property.** HubSpot has separate email properties:
 
 -   **Email** (`email`) — the primary contact email address.
 -   **Work email** (`work_email`) — a separate secondary property for professional email.
@@ -435,6 +435,8 @@ This almost always means the **Lookup Object** and **Create Object** columns are
 If your Lookup Object filters by "Work email" but your Create Object maps data to the standard "Email" property (or vice versa), the lookup will return no results while the create still fails with a duplicate error — the same address already exists under the other field.
 
 **Fix:** Open both column settings and confirm they reference the **same email property**. If your contacts in HubSpot are stored under "Email," update your Lookup Object to filter by "Email" rather than "Work email."
+
+**Check for repeated email addresses in Clay.** Two rows with the same email can both finish the lookup before either creates the contact. One create can then succeed while the other returns **Contact already exists**. Compare the email values on both rows. Use [Auto-dedupe](table-management-settings.md#auto-dedupe) on your email column or remove repeated rows before the write.
 
 **Setting up a create-or-update (upsert) workflow**
 
