@@ -36,7 +36,7 @@ The following limits apply to all webhook sources in your workspace:
 | Throughput | 10 requests/second, burst up to 20 requests |
 | Rate limit scope | Per workspace — all active webhook sources share this budget |
 | Max payload size | 100 KB per request |
-| Record capacity | 50,000 records per webhook source by default |
+| Record capacity | 50,000 records per table webhook source by default |
 
 **Throughput:** Clay accepts up to 10 incoming HTTP requests per second per workspace. A burst of up to 20 requests is allowed when capacity is available — after a burst, throughput returns to the sustained 10-per-second rate. Each POST counts as one request against this limit, regardless of how many fields or records the payload contains. Exceeding the limit returns a `429 Too Many Requests` response with a `Retry-After: 1` header and this body: `{"type":"TooManyRequests","message":"Too many requests. Wait a bit and retry.","details":null}` — records are dropped and Clay does not queue them. For event-driven integrations where you cannot control the send rate directly (for example, a webhook triggered by a form submission), implement retry logic with exponential backoff on your sending system: wait at least 1 second after receiving a `429` before retrying. To avoid data loss when sending in bulk, pace your requests to 10 per second or fewer. Multiple active webhook sources in the same workspace share this limit.
 
