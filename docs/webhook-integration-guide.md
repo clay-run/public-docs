@@ -22,8 +22,8 @@ Your table updates instantly with new data, eliminating manual entry. This featu
 3.  Copy the URL/cURL.
     -   **URL:** Paste this URL into the application sending data to Clay. This URL is where your data will be sent.
     -   **cURL:** Paste the cURL command into your command line to send data directly to Clay.
-4.  Optionally, add authentication token. To secure your webhook, you can include an authentication token in the header of your request. Clay's webhook authentication header is named `x-clay-webhook-auth`; each webhook table generates its own unique token.
-    -   Make sure to copy the token immediately, as you can only access authentication tokens once.
+4.  To add an optional token, click **Add auth token** and confirm with **Create**. Send the token in the `x-clay-webhook-auth` header on each request to this URL. Each token applies to one webhook source.
+    -   Copy the token when Clay displays it. To replace a token later, use **Refresh auth token** in this source’s settings and update your sender. Creating, refreshing, or deleting a token can take up to 60 seconds to take effect.
 5.  Optionally, add an idempotency key. Include a stable ID of 1 to 250 characters, such as an event ID or object ID, under the header key `x-clay-webhook-idempotency-key`. Repeated deliveries with the same idempotency key keep the latest payload instead of adding duplicate rows. For details, see [Use an idempotency key to stop retries from creating duplicate rows](#use-an-idempotency-key-to-stop-retries-from-creating-duplicate-rows).
     -   Idempotency keys don't work on tables with auto-delete enabled.
 
@@ -157,6 +157,8 @@ To check whether auto-dedupe is removing your rows:
 
 If you clear the filters and auto-dedupe is not the cause, see [Why aren't any rows arriving in my webhook table?](#why-arent-any-rows-arriving-in-my-webhook-table) for configuration-level troubleshooting.
 
+A table webhook usually returns `200 OK` to acknowledge a request. If it returns `202 Accepted`, Clay queued the payload for validation and processing. Check the table or sender logs when investigating a missing row. An acknowledgement does not confirm that a row is visible or that enrichments ran.
+
 ### Why aren't any rows arriving in my webhook table?
 
 If your webhook isn't creating rows — even on a brand-new webhook that has never received a submission — check these common causes:
@@ -175,7 +177,7 @@ If your webhook isn't creating rows — even on a brand-new webhook that has nev
 
 2. **Incorrect URL** — Confirm you copied the full webhook endpoint URL from the **Monitor webhook** section in your table source settings (not a partial URL or the cURL command itself).
 
-3. **Missing or wrong authentication token** — If you added an auth token when creating the webhook, it must be included in every request as the `x-clay-webhook-auth` header. The token is only displayed once at creation — if you didn't copy it, you'll need to delete and recreate the webhook to generate a new one.
+3. **Missing or wrong authentication token** — If the webhook source requires a token, Clay returns `401 Unauthorized` when the request omits the `x-clay-webhook-auth` header or sends the wrong token. To replace a lost token, use **Refresh auth token** in the webhook source settings and update the sending system.
 
 4. **Record limit reached** — See the [Limits](#limits) section. Once a webhook source holds 50,000 records, Clay returns a `403 Record limit reached for webhook` error and stops creating rows. The limit counts the records the webhook source currently holds, so deleting rows from the table frees up capacity and the webhook starts accepting new payloads again. **Enterprise plan:** Enable [auto-delete](https://www.clay.com/university/guide/auto-delete) to bypass this limit entirely — when passthrough mode is active, the 50,000 cap is skipped and the webhook can accept data indefinitely.
 
