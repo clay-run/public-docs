@@ -56,6 +56,7 @@ You can import data from:
 -   Amazon Redshift (alpha — see [Connect Clay to Amazon Redshift](connect-clay-to-amazon-redshift.md))
 -   Salesforce
 -   HubSpot
+-   Microsoft Dynamics 365
 
 ### Importing from Salesforce
 
@@ -231,6 +232,30 @@ Instead of importing every record for an object type, you can import a single Hu
 **HubSpot list sync timing:** After setup, Clay syncs your HubSpot list automatically every **12 hours** on Enterprise plans and every **24 hours** on Growth plans. There is no manual **Sync now** button for a HubSpot list import — changes to the list in HubSpot come in on the next scheduled sync.
 
 **Replacing the HubSpot list:** If you edit an existing HubSpot list import and pick a different list, Clay asks you to confirm with **Replace list**. Replacing the HubSpot list stops the old list's sync and removes its field mappings. Records already imported stay in Audiences but no longer sync from the old list. Set up field mappings for the new list on the next screen to start syncing it — leaving that screen without saving doesn't restore the old sync.
+
+### Importing from Microsoft Dynamics 365
+
+You can import Microsoft Dynamics 365 **Accounts**, **Contacts**, **Leads**, and **Opportunities** into Audiences. For each Dynamics 365 object, you choose whether to import every record or only the records in one Dynamics 365 view.
+
+**Before you start:** Connect a Dynamics 365 account to Clay. See [Microsoft Dynamics 365 CRM integration overview](microsoft-dynamics-365-crm-integration-overview.md) for connection steps.
+
+**To import Microsoft Dynamics 365 records into Audiences:**
+
+1.  Open **All People** or **All Companies** → **Sources** → **Add source**, select Microsoft Dynamics 365, and choose your connected Dynamics 365 account. The `Add records from Dynamics 365` wizard opens.
+2.  Choose the object type: Accounts, Contacts, Leads, or Opportunities.
+3.  Under `Record selection`, choose one of the following:
+    -   **All records** imports every record of the selected Dynamics 365 object type.
+    -   **Microsoft Dynamics 365 View** ("Import one CRM view") imports only the records in one Dynamics 365 view. In the `Microsoft Dynamics 365 View` field, search your views by name and select the view you want. For example, if your sales team already has a Dynamics 365 view of Northeast target accounts, select that view to import and enrich just those accounts.
+4.  Map your Dynamics 365 fields to Audiences fields, then save to start the import.
+5.  Repeat for each additional Dynamics 365 object or view you want in Audiences.
+
+**Which Dynamics 365 views you can import:** The Microsoft Dynamics 365 View option supports **active public system views** only. Personal (saved user) views in Dynamics 365 can't be used as an Audiences import. If you pick a view that isn't an active public system view, Clay shows "Select an active public system view for this object." To import records from a personal view, ask a Dynamics 365 admin to create an equivalent public system view.
+
+**"All records are already added":** If an object already has an **All records** import, the All records option is disabled for that object. Clay shows a tooltip such as "All Account records are already added." You can still add Dynamics 365 view imports for that object.
+
+**Dynamics 365 sync timing:** Both All records and view imports sync automatically. After the initial full import finishes, Clay syncs the import on a recurring schedule, so new Dynamics 365 records, including records that newly match your view, come into Audiences without manual re-imports. How often the sync runs depends on your plan.
+
+To control how Dynamics 365 records combine with records from your other sources, see **Import record matching** under [Entity resolution and deduplication](#entity-resolution-and-deduplication).
 
 ### Importing from Snowflake
 
