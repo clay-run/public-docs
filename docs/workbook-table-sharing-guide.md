@@ -20,6 +20,8 @@ Note that when sharing as a template, only the table structure and one row of sa
 
 **Table limit:** By default, workbooks with more than 10 tables cannot be duplicated or shared as templates. If your workbook exceeds this limit, contact Clay support to have the limit raised for your workspace.
 
+If a shared workbook contains a Monitor webhook source, a workbook copy that includes it gets a fresh webhook URL. In the copied workbook, open the webhook column’s **Edit source** settings and copy the new URL. Configure the sending system to use that URL for deliveries to the copy. The original workbook keeps its URL.
+
 ## Keep a reusable table structure
 
 **Share as Template** generates a public link that anyone can use to copy your table structure into their workspace. If you want a private, reusable starting point without creating a public link, you can duplicate the table and move the copy to a dedicated workbook:

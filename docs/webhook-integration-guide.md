@@ -252,6 +252,8 @@ The original table's webhook URL and source continue working exactly as before â
 
 To start receiving data in the duplicate, add a new webhook source to it: in the duplicated table, click **+ Add source**, choose **Monitor webhook**, copy the new URL Clay generates, and update your sending system (for example, Zapier, Make, or a custom script) to POST to that new URL.
 
+Copying a whole workbook as a template handles webhook sources differently. See [Share workbooks and tables as templates](workbook-table-sharing-guide.md).
+
 ### Does Clay prevent the same webhook record from being processed more than once?
 
 **Not by default â€” unlike CRM sources, webhooks do not deduplicate by record identity unless you send an idempotency key.** Without the `X-Clay-Webhook-Idempotency-Key` header (see [Use an idempotency key to stop retries from creating duplicate rows](#use-an-idempotency-key-to-stop-retries-from-creating-duplicate-rows) below), every HTTP POST creates a new row, regardless of whether identical data already exists in the table. Clay assigns each incoming payload a fresh unique identifier, so sending the same contact or event a second time will create a second row and trigger enrichments again.
