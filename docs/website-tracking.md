@@ -23,7 +23,7 @@ This tracking provides insights into how visitors engage with your content and h
 2.  Click `Add connection` and give the connection a unique name – you'll need this later.
 3.  Copy the code under `Install tracking snippet` and install with one of the two methods.
     -   **Directly installing a tracking snippet (Recommended):**
-        -   We recommend installing the tracking snippet before the closing `</body>` tag on **all pages** of your website to collect comprehensive data. This snippet loads tracking scripts asynchronously, ensuring it won't affect your page loading time.
+        -   We recommend installing the tracking snippet before the closing `</body>` tag on **all pages** of your website to collect comprehensive data. Use the snippet as provided. Its loader starts the main tracking script asynchronously, so you do not need to add `async` or `defer` to the snippet.
     -   **Installing via** [**Google Tag Manager**](https://support.google.com/tagmanager/answer/6107167#CustomHTML)**:**
 
         -   _Note: While this method works, we recommend installing directly as ad blockers often disable Tag Manager._
@@ -151,6 +151,8 @@ To verify the script is loading at the browser level:
 -   **Network tab** — search for `claydar`. Look for `init.v1.js` and `radar.min.js` with a 200 status. If they're missing, the script isn't loading.
 -   **Console tab** — type `window.Claydar`. It should return an object, not `undefined`. If it returns `undefined`, the script failed to load or was blocked.
 -   **Application tab** — under `Local storage` and `Cookies`, look for entries starting with `claydar_`. If present, the script is running and storing session data correctly.
+
+For consent-gated Google Tag Manager installs, **Verify installation** can show **Tracking script not found**. The check opens the site and looks for the snippet without interacting with the consent banner. If the tag waits for consent, use [Tag Assistant](https://developers.google.com/tag-platform/security/guides/consent-debugging) in a fresh browser session to confirm the tag fires after consent. Then use the browser checks above and confirm that a completed, qualifying visit reaches your table.
 
 ### Tracking filters not working as expected
 
