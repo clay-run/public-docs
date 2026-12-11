@@ -108,9 +108,15 @@ The most common cause is a **field-mapping or input mismatch**. When a Function 
 
 #### **A workflow needs the identity of the rep who started it**
 
-Functions called through MCP can reference the rep's email in the `MCP Caller Email` field. A workflow called through MCP receives the inputs defined on its manual trigger. Clay does not add the rep's email or user ID to those inputs.
+In a workflow, any node can map the email of the signed-in Clay user who started the run.
 
-If a workflow needs an email for a lookup, add an explicit input such as `rep_email` to its manual trigger. The AI tool supplies that value, and Clay does not verify it as the caller's identity.
+1. Open the node and go to its input mapping.
+2. In the variable picker, open the **Metadata** group and select `callerEmail`.
+3. The mapped input shows as `Metadata · callerEmail`.
+
+Clay fills `callerEmail` from the account that started the run, such as the rep calling the workflow through MCP. Use this value when the workflow needs to identify the caller.
+
+A workflow's `callerEmail` is empty when no signed-in user started the run, for example scheduled, table, or webhook runs. When it's empty, a step fails if its mapping to `callerEmail` is required. Clay skips optional inputs mapped to it. `callerEmail` can't be used as a Repeat source.
 
 ### **ChatGPT-specific issues**
 
