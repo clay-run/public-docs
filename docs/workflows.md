@@ -161,10 +161,13 @@ Sorts a record into exactly one of the categories you define, so later steps act
 
 **Note:** Classify is in alpha, and during the alpha its results may not always be accurate. Classify is free for a limited time during alpha. Check its output on a few test runs before you publish a workflow that depends on it.
 
-To add one, open the node palette and choose `Classify`, then fill in its two sections:
+To add one, open the node palette and choose `Classify`, then configure the step.
 
 1.  `Input` — reference the upstream output you want classified. The node needs at least one reference here before it can run.
-2.  `Categories` — write a `Prompt` that describes how to classify the input, then give each category a `Name`, an `ID`, and an optional `Description` of when the input belongs in it. A new node starts with `Yes` and `No`, and `Add category` adds more. `Minimum probability (%)` sets how likely the top category has to be, and starts at 85.
+2.  `Prompt` — describe how to classify the input.
+3.  `Classifications` — give each category a `Name`, an `ID`, and an optional `Description` of when the input belongs in it. A new node starts with `Yes` and `No`, and `Add classification` adds more.
+
+New Classify nodes use an 85% minimum probability.
 
 The node returns:
 
