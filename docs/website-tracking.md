@@ -240,6 +240,10 @@ Traffic from bots, VPNs, cloud infrastructure, or ISP-owned IPs can appear as co
 
 IP de-anonymization can sometimes return a secondary or infrastructure domain instead of the primary marketing domain. If needed, use Clay enrichments by company name instead of domain to improve data quality.
 
+### Why do company matches or visitor locations differ from other tools?
+
+Clay matches the visitor’s IP address to a company domain using the connection’s selected providers. Another tool may use different IP data or matching rules and return a different company or no match. The visit location is based on the IP address, so a VPN or proxy can affect the location shown independently of the company’s headquarters.
+
 ### Enrich Company returns "Company Not Found" for some web intent companies
 
 Web intent identifies visitors at the company level by de-anonymizing IP addresses, which produces a company domain. When you run **Enrich Company** using that domain as the identifier, some companies — particularly niche, small, or regional businesses — may not have data coverage in the provider's dataset. This is expected behavior, not an error.
