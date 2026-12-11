@@ -512,8 +512,6 @@ When you next add a filter on that field in a segment, the number operators (`>`
 
 ### Filtering by current or former company
 
-**Rolling out:** Current and former company filters are being enabled workspace by workspace. If you don't see the options below in your segment filters, contact support to ask whether they're enabled for your workspace.
-
 Audiences records how each person relates to each linked company. A person↔company link can be marked **Current** (Clay knows the person works there today) or **Former** (the person used to work there). A link with neither status is a known link with no current/former status. For how Clay sets these statuses, see [How does Audiences know whether a person's company is current or former?](#how-does-audiences-know-whether-a-persons-company-is-current-or-former).
 
 You can use these statuses in two segment filters:
@@ -534,8 +532,6 @@ You can use these statuses in two segment filters:
 People whose company link has no current/former status are matched only by **Any company** and counted only by **All people**.
 
 ### How does Audiences know whether a person's company is current or former?
-
-**Rolling out:** Current and former company tracking is being enabled workspace by workspace. If you don't see Current and Former groupings on records, contact support.
 
 Audiences sets the Current or Former status on a person↔company link automatically:
 
