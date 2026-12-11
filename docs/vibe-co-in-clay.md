@@ -25,7 +25,7 @@ Sync contact audiences from Clay to [Vibe.co](http://Vibe.co) to run connected T
 
 ## Connecting [Vibe.co](http://Vibe.co) to Clay
 
-1.  Go to `Ads` in Clay and start a sync with `Create ad sync`.
+1.  Go to `Ads` in Clay, click `Create`, and choose `People`.
 2.  Choose [Vibe.co](http://Vibe.co) as a destination and authenticate with your [Vibe.co](http://Vibe.co) account.
 3.  Pick the advertiser you're syncing to from `Select account`.
 

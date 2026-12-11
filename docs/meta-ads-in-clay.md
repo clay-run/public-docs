@@ -28,7 +28,7 @@ Sync contact audiences from Clay to Meta to advertise across Facebook, Instagram
 
 ## Connecting Meta Ads to Clay
 
-1.  Go to `Ads` in Clay and start a sync with `Create ad sync`.
+1.  Go to `Ads` in Clay, click `Create`, and choose `People`.
 2.  Choose Meta Ads as a destination and authenticate with the Facebook account that has Business Manager access.
 3.  Pick the destination from `Select account`.
 

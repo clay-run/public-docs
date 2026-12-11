@@ -27,7 +27,7 @@ Sync contact audiences from Clay to Reddit as a customer list custom audience. R
 
 Reddit Ads is offered as an ad sync destination only. It isn't available under `Expand your reach` when you add a platform to a table-based audience, so build Reddit audiences from the `Ads` surface.
 
-1.  Go to `Ads` in Clay and start a sync with `Create ad sync`.
+1.  Go to `Ads` in Clay, click `Create`, and choose `People`.
 2.  Under `Sync destinations`, click `Add sync destinations`, select Reddit Ads from `Select ad providers`, and authenticate with Reddit.
 3.  Choose the business the ad account belongs to, then the ad account itself. Both selections are required before Clay can create the audience.
 
