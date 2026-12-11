@@ -191,6 +191,24 @@ curl -X POST YOUR_CLAY_WEBHOOK_URL \
 
 If a row appears for the simple test but not for your real payload, the issue is either in your real request's formatting, headers, or auth token — or **auto-dedupe is removing rows** whose dedupe column value already exists in the table. A simple `{"test": "hello"}` payload always creates a row even when auto-dedupe is on, because blank dedupe column values are skipped. See [My webhook is sending data successfully but new rows aren't visible](#my-webhook-is-sending-data-successfully-but-new-rows-arent-visible-in-my-table) for how to diagnose and fix auto-dedupe. If no row appears on a brand-new webhook, contact support.
 
+### What HTTP responses does a Monitor webhook return?
+
+| Status | What it means | What to do |
+| --- | --- | --- |
+| `200 OK` | Clay acknowledged the payload. | Check the table for the row or enrichment results. |
+| `202 Accepted` | Clay queued the payload for validation and processing. | Check the table after processing. If the row still doesn’t appear, use the [missing-row troubleshooting steps](#my-webhook-is-sending-data-successfully-but-new-rows-arent-visible-in-my-table). |
+| `400 Bad Request` | The body is invalid or a request header value is invalid. | Send valid JSON with a supported `Content-Type` and check any idempotency key you included. |
+| `401 Unauthorized` | The source requires a token and the request is missing it or uses the wrong one. | Check the `x-clay-webhook-auth` header. |
+| `403 Forbidden` | If the message is `Record limit reached for webhook`, the source is full. | Restore capacity before resending. See [Limits](#limits). |
+| `413 Payload Too Large` | The request exceeds the HTTP body size limit. | Reduce the payload size before resending. |
+| `429 Too Many Requests` | The webhook throughput budget is exhausted. | Wait at least as long as the `Retry-After` header indicates, then retry with exponential backoff. |
+
+A `2xx` response acknowledges the request. Check the table to confirm what was stored and which enrichments ran.
+
+### Can I restrict a Monitor webhook to specific IP addresses?
+
+Monitor webhook table sources do not offer inbound IP allowlisting. To authenticate requests, enable the source’s optional `x-clay-webhook-auth` token and store it in your sending system’s secrets manager. If a token is exposed, refresh it in the source settings and update each system that sends to that URL. See [Creating a table with webhook](#creating-a-table-with-webhook).
+
 ### How can I tell which webhook source a row came from?
 
 Clay records which webhook source sent each row at ingestion time, so you can filter the table by source without any extra setup.
