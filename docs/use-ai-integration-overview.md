@@ -110,15 +110,12 @@ Classify is a `Use case` in Use AI that sorts each row into one of the categorie
     -   You can also search for `Classify` when adding an enrichment, which opens Use AI with Classify already selected.
 2.  In the `Configure` tab, select the `Use case` → `Classify`. There's no model to pick for Classify, so the `Model` dropdown doesn't appear.
 3.  Under `Input`, add the data you want classified. Type `/` to insert a column — the input needs at least one column reference.
-4.  Under `Categories`, write a `Prompt` that describes how to classify each row.
-5.  Set up your categories. A new Classify column starts with `Yes` and `No`.
-    -   Give each category a `Name` and, optionally, a `Description` of when a row belongs in it.
-    -   Click `Add category` for more. You need at least two, each with a name.
-6.  _(Optional)_ Adjust `Minimum probability (%)`, which starts at 85.
+4.  Under `Prompt`, describe how to classify each row.
+5.  Under `Classifications`, set up your categories. A new Classify column starts with `Yes` and `No`.
+    -   Give each classification a `Name` and, optionally, a `Description` of when a row belongs in it.
+    -   Click `Add classification` for more. You need at least two, each with a name.
 
-Each row gets exactly one category, and the cell shows its name. When no category is likely enough to clear the minimum probability, the cell shows `Uncertain` instead.
-
-Leave `Minimum probability (%)` empty for no minimum. A row can still come back `Uncertain` when its input can't be classified at all, like a garbled value in place of a company domain.
+Each row gets exactly one category, and the cell shows its name. New Classify columns use a minimum probability of 85% for the top category. Columns saved earlier keep the minimum they were saved with, and columns saved with no minimum have none. The Classify editor doesn't show a setting for it. When no category is likely enough to clear the minimum probability, the cell shows `Uncertain` instead. A row can also come back `Uncertain` when its input can't be classified at all, like a garbled value in place of a company domain.
 
 Classify has usage limits. Each row Classify processes counts as one run, and runs in tables and workflows share one allowance per workspace. If Clay retries a run after an error, it still counts once.
 
