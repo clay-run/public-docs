@@ -516,6 +516,8 @@ When an Ad Sync run fails, Clay shows a detailed error for the failed run and em
 
 A failed always-on sync is already editable. If **Setup** is read-only on a failed one-time sync, contact [Clay support](https://www.clay.com/contact) for help with that run.
 
+**Debug a failed Ad Sync with the global agent:** In workspaces that have Clay's global agent (Beta), the alert for a failed Ad Sync run also shows a **Debug with agent** button. Clicking **Debug with agent** starts a new global agent conversation with the ad platform's error details, the Ad Sync ID, and the run ID already in the prompt, so you can ask what the ad platform rejected and how to fix it before you restart the sync. If you don't see the button, your workspace or role doesn't have the global agent yet. See [Clay (global agent)](https://university.clay.com/docs/global-agent) for availability.
+
 ### **What does a 0.0% match rate or "—" mean in my ad sync's Sync history?**
 
 In an Ad Sync's **Sync history** panel, each run shows a colored status dot plus **Match rate** and **Audience size** values. A 0.0% match rate does not always mean your contacts failed to match — check the run's status dot to tell an in-progress or timed-out sync apart from a real match result:
