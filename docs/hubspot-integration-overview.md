@@ -177,9 +177,6 @@ These permissions are requested by default but can be disabled:
 -   `crm.objects.contacts.write` — Create, delete, or edit contacts.
 -   `crm.objects.leads.write` — Create, delete, or edit leads.
 -   `crm.lists.write` — Create and edit lists, including adding records to a list.
--   [`crm.schemas.custom.read`](http://crm.schemas.custom.read) — View custom object definitions.
--   [`crm.objects.custom.read`](http://crm.objects.custom.read) — View custom objects.
--   `crm.objects.custom.write` — Create, delete, or edit custom objects.
 -   [`crm.objects.deals.read`](http://crm.objects.deals.read) — View deal properties and details.
 -   \[`crm.objects.deals](<http://crm.objects.deals>).write` — Create, delete, or edit deals.
 -   [`crm.schemas.deals.read`](http://crm.schemas.deals.read) — View deal property settings.
@@ -189,8 +186,13 @@ These permissions are requested by default but can be disabled:
 
 These permissions are available but not requested by default:
 
+-   `crm.schemas.custom.read` — View custom object definitions.
+-   `crm.objects.custom.read` — View custom objects.
+-   `crm.objects.custom.write` — Create, delete, or edit custom objects.
 -   [`automation.sequences.read`](http://automation.sequences.read) — View sequence details.
 -   `automation.sequences.enrollments.write` — Enroll contacts in a sequence.
+
+The three custom object scopes require HubSpot Enterprise. To authorize a HubSpot account without custom objects, leave these scopes off. Reconnecting preselects the scopes your connection already had.
 
 ### Run settings
 
@@ -550,6 +552,15 @@ The scopes in the error message are the ones Clay requested during that connecti
 5.  Return to Clay, go to **Settings → Connections**, find your HubSpot connection, and click **Reconnect** to complete the authorization. If you're setting up **Enroll a contact in a sequence**, make sure both sequence scopes are checked under **Optional scopes** in the reconnect modal. If you don't use that action, make sure both sequence scopes are unchecked. The reconnect modal keeps the scopes your previous HubSpot connection had, so review the **Optional scopes** checkboxes before you continue.
 
 **Note:** Only a HubSpot super admin can approve permissions in App Governance. If you are not a super admin, ask your HubSpot account administrator to complete steps 1–4.
+
+### Why do I get "You don't have the right permissions to install Clay" when connecting HubSpot?
+
+Check both the permissions Clay requests and the permissions your HubSpot user has to install the app.
+
+1.  In Clay, go to **Settings → Connections** and open a new HubSpot connection or select **Reconnect** on the existing one. Under **Optional scopes**, leave off any permissions for features your HubSpot account doesn't have, such as custom objects or sequences.
+2.  Complete authorization in HubSpot. If the error persists, ask your HubSpot Super Admin to check your App Marketplace access, whether you can install Clay, and the [permissions required to connect the app](https://knowledge.hubspot.com/integrations/resolve-a-request-for-integration-permissions-error).
+
+If the message says the app hasn't been approved for specific scopes, follow the App Governance steps above.
 
 ### Why does my HubSpot Create Object show "Invalid input" on some rows?
 
