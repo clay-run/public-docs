@@ -101,4 +101,4 @@ Yes. You can build workflows from the CLI and the Plugin, and they run like any 
 
 ### Are credit budgets available via the developer platform?
 
-Credit budgets are not yet available in open beta. You can see run-level credit and action consumption from the `Runs` view in Workflows. Credit budget support is on the roadmap.
+If credit budgets are enabled in your workspace and you can use more than one, the consent screen for `clay login` lets you [choose a budget for usage billed to you](credit-budgets.md#choosing-a-budget-when-you-connect-an-external-tool). For workflows, use `--budget-id` with `clay workflows create` or `clay workflows update` to set the workflow's own budget. The **Runs** view in Workflows shows run-level credit and Action consumption.
