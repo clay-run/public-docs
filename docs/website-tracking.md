@@ -370,6 +370,12 @@ For completely separate root domains, you can create a dedicated signal per doma
 
 For subdomain tracking (for example, `shop.company.com` and `blog.company.com`): you can add a subdomain to your existing Web Intent connection — no separate connection or signal is needed. You do need to install the Claydar tracking snippet separately on each subdomain using the same code from your connection settings.
 
+### How do I keep QA or staging traffic out of web intent?
+
+Install the snippet only on production pages. If you share a site template or tag manager across environments, configure it to load the original snippet only on production hostnames. The connection’s URL path filters match paths, so the same path on staging and production matches the same rule.
+
+For tests that run from a fixed office or VPN address, you can also add the individual address under **Settings → Web intent → Advanced filters → Excluded IP addresses**. Enter each address separately. Exclusions apply to future processing.
+
 ### Why does clicking "Add signal" → Web Intent in an Audiences segment take me to Settings?
 
 This is expected. In Clay Audiences, the Web Intent signal is workspace-level: your website connection in **Settings → Web intent** applies to your whole workspace, not to an individual segment. Web Intent is available only in **Companies** audiences.
