@@ -115,6 +115,8 @@ It depends on whether the source itself consumes credits:
 
 So if you use a webhook to bring data into Clay (for example, from RB2B or another integration), new rows will keep flowing in even after the credit limit is hit. The enrichment steps on those rows won't run until credits are available again.
 
+For an Audiences signal that stops with **Credit balance too low**, see [Signals in Clay](signals.md#why-did-my-signal-stop-with-credit-balance-too-low).
+
 ## Notifications and communication
 
 **Who receives notifications when a workbook approaches or hits its limit?**

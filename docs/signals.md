@@ -124,6 +124,8 @@ Signals require a connected data source to run against — either a source table
 
 Clay can stop a credit-checked run before it processes records when the estimated cost exceeds the credits available to the signal. Check the workspace balance first. If the signal has its own **Credit limit**, also check the difference between that limit and the amount the signal has already spent.
 
+For a Company Topic Intent signal on an Audience, also check the remaining balance of the [Audiences budget](https://university.clay.com/docs/credit-budgets#audiences), if one is assigned. When the run requires Data Credits, the estimated cost must fit within the workspace balance, the Audiences budget balance, and the signal's remaining limit wherever those controls apply. A run blocked by this check processes no records and uses no Data Credits.
+
 Where **Credit spend limit** is available, an admin can increase the cap or use **Reset spend**. The limit counts cumulative spend. An Audience signal can show a warning when it reaches 80% of the cap and an error when it reaches the cap.
 
 After fixing the balance or limit, click **Retry** if the error panel offers it. You can also open **Edit signal** and use **Save and run** or **Save and re-run** to start the signal again. If you use **Save only** after the schedule has paused, turn on **Enabled** to resume its schedule.
