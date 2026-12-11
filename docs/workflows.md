@@ -161,13 +161,13 @@ Sorts a record into exactly one of the categories you define, so later steps act
 
 **Note:** Classify is in alpha, and during the alpha its results may not always be accurate. Classify is free for a limited time during alpha. Check its output on a few test runs before you publish a workflow that depends on it.
 
-To add one, open the node palette and choose `Classify`. If you have access to the Clay agent, a new node opens with a prompt composer. Describe how to sort the records and click `Build with Agent` to generate the prompt and classifications, or choose `Build manually` to configure the step yourself. You can edit these fields in the Classify step.
+To add one, open the node palette and choose `Classify`, then configure the step.
 
 1.  `Input` — reference the upstream output you want classified. The node needs at least one reference here before it can run.
 2.  `Prompt` — describe how to classify the input.
-3.  `Classifications` — the categories the node can pick from. Give each classification a `Name`, an `ID`, and an optional `Description` of when the input belongs in it. A new node starts with `Yes` and `No`, and `Add classification` adds more. You need at least two, each with a name.
+3.  `Classifications` — give each category a `Name`, an `ID`, and an optional `Description` of when the input belongs in it. A new node starts with `Yes` and `No`, and `Add classification` adds more.
 
-New Classify nodes use a minimum probability of 85% for the top category. Nodes saved earlier keep the minimum they were saved with, and nodes saved with no minimum have none. The Classify editor doesn't show a setting for it.
+New Classify nodes use an 85% minimum probability.
 
 The node returns:
 
