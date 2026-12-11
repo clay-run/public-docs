@@ -23,7 +23,7 @@ A **budget** is a named credit pool with:
 
 Credit budgets cap Data Credits only. Actions do not count against the balance. When a workbook or other resource is assigned to a budget, Data Credits spent by that resource count against the budget's balance. When a budget runs out of credits, credit-consuming runs that draw from it are blocked. Workbooks and workflows remain editable. To run the blocked work again, wait for a scheduled reset if configured, ask an admin to raise the limit or reset usage, or reassign the resource to a budget with available credits if you have access. Rerun blocked enrichments once credits are available.
 
-**Function calls and budget attribution:** When a workbook assigned to a budget calls a Function, the credits consumed by that Function run count against the **calling workbook's budget** — not against the Function itself or the Function creator's workbook. For example, if a marketing team's workbook calls a Function built by RevOps, those credits count against the marketing workbook's budget. This means that assigning a user's workbook to a budget automatically captures all spend from that workbook, including any Function calls it makes. Note: this attribution is one level deep — if a Function calls another Function, the inner Function's spend is attributed to the outer Function rather than the original calling workbook.
+**Function calls and budget attribution:** When a workbook assigned to a budget calls a Function, the credits consumed by that Function run count against the **calling workbook's budget** — not against the Function itself or the Function creator's workbook. For example, if a marketing team's workbook calls a Function built by RevOps, those credits count against the marketing workbook's budget. This means that assigning a user's workbook to a budget automatically captures all spend from that workbook, including any Function calls it makes. If a Function calls another Function, both runs still draw from the originating workbook's budget.
 
 ## Creating a budget
 
@@ -60,15 +60,20 @@ Use the **Budget** filter on the workspace homepage to quickly see all workbooks
 
 ## Assigning workflows to a budget
 
-Workflow budgets are available to all Enterprise plan workspaces. Any workflow can be assigned to a credit budget, the same way workbooks can. Workspace admins and members who can create workflows can assign a budget to a workflow, subject to each budget's access rule (see "Managing budget access" below).
+Workflow budgets are available to all Enterprise plan workspaces. Eligible workflows can be assigned to a credit budget, the same way workbooks can. Workspace admins and members who can create workflows can assign a budget to a workflow, subject to each budget's access rule (see "Managing budget access" below).
 
 You can assign a budget to a workflow in any of these ways:
 
--   **When you create the workflow:** pick a budget as part of creating the workflow.
+-   **When you create or duplicate a workflow:** Clay assigns your budget automatically if you have access to one, asks you to choose if you have access to several, and leaves the workflow unbudgeted if you have access to none. When you create a workflow from version history, a picker appears if you have access to at least one budget.
 -   **From workflow settings:** open the workflow's settings, find the **Budget** field, and select the budget to assign. Use this to change a workflow's budget later.
+-   **From a workflow row on the Workflows list:** open the row menu and choose **Assign budget**.
 -   **Bulk assignment from the Workflows list:** select one or more workflows (up to 100 at a time), choose **Assign budget**, and select the target budget.
 
-**What a workflow budget pays for:** Everything a workflow calls spends that workflow's budget — including its own steps, plus any table functions and workflow functions the workflow calls.
+Use the **Budget** column and filter on the Workflows list to see which workflows use a budget.
+
+**What a workflow budget pays for:** A budget is assigned to the workflow as a whole. There is no per-trigger budget setting. If two triggers need separate budgets for workflow-billed runs, put them in separate workflows and assign each workflow its own budget. When the workflow pays for a run, its budget covers that run's own steps and the functions and workflows it calls. When a run starts from a Clay table, the originating workbook's budget applies. Runs with a [personal payer](#assigning-a-budget-to-mcp-usage) use that person's assigned budget, if they have one.
+
+**Audiences enrichment workflows:** These workflows use the workspace's Audiences budget and cannot hold a budget of their own.
 
 **When a workflow's budget runs out:** Workflow runs stop, and the run shows this error: "The budget paying for this run has hit its credit limit. A workspace admin can raise the limit or assign a different budget."
 
@@ -135,7 +140,7 @@ No. Deleting (removing) a credit budget doesn't unpause, resume, or turn on anyt
 
 Deleting a credit budget removes that budget's credit limit. Anything that was assigned to the budget and is still active can start spending credits again:
 
--   Resources you reassigned to a different budget now count against that budget's credit limit.
+-   Future spend from reassigned resources counts toward the replacement budget. Historical spend stays with the original budget.
 -   Resources left with **No budget** spend from your workspace's credits, subject to any other limits (such as credit spend limits) that still apply.
 -   Runs already in progress keep running. Any credits they use after the deletion are no longer capped by the deleted budget.
 
