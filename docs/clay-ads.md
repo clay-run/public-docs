@@ -188,7 +188,7 @@ Reddit Ads and Bing Ads are available when you create an ad sync from an Audienc
 
 To send your contacts to Reddit Ads or Bing Ads:
 
-1.  Go to **Ads** from the Clay homepage, click `Create ad sync`, and select **People** (not **Table**, which is marked **Deprecated** and creates a legacy Table ads sync).
+1.  Go to **Ads** from the Clay homepage, click `Create`, and select **People** (not **Table**, which is marked **Deprecated** and creates a legacy Table ads sync).
 2.  Pick the Audiences People segment that holds your contacts. There is no one-click migration from Table ads — you set up the new Ad Sync yourself. The "watch this video" link in the Table ads banner walks through the switch.
 3.  Add **Reddit Ads** or **Bing Ads** as a destination and connect your account.
 

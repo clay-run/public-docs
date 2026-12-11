@@ -34,7 +34,7 @@ Google's [Customer Match policy](https://support.google.com/adspolicy/answer/629
 
 ## Connecting Google Ads to Clay
 
-1.  Go to `Ads` in Clay and start a sync with `Create ad sync`.
+1.  Go to `Ads` in Clay, click `Create`, and choose `People`.
 2.  Choose Google Ads as a destination and authenticate with your Google account. Grant Clay permission to manage customer lists.
 3.  Pick the destination from `Select account`.
 

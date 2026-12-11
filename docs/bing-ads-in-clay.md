@@ -40,7 +40,7 @@ Bing Ads is offered as an ad sync destination only. It isn't available under `Ex
 
 Clay applies the first-party requirement for you: contacts whose only source is Clay's own data are left out of a Bing sync, and the eligibility count shown before you sync already reflects that. See [Clay Ads compliance best practices](https://university.clay.com/docs/clay-ads-compliance-best-practices) for what qualifies as first-party data.
 
-1.  Go to `Ads` in Clay and start a sync with `Create ad sync`.
+1.  Go to `Ads` in Clay, click `Create`, and choose `People`.
 2.  Under `Sync destinations`, click `Add sync destinations`, then select Bing Ads from `Select ad providers` — it's labeled `For use with first-party data only.` in that list.
 3.  Authenticate with Microsoft Advertising and supply your developer token when prompted, then pick the destination from `Select account`.
 
