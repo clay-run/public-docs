@@ -45,9 +45,25 @@ The platform has three core primitives:
 -   **Routines** — Run Clay-managed functions, custom functions, and Workflows for enrichment, research, scoring, routing, and other repeatable GTM logic. Learn more about functions in [this video walkthrough](https://www.loom.com/share/7050c0b62b0648a984d6438112d02985).
 -   **Tables** — Read data from known Clay tables. [Structured queries](https://developers.clay.com/tables) require API table sync, an Enterprise feature.
 
-From the CLI, you can also build and edit [Sequencer](/docs/getting-started-with-sequencer) sequences, run variant tests, and read sequence analytics. Publishing a workflow with the `clay workflows publish` command also launches the draft sequences its `Add person to sequence` steps add people to, unless you pass `--no-launch-sequences`. To launch, pause, or resume a sequence on its own, use the Clay app.
+From the CLI, you can also build and edit [Sequencer](/docs/getting-started-with-sequencer) sequences, run variant tests, read sequence analytics, and export a sequence's events to a CSV file. Publishing a workflow with the `clay workflows publish` command also launches the draft sequences its `Add person to sequence` steps add people to, unless you pass `--no-launch-sequences`. To launch, pause, or resume a sequence on its own, use the Clay app.
 
 **Note:** The CLI and API are currently supported on Mac and Linux. Windows is not supported in open beta.
+
+### Export Sequencer events from the CLI
+
+You can export a sequence's email events to a CSV file on the stable CLI.
+
+1.  Run `clay sequences events export start <sequence-id>`. You can narrow the results with `--start-date` and `--end-date` (YYYY-MM-DD), `--timezone` (defaults to UTC), `--event-types` (a comma-separated list such as `email_reply,email_bounce`), and `--variant-id`. Add `--include-content` to include email body and reply text columns.
+2.  Add `--wait` to wait for the export. Without it, the command returns an export ID. Use `clay sequences events export get <sequence-id> <export-id>` to check the status later.
+3.  When the export is ready, the CLI returns a download link. To save the CSV directly, add `--wait --output <path>` to either command.
+
+The CSV has one row per event. The event types are Sent, Opened, Clicked, Replied, Bounced, Unsubscribed, and Category changed.
+
+#### Export limits
+
+-   Before starting, Clay checks whether the request matches more than 1,000,000 events. If it does, narrow the date range or select fewer event types.
+-   A workspace can run up to 3 exports at a time.
+-   The download link expires after 24 hours.
 
 ## Plan availability and limits
 
