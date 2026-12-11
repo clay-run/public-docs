@@ -510,6 +510,45 @@ When you next add a filter on that field in a segment, the number operators (`>`
 -   **Default Clay fields can't be retyped.** The data type of a default Clay field is locked. The Field details form is disabled and shows "This is a default Clay field. Only some settings can be edited."
 -   **Existing text filters on the field stop working.** Segment filters that already use a text-only operator on the field, such as `contains` or `starts with`, can't be displayed or edited after you change the field to Number. Recreate them with a number operator.
 
+### Filtering by current or former company
+
+**Rolling out:** Current and former company filters are being enabled workspace by workspace. If you don't see the options below in your segment filters, contact support to ask whether they're enabled for your workspace.
+
+Audiences records how each person relates to each linked company. A person↔company link can be marked **Current** (Clay knows the person works there today) or **Former** (the person used to work there). A link with neither status is a known link with no current/former status. For how Clay sets these statuses, see [How does Audiences know whether a person's company is current or former?](#how-does-audiences-know-whether-a-persons-company-is-current-or-former).
+
+You can use these statuses in two segment filters:
+
+-   **Company name (People segments)** — when you add a **Company name** filter, choose which of the person's companies to match:
+    -   **Any company** (default) — match any company linked to the person, whatever its status.
+    -   **Current company** — match only people whose link to that company is marked Current.
+    -   **Former company** — match only people whose link to that company is marked Former.
+
+    The filter chip shows your choice, for example **Company name · Current**.
+-   **Number of people (Companies segments)** — when you add a **Number of people** filter, choose which people to count:
+    -   **All people** (default) — count every person linked to the company.
+    -   **Current people** — count only people whose link to the company is marked Current.
+    -   **Former people** — count only people whose link to the company is marked Former.
+
+    For example, set **Number of people** to **Current people**, **≥**, `100` to find companies with at least 100 current people in your Audiences data.
+
+People whose company link has no current/former status are matched only by **Any company** and counted only by **All people**.
+
+### How does Audiences know whether a person's company is current or former?
+
+**Rolling out:** Current and former company tracking is being enabled workspace by workspace. If you don't see Current and Former groupings on records, contact support.
+
+Audiences sets the Current or Former status on a person↔company link automatically:
+
+-   **Salesforce account changes** — when Salesforce moves a Contact to a different Account, the link to the old company is marked **Former** and the link to the new company becomes **Current**. The old link is kept, not deleted. If the Contact's Account is cleared without a new Account, the old link loses its status but isn't marked Former.
+-   **Job Change signals** — when a **Job Change** signal fires for a person, the company they left is marked **Former** and the company they joined is marked **Current**. This applies only when Clay can match both the person and the companies to records in your Audiences. If your CRM (Salesforce, HubSpot, or Dynamics 365) already sets a status for that link, the CRM status takes priority over the Job Change signal.
+
+**Primary company:** One current company can be the person's **primary company**, chosen from your connected sources — for example, the Salesforce Account on the Contact. A former company can't be primary.
+
+**Where you see the statuses:**
+
+-   **On a person's record**, companies are grouped into **Current** and **Former** sections, with the primary company listed first under Current. Companies with no current/former status appear in an **Other** section. If the person has no current company, the Current section shows **No current company**.
+-   **On a company's People tab**, people are split into **Current**, **Former**, and **Known people** (people linked to the company with no current/former status). If no one at the company has a status yet, the tab shows a single **Known people** section.
+
 ### Excluding contacts from a specific source (suppression)
 
 To build a segment of people who are **not** already in your CRM — for example, to select people already in Audiences who are not in your Salesforce import — use the **Origin source** filter with an exclusion operator:
@@ -1532,9 +1571,11 @@ To also catch companies that are new to your market, set up a Find Companies sea
 
 ### Do people in my Audience update automatically when they change jobs?
 
-No. People records in Audiences don't update their title or company on their own. The **Job Change** signal doesn't rewrite them either — it records a signal event on the record and surfaces the company in the **Companies of job changers** segment, but it doesn't change the person's title or company fields.
+A person's saved title and company field values stay the same until a source or workflow writes updated values. The **Job Change** signal records the event and surfaces the company in the **Companies of job changers** segment.
 
-A person record in Audiences changes only when:
+In workspaces where current and former company tracking is enabled, a **Job Change** signal (or Salesforce moving a Contact to a new Account) does update the person's company *links*: the old company is marked **Former** and the new one **Current**. See [How does Audiences know whether a person's company is current or former?](#how-does-audiences-know-whether-a-persons-company-is-current-or-former).
+
+Title and company field values can change when:
 
 -   a CRM or data warehouse sync brings in updated data — which only reflects a job change if your CRM or warehouse already has it,
 -   you re-run a Clay table send or `Upsert Audiences Record` column with new data, or
