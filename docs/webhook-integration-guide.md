@@ -63,6 +63,8 @@ Eligible tables can display the warning **This table is receiving data continuou
 - Nested: `{"contact": {"name": "Jane", "email": "jane@example.com"}}`
 - Flat: `{"contact.name": "Jane", "contact.email": "jane@example.com"}`
 
+To turn an array field in a webhook payload into one row per item in another table, use [Send row for each item in a list](send-table-data.md#using-send-row-for-each-item-in-a-list) from the webhook table.
+
 ## Connecting middleware tools
 
 Clay's webhook URL works with any platform that can send HTTP POST requests in JSON format — including automation and middleware tools like Workato, Make, and n8n. These are not native Clay integrations, but they connect to Clay using the same webhook and HTTP API features.
