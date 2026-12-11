@@ -292,6 +292,10 @@ This means **same-session personalization is not supported** — if a visitor hi
 -   **Return visitor workflows:** If a company has visited before, their data is already in your table. You can use the [Clay API](https://docs.clay.com) to query that table for accounts identified in past sessions and act on it.
 -   **Account-level personalization for known accounts:** Use a prior session's data (already stored in your table) to personalize future visits for returning companies.
 
+### Can I see visits from before I installed the tracking snippet?
+
+Web intent collects new traffic after tracking is installed and the connection is enabled. It cannot backfill visits from before the installation.
+
 ### When will I start getting charged?
 
 Charges begin after you install the tracking snippet and Clay starts receiving events. To stop tracking, disable the website connection under your workspace settings. Clay will stop processing new visitor sessions and stop charging Clay credits.
