@@ -395,9 +395,11 @@ To remove homepage visits from your results without changing your tracking setti
 
 ### What cookies and local storage items does the tracking script use?
 
-All storage keys are prefixed with `claydar_`. The script uses `localStorage` by default and falls back to cookies if `localStorage` is unavailable.
+The tracking script’s session and device keys listed below use the `claydar_` prefix. The script can use cookies when `localStorage` is unavailable.
 
 | Key | Storage | Expires | Purpose |
 |-----|---------|---------|---------| 
 | `claydar_device_id` | localStorage / Cookie | 365 days | Unique device identifier across sessions |
 | `claydar_session` | localStorage | 60 min of inactivity | Current session data (id, start time, engagement) |
+
+The tracking script can also set a temporary `__sn_tld_probe` cookie with the value `1` while testing which parent domain accepts a first-party cookie. It attempts to delete the test cookie immediately after checking it. See [What do I need to know about GDPR and cookie consent for web intent?](#what-do-i-need-to-know-about-gdpr-and-cookie-consent-for-web-intent).
