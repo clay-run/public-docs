@@ -10,20 +10,22 @@ description: Create and manage named credit budgets to organize spend, prevent
 
 If you need to allocate credits to specific workbooks, teams, or projects — tracking and capping each group's spend separately — credit budgets is the feature you need. Credit budgets give workspace admins a way to organize credit spend across teams and workflows — think company cards for GTM infrastructure. Instead of a single workspace-wide credit pool with no visibility, admins create named budgets (for example, "Sales Team" or "Marketing Ops"), assign workbooks and other resources to each budget, and set credit limits per budget. This helps prevent overspend, makes it easy to attribute costs to the right team or project, and gives enterprises the governance controls they need to expand Clay usage with confidence.
 
-Credit budgets appear at `Settings` → `Budgets`. Only workspace admins can create and manage budgets.
+Credit budgets appear at `Settings` → `Budgets`. Workspace admins can see and manage all budgets. Editors and Viewers can see the budgets they have access to. Admins also need access to a budget to assign it to a resource.
+
+Each budget belongs to one workspace. Its limit covers only spend in that workspace.
 
 ## How credit budgets work
 
 A **budget** is a named credit pool with:
 
--   A **credit limit** — the maximum number of credits the budget can spend in its lifetime (limits do not auto-reset on a billing cycle).
+-   A **credit limit** — the maximum number of credits the budget can spend before its usage is reset.
 -   A **current balance** — how many credits remain (limit minus spend so far).
 -   An **access rule** — whether all workspace members can draw from the budget by default, or only members explicitly granted access.
 -   An optional list of **users** or **user groups** with explicit access.
 
-When a workbook (or other resource) is assigned to a budget, all credit-consuming actions in that resource count against the budget's balance. If a budget runs out of credits, processing in assigned resources stops until an admin increases the limit or resets the spend.
+Credit budgets cap Data Credits only. Actions do not count against the balance. When a workbook or other resource is assigned to a budget, Data Credits spent by that resource count against the budget's balance. When a budget runs out of credits, credit-consuming runs that draw from it are blocked. Workbooks and workflows remain editable. To run the blocked work again, wait for a scheduled reset if configured, ask an admin to raise the limit or reset usage, or reassign the resource to a budget with available credits if you have access. Rerun blocked enrichments once credits are available.
 
-**Function calls and budget attribution:** When a workbook assigned to a budget calls a Function, the credits consumed by that Function run count against the **calling workbook's budget** — not against the Function itself or the Function creator's workbook. For example, if a marketing team's workbook calls a Function built by RevOps, those credits count against the marketing workbook's budget. This means that assigning a user's workbook to a budget automatically captures all spend from that workbook, including any Function calls it makes. Note: this attribution is one level deep — if a Function calls another Function, the inner Function's spend is attributed to the outer Function rather than the original calling workbook.
+**Function calls and budget attribution:** When a workbook assigned to a budget calls a Function, the credits consumed by that Function run count against the **calling workbook's budget** — not against the Function itself or the Function creator's workbook. For example, if a marketing team's workbook calls a Function built by RevOps, those credits count against the marketing workbook's budget. This means that assigning a user's workbook to a budget automatically captures all spend from that workbook, including any Function calls it makes. If a Function calls another Function, both runs still draw from the originating workbook's budget.
 
 ## Creating a budget
 
@@ -31,14 +33,17 @@ When a workbook (or other resource) is assigned to a budget, all credit-consumin
 2.  Click **Create**.
 3.  Enter a budget **name** and set a **credit limit**.
 4.  Choose a **default access** setting:
-    -   **All workspace members** — any member can assign their workbooks to this budget.
-    -   **Only specific users or groups** — only members you explicitly add can use the budget.
+    -   **Anyone in the workspace** — any member can assign their workbooks to this budget.
+    -   **Specific people and groups** — only members you explicitly add can use the budget.
 5.  Optionally, add specific **users** or **user groups** who should have access.
-6.  Click **Save**.
+6.  If **Reset frequency** is available in your workspace, choose when the budget resets. The default is **Never**.
+7.  Click **Create budget**.
 
 ## Assigning resources to a budget
 
-Once a budget exists, workbooks and other resources can be assigned to it. You can assign a single resource from its own settings, or use bulk assignment from the workspace homepage to move multiple resources to a budget at once.
+Once a budget exists, workbooks and other resources can be assigned to it — including workbooks that already exist and have prior credit spend. You can assign a single resource from its own settings, or use bulk assignment from the workspace homepage to move multiple resources to a budget at once.
+
+**Budget assignment is not retroactive.** Only credit spend that occurs after a workbook is assigned to a budget counts toward that budget's balance. Credits already consumed before the assignment are not applied retroactively, and the budget's balance starts tracking from the moment of assignment going forward.
 
 **From a workbook:**
 
@@ -57,15 +62,20 @@ Use the **Budget** filter on the workspace homepage to quickly see all workbooks
 
 ## Assigning workflows to a budget
 
-Workflow budgets are available to all Enterprise plan workspaces. Any workflow can be assigned to a credit budget, the same way workbooks can. Workspace admins and members who can create workflows can assign a budget to a workflow, subject to each budget's access rule (see "Managing budget access" below).
+Workflow budgets are available to all Enterprise plan workspaces. Eligible workflows can be assigned to a credit budget, the same way workbooks can. Workspace admins and members who can create workflows can assign a budget to a workflow, subject to each budget's access rule (see "Managing budget access" below).
 
 You can assign a budget to a workflow in any of these ways:
 
--   **When you create the workflow:** pick a budget as part of creating the workflow.
+-   **When you create or duplicate a workflow:** Clay assigns your budget automatically if you have access to one, asks you to choose if you have access to several, and leaves the workflow unbudgeted if you have access to none. When you create a workflow from version history, a picker appears if you have access to at least one budget.
 -   **From workflow settings:** open the workflow's settings, find the **Budget** field, and select the budget to assign. Use this to change a workflow's budget later.
+-   **From a workflow row on the Workflows list:** open the row menu and choose **Assign budget**.
 -   **Bulk assignment from the Workflows list:** select one or more workflows (up to 100 at a time), choose **Assign budget**, and select the target budget.
 
-**What a workflow budget pays for:** Everything a workflow calls spends that workflow's budget — including its own steps, plus any table functions and workflow functions the workflow calls.
+Use the **Budget** column and filter on the Workflows list to see which workflows use a budget.
+
+**What a workflow budget pays for:** A budget is assigned to the workflow as a whole. There is no per-trigger budget setting. If two triggers need separate budgets for workflow-billed runs, put them in separate workflows and assign each workflow its own budget. When the workflow pays for a run, its budget covers that run's own steps and the functions and workflows it calls. When a run starts from a Clay table, the originating workbook's budget applies. Runs with a [personal payer](#assigning-a-budget-to-mcp-usage) use that person's assigned budget, if they have one.
+
+**Audiences enrichment workflows:** These workflows use the workspace's Audiences budget and cannot hold a budget of their own.
 
 **When a workflow's budget runs out:** Workflow runs stop, and the run shows this error: "The budget paying for this run has hit its credit limit. A workspace admin can raise the limit or assign a different budget."
 
@@ -76,6 +86,14 @@ The Clay CLI and Clay's Agent have the same workflow budget controls as the Clay
 -   **Create a workflow with a budget:** `clay workflows create --budget-id <budget-id>`
 -   **Change an existing workflow's budget:** `clay workflows update <workflow-id> --budget-id <budget-id>`
 
+## Assigning a budget to MCP usage
+
+Workspace admins can route a member's MCP spend to a named budget from the [Agent users page](https://university.clay.com/docs/mcp-settings#assigning-an-agent-user-to-a-credit-budget). For usage charged to that member, the workspace balance, the assigned budget, and the member's personal credit limit can each cap spend independently. See [which credit limit blocked a request](mcp-settings.md#which-credit-limit-blocked-a-request).
+
+## Choosing a budget when you connect an external tool
+
+When you authorize a workspace connection from an AI tool, the Clay CLI, or an OAuth application, Clay shows a budget picker if credit budgets are enabled and you have access to more than one budget in that workspace. Choose a budget for each workspace that shows the picker. The selection updates your budget assignment for that workspace and applies to usage billed to you.
+
 ## Tracking spend by resource on the Budgets page
 
 Open a budget from `Settings` → `Budgets` to see its spend over time. Use the **Breakdown** option to see that budget's spend split by resource — **Workflows** and **Workbooks** — so you can tell how much of a budget's credits went to workflows versus workbooks.
@@ -84,12 +102,18 @@ Open a budget from `Settings` → `Budgets` to see its spend over time. Use the 
 
 Each budget has an access rule that controls which workspace members can assign their workbooks to it:
 
--   **All workspace members (default):** Any member can use this budget. Useful for shared cost pools.
--   **Only specific users or groups:** Only the users or user groups listed on the budget can assign resources to it. Members not on the list will see "You don't have access to any budgets" when they try to assign a workbook. Useful for team-specific budgets.
+-   **Anyone in the workspace (default):** Any member can use this budget. Useful for shared cost pools.
+-   **Specific people and groups:** Only the users or user groups listed on the budget can assign resources to it. Members not on the list will see "You don't have access to any budgets" when they try to assign a workbook. Useful for team-specific budgets.
 
-To update access for an existing budget, open it from `Settings` → `Budgets`, click **Edit**, and adjust the access settings.
+To update access for an existing budget, open it from `Settings` → `Budgets`, click **Edit**, and adjust the access settings. To give a new member access from the invite window, see [Grant budget access when inviting members](roles-and-permissions.md#grant-budget-access-when-inviting-members).
 
 **Adding a member to a budget's access list only grants them permission to assign workbooks to that budget — it does not move any of their existing workbooks into it.** Workbook budget assignments are always an explicit, per-workbook action.
+
+### Do users share a budget's credit limit?
+
+All resources assigned to a budget draw from one balance. If five people can use a 1,000-credit team budget, their assigned resources share those 1,000 credits. A budget caps spend against the workspace's credits and leaves them available to the workspace until they are used.
+
+To cap someone's resource spend separately, create a budget with **Specific people and groups** access, grant access to that person, and assign the workbooks and workflows that should draw from it. For an individual monthly limit on AI-tool usage, see [Setting credit limits for agent users](mcp-settings.md#setting-credit-limits).
 
 ## Email alerts for budget usage
 
@@ -97,13 +121,24 @@ Clay sends email alerts to workspace admins when a budget reaches specific usage
 
 -   **75%** of the credit limit used — early warning.
 -   **90%** of the credit limit used — approaching the limit.
--   **100%** of the credit limit used — budget exhausted, processing in assigned resources has stopped.
+-   **100%** of the credit limit used — budget exhausted, credit-consuming runs that draw from it are blocked.
 
 Alerts fire once per threshold crossing. They reset when an admin increases the credit limit or resets the budget's spend.
 
 ## Resetting and adjusting budgets
 
-Admins can increase or decrease a budget's credit limit at any time from `Settings` → `Budgets`. If you need to restart tracking spend from zero, you can reset the budget's spend when editing it.
+Admins can increase or decrease a budget's credit limit at any time from `Settings` → `Budgets`. To reset spend, edit the budget and click **Reset usage**. You can click **Undo** before saving. The reset takes effect when you click **Save changes** and leaves the next scheduled reset date in place.
+
+### Scheduling automatic resets
+
+If your workspace shows **Reset frequency**, you can set it when creating or editing a budget.
+
+-   **Never** (default) leaves resets to a workspace admin.
+-   **Monthly** resets on the first day of every month.
+-   **Quarterly** resets on January 1, April 1, July 1, and October 1.
+-   **Annual** resets on January 1.
+
+Scheduled resets occur at midnight UTC. A reset clears the budget's usage and restores its full limit. Unused credits don't carry over, and there is no weekly option. The **Reset** column shows the frequency and next reset date. Changing the frequency updates the schedule and keeps current usage in place until the next reset.
 
 ## Deleting a budget
 
@@ -117,7 +152,7 @@ No. Deleting (removing) a credit budget doesn't unpause, resume, or turn on anyt
 
 Deleting a credit budget removes that budget's credit limit. Anything that was assigned to the budget and is still active can start spending credits again:
 
--   Resources you reassigned to a different budget now count against that budget's credit limit.
+-   Future spend from reassigned resources counts toward the replacement budget. Historical spend stays with the original budget.
 -   Resources left with **No budget** spend from your workspace's credits, subject to any other limits (such as credit spend limits) that still apply.
 -   Runs already in progress keep running. Any credits they use after the deletion are no longer capped by the deleted budget.
 
@@ -140,8 +175,8 @@ Clay has two distinct credit governance features for Enterprise workspaces:
 | Feature | What it does | Where to find it |
 |---|---|---|
 | **Credit budgets** | Named credit pools — assign workbooks and workflows to a budget and track spend across teams. | `Settings` → `Budgets` |
-| **Credit spend limits** | Per-workbook credit caps — set a maximum spend for a single workbook or table. | `Settings` → `Usage` → `Workbook limits` |
+| **Credit spend limits** | Per-workbook credit caps — set a maximum spend for a single workbook or table. | [Workbook credit limit settings](credit-spend-limits-faq.md#how-do-credit-limits-work) |
 
-These features are complementary. You can use spend limits to cap individual workbooks while also assigning them to a budget for team-level cost attribution.
+These features are complementary. You can use spend limits to cap individual workbooks while also assigning them to a budget for team-level cost attribution. For the per-row cap in eligible Use AI columns, see [Clay Credit Budget in Use AI](use-ai-integration-overview.md#cells-showing-this-request-exceeds-your-budget-limit-clay-credit-budget).
 
 **Note:** Neither credit budgets nor credit spend limits can be applied directly to a Function. Credit limits apply to a workbook as a whole — including all Function calls that workbook makes. There is no per-Function credit cap. To limit how much a specific workbook spends (including its Function calls), assign it to a budget with a credit limit or set a per-workbook credit spend limit on it.

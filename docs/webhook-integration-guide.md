@@ -2,7 +2,7 @@
 title: Webhooks in Clay
 description: Real-time data updates enabling application integrations and
   automated workflows.
-last_synced: 2026-04-26T01:40:54.241Z
+last_synced: 2026-11-19T07:30:15.548Z
 ---
 
 # Webhooks in Clay
@@ -22,42 +22,48 @@ Your table updates instantly with new data, eliminating manual entry. This featu
 3.  Copy the URL/cURL.
     -   **URL:** Paste this URL into the application sending data to Clay. This URL is where your data will be sent.
     -   **cURL:** Paste the cURL command into your command line to send data directly to Clay.
-4.  Optionally, add authentication token. To secure your webhook, you can include an authentication token in the header of your request. Clay's webhook authentication header is named `x-clay-webhook-auth`; each webhook table generates its own unique token.
-    -   Make sure to copy the token immediately, as you can only access authentication tokens once.
+4.  To add an optional token, click **Add auth token** and confirm with **Create**. Send the token in the `x-clay-webhook-auth` header on each request to this URL. Each token applies to one webhook source.
+    -   Copy the token when Clay displays it. To replace a token later, use **Refresh auth token** in this source’s settings and update your sender. Creating, refreshing, or deleting a token can take up to 60 seconds to take effect.
+5.  Optionally, add an idempotency key. Include a stable ID of 1 to 250 characters, such as an event ID or object ID, under the header key `x-clay-webhook-idempotency-key`. Repeated deliveries with the same idempotency key keep the latest payload instead of adding duplicate rows. For details, see [Use an idempotency key to stop retries from creating duplicate rows](#use-an-idempotency-key-to-stop-retries-from-creating-duplicate-rows).
+    -   Idempotency keys don't work on tables with auto-delete enabled.
 
 ## Limits
 
-The following limits apply to all webhook sources in your workspace:
+The following defaults apply to Monitor webhook table sources:
 
 | Limit | Value |
 |---|---|
-| Throughput | 10 requests/second, burst up to 20 requests |
-| Rate limit scope | Per workspace — all active webhook sources share this budget |
+| Throughput | 50 requests/second, burst up to 100 requests |
+| Rate limit scope | Shared per workspace by default |
 | Max payload size | 100 KB per request |
-| Max records | 50,000 records held by each webhook source at one time |
+| Record capacity | 50,000 records per table webhook source by default |
 
-**Throughput:** Clay accepts up to 10 incoming HTTP requests per second per workspace. A burst of up to 20 requests is allowed when capacity is available — after a burst, throughput returns to the sustained 10-per-second rate. Each POST counts as one request against this limit, regardless of how many fields or records the payload contains. Exceeding the limit returns a `429 Too Many Requests` response with a `Retry-After: 1` header and this body: `{"type":"TooManyRequests","message":"Too many requests. Wait a bit and retry.","details":null}` — records are dropped and Clay does not queue them. For event-driven integrations where you cannot control the send rate directly (for example, a webhook triggered by a form submission), implement retry logic with exponential backoff on your sending system: wait at least 1 second after receiving a `429` before retrying. To avoid data loss when sending in bulk, pace your requests to 10 per second or fewer. Multiple active webhook sources in the same workspace share this limit.
+**Throughput:** Monitor webhook sources share a default budget of 50 requests per second per workspace. When capacity is available, the workspace can accept a burst of up to 100 requests. Each POST counts as one request. When the budget is exhausted, Clay rejects the request with `429 Too Many Requests` and a `Retry-After: 1` header. On your sending system, wait at least the indicated time before retrying with exponential backoff.
 
-**Need a higher throughput limit?** If 10 requests/second is too restrictive for your workflow, contact Clay support to request an increase — rate limits can be adjusted for your workspace on request.
+**Need a higher throughput limit?** Contact Clay support about workspace-specific throughput settings.
 
 **Payload size:** Each HTTP POST to Clay's webhook endpoint must be 100 KB or smaller.
 
-**Record limit:** Each webhook source can hold up to 50,000 records at one time. The webhook record limit counts the records the source currently holds, not every submission the webhook has ever received. Every accepted payload adds one record to the count, and deleting rows from the webhook's table removes the matching webhook records and lowers the count by the same amount. Deleting rows frees up capacity: for example, a webhook source holding 50,000 records that has 10,000 rows deleted from its table can accept 10,000 more payloads.
+**Record limit:** The default cap is 50,000 records currently held by each table webhook source. Deleting table rows that came from that source frees capacity. Filtering rows changes what you see in the table and keeps those records in the source.
 
-**What happens at the limit:** Once a webhook source holds 50,000 records, Clay rejects every new request with a `403 Forbidden` response and the message `Record limit reached for webhook`. The webhook doesn't fail silently: your sending system receives the `403` error, and no row is created for the rejected payload. Clay doesn't queue or retry rejected payloads, so re-send them from your sending system after you've freed up capacity. To start accepting data again, delete rows from the webhook's table or create a new webhook.
+**What happens at the limit:** Clay rejects new requests with `403 Forbidden` and the message `Record limit reached for webhook`. Set an alert on that response in your sending system’s delivery logs. To resume, delete matching rows, use a new webhook URL, or enable auto-delete on an eligible intake table. Re-send rejected payloads after you restore capacity.
 
-**Monitor the webhook record limit:** The row count on the webhook source card in your workbook (for example, **673 rows**) shows how many records the source currently holds — this is the number that counts toward the 50,000 limit. The card shows **No data yet** when the source holds no records, including after you delete every row from the table. Tables that receive data continuously from a webhook without auto-delete turned on also show a warning recommending that you enable auto-delete to avoid reaching the 50,000 record limit.
+**Monitor the webhook record limit:** Use the count on the webhook source card to see how many records that source currently holds. The card shows **No data yet** when the source holds no records. If you have access to [Table alerts](table-alerts.md), you can configure **Row count limit** to warn you as the table fills up. Its default threshold is 45,000 table rows. A table-wide alert measures all rows in the table, which can include records from several sources.
 
-**Enterprise Plan — run a webhook indefinitely:** Enable [auto-delete](https://www.clay.com/university/guide/auto-delete) (also called passthrough tables). When passthrough mode is active, the webhook source takes a separate code path that **bypasses the 50,000 record limit entirely** — a single webhook URL can keep accepting data indefinitely without ever hitting the cap. This is the recommended approach for automated enrichment pipelines. Auto-delete is available on Enterprise plans and only works for webhook, send-table-data, and signal sources. Learn more in [table management settings](https://www.clay.com/university/guide/table-management-settings).
+**Bypass the source record cap with auto-delete:** Enable [auto-delete](auto-delete.md) on the eligible table that directly receives the webhook. When the webhook feeds a single source column on that table, its existing URL can accept new payloads in passthrough mode even if the source previously reached its record limit. Export rows you want to keep before enabling it.
+
+Eligible tables can display the warning **This table is receiving data continuously without auto-delete enabled.** It can appear at any row count. A user with permission to update the table can choose **Set up auto-delete**.
 
 ## Request body format
 
 **One record per POST:** Each HTTP POST to Clay's webhook endpoint creates exactly one new row in your table — Clay does not split array payloads. If you send a JSON array (`[{...}, {...}]`), the entire array becomes the data for a single row rather than one row per element.
 
-**JSON shape:** Any valid JSON object structure is accepted. Both nested objects and flat key structures work — Clay creates columns based on whatever top-level keys you send:
+**JSON shape:** Clay stores flat or nested JSON fields in the webhook cell. Use [field mapping](#map-webhook-fields-to-columns) to put individual fields into their own columns:
 
 - Nested: `{"contact": {"name": "Jane", "email": "jane@example.com"}}`
 - Flat: `{"contact.name": "Jane", "contact.email": "jane@example.com"}`
+
+To turn an array field in a webhook payload into one row per item in another table, use [Send row for each item in a list](send-table-data.md#using-send-row-for-each-item-in-a-list) from the webhook table.
 
 ## Connecting middleware tools
 
@@ -68,8 +74,19 @@ Clay's webhook URL works with any platform that can send HTTP POST requests in J
 ### Send data from a middleware tool into Clay
 
 1. In your Clay workbook, create a table using **Monitor webhook** as the source (see [Creating a table with webhook](#creating-a-table-with-webhook)).
-2. Copy the webhook URL Clay generates.
-3. In your middleware tool, configure your flow or recipe to POST JSON data to that Clay webhook URL.
+2. Copy the webhook URL Clay generates. If you added an authentication token, copy it too — the token is shown only once.
+3. In your middleware tool, configure your flow or recipe to send an HTTP POST request with a JSON body to that Clay webhook URL, including the header `Content-Type: application/json`. In Workato, for example, use an HTTP POST step.
+4. If your webhook has an authentication token, add it to the same request as a header named `x-clay-webhook-auth`.
+
+Incoming payloads can trigger enrichment on new rows. When you add a webhook to an existing table, the **Import and run** prompt refers to enrichments that may run on newly imported rows. Adding the source alone does not re-run rows already in the table. See [Auto-run](auto-run.md) for table and column settings.
+
+**Do I need a Clay API key to send data from Workato or another middleware tool into a Clay table?** No. Clay webhook URLs don't use a Clay API key — neither the **API key (legacy)** from `Settings` → `Account` → `API key (legacy)` nor a key created on the **API and CLI** page. The only authentication a Clay webhook uses is its optional `x-clay-webhook-auth` token. If you're trying to trigger a Clay table from a middleware tool with an API key, send the data to the table's webhook URL as described in the steps above instead.
+
+### Can a webhook table return enriched data to a web form?
+
+A Monitor webhook table acknowledges receipt. Its response contains no enrichment results. Enrichments run asynchronously. If the form needs data before the visitor submits it, use a separate lookup in the form’s backend for that step.
+
+For enrichment after submission, send the lead to the webhook table and use an HTTP API column to post the processed data back to your system. Reference the required upstream enrichment columns and use an [Only run if condition](conditional-runs.md#running-a-downstream-action-only-after-all-upstream-columns-have-finished) or a per-row formula that marks when the required values are present. If a required result is empty, that row can still need follow-up. See [retrying a missing callback](http-api-integration-overview.md#how-do-i-recover-a-missing-callback) or [routing form submissions to Salesforce](salesforce-integration-faqs.md#how-do-i-route-form-submissions-from-a-webhook-table-to-salesforce).
 
 ### Send enriched data from Clay to a middleware tool
 
@@ -82,7 +99,7 @@ For a complete example using Zapier, see [Send Clay data to Zapier](https://www.
 
 **Rate limits and retry for outbound calls:** Clay applies a default rate limit of **100 requests per second per workspace** on outbound HTTP API enrichment calls. If the receiving service enforces a stricter limit, configure the **Custom rate limit** setting inside your HTTP API column settings to match it. By default, the HTTP API enrichment **retries failed requests automatically** when the receiving service returns a `408`, `413`, or `429` status code, or a network-level connection error — up to 1 retry by default, configurable up to 5. For details on both settings, see the [HTTP API guide](https://www.clay.com/university/guide/http-api-integration-overview).
 
-**Note:** The 10 requests/second throughput limit in the [Limits](#limits) section above applies only to data *arriving at* Clay through a webhook source. It does not apply to outbound HTTP API calls your table makes to external services.
+**Note:** The [Monitor webhook throughput limit](#limits) applies to requests your sender makes to Clay. The HTTP API enrichment has its own outbound limit.
 
 ## Webhooks as Workflow triggers
 
@@ -99,6 +116,8 @@ There is no way to wait for the workflow to finish or return a custom response b
 **There is no way to customize the webhook response body in Workflows.** The `202` response shape, the `success` value, and the message are fixed. If your integration requires a specific response format or needs to receive workflow output synchronously, that is not supported today.
 
 **If you need results delivered back to your system:** Build an outbound step into the workflow itself — for example, an HTTP API call or a CRM update action — to push the processed results back to your external system once the run completes.
+
+For throughput and retry guidance for Workflow triggers, see [Webhook trigger limits](workflows.md#webhook-trigger-limits).
 
 ## FAQs
 
@@ -120,7 +139,7 @@ The table node shows the **current number of rows** in your table.
 
 If your webhook source displays more rows than your table view (for example, 162 vs. 92), check for **table filters**. If a filter is active on your table, only the rows matching that filter are shown in the table count. The webhook source count always reflects all stored records, regardless of any filters.
 
-**Note:** Records that Clay rejected with a `429` rate limit error were never stored and do not appear in either count. See the [Limits](#limits) section above for guidance on keeping requests within the 10/second throughput limit to avoid dropped records.
+**Note:** Records Clay rejects with a `429` do not appear in either count. See [Monitor webhook limits](#limits) for pacing and retry guidance.
 
 ### My webhook is sending data successfully but new rows aren't visible in my table
 
@@ -148,6 +167,8 @@ To check whether auto-dedupe is removing your rows:
 
 If you clear the filters and auto-dedupe is not the cause, see [Why aren't any rows arriving in my webhook table?](#why-arent-any-rows-arriving-in-my-webhook-table) for configuration-level troubleshooting.
 
+A table webhook usually returns `200 OK` to acknowledge a request. If it returns `202 Accepted`, Clay queued the payload for validation and processing. Check the table or sender logs when investigating a missing row. An acknowledgement does not confirm that a row is visible or that enrichments ran.
+
 ### Why aren't any rows arriving in my webhook table?
 
 If your webhook isn't creating rows — even on a brand-new webhook that has never received a submission — check these common causes:
@@ -166,9 +187,9 @@ If your webhook isn't creating rows — even on a brand-new webhook that has nev
 
 2. **Incorrect URL** — Confirm you copied the full webhook endpoint URL from the **Monitor webhook** section in your table source settings (not a partial URL or the cURL command itself).
 
-3. **Missing or wrong authentication token** — If you added an auth token when creating the webhook, it must be included in every request as the `x-clay-webhook-auth` header. The token is only displayed once at creation — if you didn't copy it, you'll need to delete and recreate the webhook to generate a new one.
+3. **Missing or wrong authentication token** — If the webhook source requires a token, Clay returns `401 Unauthorized` when the request omits the `x-clay-webhook-auth` header or sends the wrong token. To replace a lost token, use **Refresh auth token** in the webhook source settings and update the sending system.
 
-4. **Record limit reached** — See the [Limits](#limits) section. Once a webhook source holds 50,000 records, Clay returns a `403 Record limit reached for webhook` error and stops creating rows. The limit counts the records the webhook source currently holds, so deleting rows from the table frees up capacity and the webhook starts accepting new payloads again. **Enterprise plan:** Enable [auto-delete](https://www.clay.com/university/guide/auto-delete) to bypass this limit entirely — when passthrough mode is active, the 50,000 cap is skipped and the webhook can accept data indefinitely.
+4. **Record limit reached** — Check your sending system’s delivery log for a `403 Forbidden` with the message `Record limit reached for webhook`. See [Limits](#limits) for ways to resume delivery.
 
 **Quick isolation test:** To confirm whether the issue is in your request or on Clay's side, try the simplest possible payload:
 
@@ -179,6 +200,24 @@ curl -X POST YOUR_CLAY_WEBHOOK_URL \
 ```
 
 If a row appears for the simple test but not for your real payload, the issue is either in your real request's formatting, headers, or auth token — or **auto-dedupe is removing rows** whose dedupe column value already exists in the table. A simple `{"test": "hello"}` payload always creates a row even when auto-dedupe is on, because blank dedupe column values are skipped. See [My webhook is sending data successfully but new rows aren't visible](#my-webhook-is-sending-data-successfully-but-new-rows-arent-visible-in-my-table) for how to diagnose and fix auto-dedupe. If no row appears on a brand-new webhook, contact support.
+
+### What HTTP responses does a Monitor webhook return?
+
+| Status | What it means | What to do |
+| --- | --- | --- |
+| `200 OK` | Clay acknowledged the payload. | Check the table for the row or enrichment results. |
+| `202 Accepted` | Clay queued the payload for validation and processing. | Check the table after processing. If the row still doesn’t appear, use the [missing-row troubleshooting steps](#my-webhook-is-sending-data-successfully-but-new-rows-arent-visible-in-my-table). |
+| `400 Bad Request` | The body is invalid or a request header value is invalid. | Send valid JSON with a supported `Content-Type` and check any idempotency key you included. |
+| `401 Unauthorized` | The source requires a token and the request is missing it or uses the wrong one. | Check the `x-clay-webhook-auth` header. |
+| `403 Forbidden` | If the message is `Record limit reached for webhook`, the source is full. | Restore capacity before resending. See [Limits](#limits). |
+| `413 Payload Too Large` | The request exceeds the HTTP body size limit. | Reduce the payload size before resending. |
+| `429 Too Many Requests` | The webhook throughput budget is exhausted. | Wait at least as long as the `Retry-After` header indicates, then retry with exponential backoff. |
+
+A `2xx` response acknowledges the request. Check the table to confirm what was stored and which enrichments ran.
+
+### Can I restrict a Monitor webhook to specific IP addresses?
+
+Monitor webhook table sources do not offer inbound IP allowlisting. To authenticate requests, enable the source’s optional `x-clay-webhook-auth` token and store it in your sending system’s secrets manager. If a token is exposed, refresh it in the source settings and update each system that sends to that URL. See [Creating a table with webhook](#creating-a-table-with-webhook).
 
 ### How can I tell which webhook source a row came from?
 
@@ -192,17 +231,24 @@ Clay records which webhook source sent each row at ingestion time, so you can fi
 2. Set the field to **Webhook**, the condition to **is from source**, then pick a source from the dropdown. The dropdown lists every webhook source connected to this table by name.
 3. The table now shows only the rows that arrived from that source. Switch the dropdown to a different source to see its rows instead.
 
-**To show the source on each row as a column (optional):** Add a field to the payloads you send — for example, `"source": "webhook_a"`. That field will arrive as its own column in the table, so you can see the source directly on every row without needing to filter.
+**To show the source on each row as a column (optional):** Include a field such as `"source": "webhook_a"` in the payload and [map it to a column](#map-webhook-fields-to-columns).
 
 ### How do I find which table a webhook URL belongs to?
 
-There is no in-app search to look up a Clay table by its webhook URL. If you have a webhook URL from an external system and need to identify which Clay table it's connected to, you have two options depending on how many webhook tables you have.
+There is no in-app search to look up a Clay table by its webhook URL. If you have a webhook URL from an external system and need to identify which Clay table it's connected to, start by reading the name inside the URL, then confirm the match in the table's source settings or ask support.
+
+**Read the source name in the webhook URL:** A Clay webhook URL has the format `https://api.clay.com/v3/sources/webhook/<source-name>-<unique-id>`. The text after `/sources/webhook/` and before the unique ID at the end is the name the webhook source had when it was created, in lowercase with hyphens instead of spaces. Use that name as a clue to which table you're looking for:
+
+- **URL starts with `/sources/webhook/pull-in-data-from-a-webhook-`:** The webhook was created with the default source name, **Pull in data from a Webhook**, and a new table created with that source gets the default name **Pull in data from a Webhook Table** unless someone renamed it. Look for tables with that name in your workspace. Because it's the default name, more than one table may have it, so check each one's URL.
+- **URL contains other words:** The webhook source was given a custom name at creation. For example, `.../sources/webhook/hubspot-mql-ingest-<unique-id>` points to a webhook source created with the name "HubSpot MQL ingest". Look for a table or webhook source with that name.
+
+The name in a webhook URL never changes after the webhook is created. If the table or webhook source was renamed later, the URL still shows the original name. The unique ID at the end of the URL is what identifies the webhook, so always confirm a match by comparing the full URL in the table's source settings, as described below.
 
 **Check manually (small workspaces):** The webhook URL for any table is always visible in its source settings — not just when the webhook is first created. To view a table's webhook URL: open the table, hover over the webhook source column header, and click the **Edit source** icon that appears. The source settings panel opens showing the full URL. Check each of your webhook tables this way and compare the URL against the one you're looking for.
 
 **Contact support (large workspaces):** If you have too many webhook tables to check one by one, contact Clay support with the URL — the team can look it up on your behalf.
 
-**Tip:** To avoid this situation in the future, give each webhook table a descriptive name when you create it (for example, "HubSpot MQL ingest" or "Salesforce lead flow"). Since every table generates a unique webhook URL, a clear name makes it easy to match a URL back to the right table later.
+**Tip:** To avoid this situation in the future, give each webhook a descriptive name when you create it (for example, "HubSpot MQL ingest" or "Salesforce lead flow"). The name you give the webhook source at creation appears in its webhook URL, so a clear name makes it easy to match a URL back to the right table later.
 
 ### What happens to my webhook URL if I duplicate a table?
 
@@ -212,15 +258,38 @@ The original table's webhook URL and source continue working exactly as before �
 
 To start receiving data in the duplicate, add a new webhook source to it: in the duplicated table, click **+ Add source**, choose **Monitor webhook**, copy the new URL Clay generates, and update your sending system (for example, Zapier, Make, or a custom script) to POST to that new URL.
 
+Copying a whole workbook as a template handles webhook sources differently. See [Share workbooks and tables as templates](workbook-table-sharing-guide.md).
+
 ### Does Clay prevent the same webhook record from being processed more than once?
 
-**No — unlike CRM sources, webhooks do not deduplicate by record identity.** Every HTTP POST creates a new row, regardless of whether identical data already exists in the table. Clay assigns each incoming payload a fresh unique identifier, so sending the same contact or event a second time will create a second row and trigger enrichments again.
+**Not by default — unlike CRM sources, webhooks do not deduplicate by record identity unless you send an idempotency key.** Without the `X-Clay-Webhook-Idempotency-Key` header (see [Use an idempotency key to stop retries from creating duplicate rows](#use-an-idempotency-key-to-stop-retries-from-creating-duplicate-rows) below), every HTTP POST creates a new row, regardless of whether identical data already exists in the table. Clay assigns each incoming payload a fresh unique identifier, so sending the same contact or event a second time will create a second row and trigger enrichments again.
 
 This is different from CRM sources such as HubSpot and Salesforce, which track every record they have ever imported and automatically skip any record they have already seen — even if you delete the row from the table.
 
-**To prevent the same record from being enriched multiple times,** enable [auto-dedupe](https://www.clay.com/university/guide/table-management-settings#auto-dedupe) on a column containing a unique identifier for your records (such as an email address or a CRM contact ID). When a second submission arrives with the same value in that column, auto-dedupe detects and removes the duplicate row.
+**To prevent the same record from being enriched multiple times,** enable [auto-dedupe](https://www.clay.com/university/guide/table-management-settings#auto-dedupe) on a column containing a unique identifier for your records (such as an email address or a CRM contact ID). When a second submission arrives with the same value in that column, auto-dedupe detects and removes the duplicate row. Use the default **Keep oldest row** option: the new duplicate is deleted before its enrichments run. With **Keep newest row**, the existing row is deleted instead, and auto-run enrichment columns run again on the new row, charging credits each time the same record is re-sent. See [Why did my deduplicated table use more credits than its row count?](table-management-settings.md#why-did-my-deduplicated-table-use-more-credits-than-its-row-count)
 
 **Note:** Auto-dedupe may not catch duplicates when two payloads arrive within milliseconds of each other. See the [simultaneous insert limitation](https://www.clay.com/university/guide/table-management-settings#auto-dedupe) in the auto-dedupe docs for details and workarounds.
+
+### Use an idempotency key to stop retries from creating duplicate rows
+
+If your sending system retries the same event (for example, after a timeout or a `429` response), you can stop each retry from adding another row by sending an idempotency key. Add the optional `X-Clay-Webhook-Idempotency-Key` header to your webhook requests, with a value that is unique per event — for example, an order ID or event ID from your sending system:
+
+```
+curl -X POST YOUR_CLAY_WEBHOOK_URL \
+  -H "Content-Type: application/json" \
+  -H "X-Clay-Webhook-Idempotency-Key: order-123" \
+  -d '{"order_id": "order-123", "email": "jane@example.com"}'
+```
+
+When a webhook source receives an idempotency key it has already received, what happens depends on where the webhook sends data:
+
+- **Webhook tables:** Clay updates the existing row instead of adding a new one. If the new request body is identical to the one already stored, nothing changes. If the body is different, the row's webhook data is replaced with the new body, and enrichment columns set to auto-run run again on that row, which can consume credits.
+- **Workflow webhook triggers:** Clay doesn't start a new workflow run for a key the trigger has already received, and the new request body isn't applied.
+- **Tables with [auto-delete](https://www.clay.com/university/guide/auto-delete) turned on:** the idempotency key is ignored, and each request still creates a new row.
+
+Requests without the `X-Clay-Webhook-Idempotency-Key` header always create a new row, one per POST. Idempotency keys are tracked per webhook source, so the same key sent to two different webhook URLs creates a row in each.
+
+**Idempotency key format:** The key must be 1 to 250 visible ASCII characters (letters, numbers, and symbols, with no spaces). If the value is empty, contains a space or a non-ASCII character, is longer than 250 characters, or the header is sent more than once in the same request, Clay returns `400 Bad Request` with the message `X-Clay-Webhook-Idempotency-Key must be 1 to 250 visible ASCII characters` and doesn't store the payload.
 
 ### Why are my credits being consumed faster than expected?
 
@@ -237,13 +306,13 @@ See [Auto-run](auto-run.md) for full details on table-level and column-level con
 
 ### Why did my webhook table receive fewer records than I sent?
 
-If you sent records to a Clay webhook in bulk (for example, from a custom script pushing thousands of records) and your webhook table has fewer rows than you sent, the most common cause is the webhook rate limit. Clay accepts up to 10 webhook requests per second per workspace, with a burst of up to 20 requests. Any request above that limit gets a `429 Too Many Requests` response. Clay doesn't store, queue or retry rejected requests, so those records never become rows. If your sending system doesn't retry on `429`, the records are lost and have to be re-sent from your side.
+If you sent records to a Clay webhook in bulk and some are missing, check the sender’s delivery logs for `429 Too Many Requests`. Clay does not queue requests it rejects for exceeding the [webhook rate limit](#limits). Re-send rejected records from your sending system.
 
 **To get the missing records into your webhook table:**
 
-1.  **Slow down the sending.** Send one record per request at a steady pace of 10 requests per second or fewer, rather than sending everything at once. All webhook sources in your workspace share this limit, so don't send to other webhook tables in the same workspace at the same time.
+1.  **Slow down the sending.** Pace requests across your workspace’s active webhook sources to stay within the [shared throughput budget](#limits).
 2.  **Retry on `429`.** When Clay responds with `429`, wait at least 1 second (the response includes a `Retry-After: 1` header) and re-send that same record, increasing the wait on each retry. A `200` response means Clay accepted the record.
-3.  **Avoid duplicating the records already in the table.** Every webhook request creates a new row, so re-sending your full list would duplicate the rows that already arrived. Choose one of these options:
+3.  **Avoid duplicating the records already in the table.** Unless your requests include an [idempotency key](#use-an-idempotency-key-to-stop-retries-from-creating-duplicate-rows), every webhook request creates a new row, so re-sending your full list would duplicate the rows that already arrived. Choose one of these options:
     -   Send only the records that aren't in the table yet.
     -   Turn on auto-dedupe first, then re-send the full list. Open the table name dropdown → **Edit table settings** → **Deduplication**, toggle **Auto-dedupe rows** on, and under **Dedupe via column** pick a column with a unique value per record (for example, **Domain**, an email address or a record ID). Incoming rows whose value in that column already exists in the table are deleted, and by default Clay keeps the oldest row. This setting can't be changed while the table is running. For details, see [Auto-dedupe](table-management-settings.md#auto-dedupe).
 
@@ -257,16 +326,22 @@ To recover events that were acknowledged by Clay but did not appear as rows in y
 
 **To prevent data loss going forward,** pace requests within Clay's [throughput limits](#limits) and ensure your source system implements retry logic with exponential backoff for `429` responses.
 
+### Map webhook fields to columns
+
+Open a webhook cell and hover over a field in **Cell details**. Click **Add to column** (or **Add as column**) and create a column or map the field to an existing one. Check the [overwrite behavior](#what-happens-when-i-map-a-webhook-field-to-an-existing-column--and-why-did-my-data-disappear) before choosing an existing column. You can also send a test payload and map its fields from **Edit source** → **Setup mapping** on the webhook column.
+
+A mapped formula column reads the field from each new webhook row. If rows arrive but enrichments are idle, check table-level and column-level **Auto-run** and the enrichment’s [run conditions](conditional-runs.md). If Auto-run was paused, choose **Update cells** to process out-of-date cells when you turn it back on. See [Auto-run](auto-run.md) for the available controls.
+
 ### What happens when I map a webhook field to an existing column — and why did my data disappear?
 
-When you click a cell in your webhook column, open **Cell details**, hover over a field, and select **Add as column → Map to an existing column**, Clay changes the destination column's formula to pull from the webhook source. What happens next depends on what was already in that column:
+When you click a cell in your webhook column, open **Cell details**, hover over a field, and select **Add to column → Map to an existing column**, Clay changes the destination column's formula to pull from the webhook source. What happens next depends on what was already in that column:
 
 -   **Manually-entered data** (typed directly or imported from a CSV): Clay shows a "Data overwrite" warning before proceeding. If you confirm, all existing values in that column are permanently replaced — the column becomes formula-driven by the webhook field, and rows that didn't arrive via the webhook will show as empty.
 -   **Enrichment-based data** (already driven by an enrichment formula): No overwrite occurs. Clay appends the webhook source as a fallback, so the column formula becomes `{{EnrichmentResult}} || {{WebhookField}}`. Existing enrichment-based values are preserved; the webhook fills in where the enrichment is empty.
 
 **To keep existing data while also bringing in webhook data,** don't map to the original column. Instead:
 
-1.  Use **Add as column → Create new column** to extract the webhook field into a separate new column (for example, "Email from webhook").
+1.  Use **Add as column** to extract the webhook field into a separate new column (for example, "Email from webhook").
 2.  Add a [Merge column](https://university.clay.com/docs/table-columns-overview#merge-columns) that references both the original column and the new webhook column — it returns the first non-empty value per row, preserving your original data for older rows while populating from the webhook for new arrivals.
 
 **Note:** Clay's Table Versioning feature can restore a table's column schema and formula configuration from a previous snapshot, but it cannot recover lost manually-entered or CSV-imported cell data values. If you confirmed the overwrite and lost that underlying data, re-import the original source and use the approach above going forward.
@@ -285,7 +360,7 @@ You can confirm this is the case if the field appears in the webhook column's **
 
 Once the field is selectable in your prompt, you can remove the temporary filter or sort to restore your original view.
 
-**Alternative:** If you frequently need to reference a webhook sub-field in prompts across multiple columns, extract it as a standalone column. Click a cell in the webhook column, open **Cell details**, hover over the field, and select **Add as column → Create column**. The extracted column is then always available in the `/` picker without needing to sort the view first.
+**Alternative:** If you frequently need to reference a webhook sub-field in prompts across multiple columns, extract it as a standalone column. Click a cell in the webhook column, open **Cell details**, hover over the field, and select **Add as column**. The extracted column is then always available in the `/` picker without needing to sort the view first.
 
 ### My Salesforce sandbox is sending test data to my live Clay webhook table — how do I prevent this?
 

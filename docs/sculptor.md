@@ -50,7 +50,7 @@ Sculptor conversations cannot be deleted or cleared — there is no control to r
 
 ## Sandbox mode
 
-When Sculptor builds new columns for your table, it automatically puts the table into [sandbox mode](https://www.clay.com/university/guide/sandbox-mode) first. This gives you a chance to review and validate the new columns before they go live—reducing unintended credit burn and giving you more control over changes.
+By default, when Sculptor builds new columns for your table, it automatically puts the table into [sandbox mode](https://www.clay.com/university/guide/sandbox-mode) first. This gives you a chance to review and validate the new columns before they go live—reducing unintended credit burn and giving you more control over changes.
 
 > **Important:** To save Sculptor's proposed columns to your live table, use the **Review changes** button — do _not_ click **Exit Sandbox**. Clicking **Exit Sandbox** will discard all of Sculptor's proposed changes without publishing them.
 
@@ -61,6 +61,17 @@ Once Sculptor adds columns and sandbox mode is active:
 3. When ready, click `Publish and run` to apply the changes to your full table, or `Publish and don't Run` to sync the configuration without immediately running all rows.
 
 For more on how sandbox mode works, see [Sandbox mode](https://www.clay.com/university/guide/sandbox-mode).
+
+### Turning off sandbox mode for a Sculptor chat
+
+Automatic sandbox mode is a per-chat setting in in-table Sculptor, and it's on by default for every new and existing chat. To have Sculptor edit your live table directly in a chat:
+
+1.  In the Sculptor chat, click the **View conversation settings** icon in the chat header. The **Conversation settings** panel opens.
+2.  Turn off **Use sandbox mode for edits**.
+
+With the switch off, Sculptor no longer creates a sandbox copy before it changes your table in that chat — its edits apply to your live table. The setting applies only to the current chat: new chats start with **Use sandbox mode for edits** turned on again.
+
+If your table already has an active sandbox, Sculptor keeps working in that sandbox even with the switch off, because the live table is locked while a sandbox exists. Publish or exit the sandbox first if you want Sculptor to edit the live table.
 
 ## Analyst mode
 
@@ -104,7 +115,7 @@ While Sculptor is powerful, there are a few things to keep in mind:
 -   **Natural language search finds new prospects, not existing data** — When you describe your ideal customer profile in plain English (from the homepage or in Sculptor), Clay searches its proprietary database to surface net-new companies and people. This natural language search does not filter or build segments within your existing Audiences or CRM data — it is a prospecting tool for finding new contacts, not a query tool for searching records you already have.
 -   **Cross-table operations are limited** — Advanced linking and workflows are still in development.
 -   **No export option** — Export functionality hasn't been integrated yet.
--   **Column modifications use sandbox mode** — Sculptor adds new columns to existing tables via [sandbox mode](#sandbox-mode) rather than writing directly to your live table. You'll need to review and publish those changes using the **Review changes** button.
+-   **Column modifications use sandbox mode by default** — Sculptor adds new columns to existing tables via [sandbox mode](#sandbox-mode) rather than writing directly to your live table. You'll need to review and publish those changes using the **Review changes** button. To skip sandbox mode in a chat, turn off **Use sandbox mode for edits** in **Conversation settings** — see [Turning off sandbox mode for a Sculptor chat](#turning-off-sandbox-mode-for-a-sculptor-chat).
 -   **Sculptor can edit AI columns and formula columns, but not action/enrichment or basic columns.** If you ask Sculptor to update an existing AI column or formula column, it can edit it in place. However, action/enrichment columns (including Claygent action columns) and basic columns cannot be edited after creation — in those cases, Sculptor creates a new column with the requested changes instead. The new column appears to the right of your current columns — **scroll right** in your table to find it as a pending suggestion. To update an action/enrichment or basic column directly, click into that column and edit it yourself.
 -   **Feature gaps** — Signals tables aren't currently supported.
 -   **Data boundaries apply** — Only processes data you provide or data from supported sources and enrichments.
@@ -151,14 +162,14 @@ To update an action/enrichment or basic column directly without creating a new o
 
 ### Sculptor keeps entering sandbox mode when I add a column
 
-This is expected behavior — Sculptor uses sandbox mode whenever it adds new columns to an existing table, rather than writing directly to your live table. This gives you a chance to review proposed changes before they go live.
+This is expected behavior — by default, Sculptor uses sandbox mode whenever it adds new columns to an existing table, rather than writing directly to your live table. This gives you a chance to review proposed changes before they go live.
 
 To apply the proposed column to your table:
 1. **Do not click Exit Sandbox** — this discards all of Sculptor's proposed changes without publishing them.
 2. Click **Review changes** (visible in the tab bar above your table, to the right of the "Test data" / "All data" switcher) to see a summary of the column updates.
 3. Click **Publish and run** or **Publish and don't run** to apply the changes to your full table.
 
-If you'd prefer to add a column directly without going through sandbox, use the **Add enrichment** or **+** button in your table toolbar instead.
+If you'd prefer Sculptor to edit your live table directly, open **Conversation settings** in the Sculptor chat (the **View conversation settings** icon in the chat header) and turn off **Use sandbox mode for edits** for that chat — see [Turning off sandbox mode for a Sculptor chat](#turning-off-sandbox-mode-for-a-sculptor-chat). You can also add a column directly without going through sandbox by using the **Add enrichment** or **+** button in your table toolbar.
 
 ### My search only shows 50 rows
 

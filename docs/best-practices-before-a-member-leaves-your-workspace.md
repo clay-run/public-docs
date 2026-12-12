@@ -64,12 +64,18 @@ Review the email accounts tied to the departing member so sender names and repli
 3.  For an account purchased through Clay, open the three-dot menu and select `Update sender variables` to change the name recipients see, then `Assign to user` to route replies to someone still on the team. Updating the sender variables is the better move here than deleting the account or its domain.
 4.  For an account you connected yourself, open the three-dot menu and select `Delete account` if the address is going away with the member.
 
+## Revoke sign-in and workspace access
+
+If the departing member uses single sign-on (SSO), revoke their assignment to the Clay app in your identity provider to prevent future sign-ins through that connection.
+
+For each workspace they should lose access to, remove manually managed memberships in `Settings` > `Team`. For memberships managed by [SCIM provisioning](https://university.clay.com/docs/scim-provisioning), unassign the user from Clay or deactivate them in your identity provider, then confirm the membership is gone after the directory sync.
+
 ## FAQs
 
 ### What happens if I try to remove my only admin?
 
 Clay rejects the removal and tells you it can't remove the last admin from the workspace. Workspaces that provision members through a directory sync are the exception — deprovisioning there can remove a directory-managed admin even when no other admin would remain.
 
-### Why is `Remove member` greyed out for someone on my team?
+### Why don't I see `Remove member` for someone on my team?
 
-Members provisioned through a directory sync can't be removed in Clay directly. Remove them in your identity provider instead and let the sync deprovision the account.
+Members provisioned through SCIM directory sync can't be removed in Clay directly. In `Settings` > `Team`, the `…` menu for a SCIM-managed member shows `View user access` but no `Remove member` option. When your workspace has an active directory sync, the `Managed via` column on the Team page shows `SCIM` for these members and `Clay` for members you can remove in Clay. Remove SCIM-managed members in your identity provider instead and let the sync deprovision the account.
