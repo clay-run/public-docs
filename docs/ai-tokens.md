@@ -87,7 +87,7 @@ Each option has different benefits and considerations in terms of cost, convenie
 -   Pricing varies by model (fixed or variable depending on which model you select)
 -   Cost visibility in Clay UI shows data credit consumption
 
-**Output token limit with Clay's managed key:** When using Clay's shared key (Clay credits) with a **premium model** (such as GPT-4o, Claude Sonnet, or Gemini 2.5 Pro), output tokens are capped at **4,000 per request**. If your column's maximum output length exceeds this, you'll see the error: **"Maximum tokens is too large. Please use a private key or contact support."** This cap does not apply to compact or budget models (such as GPT-4o mini or Claude Haiku). To work around this limit when using premium models, lower your column's maximum output setting to 4,000 or fewer, or connect your own API key (see "Personal API Keys" below).
+**Output token limit with Clay's managed key:** When using Clay's shared key (Clay credits) with a provider's **premium model**, output tokens are capped at **4,000 per request**. If your column's maximum output length exceeds this, you'll see the error: **"Maximum tokens is too large. Please use a private key or contact support."** This cap does not apply to compact or budget models. To work around this limit when using premium models, lower your column's maximum output setting to 4,000 or fewer, or connect your own API key (see "Personal API Keys" below).
 
 ### Personal API Keys
 
@@ -98,7 +98,7 @@ Each option has different benefits and considerations in terms of cost, convenie
 
 **Estimated provider cost with a personal API key:** When a Use AI or Claygent column runs with a personal API key, each cell's output includes the token counts for that run and an estimated provider cost, shown in the cell as **Total Cost To AI Provider** (`totalCostToAIProvider` when referenced in a formula column). You can view these output fields on the cell or reference them in a formula column. When the column runs on Clay credits instead, the cell shows the Clay credits charged rather than a provider cost. With a personal API key, you'll still need to monitor your usage and upgrade tiers manually with your provider.
 
-**Why Clay's estimated cost can differ from your provider bill:** The Total Cost To AI Provider value in Clay is an estimate for that single cell run. Clay calculates it by multiplying the input and output tokens the provider reports for the run by Clay's standard price for that model. For reasoning models such as gpt-5-mini, the output token count already includes reasoning tokens. Your provider's usage dashboard and invoice are the billing source of truth because they:
+**Why Clay's estimated cost can differ from your provider bill:** The Total Cost To AI Provider value in Clay is an estimate for that single cell run. Clay calculates it by multiplying the input and output tokens the provider reports for the run by Clay's standard price for that model. For reasoning models, the output token count already includes reasoning tokens. Your provider's usage dashboard and invoice are the billing source of truth because they:
 
 -   Include all usage on your API key and provider account, including any other columns, tables, or tools that use the same key
 -   Use your account's actual rates, which may differ from the standard prices Clay uses for the estimate

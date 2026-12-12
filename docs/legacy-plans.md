@@ -36,7 +36,7 @@ The table below compares feature availability between legacy plans and modern pl
 | Feature Category | Legacy Plans | Modern Plans |
 | --- | --- | --- |
 | New Features (post-Feb 2026) | ❌ Not available | ✅ Available |
-| Ads (Clay Ads) | ❌ Not available | ✅ Growth (1 sync), Enterprise (2 syncs) |
+| Ads (Clay Ads) | ❌ Not available | ✅ Growth and Enterprise (unlimited segment-based ad syncs) |
 | New Integrations | ❌ Future integrations blocked | ✅ All new integrations |
 | Advanced Orchestration | Current features only | ✅ New releases prioritized |
 | Functions (Repeatable Workflows) | ✅ Available | ✅ Available |
@@ -59,7 +59,7 @@ These features are available on Growth but not on Starter (Legacy):
 -   **Email campaign integrations** — Clay Sequencer and supported sending tools (Customer.io, LaGrowthMachine, Heyreach, Instantly, Reply.io, Lemlist, Smartlead, Salesloft, Za-zu)
 -   **HTTP API integrations**
 -   **CRM integrations** — Salesforce, HubSpot, Dynamics 365, Pipedrive, Close, Loxo
--   **Clay Ads** — up to 1 ads audience sync
+-   **Clay Ads** — unlimited segment-based ad syncs
 -   **SSO** — available as a paid add-on on annual Growth plans
 
 ### No features are removed
@@ -86,6 +86,10 @@ Growth charges for **Actions** in addition to Data Credits. Your Starter (Legacy
 
 No. Legacy plan subscriptions are closed to new and returning subscribers as of April 10, 2026. If you are not currently on an active legacy plan — including customers who previously cancelled their legacy subscription — the legacy plan option is no longer available in the billing UI. To subscribe to Clay, choose from the [current plans](https://www.clay.com/pricing).
 
+**Can I lower my bill by switching to a modern plan?**
+
+Compare your current subscription price and billing interval with the options on the [pricing page](https://www.clay.com/pricing). If your legacy plan costs less than the modern option you need, keeping it preserves your current subscription price. A move to a modern plan is permanent.
+
 **How long will legacy plans be supported?**
 
 Legacy plans will be supported for the foreseeable future with bug fixes, security updates, and quality of life improvements. We may sunset legacy plans in the long term as they become a smaller part of our customer base.
@@ -97,6 +101,10 @@ No. New features (Ads, new integrations, advanced orchestration) are only availa
 **What happens if a legacy customer changes their plan?**
 
 After April 10, 2026 11:59pm PDT, any plan change forces migration to modern plans. Legacy customers cannot switch between legacy plans or return to legacy plans once they leave.
+
+**How are unused credits handled when I move to a modern plan?**
+
+If your immediate move to a higher-priced modern plan qualifies for proration, the checkout summary can include an `Unused plan credit` for eligible unused Data Credits. After payment, your Data Credit balance resets to the modern plan's allowance. Moving from annual to monthly billing does not qualify for this credit. Check [upgrade proration eligibility and calculation](plans-and-billing.md#is-upgrading-my-plan-prorated) before confirming.
 
 **What specifically changes if I move from Explorer (Legacy) to the Launch plan?**
 
@@ -138,7 +146,7 @@ Legacy plans carry a **50% premium** on top-up purchases (compared to 30% on mod
 
 **Can legacy annual customers renew early?**
 
-Yes for Starter and Explorer annual plans. No for Pro annual plans — requires GS or support intervention, which may be used as an upsell opportunity to Enterprise.
+For early renewal of an annual Starter, Explorer, or Pro plan, contact [Clay support](https://app.clay.com) or your Growth Strategist. See [early renewal on current plans](plans-and-billing.md#can-i-renew-my-annual-plan-early).
 
 **What's the difference between priority support on Growth vs. legacy Pro?**
 

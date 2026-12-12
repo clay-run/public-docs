@@ -13,7 +13,7 @@ Clay's website tracking enables teams to collect visitor information in order to
 
 This tracking provides insights into how visitors engage with your content and helps you identify high-intent accounts at the optimal moment.
 
-**Plan availability:** Web intent is available on Trial, Pro, Growth, and Enterprise plans.
+**Plan availability:** Web intent is available on Growth and Enterprise plans.
 
 ## Using website tracking in Clay
 
@@ -60,7 +60,7 @@ Once your visitor table is populated, you can enrich those companies to find con
 
 1.  **Find the right contacts** — in your visitor table, add a **Find People** enrichment to pull relevant people at each visiting company.
 2.  **Get their email addresses** — add an email enrichment (such as the Work Email Waterfall) to retrieve verified work emails for those contacts.
-3.  **Create an email campaign** — from your enriched table, create a Clay email campaign (see the [Email sequencer](https://university.clay.com/docs/email-sequencer) doc for setup steps). Map the email column and draft your message sequence.
+3.  **Create an email sequence** — from your enriched table, create a Clay email sequence (see the [Email sequencer](https://university.clay.com/docs/email-sequencer) doc for setup steps). Map the email column and draft your message sequence.
 4.  **Launch and let it run** — new visitors matching your tracking filters will flow into the table automatically, keeping your outreach loop always-on.
 
 ## Using a third-party website visitor identification tool
@@ -72,7 +72,7 @@ If you already use a separate website visitor identification tool to track and i
 1.  In a Clay workbook, click `+ Add`, search for `Webhooks`, and select **Monitor webhook** to create a table with a webhook source.
 2.  Copy the webhook URL Clay generates.
 3.  In your visitor identification tool, configure it to POST visitor data to that URL whenever a new visitor is identified.
-4.  Once records arrive in your Clay table, add enrichment columns — for example, **Find People** to find contacts at visiting companies — and set up a [Clay email campaign](https://university.clay.com/docs/email-sequencer) for personalized outreach.
+4.  Once records arrive in your Clay table, add enrichment columns — for example, **Find People** to find contacts at visiting companies — and set up a [Clay email sequence](https://university.clay.com/docs/email-sequencer) for personalized outreach.
 
 See [Webhooks in Clay](webhook-integration-guide.md) for plan availability, payload format requirements, and throughput limits.
 
@@ -300,7 +300,7 @@ Charges begin after you install the tracking snippet and Clay starts receiving e
 
 **Cost:** Each successful IP enrichment consumes 1 action plus the applicable data credits (based on the de-anonymization provider). Results are cached for 30 days to avoid repeat costs.
 
-You can view your credit spend for signals underneath the `Signals` tab of the [credit usage dashboard](https://www.clay.com/university/guide/credit-usage). To access, click on your account name → `Settings` → `Usage`.
+To see what visitor identification spent, open **Settings → Usage → Signals** and find your web intent signal. If the signal triggers a workflow, the workflow’s **Cost** card shows spend from the workflow’s steps. It can show **0 credits** while the signal shows visitor identification spend.
 
 ### Can I track person-level information?
 
@@ -369,6 +369,17 @@ Two approaches work well for cross-session analysis:
 For completely separate root domains, you can create a dedicated signal per domain. Note that using the same signal across different root domains does **not** merge a visitor's journey across those sites. Because the tracking relies on first-party cookies scoped to each domain, visitors on `company-a.com` and `company-b.com` will have separate session and visitor IDs even if they are the same person.
 
 For subdomain tracking (for example, `shop.company.com` and `blog.company.com`): you can add a subdomain to your existing Web Intent connection — no separate connection or signal is needed. You do need to install the Claydar tracking snippet separately on each subdomain using the same code from your connection settings.
+
+### Why does clicking "Add signal" → Web Intent in an Audiences segment take me to Settings?
+
+This is expected. In Clay Audiences, the Web Intent signal is workspace-level: your website connection in **Settings → Web intent** applies to your whole workspace, not to an individual segment. Web Intent is available only in **Companies** audiences.
+
+When you click `Signals` → `Add signal` → **Web Intent** in a Companies audience, Clay opens **Settings → Web intent** in a new browser tab every time, even if you already have a website connection. There is no step inside the segment to select a connection or set per-segment filters.
+
+-   **If you don't have a website connection yet:** on the **Settings → Web intent** page, click **Add connection** and follow [Creating the connection](#creating-the-connection) above.
+-   **If your website connection already exists** (for example, it shows **Receiving data** on the Settings → Web intent page): your Web Intent signal is already set up, and you don't need to add anything to the segment.
+
+Your workspace's Web intent connection appears in the **Signals** panel (the `Signals` button in the audience header) of every Companies audience, alongside your other signals. It's listed under **Active** when the connection is enabled, and under **Inactive** when the connection is disabled in **Settings → Web intent**.
 
 ### What do I need to know about GDPR and cookie consent for web intent?
 

@@ -22,7 +22,7 @@ When the source runs, Clay automatically creates columns in your table for each 
 
 -   **Business types (Required):** The type of businesses to search for (e.g., `pizza restaurant`, `auto repair`). You can provide up to 100 business types.
 -   **Locations (Required):** Postal codes, cities, states, or countries to search in (e.g., `10011`, `Oakland`, `New York State`). At least one location is required; up to 100 locations are supported.
--   **Limit (Optional):** Maximum number of businesses to return. Defaults to 100.
+-   **Limit (Optional):** Under **Search limits**, set the maximum number of businesses to return per run across all business types and locations. Defaults to 100. See [Why more business types don't return more results](#why-more-business-types-dont-return-more-results).
 -   **Additional filters (Optional):**
     -   Minimum/maximum number of parent company locations
     -   Website presence and validity
@@ -57,6 +57,15 @@ Each business row includes:
 -   **Parent Company Decision Makers** — Names, roles, and source URLs for key contacts
 
 **City, State, or Postal Code not appearing?** These fields are part of the **Address** output and are added as columns automatically when the source runs. If the location columns are empty for a business, that business's record did not include that data. Do not add a City or Zip column manually — manually-added columns are not connected to the Openmart source output.
+
+### Why more business types don't return more results
+
+Openmart searches **Business types** in the order you list them. For each type, it searches across all your **Locations**. Every result counts toward the same **Limit**, and the run stops when it reaches that total.
+
+For example, with a limit of 100, if the first type is `restaurant` and Openmart finds 100 matches across your ZIP codes, the run ends before it searches the next type. Adding more business types in this case leaves the result count at 100.
+
+-   **Raise the Limit.** In the source settings, increase **Limit** under **Search limits** to allow more results. The maximum is your table's row limit.
+-   **Set a separate limit for each business type.** Add one Openmart source per type. Each source has its own **Limit**.
 
 ### Re-running the source and managing exclusions
 

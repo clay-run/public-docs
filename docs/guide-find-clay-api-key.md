@@ -1,21 +1,16 @@
 ---
 title: Find your Clay API key
-description: Create a Clay API key via the API and CLI page or the Clay CLI to enable Clay-native integrations.
+description: Create a Clay API key via the API and CLI page or the Clay CLI, and learn how it differs from the legacy personal key in Settings → Account.
 last_synced: 2026-04-26T01:40:06.072Z
 ---
 
 # Find your Clay API key
 
-Utilize your Clay-native enrichments with your personal key.
+Create a Clay API key to connect to Clay from outside the app — for example, to call Clay's Public HTTP API.
 
-A Clay API key is required for all Clay-native integrations.
+To get started, you'll need a Clay account.
 
-To get started, you'll need a Clay account and your API key.
-
-Your Clay API key enables you to:
-
--   Look up a single row in another table
--   Look up multiple rows in another table
+You don't need a Clay API key for in-table features such as looking up a single row or multiple rows in another table, or writing to another table. Those columns run without an API key.
 
 ### Find your Clay API key
 
@@ -45,13 +40,15 @@ The **API key (legacy)** tab in `Settings` → `Account` is a separate personal 
 
 ### Using your API key with external tools
 
-This personal API key is designed for use **within Clay** — specifically for Clay-native integrations such as cross-table lookups. It is not supported for use with external CLI tools, custom MCP clients, or direct REST API calls made from outside of Clay. If you attempt to use it in those contexts, you will receive an authentication error; this is expected behavior.
+The **API key (legacy)** in `Settings` → `Account` → `API key (legacy)` is a personal single-token key used by some older integrations, such as Zapier, and early API automations. Clay's Public HTTP API doesn't accept the legacy key — if you use it there, you'll receive an authentication error; this is expected behavior. The legacy key also isn't used by in-table features such as looking up rows in another table.
 
-If you need programmatic access to Clay from an external tool or CLI, Clay offers a Public HTTP API (`api.clay.com`) that uses a separate workspace-scoped API key — this is distinct from the personal key described above. The Public HTTP API is in public beta and available on all plans. To get a workspace-scoped key, follow the setup instructions at [developers.clay.com](https://developers.clay.com) — the Clay agent plugin creates the key for you in one step, or open **API and CLI** in the left sidebar, select the **API keys** tab, and click **Add API key**.
+**Sending data into a Clay table from Workato, Make, n8n, or another tool?** Use the table's webhook instead of an API key. Clay webhooks don't use an API key — only an optional `x-clay-webhook-auth` token. See [Connecting middleware tools](webhook-integration-guide.md#connecting-middleware-tools) for the steps.
+
+If you need programmatic access to Clay from an external tool or CLI, Clay offers a Public HTTP API (`api.clay.com`) that uses a separate workspace-scoped API key — this is distinct from the personal key described above. The Public HTTP API is available across Clay plans. Individual endpoints can have plan or workspace requirements. To get a workspace-scoped key, follow the setup instructions at [developers.clay.com](https://developers.clay.com) — the Clay agent plugin creates the key for you in one step, or open **API and CLI** in the left sidebar, select the **API keys** tab, and click **Add API key**.
 
 **Note:** CLI table-inspection commands — `clay tables list`, `clay tables get`, `clay tables rows list`, and `clay tables rows get` — require a paid or trial plan. These commands use the public observability API, which is available on all paid and trial plans but not on the Free plan; on Free workspaces you receive the error: "The public observability API is not enabled for this workspace (available on paid and trial plans)." All other CLI features — running searches, running functions, and building or running workflows — are not affected by this requirement. You can also find any table's ID in the table's URL: it is the segment after `/tables/` (for example, `t_0te5b6rGsW6WAJW22cD` in `app.clay.com/workspaces/.../tables/t_0te5b6rGsW6WAJW22cD/views/...`).
 
-**Naming note:** The Public HTTP API (calling *Clay* from your own code) is unrelated to the [HTTP API integration](https://university.clay.com/docs/http-api-integration-overview), which is an enrichment column your Clay table uses to call *external* APIs. Neither the personal API key nor the workspace-scoped Public API key is used in the HTTP API integration — there you supply the external service's own credentials. For an overview of all the ways to interact with Clay programmatically, see [Does Clay have an API?](https://university.clay.com/docs/using-clay-as-an-api)
+**Naming note:** The Public HTTP API (calling *Clay* from your own code) is unrelated to the [HTTP API integration](https://university.clay.com/docs/http-api-integration-overview), which is an enrichment column your Clay table uses to call *external* APIs. Neither the personal API key nor the workspace-scoped Public API key is used in the HTTP API integration — there you supply the external service's own credentials. For an overview of ways to interact with Clay programmatically, see the [Clay developer docs](https://developers.clay.com/).
 
 ### Search usage on the API and CLI page
 
@@ -60,4 +57,4 @@ The **Search usage** section on the API and CLI page shows how many search resul
 -   **Counts the last 30 days** — your workspace is on a rolling 30-day window. The quota does **not** reset annually; there is no single hard reset date. Instead, usage ages out daily — results older than 30 days drop off each day, freeing up that portion of your quota.
 -   **Resets on [date]** — your workspace is on a fixed window (monthly, 14-day, or annual) that resets on that specific date.
 
-For the full quota by plan — including how many results each plan allows per period — see [Does Clay have an API?](https://university.clay.com/docs/using-clay-as-an-api). If you need a higher limit, [contact Clay support](https://www.clay.com/contact-form).
+For per-request, per-search, and per-period quotas by plan, see [API and CLI plan availability and limits](https://university.clay.com/docs/clay-api-cli#plan-availability-and-limits). If you need a higher limit, [contact Clay support](https://www.clay.com/contact-form).

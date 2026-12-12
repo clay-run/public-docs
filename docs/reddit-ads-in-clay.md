@@ -27,7 +27,7 @@ Sync contact audiences from Clay to Reddit as a customer list custom audience. R
 
 Reddit Ads is offered as an ad sync destination only. It isn't available under `Expand your reach` when you add a platform to a table-based audience, so build Reddit audiences from the `Ads` surface.
 
-1.  Go to `Ads` in Clay and start a sync with `Create ad sync`.
+1.  Go to `Ads` in Clay, click `Create`, and choose `People`.
 2.  Under `Sync destinations`, click `Add sync destinations`, select Reddit Ads from `Select ad providers`, and authenticate with Reddit.
 3.  Choose the business the ad account belongs to, then the ad account itself. Both selections are required before Clay can create the audience.
 
@@ -68,6 +68,10 @@ Reddit matches on email and mobile advertiser ID, with no name or location fallb
 ### What keeps my audience from expiring?
 
 Reddit's one-year retention runs from the audience's last update, so your sync type decides whether expiry needs attention at all. An always-on sync updates the audience each time it runs and resets the clock with it, which keeps the audience available for as long as the sync stays on. A one-time sync leaves the clock running from that single upload, so an audience you synced once and left alone will reach the end of its year and need a manual resync to come back.
+
+### My Reddit ad sync says my access token has expired — what do I do?
+
+A Reddit ad sync that fails with **Your access token has expired. Please reconnect your app account.** means Clay can't reach Reddit Ads through your connected Reddit account, because that account no longer has a valid access token. Retrying the sync won't clear this error — reconnect your Reddit account in Clay, then run the sync again. The same problem shows up earlier as a reconnect prompt when you choose the business and ad account for Reddit Ads under `Sync destinations`.
 
 ## Related
 
