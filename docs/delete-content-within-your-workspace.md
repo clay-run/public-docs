@@ -100,6 +100,6 @@ Clay doesn't have a workspace-wide search for row values in the web app. To find
 -   `clay tables query` (CLI) or `POST /public/v0/tables/query` (API) queries tables that have **Enable for API** turned on in their table settings.
 -   `clay tables rows list` (CLI only) reads rows from a single table and doesn't require **Enable for API**.
 
-See [Does Clay have an API?](using-clay-as-an-api.md) for setup and plan requirements.
+See the [Clay Tables API guide](https://developers.clay.com/tables) for query setup and plan requirements and the [Clay API and CLI setup guide](https://university.clay.com/docs/clay-api-cli) to install the CLI.
 
 The Clay CLI and API are read-only for table data, so they can't delete rows. Once you've found a person's rows, delete them in the web app (see [Delete rows](#delete-rows)) or include them in a deletion request to **privacy@clay.com** as described above.

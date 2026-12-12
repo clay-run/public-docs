@@ -17,9 +17,9 @@ An **HTTP API** uses HTTP methods (GET, POST, PUT, DELETE) to enable communicati
 These are two different things that are easy to mix up:
 
 -   **HTTP API integration (this page)** — a column or source *inside a Clay table* that calls **other tools' APIs**. Requests go **from Clay to an external service** (your CRM, a data provider, your own endpoint). You bring the external API's endpoint URL and credentials.
--   **Calling Clay programmatically** — sending data **into Clay from your own systems**, searching Clay's data, or triggering Clay from code. Clay doesn't have a traditional REST API for this, but there are several supported patterns (webhooks, the People & Company Search API, MCP). See [Does Clay have an API?](https://university.clay.com/docs/using-clay-as-an-api).
+-   **Calling Clay programmatically** — use the [Clay Public API](https://developers.clay.com/) to search Clay's data or run enrichments from code. To send data into a Clay table, use a [webhook](webhook-integration-guide.md).
 
-If you were told to "use Clay's API" to push leads into Clay or query Clay from your app, you do **not** want the HTTP API integration — start with [Does Clay have an API?](https://university.clay.com/docs/using-clay-as-an-api) instead.
+If your app needs to push leads into Clay or query Clay data, see [Webhooks in Clay](webhook-integration-guide.md) or the [Clay developer docs](https://developers.clay.com/).
 
 ### Common use cases
 
@@ -29,6 +29,10 @@ If you were told to "use Clay's API" to push leads into Clay or query Clay from 
 -   Access public datasets (NYC Open Data, government APIs).
 -   Connect to custom tools without native Clay integrations.
 -   Push enriched records to a data warehouse or data lake (e.g., POST to an AWS API Gateway endpoint that writes to S3).
+
+### Send leads to a CRM without a native integration
+
+Use an HTTP API column to send each lead to the CRM's API. You can also send the lead to a middleware webhook, such as [Zapier](clay-to-zapier.md), and have that tool create or update the CRM record.
 
 ## Choose your path
 
@@ -432,6 +436,10 @@ When **Retry on failure** is enabled, three optional sub-settings appear on the 
 To disable all retry logic for a column, toggle **Retry on failure** OFF.
 
 **Note:** Retry on failure responds to HTTP status codes and network errors only — not to values inside the response body. For example, if your API returns `{"status": "processing"}` in a 200 response, there is no built-in way to retry on that field value. To re-run a column based on a response field value, use **Conditional runs** ("Only run if") instead — see the Advanced options section below.
+
+### How do I recover a missing callback?
+
+Use a stable event or record key in each callback so your receiver can recognize repeats. If a result is missing after the time you expect it, check the HTTP API cell for that row. After correcting the failure, re-run that cell to send the callback again. Review [Retry on failure](#step-9-retry-on-failure) for failures Clay can retry automatically.
 
 ## Advanced options
 
@@ -896,7 +904,7 @@ This error appears when you set the **Response timeout** field to a value above 
 
 No. The HTTP API integration sends requests **from your Clay table to external services** — it's how Clay calls someone else's API. It is not an API for Clay itself, and it doesn't let outside systems read or write your Clay data.
 
-If you want to call Clay from your own systems — push records into a table, search Clay's people and company data, or trigger enrichments from code — see [Does Clay have an API?](https://university.clay.com/docs/using-clay-as-an-api) That guide covers webhooks (send data into a table), the People & Company Search API (beta), and MCP for AI tools.
+Use [Webhooks in Clay](webhook-integration-guide.md) to send records into a table. For searches and enrichments from your own code, see the [Clay developer docs](https://developers.clay.com/).
 
 ### Does using HTTP API consume Data Credits?
 

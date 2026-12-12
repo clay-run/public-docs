@@ -481,8 +481,6 @@ They're grouped by the kind of data each one returns.
 | Professional Posts | Get comments on a professional post |
 | Professional Posts | Get reactions on a professional post |
 | Professional Posts | Get shares on a professional post |
-| Trigify | Enrich professional profile |
-| Trigify | Find prospects engaging with professional posts |
 | Upfluence | Enrich influencer details |
 | Upfluence | Find creator personal email |
 | Upfluence | Find social profiles by creator email |

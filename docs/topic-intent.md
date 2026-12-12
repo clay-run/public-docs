@@ -1,13 +1,14 @@
 ---
 title: Topic Intent
 description: Find net-new companies and people actively researching topics relevant to your business, using intent data from Bombora, Delivr, and Intentsify. Currently in open beta, available on all paid plans.
+last_synced: 2026-12-08T16:54:40.878Z
 ---
 
 # Topic Intent
 
 Topic Intent is a source that finds net-new companies or people actively researching topics relevant to your business. Clay checks for intent signals across Bombora, Delivr, and Intentsify and returns results with per-provider scores so you can see exactly where each signal came from.
 
-**Topic Intent is currently in open beta and available on all paid plans.**
+**Topic Intent is currently in open beta and available on all paid plans.** Topic intent signals — monitoring your existing companies or people for topic intent through Signals or Audiences — are available on every paid plan except Flex, and during a trial.
 
 Common use cases:
 

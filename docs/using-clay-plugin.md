@@ -105,7 +105,7 @@ Every play above starts as something you run by hand. Give it a trigger and it r
 | Trigger | When it fires |
 | --- | --- |
 | Run manually | You or your agent start a single run and pass the record in. |
-| New member in segment | A record joins the segment you pointed it at. |
+| New member in segment | A record enters the segment by default, or leaves it if you select **Leaves** under **Run when a record**. |
 | Segment on a schedule | Members of a segment, on a repeating schedule. |
 | On a signal | A signal fires against a person or company. One trigger per signal. |
 | On a schedule | On a repeating schedule, with no record attached. |

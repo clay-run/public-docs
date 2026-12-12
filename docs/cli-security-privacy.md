@@ -22,6 +22,8 @@ The recommended path is browser-based OAuth:
 -   Credentials are written to a local config file at `~/.config/clay/config.json`, created with owner-only file permissions. Treat that file like any other credential on disk — it is not stored in your operating system's keychain.
 -   Running `clay logout` clears the stored credentials for that machine.
 
+Resetting your Clay password, changing how you sign in, or choosing **Log out of all sessions** in Clay revokes the CLI authorization. Run `clay login` again on the machine that uses it. On a machine without a browser, use `clay login --device`.
+
 API keys are for calling the Clay public API directly — they don't sign in to the CLI. To create one, open `API and CLI` in the left sidebar and select the `API keys` tab, or run `clay api-keys create --name "<key name>"` from a signed-in CLI. `Admin`, `Editor`, and `Viewer` users can create keys; `Sales Rep` users can't. The older key under `Settings → Account → API key (legacy)` doesn't work with the public API.
 
 ## Which roles can use the CLI

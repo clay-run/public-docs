@@ -72,9 +72,7 @@ A Viewer can use credits in two cases:
 
 In both cases, credits come from your workspace's shared credit balance. To keep a Viewer view-only in the Clay web app, don't give them Editor access to tables or workbooks. To cap how many credits a Viewer can spend through AI tools, a workspace admin can set a per-user MCP credit limit for them on the `MCP` settings page. See [MCP settings](https://university.clay.com/docs/mcp-settings).
 
-## Sales rep _(Beta)_
-
-**Note:** The Sales Rep role is currently in beta — contact support to request access for your workspace.
+## Sales rep
 
 The sales rep role is designed for team members who need to set up email accounts for the Clay Sequencer and/or access Clay through AI tools (Claude, ChatGPT, or Microsoft Copilot) via the Clay MCP integration. Users with this role **cannot access the standard Clay workspace** — they have no access to tables, workbooks, or other workspace resources. When a Sales Rep user logs in, they see a setup page prompting them to connect an AI platform (Claude, ChatGPT, or Microsoft Copilot) and manage their email accounts for the Sequencer. This is the expected experience — the page does not include navigation to the standard Clay interface.
 
@@ -120,6 +118,14 @@ Workspace admins can invite up to 1,000 people at once by uploading a CSV file, 
 **CSV invites only work for your own email domain.** For example, if your email is on `@acme.com`, a CSV upload only invites `@acme.com` addresses. To invite people on other domains (such as contractors or a second company domain), invite them individually from the `Invite` tab.
 
 **If sending stops partway through:** Clay stops at the failed batch and shows a `Retry` button with the number of invites still to send — click it to send the rest. If you close the window while invites are sending, the remaining invites are not sent and Clay shows how many were invited (for example, "Invited 30 of 100. The rest were not sent."). You can re-upload the same file — people who were already invited are skipped as existing members.
+
+### Grant budget access when inviting members
+
+You can enter up to 15 email addresses at a time on the **Invite** tab. If your workspace has credit budgets and you can manage credit controls, use the **Budgets** dropdown in each invitee's row to grant access to one or more restricted budgets. If you also add the invitee to a group from the **Groups** dropdown, budgets they inherit appear selected and show the group name.
+
+**None available** means there are no restricted budgets to choose from. Budgets open to everyone are already available to workspace members. To offer a restricted budget, create one in `Settings` → `Budgets` with **Specific people and groups** access, then reopen the invite. The invitee gets access when they join. Assign their workbooks and workflows separately.
+
+In a workspace with credit budgets, admins can review budget access in the **Budgets** column on `Settings` → `Team` → **Members**. Hover over the budget count to see the names. **None assigned** means the member has access to no budgets. To update an existing member's access, edit the budget in `Settings` → `Budgets`.
 
 ### **Change a team member's role**
 
@@ -179,9 +185,9 @@ Restrict which IP addresses can connect to the workspace — control browser ses
 
 Set workbook-level credit caps to prevent overspending. Admins can configure a workspace default limit that automatically applies to all new workbooks. For members accessing Clay through AI tools (Claude, ChatGPT, or Glean) via the MCP integration, admins can also set per-user credit limits. See [Credit spend limits FAQ](https://university.clay.com/docs/credit-spend-limits-faq) and [MCP settings](https://university.clay.com/docs/mcp-settings).
 
-**Credit budgets** _(Enterprise, open beta)_
+**Credit budgets** _(Enterprise)_
 
-Create named credit spending pools and assign them to users or groups, so spend can be tracked and governed by team or cost center. Workbooks are assigned to a budget, and any Data Credits they consume count against that budget's limit. Access via `Settings` → `Budgets`. See [Credit budgets](https://university.clay.com/docs/actions-data-credits#credit-budgets-enterprise-open-beta) in the Actions & Data Credits guide.
+Create named credit spending pools and assign them to users or groups, so spend can be tracked and governed by team or cost center. Workbooks are assigned to a budget, and any Data Credits they consume count against that budget's limit. Access via `Settings` → `Budgets`. See [Credit budgets](credit-budgets.md).
 
 **Audiences**
 

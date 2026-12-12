@@ -25,7 +25,10 @@ Connect an ad account or page once and every lead form on it feeds the workflow,
 
 ## Before you start
 
--   **Admin access to the professional network ad account or Meta page that owns your lead gen forms.** This is what you authenticate with, and it's quicker to confirm now than midway through setup.
+-   **Access to the LinkedIn Ads account or Meta page that owns your lead gen forms.** This is what you authenticate with, and it's quicker to confirm now than midway through setup.
+-   **(LinkedIn Ads) A role on both the ad account and the Company Page.** The profile you connect needs both of these:
+    -   On the ad account: Account Manager or Campaign Manager.
+    -   On the Company Page that owns the lead gen forms: Company Page Admin or Lead Gen Forms Manager.
 -   **A connection with lead gen permissions.** Lead gen reads more from the ad platform than an ad sync does, so an existing professional network or Meta connection usually can't be reused. Clay will ask you to create a new one when that's the case.
 -   **(Meta) Access to Business settings for your Facebook page,** so you can let Clay receive the page's leads. Three things need to be true on the Meta side first:
     -   Your Facebook page belongs to a [business portfolio](https://www.facebook.com/business/help/1710077379203657?id=180505742745347).
@@ -52,6 +55,8 @@ Each submission starts its own workflow run.
 `All forms` captures every lead gen form on that ad account or page, including ones you create later. This holds on both the professional network and Meta. If you pick forms individually instead, you'll need to come back and add each new form, or its leads won't reach the workflow.
 
 **Note:** A lead gen trigger runs on a connection that's shared with your workspace, so a private connection won't be accepted. Share the one you want to use from your connection settings, or add a new shared connection — either way the trigger keeps working when the person who created it is away.
+
+For Meta lead gen forms, choose a Meta connection made with **Sign in with Facebook**. The `Connection` picker disables system user token connections and shows `System user tokens can’t be used for lead gen forms`. These tokens are issued by your own Meta app, so Meta sends leads to that app. If you use a system user token for [Meta ad syncs](clay-ads.md), add a separate **Sign in with Facebook** connection for lead forms.
 
 ## Step 3: Let Clay receive your page's leads (Meta)
 
@@ -129,6 +134,15 @@ Not for this trigger. A submission has to match what the ad platform actually se
 ### My Meta forms aren't in the list when I pick a page
 
 `Lead forms` reads from the page you selected, not from the whole ad account, so forms that live on a different page won't appear. Confirm your selection under `Page` first. If that page genuinely has no forms yet you'll see `No lead forms on this page`, and the trigger can't be saved until at least one exists.
+
+### Adding the trigger fails with a message that I don't have the required permissions (LinkedIn Ads)
+
+When you add an `Ad lead form` trigger for LinkedIn Ads, Clay subscribes to new leads on your ad account. If LinkedIn Ads refuses that request with a permissions error, Clay shows a message that you don't have the required permissions and lists both the roles the connected profile needs:
+
+-   **Ad account:** Account Manager or Campaign Manager
+-   **Company Page:** Company Page Admin or Lead Gen Forms Manager
+
+Reconnecting the same profile won't fix this, because the connection is working — the profile is missing a role. Ask an admin of the ad account and the Company Page to give the profile both roles, then add the trigger again. If your connection has expired instead, Clay asks you to reconnect your account.
 
 ## Related
 

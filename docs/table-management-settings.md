@@ -17,6 +17,12 @@ You can access your table settings via your table settings dropdown.
 
 You can also click the `⛭` icon in the top toolbar to open the Run Settings panel directly.
 
+## Enable a table for API queries
+
+If `POST /public/v0/tables/query` returns `400` with `Tables do not have ClayQL sync enabled`, open **Table settings** for each named table. Under **Integrations**, turn on **Enable for API**, select **Save changes**, and wait for **Synced** before querying. Function tables do not support this setting. A `403` saying API table sync is unavailable points to workspace access. See the [Tables API guide](https://developers.clay.com/tables) for plan requirements and query setup.
+
+If your workspace has reached its sync limit, turning off **Enable for API** on another table frees a slot when you save the change.
+
 ## Auto-dedupe
 
 Duplicate rows in a Clay table can occur when the same record is added more than once — for example, from repeated CSV uploads, overlapping source imports, or webhook sends that deliver the same contact multiple times. Auto-dedupe continuously monitors a specified column to detect and resolve duplicate values. When duplicates are found, Clay keeps one row and deletes the rest — you choose whether to keep the **oldest** or **newest** row (defaults to **Keep oldest row**). Blank cells and cells with more than 200 characters in the dedupe column are excluded from this process — those rows will not be deleted by auto-dedupe, even if the same value appears in another row.
@@ -47,6 +53,17 @@ To enable or disable auto-dedupe:
 
 **Note — simultaneous row inserts:** Auto-dedupe may not catch duplicates when rows with the same value are added at the same time — for example, when a bulk import, a batch webhook, or concurrent sends push rows within milliseconds of each other. Each insert is processed in its own transaction and is not aware of the other before both are committed to the table, so both can slip through. This is a known limitation. As a workaround, add a dedupe or filter step in your workflow just before any downstream push (such as a CRM or email sequencer) to catch any duplicates that slip through.
 
+### Why did my deduplicated table use more credits than its row count?
+
+If the same records are sent to a table again and again (for example, a webhook or other source that re-sends the same companies every night), the auto-dedupe option you choose decides whether you pay to enrich those records again:
+
+-   **Keep newest row:** The incoming row is kept and the existing row is deleted. The new row is a brand-new row: values from the deleted row, including enrichment results, are not copied over. Enrichment columns set to auto-run therefore run on the new row and charge credits again. In the settings panel, this option is described as "Any existing row will be deleted; enrichments will run on the new row."
+-   **Keep oldest row** (the default): The existing row is kept unchanged and the incoming duplicate is deleted before any enrichment runs on it, so the duplicate doesn't charge credits.
+
+The table's row count only includes the rows left after auto-dedupe, so it doesn't show how many times a record was re-sent and enriched again. For example, if a webhook sends `openai.com` five nights in a row to a table that dedupes on **Domain** with **Keep newest row**, the table shows one row for openai.com. An auto-run enrichment column that costs 1 credit per row has run five times on that domain and charged 5 credits, one per night.
+
+To check whether this is happening, open the **History** panel (bottom-right of the table) and select **Row deduplication** to see the rows auto-dedupe has deleted. To stop paying again for records that are already in the table, switch the table's Deduplication setting to **Keep oldest row**.
+
 ## Auto-run
 
 Auto-run controls whether enrichments fire automatically when rows are added or edited, keeping your table current. For complete documentation — including the run decision tree, table-level and column-level controls, "Keep existing results," the out-of-date indicator, the Update Existing Rows toggle, common scenarios, and best practices — see **[Auto-run](auto-run.md)**.
@@ -58,12 +75,14 @@ To quickly toggle auto-run: click the `⛭` icon in the top toolbar → toggle *
 
 ## Duplicate table
 
+Duplicate tables in the Clay app. To rerun selected columns on existing rows, use the table's [run controls](run-progress.md#manually-running-unrun-cells). For repeatable enrichment that your systems can invoke with new inputs, build a [workflow](workflows.md) or a [function](functions.md).
+
 When you duplicate a table, Clay copies the table structure and run settings — but **does not copy enriched data**. The duplicate starts empty; you'll need to manually trigger enrichments and source imports to populate it.
 
 **What is copied:**
 -   Column headers and their configuration (enrichment settings, formulas, conditional run logic)
 -   Run settings, including the **Auto-run** toggle and "Keep existing results" setting
--   Scheduling configuration (if the table has a scheduled source import)
+-   Scheduling configuration (if the table has a scheduled source import) — Clay attempts to carry over the schedule to the duplicate. If it cannot — for example, because your workspace has reached its scheduled-table limit — the table is still duplicated but the schedule is not copied. You can add the schedule to the duplicate manually once a slot is available.
 
 **What is not copied:**
 -   Enriched data — enrichment columns start empty in the duplicate
@@ -102,14 +121,12 @@ To duplicate a table:
 
 ## View table graph
 
-View Graph helps you visualize the enrichments and their relationships in your table. It enables you to explore data connections and edit directly within the graph.
+Graph view helps you visualize the enrichments and their relationships in your table. It enables you to explore data connections and edit directly within the graph.
 
-To view your table graph:
+To open Graph view:
 
-1.  Open your table settings dropdown.
-    -   If you're in a **table**, locate the dropdown in the top-left corner.
-    -   If you're in a **workbook**, locate the dropdown in the bottom navigation bar.
-2.  Select `View Graph`.
+1.  Click the view selector dropdown in your table toolbar — it is labeled **Default view** (or your current view name) and is located in the top-left area of the table.
+2.  Select **Graph view** from the list.
 
 ## Manage enrichments from table graph view
 
