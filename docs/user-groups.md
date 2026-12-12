@@ -75,7 +75,7 @@ For example, to grant a group access to a connection:
 
 1.  Navigate to `Settings` → `Connections`
 2.  Find and edit the connection you want to manage
-3.  Select `Specific users and groups`
+3.  Select `Specific people and groups`
 4.  Add the user group (e.g., Engineering, RevOps) to grant access to all members of that group
 5.  Click `Save`
 
