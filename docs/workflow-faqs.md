@@ -102,6 +102,17 @@ The limit is one running total across the workflow's runs, so spend keeps buildi
 
 When a run reaches the limit, it fails, and opening it shows `The workflow paying for this run has reached its credit limit. A workspace admin can increase it.` For which runs count against the limit, see [Credit spend limits FAQ](https://university.clay.com/docs/credit-spend-limits-faq).
 
+### Can I get the credits a run used in the webhook response?
+
+No. When you start a workflow by sending a request to its webhook, the response confirms that Clay received the request. It doesn't include the credits or actions the run used.
+
+To get credit usage for each workflow run in your own system, use the workflow runs query endpoint of Clay's Public HTTP API, which is currently in beta:
+
+1.  Create a workspace API key: open **API and CLI** in the left sidebar (under **Orchestration**), select the **API keys** tab, and click **Add API key**.
+2.  Send `POST https://api.clay.com/public/v0/workflows/runs/query` with the key in the `clay-api-key` request header. For the query syntax, call `GET https://api.clay.com/public/v0/workflows/runs/query/reference`.
+3.  Each run in the response includes `data_credits_used` (data credits) and `action_credits_used` (actions) for that run.
+
+To review workflow spend in Clay instead, go to `Settings` → `Usage` and open the **Workflows** tab. It shows credit spend per workflow for the date range you choose. Click the chart icon next to a workflow to see its spend by run. See [Credit usage](https://university.clay.com/docs/credit-usage).
 ### How do I pause a workflow so it stops running and spending credits?
 
 To stop a workflow without deleting anything, pause its triggers. Pausing is per trigger. There's no single switch that pauses a whole workflow, so pause every trigger that can start it. A paused trigger stays on the workflow with its settings intact, which suits a workflow you only need at certain times, like during an outreach push or around an event, and want to switch back on later.
