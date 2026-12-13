@@ -44,7 +44,7 @@ Filter any of the content on this page by:
 
 **Tip:** To review your credit usage for a specific past month, use `Custom range` in the `When` dropdown and enter that month's start and end dates. Workspace usage data is available going back to **December 18, 2024**. The workspace dashboard shows an aggregate total for the selected period — it does not automatically break the window down month-by-month. For a month-by-month graph of credit spend over time, open the [table credit usage dashboard](#understanding-table-specific-credit-usage) and use the Time view with monthly aggregation (table-level data is available from November 5th, 2025).
 
-**Note:** The Workbooks tab groups credit usage by workbook or table. For per-user credit usage, see the **MCP** and **API** tabs.
+**Note:** The Workbooks tab groups credit usage by workbook or table. For per-user credit usage, see the **MCP** and **API** tabs. The Sales Rep role doesn't have access to the workspace Usage dashboard. A workspace admin can check a rep's MCP usage from `Agent users` where usage monitoring is available.
 
 ### Understanding table-specific credit usage
 

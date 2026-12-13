@@ -87,6 +87,7 @@ The sales rep role is designed for team members who need to set up email account
 
 -   Access tables, workbooks, or any other part of the standard Clay interface
 -   Create or edit workflows directly in Clay
+-   Open the workspace [Usage dashboard](https://university.clay.com/docs/credit-usage)
 
 Admins control which Functions reps can access (via the Functions settings page) and can set per-user credit limits. See [MCP settings](https://university.clay.com/docs/mcp-settings) for details.
 **If you were assigned the Sales Rep role but need access to the standard Clay workspace**, contact your workspace admin and ask them to change your role. Admins can update roles at `Settings` → `Team`.
