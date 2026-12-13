@@ -136,7 +136,6 @@ An existing `Enroll in sequence` node is set up like this:
 -   **If a sequence fails to launch** — the workflow stays published. The dialog switches to `Workflow published` and lists each sequence that didn't launch, with the reason and a link to the sequence so you can launch it from its own page.
 
 The node reports its outcome back into the workflow, so you can branch on it. Re-running it for someone already in that campaign is safe: it reports them as already enrolled instead of enrolling them twice.
-The `Enroll in sequence` node reports its outcome back into the workflow, so you can branch on it. Re-running it for someone already in that sequence is safe: it reports them as already enrolled instead of enrolling them twice.
 
 When it does decline a lead, the reason is specific:
 
