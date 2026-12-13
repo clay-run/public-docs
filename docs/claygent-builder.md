@@ -10,7 +10,7 @@ Build smarter agents faster
 
 Claygent builder is the centralized hub for building, testing, and deploying Claygents — Clay's AI agents designed for judgment-based GTM work like account research, lead scoring, outbound copywriting, and persona classification.
 
-With Claygent builder, you can build agents conversationally using Sculptor, test for free on your production data, add business context and documents directly to your prompts, and deploy agents across all your workflows from one place.
+With Claygent builder, you can build agents conversationally using Sculptor, test for free on your production data, add business context and documents directly to your prompts, save reusable instructions as skills, and deploy agents across all your workflows from one place.
 
 For example, you could create:
 
@@ -201,6 +201,18 @@ Common errors when writing schema by hand:
 
 To avoid writing schema by hand, click **Generate from prompt** to have Clay auto-generate a valid schema from your prompt.
 
+## Skills
+
+Use a skill to give Claygents reusable instructions, such as the steps and quality checks for researching an account. Skills are shared across the workspace. An agent sees the names and descriptions of its enabled skills and loads the instructions when it needs them.
+
+### Create and enable a skill
+
+1.  Open **Skills** in the Claygent's configuration and click **Create skill**.
+2.  Enter a **Skill name** (up to 80 characters), a **Description** of when to use it (up to 500 characters), and the **Instructions** (up to 50,000 characters).
+3.  Click **Create skill**. Select the checkbox next to the skill to enable it for the agent, then save the agent.
+
+Workspace members with edit access can create, edit, and delete shared skills. Use the pencil or trash icon next to a skill to edit or delete it. Each saved agent version keeps a copy of its enabled skills. To apply an edit, open the agent and save a new version. Deleting a shared skill removes it from the list for future use. Existing saved versions keep their copies.
+
 ## Testing before you deploy
 
 **Note:** You can have up to 10 test cases at a time for free (you can delete and add new test cases to keep testing). Test runs don't cost credits.
@@ -223,7 +235,7 @@ This is especially useful when you want to balance output quality against cost a
 Once you're happy with the output:
 
 1.  Go to any table and add an AI column.
-2.  Under Claygent options, select `Saved Claygents`.
+2.  Find the `Use a saved Claygent` card. Click `Browse agents` if the agent is outside your three most recent.
 3.  Select the agent you just built.
 4.  Variables automatically map to your table columns.
 5.  Save and run.
