@@ -1,7 +1,7 @@
 ---
 title: Clay MCP in ChatGPT
 description: Connect the Clay MCP to ChatGPT, sign in to your workspace, and see what you can build and run from a chat on your plan.
-last_synced: 2026-11-19T07:40:14.942Z
+last_synced: 2026-12-02T14:12:33.789Z
 ---
 
 # Clay MCP in ChatGPT
@@ -63,8 +63,6 @@ Run Clay-managed functions and your own custom functions on a single record or i
 
 ### Workflows
 
-**Note:** Workflows is in beta. A Workspace Admin can request access from the `Beta program` section of your workspace settings by clicking `Join beta program`.
-
 Build and edit Workflows, Clay's builder for multi-step logic that runs one record at a time, for enrichment, research, scoring, routing, and other repeatable GTM work. You can run a test, rerun failed runs, read the results step by step, set alerts, and publish a workflow when it's ready. ChatGPT can show the workflow and its recent runs in the chat.
 
 -   _"Build a workflow that takes a company domain, finds the head of marketing, and scores fit against our ICP."_
@@ -81,14 +79,14 @@ Listing tables and reading rows need a paid or trial plan. Queries that combine 
 
 ### Sequencer
 
-Build and edit campaign sequences in Sequencer, Clay's email outreach tool. You can check copy for spam triggers, send a test email, run variant tests, and read analytics, and ChatGPT can show the campaign in the chat after an edit. Launching, pausing, and resuming a campaign stay in the Clay app.
+Build and edit campaign sequences in Sequencer, Clay's email outreach tool. You can check copy for spam triggers, send a test email, run variant tests, and read analytics, and ChatGPT can show the campaign in the chat after an edit. If your workspace has the `Add person to sequence` workflow step (availability depends on your workspace's plan and action settings), publishing a workflow from ChatGPT also launches the draft sequences its `Add person to sequence` steps add people to, unless you ask it not to. You can also launch a draft sequence, pause an active sequence, or resume a paused sequence from the chat. Before launching or resuming, Clay checks that the sequence has at least one step and at least one active sender account.
 
 -   _"Draft a 3-step sequence for the VP of Sales list we just built."_
 -   _"How is the Q4 outbound campaign performing?"_
 
 ### Signals
 
-Create and manage signals, which watch your accounts and contacts for changes such as job changes, new hires, and funding news. You can also edit, pause, resume, or delete a signal.
+Create and manage signals, which watch your accounts and contacts for changes such as job changes, new hires, and funding news. You can also edit, pause, resume, or delete a signal. Signals are available on every paid plan except Flex, and during a trial.
 
 -   _"Watch our target accounts for funding news."_
 

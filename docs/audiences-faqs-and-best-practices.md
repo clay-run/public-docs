@@ -1,7 +1,7 @@
 ---
 title: Audiences FAQs and best practices
 description: Answers to common questions and best practices for using Clay Audiences, covering segments, matching, field limits, enrichment, and setup.
-last_synced: 2026-11-18T19:16:00.401Z
+last_synced: 2026-12-02T14:10:21.212Z
 ---
 
 # Audiences FAQs and best practices
@@ -128,11 +128,9 @@ Field mapping is on by default. If you want enriched data to write back to Audie
 
 Don't start with the data and ask what to filter. Start with the finish line: what action will be taken on this segment, and by whom? Segment by rep assignment for outbound, by product signals for PLG, by deal stage for pipeline plays.
 
-### **Use People Search draft mode to qualify records before moving them live**
+### **Enrich search results before they're written to Audiences**
 
-Records from People Search land in draft state before entering `All People`. Use this window to apply additional filters, run a quick enrichment, and verify quality before you move them live — credits for downstream enrichments and actions are not spent until records are live.
-
-When the records look right, click `All People` (or `All Companies` for company records) to move them out of draft.
+When you save search results to Audiences, Clay builds a workflow that runs your search and ends in a `Write to Audiences` step, which saves the records to `All People` (or `All Companies` for company records). Enrichment steps you place ahead of `Write to Audiences` run on each record before it's saved, so records arrive in Audiences already enriched.
 
 ### **Schedule large initial syncs at end of day**
 

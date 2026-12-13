@@ -108,9 +108,7 @@ When a function contains a waterfall, the estimated cost shown (marked with a `~
 
 ### Is there a row limit for functions?
 
-No. As of General Availability, functions support unlimited rows via passthrough. Functions also include a 10x speedup and fair sharding for parallel execution, so large workloads are distributed efficiently instead of queuing. Prior to GA, Functions had a 50,000-row limit.
-
-**Note:** The function's live view keeps only the most recent **1,000 completed rows** at a time. This limit is intentional: functions are passthrough tables, and keeping the active row count low ensures there is enough space for new incoming records to be processed. All rows are fully processed and their results returned to the calling table regardless of this limit. When the function is called from multiple tables, the live view allocates up to **50 rows per calling table** (prioritizing the most recently active tables first), with any remaining capacity filled by the globally newest rows. Rows that haven't completed — rows showing **Run stopped**, errored rows, and queued or in-progress rows — aren't removed, so the live view can show more than 1,000 rows in total.
+A function's live view keeps up to **1,000 completed rows**. When archiving is enabled, completed rows that leave the live view are available for **30 days**. The function continues processing new rows and returning results to the calling table as older rows leave the live view. When the function is called from multiple tables, the live view allocates up to **50 rows per calling table** (prioritizing the most recently active tables first), with any remaining capacity filled by the globally newest rows. Rows that haven't completed — rows showing **Run stopped**, errored rows, and queued or in-progress rows — aren't removed, so the live view can show more than 1,000 rows in total.
 
 To review completed rows that are no longer in the live view, click **View archive** in the function's footer, then click **Export full archive** in the archive table's toolbar to download them as a CSV. The function's row-retention setting isn't editable from the function itself; contact support if you need the function to keep more rows. See [Why does my function show fewer rows than the run count in "View run stats"?](#why-does-my-function-show-fewer-rows-than-the-run-count-in-view-run-stats) for details.
 
@@ -149,6 +147,10 @@ For example, a function list showing 1,930 rows can be 1,000 recent completed ro
 3.  In the archive table's toolbar, click **Export full archive** to download the archived rows as a CSV.
 
 Archived function rows are kept for **30 days** after they're removed from the function's row list. Archiving is turned on by default for new functions. If you don't see **View archive** in a function's footer, archiving isn't enabled for that function — contact support.
+
+### Where can I find function results from the CLI, MCP, or API?
+
+Open the table-backed function from **Functions** on the Clay homepage and look for the row from your call in its **Live** view. If the row has already moved out of the live view, check **View archive** when archiving is enabled. See [how function rows are retained and exported](#why-does-my-function-show-fewer-rows-than-the-run-count-in-view-run-stats).
 
 ### Why does "Go to row in function" say the function row has been archived?
 
@@ -212,14 +214,21 @@ Yes. Functions can be nested — a function can call another function as part of
 
 ### Can I call a Workflow Function from a table?
 
-No. A Workflow Function (a function built in Clay Workflows) can only be called from inside another workflow, using a **Function** step. You can't call Workflow Functions from a table right now. They don't appear in the table's **Function** picker (under `Tools` → `Functions`) or under **Run workflow**, so you won't find them there.
+Yes, in workspaces where workflow functions are enabled. Workflow functions aren't enabled in every workspace yet — if you don't see them, contact support. A Workflow Function (a function built in Clay Workflows) can be called from a table column as well as from inside another workflow:
+
+-   **From a table:** when you add a column, search for the workflow function by name, or choose it in a **Run workflow** column. Then map your table's columns to the workflow function's inputs. Only published workflow functions can be called from a table.
+-   **From a workflow:** add it as a step (it's labeled **Workflow function** in the step picker).
+
+A table column that calls a workflow function is pinned to the published version you selected when you set up the column. Publishing a new version of the workflow function doesn't change which version that column runs.
+
+A workflow function column can't be started from inside a workflow run. If it is, the column fails with the error `Workflow function columns require a published version and must be started outside a workflow run.`
 
 Table functions, which are the table-based functions described on this page, can be called from both tables and workflows:
 
 -   **From a table:** click `Tools` and select an option under `Functions`. See [Calling a function from a table](#calling-a-function-from-a-table).
 -   **From a workflow:** add a **Table function** step.
 
-If you need the same logic in both tables and workflows, build it as a table function.
+If workflow functions aren't enabled in your workspace and you need the same logic in both tables and workflows, build it as a table function.
 
 ### What happens if I edit a function while it's running in a production table?
 
@@ -237,7 +246,7 @@ If you have existing column group templates, you can convert each one to a funct
 
 ### Is there version history for functions?
 
-No, functions don't currently have a version history.
+No, table functions don't currently have a version history. Workflow functions (functions built in Clay Workflows) do have versions: each workflow that calls a workflow function can follow the `Latest` published version or be pinned to a specific version. See [Workflow functions](https://university.clay.com/docs/workflows#workflow-functions).
 
 ### What is the main use case for functions?
 
@@ -559,9 +568,11 @@ If the function contains a **Run workflow** column, it can't be copied to anothe
 
 To duplicate a function, open the function from your Clay homepage or directly in the function editor, then click the function name at the top. In the dropdown that appears, select **Duplicate function**. Clay creates a new, independent copy in the same workspace — you can rename it and modify it freely without affecting the original.
 
+To start from a Clay-managed function you haven't added to your workspace, select it in **Browse Clay managed functions** and click **Duplicate as custom**.
+
 ### Can a function be enabled for MCP tools like ChatGPT, Claude, or Glean?
 
-Yes, on supported plans. The `MCP for reps` option in the function editor panel is available on modern Launch, Growth, Enterprise, and Legacy Enterprise plans. On other legacy plans (such as legacy Pro), the toggle does not appear in the function settings — if you do not see it, your workspace plan does not include this capability. Upgrading to a modern plan is required to enable custom Functions for MCP. For setup instructions, see [MCP settings](https://university.clay.com/docs/mcp-settings).
+Yes. To enable a function for MCP tools like ChatGPT, Claude, or Glean, open the function's settings and check `Users` in the `Integrations` section, then set a `Routine name` and `Description`. If your reps have the **Sales Rep** permission type, also check `Sales rep` under `Roles`. For setup instructions, see [MCP settings](https://university.clay.com/docs/mcp-settings#enabling-a-function-or-workflow-for-mcp).
 
 ### Can I call a function programmatically via the API?
 
@@ -576,12 +587,12 @@ To enable API access and find your Routine ID:
 1.  Go to **Functions** on your Clay homepage and open the function.
 2.  If you see an "Editing function" toolbar or an orange banner reading "Changes in Edit Mode will not go live until you review and publish," click **Exit edit mode** at the bottom of the editor.
 3.  In the settings panel on the right, scroll to the **Integrations** section.
-4.  Check **API & CLI** — this exposes the function through the Clay public API and CLI. Without this enabled, API calls to the function return a 403.
+4.  In **Integrations**, select `Users` to expose the function through the Clay public API, CLI, and MCP.
 5.  Copy the **Routine ID** — it has the format `function:t_...`. Use this as `{routine_id}` in API calls.
 
 **Calling the function via API:**
 
-Once you have your Routine ID and a workspace-scoped API key (see [Does Clay have an API?](https://university.clay.com/docs/using-clay-as-an-api)), send a POST request:
+Once you have your Routine ID and a [workspace-scoped API key](https://developers.clay.com/public-api/authentication), send a POST request:
 
 `POST https://api.clay.com/public/v0/routines/{routine_id}/run`
 
@@ -688,6 +699,12 @@ If your function has an input whose **Semantic type** is **Email**, Clay validat
 Columns inside the function that reference this input by name continue to work without modification — inputs are looked up by name.
 
 **Tip:** If the data source your AI tool is mapping from is a regular Clay table (rather than a function), email values may arrive wrapped in an object. Rebuilding that lookup as a Clay function that returns just the plain address is a more durable fix.
+
+### How do I control which Clay-managed Functions reps can run?
+
+To control one Function, open its **Integrations** settings, select **Configure**, and set `Users`. That setting also controls access through the Clay public API and CLI. Changing it keeps the Function attached to Clay’s managed updates.
+
+There is no workspace-wide toggle for hiding every Clay-managed Function from reps — the **Hide default functions from agents** toggle has been removed from `Agent users`. To let reps use only selected managed Functions, adjust `Users` on each Function. See [MCP settings](https://university.clay.com/docs/mcp-settings).
 
 ### What happens when I try to edit a Clay-managed function?
 

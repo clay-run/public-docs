@@ -41,9 +41,13 @@ This happens when a rep runs the Clay MCP connection flow in their AI tool _befo
 
 If the original invite expired, resend it from `Settings → Team`.
 
-#### **Viewer-role users can't complete the MCP OAuth flow**
+#### **A Viewer can connect through MCP for Reps**
 
-The Viewer role doesn't have permission to complete the MCP connection. Upgrade the user to **Sales Rep** (preferred — restricts them to MCP only) or **Editor** before they attempt to connect.
+The Viewer role controls access in Clay’s web app. Viewers can connect through MCP for Reps when workspace policy allows their client, and routine access still depends on how the routine is shared. If authorization fails, verify the viewer accepted the workspace invite and check **Allowed MCP clients** in `Agent users`.
+
+#### **An invited rep is missing from Agent users**
+
+If **Invite users** says the person is already a member and you can’t find them in `Agent users`, check **Settings → Team** for a pending invite. Ask the rep to accept it. An active member can appear in `Agent users` before connecting Clay to an AI tool.
 
 #### **Enrichment returning no results after connecting**
 
@@ -57,16 +61,40 @@ If a rep's connection appears active but enrichments return nothing, the connect
 
 Check the following in order:
 
-1.  Confirm `Users` is checked under `Edit function settings` → `Integrations` — not just that the function exists. If the rep has the **Sales Rep** role, also confirm `Sales rep` is checked under `Roles`.
-2.  Confirm the function has a **name and description** set. These are required for reps to see and invoke it.
-3.  Confirm the function has an **enrichment or output column** — toggling MCP and setting inputs alone won't populate data without a column that actually returns results.
-4.  Confirm the rep has been added to the workspace with a role of Sales Rep, Editor, or Admin.
+1.  Confirm the Function has been published. If it has only ever been a draft, open it and click `Review changes` → `Publish`. Then check its integration settings.
+2.  Confirm `Users` is checked under `Edit function settings` → `Integrations` — not just that the function exists. If the rep has the **Sales Rep** role, also confirm `Sales rep` is checked under `Roles`.
+3.  Confirm the function has a **name and description** set. These are required for reps to see and invoke it.
+4.  Confirm the function has an **enrichment or output column** — toggling MCP and setting inputs alone won't populate data without a column that actually returns results.
+5.  Confirm the rep is an active member of the workspace and the MCP client is connected to that workspace.
+
+If you edit a published Function, reps keep running the published version through MCP. To make your draft changes available to reps, click `Review changes` → `Publish to function`.
+
+#### **A rep gets "Routine "workflow:..." not found or unavailable through MCP"**
+
+When a rep calls a Clay workflow from Claude, ChatGPT, or another AI tool and the workflow isn't available to them, Clay MCP returns this error:
+
+`Error: Routine "workflow:<id>" not found or unavailable through MCP. Check MCP access permissions and the workspace connected to this client. Call list_subroutines to see available routines.`
+
+Clay returns the same error whether the workflow doesn't exist, hasn't been exposed through MCP, or isn't shared with the rep's role, so the message alone doesn't tell you which applies. For reps with the **Sales Rep** role, the usual cause is that the workflow isn't shared with that role. Admins, Editors, and Viewers can always use a workflow that's exposed through MCP, but the Sales Rep role must be switched on for each workflow — which is why a workflow can work for you and fail for your reps.
+
+To share a workflow with the Sales Rep role (requires a workspace admin or editor):
+
+1.  Open the workflow and go to its settings.
+2.  In the `Integrations` section, under `Products`, make sure `Users` is checked. This exposes the workflow through the Clay public API, CLI, and MCP. The `Roles` field only appears once a product is checked.
+3.  Under `Roles`, check `Sales rep`. `Admin`, `Editor`, and `Viewer` are always checked and can't be unchecked. `Sales rep` starts unchecked.
+4.  Click `Save changes`, then have the rep run the tool again in their AI tool.
+
+Repeat these steps for every workflow your reps call through MCP. If the error persists, have the rep ask their AI tool to call `list_subroutines` to see which workflows and functions they can access, and confirm they're connected to the right Clay workspace.
 
 #### **Function name conflicts with a built-in Clay tool**
 
 If a custom function is named too similarly to a default Clay MCP tool, the AI tool may invoke the default one instead.
 
 **Fix:** Prompt the AI tool to `List subroutines` (the MCP tool that lists your available Functions), then call the specific custom Function by its exact name. When naming functions, avoid generic terms like "find contacts" or "enrich company" that overlap with Clay's built-in capabilities.
+
+#### **A people or company search uses the wrong Function**
+
+Ask the AI tool to use Clay’s built-in people or company search and include the criteria in your prompt. For example, ask it to find sales directors and VPs at a named company. A custom Function can accept only the inputs configured by its author, so it may omit filters available in built-in search. For API or CLI search syntax and limits, see [Searches](https://developers.clay.com/searches).
 
 #### **"Failed to update integration settings" when enabling a Function for MCP**
 
@@ -77,6 +105,18 @@ If you see this error, hard-refresh the page. If it persists, recreate the Funct
 The most common cause is a **field-mapping or input mismatch**. When a Function is triggered via MCP, the AI tool passes inputs by matching field names — so if the names don't align, the wrong value gets passed (or nothing gets passed at all).
 
 **Fix:** Use `MCP Caller Email` — the email address of the rep who triggered the Function — as an explicit input wherever the function needs to identify the calling rep (e.g., to look up their Outreach mailbox or Salesforce ownership). Ensure input field names match the output field names from any upstream step (like Find Contacts) so the AI tool maps them correctly.
+
+#### **A workflow needs the identity of the rep who started it**
+
+In a workflow, any node can map the email of the signed-in Clay user who started the run.
+
+1. Open the node and go to its input mapping.
+2. In the variable picker, open the **Metadata** group and select `callerEmail`.
+3. The mapped input shows as `Metadata · callerEmail`.
+
+Clay fills `callerEmail` from the account that started the run, such as the rep calling the workflow through MCP. Use this value when the workflow needs to identify the caller.
+
+A workflow's `callerEmail` is empty when no signed-in user started the run, for example scheduled, table, or webhook runs. When it's empty, a step fails if its mapping to `callerEmail` is required. Clay skips optional inputs mapped to it. `callerEmail` can't be used as a Repeat source.
 
 ### **ChatGPT-specific issues**
 
@@ -97,6 +137,12 @@ Clay does not generate this error message. It comes from ChatGPT's policy layer,
 Clay MCP exposes several distinct actions to ChatGPT. In some enterprise accounts, org admins enable the Clay connector but don't enable all of its individual actions — the action named `run_subroutine_no_mapping`, which executes custom Functions, is a common one to miss. This means Functions that work in Claude fail silently in ChatGPT.
 
 **Fix:** Your OpenAI workspace admin needs to review the Clay connector's action list in ChatGPT's admin settings and ensure all actions are enabled, not just the connector itself. This is an OpenAI-side access control, not a Clay configuration issue.
+
+### **Salesforce User sync is not configured for this workspace**
+
+If an account query shows this error, check **Sync user IDs from audiences** on `Agent users`. The toggle requires a Salesforce audience import in **Companies**. Once the sync matches the rep, the rep’s Salesforce ID appears in the users table.
+
+If your workspace should let reps query across the synced audience, an admin can turn off **Restrict account querying by Salesforce owner**. This broadens access for users with the Sales Rep role.
 
 ### **Audiences data is accessible in Claude but returns generic results in ChatGPT**
 
@@ -138,7 +184,7 @@ Yes. Credit cost is identical regardless of where the Function is triggered. If 
 Set a default credit limit on the `Agent users` page before reps connect — this applies automatically to every new rep. You can also set per-user overrides for heavier or lighter users. The **Sales Rep** role provides an additional layer: reps with this role can only invoke Functions and workflows that you've explicitly enabled.
 
 **Can I remove a rep's "connected" status from the Agent users page?**  
-Not directly — admins can't revoke an OAuth connection from the `Agent users` page itself. To block access, either remove the rep from the workspace entirely (`Settings → Team`) or set their credit limit to 0, which hard-blocks any further actions without removing them.
+To remove workspace access, remove the member in **Settings → Team**. A credit limit of `0` blocks paid activity subject to that cap. Eligible searches can still run.
 
 ### **Product behavior**
 

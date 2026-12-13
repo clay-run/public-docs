@@ -25,7 +25,7 @@ What you can do:
 
 ## Connecting LinkedIn Ads to Clay
 
-1. Go to `Ads` in Clay, click `Create ad sync`, and pick `People` or `Companies`. This is where the audience's record type is set — `Companies` is only worth choosing for LinkedIn Ads, since no other destination accepts account audiences.
+1. Go to `Ads` in Clay, click `Create`, and pick `People` or `Companies`. This is where the audience's record type is set — `Companies` is only useful for destinations that accept account audiences.
 2. In `Select an audience`, choose your segment from the `People list` or `Company list` tab.
 3. Under `Sync destinations`, add LinkedIn Ads and authenticate when prompted. Grant Clay permission to create and manage matched audiences.
 4. Pick the destination from `Select account`.
@@ -59,6 +59,8 @@ Syncs you already have keep running as they are, re-sending the full list each r
 ## How LinkedIn matches your contacts
 
 For people audiences, Clay can send email, first name, last name, company, title, and country.
+
+Professional profile URLs aren't one of the identifiers Clay sends to this destination. You can pick a profile URL column in `Email and hashed email inputs` on the `Match` stage, but at upload that field only keeps valid emails and SHA-256 hashed emails, so the profile URLs are dropped rather than sent. To build a people audience from profile URLs, use `Enhanced matching` — see [My list only has professional profile URLs](#my-list-only-has-professional-profile-urls--how-do-i-match-on-them).
 
 For company audiences, Clay can send company name, company domain, company website, company page URL, stock symbol, city, state, company country, zip code, and up to three industries.
 
@@ -106,6 +108,21 @@ Give it the full processing window first — about 48 hours, and longer for a co
 ### Match rates are lower than expected
 
 This usually comes down to work emails without enrichment — running `Enhanced matching` to add a hashed personal email is the fastest way to improve it. For account audiences, company page URL and domain match far more reliably than company name alone.
+
+### My list only has professional profile URLs — how do I match on them?
+
+An ad sync to this destination can't match on professional profile URLs directly: Clay doesn't send profile URLs to Campaign Manager, and `Email and hashed email inputs` only carries emails and SHA-256 hashed emails. If your segment has profile URLs but no emails, use `Enhanced matching` to turn the profile URLs into hashed emails that Campaign Manager can match:
+
+1. On the `Match` stage of the ad sync, under `Enhanced matching`, pick `Good match rates` or `Best match rates`. Each tier shows its credit cost per row on screen. Enhanced matching uses each contact's professional profile URL, plus their email if they have one, to find hashed emails, and those are what Clay sends.
+2. Under `Email inputs`, remove the profile URL column from `Email and hashed email inputs`. Once an Enhanced matching tier is selected, this field is no longer required, so leave it empty unless your segment has a column with real emails.
+3. Under `Recommended inputs`, keep first name, last name, job title, company name, and country mapped if you have them.
+4. Continue to `Sync` and send the audience.
+
+If you'd rather not spend credits, keep `Enhanced matching` on `None` and map a column that holds real emails or SHA-256 hashed emails. With `None` selected, the `Match` stage shows `At least one email input is required.` until you map one, and profile URLs alone won't give Campaign Manager anything to match on.
+
+### A one-time ad sync failed — how do I run it again?
+
+Open the sync from **Ads** and review the failed run's error under **Sync destinations**. If **Setup** is editable, return to that step and continue through **Match** and **Sync** to start a new run. For example, if your People segment only has professional profile URLs, you can choose an `Enhanced matching` tier in **Match**. If **Setup** is read-only, see [How do I restart a failed Ad Sync?](https://university.clay.com/docs/clay-ads#how-do-i-restart-a-failed-ad-sync).
 
 ## Related
 

@@ -7,42 +7,50 @@ last_synced: 2026-09-18T03:51:09.234Z
 
 # Signals in Clay
 
-Learn about Signals, a way to monitor changes to your contacts like promotions, job changes, or new hires.
+Learn about Signals, a way to monitor your contacts and target companies for changes.
 
-Signals are automated tracking systems that notify you of important changes related to your contacts and target companies. They help you identify and act on key business opportunities at the right moment.
+Signals use Clay credits. Billing depends on the signal: some charge per matching result and others charge for each record they check. Review the estimated spend before starting a scheduled signal.
 
 **Signals in Clay can track these types of events:**
 
--   [New hires](https://www.clay.com/university/guide/new-hire-signal-overview): Keep track of new hires at target companies within the last three months, enabling you to engage during the crucial decision-making window.
--   [Promotions](https://www.clay.com/university/guide/promotion-signal-overview): Monitor when contacts receive promotions within their current company, allowing you to engage during high-intent decision-making periods.
--   [Job changes](https://www.clay.com/university/guide/job-change-signal-overview): Track when your contacts move to new companies, helping you leverage existing relationships for new opportunities or prepare for shifts in account engagement.
--   [News & fundraising](https://www.clay.com/university/guide/monitor-for-news-fundraising): Alert you to significant events at monitored companies, helping you spot timely engagement opportunities.
--   [Topic intent](topic-intent.md): Monitor companies and people showing buying intent for topics relevant to your business, using data from Bombora, Delivr, and Intentsify. Currently in open beta.
+-   [New hires](new-hire-signal-overview.md): Track recent hires at target companies.
+-   [Promotions](promotion-signal-overview.md): Track when contacts are promoted within their company.
+-   [Job changes](job-change-signal-overview.md): Track when contacts move to a new company.
+-   [Job postings](#why-did-my-job-posting-signal-return-fewer-results-than-expected): Track new openings at companies you monitor.
+-   [News & fundraising](monitor-for-news-fundraising.md): Watch for company news, funding rounds, and other announcements.
+-   [Topic intent](topic-intent.md): Monitor companies or people researching topics you care about.
+-   [Web intent](website-tracking.md): Identify companies that visit your website and see which pages they viewed.
 
-Looking to monitor a specific enrichment? [Learn how to create Custom Signals.](https://www.clay.com/university/guide/custom-signals)
+Looking to monitor a specific enrichment? [Learn how to create Custom Signals.](custom-signals.md)
 
 ## Setting up a Signal
 
-To start a signal, you'll **need a table with** companies or contacts you want to monitor. This **table should include** LinkedIn URLs for individuals or company identifiers (such as website or LinkedIn URLs).
+For a table-based signal, prepare a source table with the companies or contacts you want to monitor and a column with the appropriate identifier:
 
-**While in your table:**
+-   New hires and job postings use a company domain or company profile URL.
+-   News & fundraising uses a company domain.
+-   Job changes and promotions use a person identifier, such as a professional profile URL.
+-   Topic intent uses a company domain or a person's professional profile URL, depending on whom you monitor.
 
-1.  In the workbook's **Create** panel (click `+` to expand it if collapsed), select **Signals**, then choose a signal type — **New hire**, **Job change**, or **Promotion**.
-2.  Select the **company table** you want to monitor, then select a **view** from that table — the signal will only check rows visible in that view (not the entire table). Identify the correct company identifiers (website, LinkedIn URL, etc.).
-    -   **Note:** The table and view cannot be changed after the signal is saved. To monitor a different set of companies, create a new signal.
-3.  Configure filters for the Signal.
-4.  Set the frequency that the signal should run.
-5.  Optionally, add enrichments to your table to gather additional useful data.
-6.  Optionally, `Add sample results`.
-    -   This lets you preview how the data will appear after any changes actually happen.
-7.  Click `Save and run X rows` to finish the Signal.
+1.  Open **Signals** and choose a signal from the quick links or **New signal**. You can also choose a signal from your workbook's **Create** panel.
+2.  Select the source table, the view, and the column containing the identifier. The signal checks rows visible in that view. To switch to a different table or view after saving the signal, create a new signal.
+3.  Configure the signal's filters.
+4.  Choose a run frequency. Scheduled signals typically offer **Quarterly**, **Monthly**, **Biweekly**, **Weekly**, and **Daily**, with **Monthly** selected by default. For topic intent, **Weekly** is the default and the shortest interval.
+5.  Optionally, add enrichments and select **Add sample results** to preview what the output will look like. Use **Keep sample results in table** to control whether the sample rows stay.
+6.  Click **Save**.
 
 ### Edit an existing Signal
 
-1.  Click on the column title with the Signal.
-    -   It'll have a `📡` icon and is named `Event: [Signal Type]` by default (e.g., `Event: Job change`, `Event: New hire`).
-2.  Click `Edit signal`.
-3.  Modify any settings as needed and click `Save and re-run` (or `Save and run` if the signal has never run before, `Save only` for scheduled signals, or `Save` for non-scheduled signals).
+1.  Click the signal's results column header. The column uses the icon for its signal type and is named **Event: [Signal Type]** by default.
+2.  Click **Edit signal** and make your changes.
+3.  For a scheduled signal, use **Save only** to keep the changes without running it, or **Save and re-run** to run it immediately. If it has never run, the second option is **Save and run**. Signals without a schedule show a single **Save** button.
+
+## Monitoring a segment in Audiences
+
+To monitor records in [Audiences](audiences.md), open the segment's **Signals** tab and select **Add signal**.
+
+-   Account segments offer topic intent, web intent, new hires, news & fundraising, and job postings, depending on your workspace's access.
+-   Contact segments offer topic intent, job changes, and promotions.
 
 ## FAQs
 
@@ -74,7 +82,7 @@ Because Monthly and Quarterly Signals use fixed 30-day and 90-day intervals rath
 
 To change which day a weekly or biweekly Signal runs on, re-run it on the day you want it to land on going forward. For example, to make a weekly Signal run on Mondays:
 
-1.  On a Monday, open the Signal: click the Signal column header (the `📡` icon) → **Edit signal**, or open it from the **Signals** tab in **Data hub**.
+1.  On a Monday, open the Signal: click the signal column header → **Edit signal**, or open it from the **Signals** tab in **Data hub**.
 2.  In **Run settings**, confirm **Frequency** is set to **Weekly**.
 3.  Click **Save and re-run**.
 
@@ -106,11 +114,21 @@ The signal runs on its scheduled cadence and checks all rows in the destination 
 
 ### What plans are Signals available on?
 
-Most Signals — Clay's automated monitors for events like job changes, promotions, and news and fundraising — are available on any paid plan.
+Signals are available on paid plans except Flex, and during a trial. For Web intent availability, see [Web intent](website-tracking.md).
 
 ### Why is my Signal returning 0 results?
 
 Signals require a connected data source to run against — either a source table containing the companies or contacts you want to monitor, or an audience segment. Without a linked source table or audience segment (or if the linked table is empty or has been deleted), the Signal has nothing to check and will return 0 results. Confirm that your Signal is connected to an active Clay table with valid company identifiers (domain or LinkedIn URL) or contact LinkedIn URLs, or to a populated audience segment.
+
+### Why did my Signal stop with “Credit balance too low”?
+
+Clay can stop a credit-checked run before it processes records when the estimated cost exceeds the credits available to the signal. Check the workspace balance first. If the signal has its own **Credit limit**, also check the difference between that limit and the amount the signal has already spent.
+
+For a Company Topic Intent signal on an Audience, also check the remaining balance of the [Audiences budget](https://university.clay.com/docs/credit-budgets#audiences), if one is assigned. When the run requires Data Credits, the estimated cost must fit within the workspace balance, the Audiences budget balance, and the signal's remaining limit wherever those controls apply. A run blocked by this check processes no records and uses no Data Credits.
+
+Where **Credit spend limit** is available, an admin can increase the cap or use **Reset spend**. The limit counts cumulative spend. An Audience signal can show a warning when it reaches 80% of the cap and an error when it reaches the cap.
+
+After fixing the balance or limit, click **Retry** if the error panel offers it. You can also open **Edit signal** and use **Save and run** or **Save and re-run** to start the signal again. If you use **Save only** after the schedule has paused, turn on **Enabled** to resume its schedule.
 
 ### My signal results on an Audience segment appear read-only — how do I analyze or act on them?
 
@@ -137,6 +155,8 @@ Under the hood, Clay creates a separate signal event for each individual new hir
 
 The workflow fires each time your signal runs and finds matching hires — its cadence follows the frequency you set for the signal (daily, weekly, etc.).
 
+If the signal is finding fewer hires than expected, review the [New hire filters](new-hire-signal-overview.md#why-did-my-new-hire-signal-return-fewer-people-than-expected).
+
 ### How do I update or replace my master source table without breaking my signal workflows?
 
 Signal columns reference their source table by its internal ID, not its name. Renaming a table won't break any connected signals — but replacing it with a different table will disconnect them unless you update each signal to point to the new one.
@@ -147,7 +167,7 @@ The safest approach is to replace the data inside your existing source table so 
 
 1.  In your existing master source table, delete the old rows.
 2.  Re-import your updated account list into the same table (via CSV, CRM sync, or any source).
-3.  In each signal table, re-run the signal column (click the 📡 column header → run) so it picks up the new account list on its next cycle.
+3.  In each signal table, re-run the signal column (click the signal column header → **Edit signal** → **Save and re-run**) to check the updated account list.
 
 Because the table ID hasn't changed, all downstream signal workflows remain connected automatically.
 
@@ -155,7 +175,7 @@ Because the table ID hasn't changed, all downstream signal workflows remain conn
 
 The signal's Company Table, View, and Company Identifier fields are locked after the signal is created and cannot be updated via **Edit signal**. If Option 1 is not feasible — for example, if you need to monitor a fundamentally different set of companies — you will need to rebuild each affected signal.
 
-**To preserve your enrichment columns when rebuilding**, save the existing signal results table as a template first: click the table title → scroll to **Share as template** → toggle it on and copy the link. Open the link to create a new table — the new table will include all your enrichment column configurations. Then set up your signal from scratch in your source company table (via the workbook's **Create** panel → **Signals** → the relevant signal type), targeting the new source table.
+To reuse your enrichment and formula columns in the new results table, save them as a [function](functions.md) and add it to the new table. See the [Job Change Signal rebuild steps](job-change-signal-overview.md#how-do-i-reuse-my-results-table-setup-when-i-rebuild-a-job-change-signal).
 
 ### How do I extend my signal to cover more companies?
 
@@ -176,11 +196,11 @@ Because these source fields cannot be re-pointed after creation, the fix is to r
 
 1.  In the workbook, expand the **Create** panel (click `+` if collapsed), select **Signals**, then choose the signal type (e.g., **New hire**).
 2.  Configure your filters and set the desired run frequency.
-3.  Click **Save and run**.
+3.  Click **Save**.
 
 You can then delete the old signal. Rebuilding does not reprocess previously seen results.
 
-**Tip — preserve your enrichment columns during a rebuild:** If your existing signal results table has enrichment columns you've built out, save the table as a template before rebuilding. Click the table title → scroll to **Share as template** → toggle it on and copy the link. Open the link to create a new table — the new table will include all your enrichment column configurations, so you don't have to rebuild them from scratch.
+To keep the columns you built in the old results table, follow the [steps to reuse them in the new table](#how-do-i-update-or-replace-my-master-source-table-without-breaking-my-signal-workflows).
 
 ### Is it safe to delete a View that my Signal is using?
 
@@ -188,7 +208,7 @@ No — deleting a View that a Signal references will break the Signal. Each Sign
 
 **Before deleting any View, check whether a Signal is using it:**
 
-1.  Open each active Signal's column header (the `📡` icon) → **Edit signal** and note the View shown for that Signal.
+1.  Open each active signal's column header → **Edit signal** and note the View shown for that Signal.
 2.  If the View is not referenced by any active Signal, it is safe to delete.
 3.  If the View is referenced by an active Signal, rebuild the Signal before deleting the old View:
     -   In the workbook's **Create** panel, set up a new Signal of the same type, selecting your new View as the source.
@@ -260,7 +280,7 @@ Check the **Limit results** setting inside the **Filter results** section of you
 
 To check or adjust it:
 
-1.  Click the signal column header (the `📡` icon, named `Event: [Signal Type]` by default).
+1.  Click the signal column header.
 2.  Click **Edit signal**.
 3.  Expand the **Filter results** section and review the **Limit results** field. Remove the value or enter a higher number.
 4.  Click **Save and re-run**.
@@ -273,11 +293,11 @@ There is also a **Limit per company** option in the same section that caps how m
 
 No. Signals operate independently of the tables they populate. Pausing a results table, deleting rows from it, or deleting the table itself does not stop the signal from running on its scheduled cadence or consuming credits.
 
-Credits for signal monitoring are charged based on the number of contacts or rows **checked** — not the number of matching results returned. A signal checking 5,000 contacts consumes credits for all 5,000 checks, even if no matches are found that run.
+For signals billed per record checked, the charge is based on how many records the signal checks. A signal checking 5,000 contacts consumes credits for all 5,000 checks, even if no matches are found that run.
 
 To stop a signal from consuming credits, you must pause or disable it directly from the signal's column settings — not by pausing the table it populates:
 
-1.  Click the signal column header (the `📡` icon, named `Event: [Signal Type]` by default).
+1.  Click the signal column header.
 2.  Click `Edit signal`.
 3.  Disable or pause the signal, then save.
 
@@ -376,17 +396,19 @@ The **Monitor Professional Posts** signal discovers professional posts matching 
 
 ### Why does my "Get interactions with professional posts" Signal fail with "Invalid input"?
 
-The **Get interactions with professional posts** source only accepts original post URLs from the professional network — specifically those containing `-activity-` or `ugcPost` in the URL path. Share URLs — those containing `-share-` before the numeric post ID — are not valid and cause the "Invalid input" error.
+The **Get interactions with professional posts** source only accepts original post URLs from the professional network — specifically those containing `-activity-` or `ugcPost` in the URL path. Share URLs — those containing `urn:li:share:` or `-share-` in the URL — are not valid and cause the "Invalid input" error. The LinkedIn API commonly returns the `urn:li:share:` format for ad posts and feed posts.
 
 **How to identify the URL type:**
 
 -   **Valid (activity):** the path contains `-activity-` before the post ID, e.g. `…/posts/author-slug-activity-7212099008951975937-xxxx`
 -   **Valid (ugcPost):** the path contains `ugcPost`, e.g. `…/feed/update/urn:li:ugcPost:7264751670859911168`
--   **Invalid (share):** the path contains `-share-` before the post ID, e.g. `…/posts/author-slug-share-7468708383462797312-LxbK`
+-   **Invalid (share):** the URL contains `urn:li:share:` or `-share-` in the path, e.g. `…/feed/update/urn:li:share:7303872322979983361/` or `…/posts/author-slug-share-7468708383462797312-LxbK`
 
 To get a valid URL manually: open the post on the professional network, click **•••** (three dots) at the top right of the post, and select **Copy link to post**. If the post is a reshare of someone else's content, open the original underlying post first and copy its link from there.
 
-If post URLs are flowing in from another Clay source — such as **Find professional posts** or **Get a person's professional posts and shares** — some rows may contain share-type URLs for reshared content. To convert those automatically, add an **Enrich professional post** enrichment column and map your post URL column to it. The enrichment's **Post URL** output contains an activity-type URL that you can then pass to **Get interactions with professional posts**.
+If post URLs are flowing in from another Clay source — such as **Find professional posts** or **Get a person's professional posts and shares** — or from an external system (such as a LinkedIn Ads integration or a workflow tool that pulls post references from the LinkedIn API), some rows may contain `urn:li:share:` or other share-type URLs. To convert those automatically, add an **Enrich professional post** enrichment column and map your post URL column to it. The enrichment's **Post URL** output contains an activity-type URL that you can then pass to **Get interactions with professional posts**.
+
+For a step-by-step guide on converting share URLs at scale — including a formula to flag only the rows that need conversion and a conditional run to limit credit spend — see [Troubleshoot share URLs in professional post integrations](professional-post-share-url-troubleshooting.md).
 
 ### Why did my job description keyword search return unexpected results?
 

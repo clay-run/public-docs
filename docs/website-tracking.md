@@ -13,7 +13,7 @@ Clay's website tracking enables teams to collect visitor information in order to
 
 This tracking provides insights into how visitors engage with your content and helps you identify high-intent accounts at the optimal moment.
 
-**Plan availability:** Web intent is available on Trial, Pro, Growth, and Enterprise plans.
+**Plan availability:** Web intent is available on Growth and Enterprise plans.
 
 ## Using website tracking in Clay
 
@@ -60,7 +60,7 @@ Once your visitor table is populated, you can enrich those companies to find con
 
 1.  **Find the right contacts** — in your visitor table, add a **Find People** enrichment to pull relevant people at each visiting company.
 2.  **Get their email addresses** — add an email enrichment (such as the Work Email Waterfall) to retrieve verified work emails for those contacts.
-3.  **Create an email campaign** — from your enriched table, create a Clay email campaign (see the [Email sequencer](https://university.clay.com/docs/email-sequencer) doc for setup steps). Map the email column and draft your message sequence.
+3.  **Create an email sequence** — from your enriched table, create a Clay email sequence (see the [Email sequencer](https://university.clay.com/docs/email-sequencer) doc for setup steps). Map the email column and draft your message sequence.
 4.  **Launch and let it run** — new visitors matching your tracking filters will flow into the table automatically, keeping your outreach loop always-on.
 
 ## Using a third-party website visitor identification tool
@@ -72,7 +72,7 @@ If you already use a separate website visitor identification tool to track and i
 1.  In a Clay workbook, click `+ Add`, search for `Webhooks`, and select **Monitor webhook** to create a table with a webhook source.
 2.  Copy the webhook URL Clay generates.
 3.  In your visitor identification tool, configure it to POST visitor data to that URL whenever a new visitor is identified.
-4.  Once records arrive in your Clay table, add enrichment columns — for example, **Find People** to find contacts at visiting companies — and set up a [Clay email campaign](https://university.clay.com/docs/email-sequencer) for personalized outreach.
+4.  Once records arrive in your Clay table, add enrichment columns — for example, **Find People** to find contacts at visiting companies — and set up a [Clay email sequence](https://university.clay.com/docs/email-sequencer) for personalized outreach.
 
 See [Webhooks in Clay](webhook-integration-guide.md) for plan availability, payload format requirements, and throughput limits.
 
@@ -300,7 +300,7 @@ Charges begin after you install the tracking snippet and Clay starts receiving e
 
 **Cost:** Each successful IP enrichment consumes 1 action plus the applicable data credits (based on the de-anonymization provider). Results are cached for 30 days to avoid repeat costs.
 
-You can view your credit spend for signals underneath the `Signals` tab of the [credit usage dashboard](https://www.clay.com/university/guide/credit-usage). To access, click on your account name → `Settings` → `Usage`.
+To see what visitor identification spent, open **Settings → Usage → Signals** and find your web intent signal. If the signal triggers a workflow, the workflow’s **Cost** card shows spend from the workflow’s steps. It can show **0 credits** while the signal shows visitor identification spend.
 
 ### Can I track person-level information?
 

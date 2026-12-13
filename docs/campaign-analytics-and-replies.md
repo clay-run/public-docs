@@ -1,6 +1,6 @@
 ---
 title: Campaign analytics and replies
-description: Read a live campaign's lead funnel, reply sentiment, and per-lead activity feed, answer replies from Clay, and manage the workspace blocklist.
+description: Read a live campaign's lead funnel, reply sentiment, and per-lead activity feed, export sequence events to CSV, answer replies from Clay, and manage the workspace blocklist.
 last_synced: 2026-11-17T20:56:43.909Z
 ---
 
@@ -51,6 +51,71 @@ The remaining sections run down the page in this order.
 [Deliverability and domain health](https://university.clay.com/docs/sequencer-deliverability) covers how to read the `Deliverability` section and what to do about what you find.
 
 **Note:** `Lead funnel` is the one section that ignores the date filter, because it answers where your leads stand right now. Everything below it is scoped to the window you picked, so the two line up most cleanly on `All time`.
+
+## Export sequence events to CSV
+
+`Export events` downloads the events from one sequence as a CSV file: every send, open, click, reply, bounce, unsubscribe, and reply category change. Use sequence event exports to answer questions the `Analytics` tab doesn't, such as which links a lead clicked or which sender mailbox sent a given step, without filing a support ticket. Sequence event export is available to anyone who can open the sequence in a workspace that has Sequencer.
+
+### How to export sequence events
+
+1.  Open the sequence and select `Analytics`.
+2.  Select `Export events` in the toolbar next to the date and variant filters.
+3.  In the `Export sequence events` modal, set the options:
+    -   `Start date` and `End date` — leave either blank to include every event on that side. A range with both dates set can span up to 366 days.
+    -   `Variants` — appears only when the sequence has more than one variant. Leave it empty to include all variants.
+    -   `Event types` — all types are selected by default. Keep at least one selected.
+    -   `Include email and reply text` — off by default. Turn it on to add the email body and the reply text to each row.
+4.  Confirm the export. The `Export events` button reads `Preparing export…` while Clay builds the file. Large exports can take a minute.
+
+If you stay on the page, the CSV downloads automatically when it's ready. If you leave the page, download the file from the `Exports` tab on your workspace homepage. The file stays available there for 24 hours. Sequence event exports aren't sent by email.
+
+Times in the export use your browser's time zone. That time zone also sets where the `Start date` and `End date` boundaries fall.
+
+### What's in the sequence events CSV
+
+Each row of the sequence events CSV is one event. The `Event type` column uses these labels: `Sent`, `Opened`, `Clicked`, `Replied`, `Bounced`, `Unsubscribed`, and `Category changed`.
+
+The following table lists the columns in a sequence events CSV, in order.
+
+| Column | What it contains |
+| --- | --- |
+| Event time | When the event happened, in your browser's time zone. The header names the time zone. |
+| Event type | One of the event type labels above. |
+| Sequence | The sequence name. |
+| Step | The sequence step the event belongs to. |
+| Variant | The A/B variant, if the sequence has more than one. |
+| Lead email | The lead's email address. |
+| Lead ID | Clay's ID for the lead. |
+| Sender mailbox | The email account that sent the email. |
+| Send ID | The ID of the individual email send. Every event tied to the same email shares a Send ID. |
+| Subject | The email's subject line. |
+| Reply category | The reply category, such as `Interested` or `Out of office`. See [Reply sentiment tagging](#reply-sentiment-tagging). |
+| Sentiment | Positive, Neutral, or Negative. |
+| Out of office | `Yes` or `No`, filled in for replies only. |
+| Bounce reason | Why the email bounced. |
+| Sender bounce | `Yes` or `No`, filled in for bounces only. |
+| Clicked URLs | The links the lead clicked. |
+| Email body | Only when `Include email and reply text` is on. |
+| Reply text | Only when `Include email and reply text` is on. |
+
+**Note:** The sequence events CSV has one row per occurrence, so a lead who opens the same email three times produces three `Opened` rows. To match the open and click counts on the `Analytics` tab, count unique `Send ID` values instead of rows.
+
+### Sequence event export limits
+
+-   **One sequence per export.** To report across sequences, export each one and combine the files.
+-   **Up to 1,000,000 rows per export.** If an export would be larger, Clay asks you to narrow the date range or remove event types before it starts.
+-   **Up to 3 exports in progress per workspace at a time.** Wait for one to finish before starting another.
+-   **No matching events.** If nothing matches your date range, variants, and event types, the export stops with `No events match these filters.` Widen the filters and try again.
+-   **Full event history.** A sequence event export isn't limited to the 10,000 most recent rows kept in the campaign events table, so it can include older events that have rolled out of that table.
+
+### Export sequence events from the Clay CLI or the global agent
+
+The same sequence event export is available outside the `Analytics` tab:
+
+-   **Clay CLI:** run `clay sequences events export start <sequence-id>`. Optional flags set the date range (`--start-date`, `--end-date` as `YYYY-MM-DD`), `--timezone` (an IANA time zone, `UTC` by default), `--event-types`, `--variant-id`, and `--include-content` for email and reply text. Add `--wait` and `--output <path>` to wait for the file and save it, or check on an export later with `clay sequences events export get <sequence-id> <export-id>`. See [Clay API & CLI](https://university.clay.com/docs/clay-api-cli).
+-   **Clay global agent:** ask the [global agent](https://university.clay.com/docs/global-agent) to export a sequence's events, and it returns a download link.
+
+Starting an export from the CLI or an agent may need your approval before it runs, depending on your workspace's agent approval settings.
 
 ## Workspace-wide analytics
 

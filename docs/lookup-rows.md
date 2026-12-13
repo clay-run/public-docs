@@ -322,7 +322,7 @@ Don't click **Exit Sandbox** before publishing if you want to keep your sandbox 
 
 ### **Replicating lookup columns in Clay Workflows**
 
-Clay Workflows (currently in beta) supports the same lookups you use in Clay tables. If you're rebuilding a table that uses Lookup Rows columns as a workflow, add each lookup as an Enrich node instead of a column:
+Clay Workflows supports the same lookups you use in Clay tables. If you're rebuilding a table that uses Lookup Rows columns as a workflow, add each lookup as an Enrich node instead of a column:
 
 1.  In the workflow editor, add an **Enrich** node.
 2.  In the Enrich node's search bar, type `lookup`.

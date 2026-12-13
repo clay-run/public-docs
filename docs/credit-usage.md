@@ -44,7 +44,7 @@ Filter any of the content on this page by:
 
 **Tip:** To review your credit usage for a specific past month, use `Custom range` in the `When` dropdown and enter that month's start and end dates. Workspace usage data is available going back to **December 18, 2024**. The workspace dashboard shows an aggregate total for the selected period — it does not automatically break the window down month-by-month. For a month-by-month graph of credit spend over time, open the [table credit usage dashboard](#understanding-table-specific-credit-usage) and use the Time view with monthly aggregation (table-level data is available from November 5th, 2025).
 
-**Note:** The Workbooks tab does not show per-user credit attribution — it groups spend by workbook or table, not by which team member ran the enrichments. If you need per-user credit tracking, see the **MCP** and **API** tabs, which attribute spend to individual users for those access methods.
+**Note:** The Workbooks tab groups credit usage by workbook or table. For per-user credit usage, see the **MCP** and **API** tabs.
 
 ### Understanding table-specific credit usage
 
@@ -86,6 +86,8 @@ All views allow you to download the data as a CSV for further analysis.
 
 ### Understanding workflow-specific credit usage
 
+On the **Workflows** tab, use **When**, **Integrations**, or **Owner**, then select **Apply filters** to narrow the workspace’s workflow spend.
+
 For a detailed breakdown of credit spend within a specific workflow, access the workflow credit usage dashboard from two places:
 
 _From the workspace credit dashboard:_
@@ -95,6 +97,8 @@ _From the workspace credit dashboard:_
 _From within the workflow editor (workspace admins only):_
 
 -   Click the workflow name in the topbar to open its dropdown menu, then select **Credit usage**.
+
+If a workflow starts from a web intent signal, find visitor identification spend in **Settings → Usage → Signals**. See [Web intent pricing](website-tracking.md#how-does-pricing-work).
 
 **Dashboard views:**
 
@@ -110,7 +114,7 @@ All views allow you to download the data as a CSV.
 
 **Note:** Workflow credit data is available from May 7, 2026. You'll see a notice about incomplete data if your selected time range begins before this date.
 
-**External API key costs:** When you use your own API key (such as an OpenAI or Anthropic key) in a workflow node, the dollar amount charged by that provider is billed directly by the provider and is not tracked in Clay's credit dashboard. Clay records the number of **Actions** consumed by your external key — not the dollar amount. To see your actual charges, check your provider's billing dashboard. To see which external API keys consumed Actions in Clay, go to **Settings → Usage → Integrations tab** and expand the relevant integration.
+**External API key costs:** When you use your own API key (such as an OpenAI or Anthropic key) in a workflow node, the dollar amount charged by that provider is billed directly by the provider and is not tracked in Clay's credit dashboard. To see your actual charges, check your provider's billing dashboard. AI runs on your own key don't consume Data Credits, so they appear in the **Settings → Usage → Integrations tab** (under **Artificial Intelligence**) only if they consumed Actions on your plan — and that tab never shows how many requests Clay sent to your provider. To find which workbooks and tables use a key, go to `Settings` → `Connections`, click the `…` menu next to the account, and select **View resources**. See [Tracing an unexpected bill from your own OpenAI or Anthropic key](/docs/actions-data-credits#tracing-an-unexpected-bill-from-your-own-openai-or-anthropic-key).
 
 ### Checking credit cost for a specific action on a row
 
@@ -132,18 +136,19 @@ Clay automatically monitors workspace credit spend and proactively notifies work
 
 ## **Credit usage breakdown**
 
-The credit usage dashboard is organized into tabs, each covering a different slice of your workspace spend. Use the `When` dropdown and `Apply filters` to scope each tab to a specific time period.
+The credit usage dashboard is organized into tabs, each covering a different slice of your workspace spend. Use the `When` dropdown and `Apply filters` to scope each tab to a specific time period. On plans that meter [Actions](actions-data-credits.md), **Overview** shows the Actions balance and the breakdown tabs include an **Actions used** column. Legacy plans show Data Credits.
 
 -   **Overview** — the default tab when you open `Settings → Usage`. Shows a chart of your workspace credits over time that includes all credit activity, including spend that isn't tied to a table (such as paid Audiences imports). See [Reading the Overview chart](#reading-the-overview-chart).
 -   **Workbooks** — shows credit spend broken down by folder, workbook, and table. Click the dropdown next to any folder or workbook to drill into its contents. Sort by `Name` or `Credits used`. Click `Export` to download a CSV for offline analysis.
--   **Workflows** — shows credit spend broken down by individual workflow. Expand any workflow row to see a node-by-node breakdown. Click the chart icon next to a workflow to open the workflow credit usage dashboard, which breaks down spend by time, by run, or by node. Sort by `Name` or `Credits used`. Click `Export` to download a CSV.
+-   **Functions** — shows spend by the function that performed the work. Nested functions appear separately. Open a function from its row to [find the results of a call](functions.md#where-can-i-find-function-results-from-the-cli-mcp-or-api).
+-   **Workflows** — shows credit spend broken down by individual workflow. Expand any workflow row to see a node-by-node breakdown. Archived workflows with spend in the selected period stay listed with an `Archived` badge. Click the chart icon next to a workflow to open the workflow credit usage dashboard, which breaks down spend by time, by run, or by node. Sort by `Name` or `Credits used`. Click `Export` to download a CSV.
 -   **Integrations** — shows credit spend grouped by integration across your entire workspace. Expand any integration row to see a breakdown by individual API key — useful when you have both Clay-managed and personal (BYOK) keys connected, or multiple keys for the same provider. If your workspace uses Audiences agent runs, credits for those runs appear as a **Clay Auto** row under the **AI** integration. Sort by `Name` or `Credits used`. Click `Export` to download a CSV.
--   **Signals** — shows credit spend broken down by individual signal. A totals row (`All Signals`) appears at the top, followed by a per-signal breakdown of `Credits used` and `Actions used`.
--   **MCP** — shows programmatic spend from team members who access Clay through ChatGPT or Claude, broken down by user. Expand any user row to see which Clay functions that user invoked via MCP and how many credits each consumed — the sub-row names match the function names configured for MCP access (see [MCP settings](/docs/mcp-settings)). Spend that cannot be attributed to a specific function appears as **Other**. Spend that can't be attributed to a specific user appears as `Unattributed`. For per-user credit limits and live usage tracking, see the `Agent users` table on the `Agent users` page in the homepage sidebar. The `Agent users` page is currently in beta and may not appear in every workspace — contact support if you don't see it.
--   **API** — shows programmatic spend from Clay's People & Company Search API and Exportly, broken down by user. Like MCP, unattributable spend appears as `Unattributed`. Credits from Routines API runs are not tracked here — those appear in the **Workbooks** tab, attributed to the function table that processed each run.
--   **Budgets** — shows credit spend broken down by budget. Visible only on workspaces with Credit Budgets enabled (currently in open beta for Enterprise customers). See [Credit Budgets](/docs/credit-spend-limits-faq#credit-budgets-open-beta) for details.
+-   **Signals** — shows credit spend broken down by individual signal. A totals row (`All Signals`) appears at the top, followed by a per-signal breakdown of `Credits used` and `Actions used`. Check this tab for spend from signals with no associated table, such as signals monitoring an Audiences segment. That spend has no table row in **Workbooks** or its CSV export. See [Signals](signals.md) for monitoring costs.
+-   **MCP** — shows programmatic spend from team members who access Clay through ChatGPT or Claude, broken down by user. Expand any user row to see which Clay functions that user invoked via MCP and how many credits each consumed — the sub-row names match the function names configured for MCP access (see [MCP settings](/docs/mcp-settings)). Spend that cannot be attributed to a specific function appears as **Other**. The `MCP total` row includes spend Clay couldn't attribute to an individual user. Hover over the info icon on that row to see the unattributed amount. For per-user credit limits and live usage tracking, see `Agent users` in the workspace sidebar.
+-   **API** — shows programmatic spend broken down by surface, with one row for each surface your workspace used — `API`, `CLI`, or `Chrome extension`. Frontier spend appears under `Chrome extension`. Click the caret next to a surface to expand it and see credits spent by each user (and actions used, on plans that show `Actions used`). Users who have since been removed from the workspace appear as `[Name] (removed)`, or `Former user · [user ID]` if their name is no longer available. Spend that can't be attributed to a specific user is included in the surface's total rather than listed as a separate row — hover the total to see how many credits had no attributed user (for example, from deleted accounts or older logs). Searching the API tab matches both surface names and user names, and sorting by `Credits used` sorts the user rows within each surface. Credits from Routines API runs started with a Clay API key appear in the `API` row.
+-   **Budgets** — shows credit spend broken down by budget. Available to members who can manage credit controls in Enterprise workspaces with [Credit budgets](credit-budgets.md) enabled.
 
-**Note:** The `Credits used` total on the **Workbooks** tab reflects only workbook and table activity. Credits consumed by Workflows, Signals, MCP, or API access appear on those respective tabs and are not included in the Workbooks total. Credits spent on paid Audiences imports aren't tied to a table either, so they don't appear in the Workbooks tab or its CSV export (see [Why don't my Audiences import credits show up in the Workbooks tab?](#why-dont-my-audiences-import-credits-show-up-in-the-workbooks-tab)). To see your complete workspace credit spend for a given period, review the totals across all relevant tabs, or use the **Overview** chart.
+**Note:** The `Credits used` total on the **Workbooks** tab includes spend attributed to workbook tables. Function tables have their own **Functions** view. Some charges appear in more than one tab. For example, a Routines API charge attributed to a function can appear in both **API** and **Functions**. Clay charges it once. Paid Audiences imports are tracked separately from table spend (see [Why don't my Audiences import credits show up in the Workbooks tab?](#why-dont-my-audiences-import-credits-show-up-in-the-workbooks-tab)). Use the **Overview** chart for the workspace-wide total.
 
 ### Reading the Overview chart
 
@@ -161,6 +166,10 @@ The Spend breakdown interval depends on the time range you select in the `When` 
 | 7 days or longer | Day |
 
 To find out how many credits were spent on a specific day, select that day with `Custom range` in the `When` dropdown, then switch the chart to **Spend breakdown** rather than reading the Balance line.
+
+### Reviewing MCP spend after a member leaves
+
+Historical MCP spend stays under the person’s user row, labeled `[Name] (removed)` or `Former user · [user ID]` if their name is unavailable. Expand the row to review the spend breakdown.
 
 ### What "Other" means under AI in the Integrations tab
 
@@ -191,6 +200,12 @@ Available on Enterprise plans. Clay continuously monitors workspace credit spend
 -   **Spike markers on usage graphs:** Each detected spike appears as a marker on the balance and spend breakdown graphs in the Usage dashboard. You can click through from the email to see exactly when the spike occurred and drill into what drove it. Past spike markers remain visible on the graphs so you can audit historical spend.
 
 If you receive an "Elevated Credit Usage Alert" email, go to `Settings → Usage` to review the spike marker on the graphs and identify which workbook, table, or integration was responsible for the unusual spend.
+
+## Reporting on credit usage
+
+Use the **Overview** chart for workspace-wide spend over a period. For downloadable breakdowns, use **Export** where available in the workspace Usage dashboard, or download a CSV from the **Time**, **Column**, or **Run** view in [table Usage history](#understanding-table-specific-credit-usage). For workflow step inputs, outputs, and credit usage, see [Workflows run history](workflows.md#testing-and-observability).
+
+To report how many rows you enriched, track processed rows separately. A row can spend credits in several columns or across multiple runs. A [table CSV](csv-import-overview.md#exporting-downloading-your-clay-table-as-csv) gives you the current cell values. For reporting over time, [capture processed records as they change](send-table-data.md#guide-tracking-enrichment-data-changes-over-time).
 
 ## Credit estimates before running
 

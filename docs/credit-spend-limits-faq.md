@@ -12,6 +12,8 @@ Answering questions about the credit spend limits feature.
 
 **Note:** This feature is only available for Enterprise Plan.
 
+For a monthly credit error in Claude or ChatGPT, check the [Agent users credit limit](https://university.clay.com/docs/mcp-settings#which-credit-limit-blocked-a-request).
+
 ## Who can set and manage credit limits?
 
 **Who can create and modify credit spend limits?**
@@ -25,6 +27,10 @@ No. To maintain clear governance, only Admins can set credit limits. If an Edito
 **How do limits apply to Viewers?**
 
 Since Viewers can't create workbooks, an Admin must create one on their behalf and set a spending limit for their use.
+
+**Can I cap workbook spend by user or workspace role?**
+
+Workbook credit limits apply to the workbook as a whole. Clay has no separate per-person or per-role cap for workbook usage. To cap several workbooks together, assign them to a shared [credit budget](credit-budgets.md). For usage billed to an individual through an AI tool, admins can [set a monthly credit limit in Agent users](mcp-settings.md#setting-credit-limits).
 
 ## What can have credit limits?
 
@@ -47,15 +53,9 @@ Credit limits aren't available for legacy tables created before the workbook arc
 
 **Can Admins set default limits for all workbooks?**
 
-Yes. Admins can set a workspace default limit so that every new workbook created will automatically have that limit upon creation. You can change or update this default at any time.
+Yes. A workspace default limit applies when a new workbook is created. Setting or changing the default leaves existing workbooks' limits as they are, including workbooks without a limit. Workflows do not inherit this default.
 
-To set a default limit:
-
-1.  Go to `Settings` → `Usage` → `Workbook limits` tab.
-2.  Click `Manage Default Limit`.
-3.  Set your desired default credit limit.
-
-Previously, admins had to manually set the limit for each individual workbook. With default limits, all new workbooks automatically inherit the workspace default limit, streamlining credit management across your workspace.
+To set a default limit, go to `Settings` → `Budgets` → `Resource limits`, click `Manage default limit`, and enter the new limit. This tab may be unavailable in your workspace. You can still set limits on individual workbooks as described below.
 
 **How do I set a limit on a single workbook?**
 
@@ -63,7 +63,7 @@ Workspace admins can set a credit limit on an individual workbook: open the work
 
 **Can limits be increased or decreased after they're set?**
 
-Yes. Admins can adjust limits up or down at any time for both workbooks and legacy tables.
+Yes. Admins can adjust workbook credit limits up or down at any time.
 
 **How long does a credit limit last?**
 
@@ -79,7 +79,7 @@ Limits don't automatically reset or reapply when billing cycles reset. Admins ma
 
 **Are limits set as a percentage or fixed number of credits?**
 
-Limits are set as a fixed number of credits rather than a percentage. This provides clearer control since credits don't reset, and all new workbooks are automatically assigned predetermined limits by the Admin.
+Set the limit as a fixed number of credits. When a workspace default is configured, newly created workbooks inherit that amount.
 
 **Do function calls count against a workbook's credit limit?**
 
@@ -115,6 +115,8 @@ It depends on whether the source itself consumes credits:
 
 So if you use a webhook to bring data into Clay (for example, from RB2B or another integration), new rows will keep flowing in even after the credit limit is hit. The enrichment steps on those rows won't run until credits are available again.
 
+For an Audiences signal that stops with **Credit balance too low**, see [Signals in Clay](signals.md#why-did-my-signal-stop-with-credit-balance-too-low).
+
 ## Notifications and communication
 
 **Who receives notifications when a workbook approaches or hits its limit?**
@@ -134,10 +136,10 @@ The notifications above are for workbook-level credit spend limits only — they
 
 To manually monitor your monthly credit balance at any time, go to **Settings → Usage**. The Usage Dashboard shows your remaining Data Credits and your current billing period end date. For a detailed breakdown of credit consumption, see [Credit usage](/docs/credit-usage).
 
-## Credit Budgets (open beta)
+## Credit budgets
 
 **What's the difference between credit spend limits and credit budgets?**
 
 **Credit spend limits** (covered in this guide) set workbook-level spending caps — admins define a maximum credit amount for each workbook, and all tables and campaigns within it share that cap.
 
-**Credit Budgets** is a related but separate feature currently in open beta for Enterprise customers. It lets admins create named budget pools, assign users or user groups to each budget, and associate workbooks, tables, and campaigns with a specific budget — providing more granular, shared credit governance as your organization scales Clay across multiple teams. To join the Credit Budgets open beta, contact your Growth Strategist.
+[Credit budgets](credit-budgets.md) are shared spending pools available on Enterprise. Admins can assign access to users and groups. Workbooks and workflows assigned to a budget draw from it.
