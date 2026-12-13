@@ -208,6 +208,13 @@ To fix:
 2.  Find Clay and disconnect it.
 3.  Go to [claude.com/connectors/clay](https://claude.com/connectors/clay) and complete the OAuth flow again.
 
+**Troubleshooting: Google blocks sign-in while connecting Clay to Claude**
+
+If Google shows `Error 403: access_denied` or says that `clay.com has not completed the Google verification process` during Clay sign-in, open the error details. Note the error code and the OAuth client ID, if shown.
+
+-   If the error is `admin_policy_enforced`, or your Google Workspace admin confirms a policy block, ask them to review the Clay sign-in client for your organizational unit in **API controls**. Retry the connector setup when your admin confirms access. See [Google's OAuth app access guidance](https://developers.google.com/identity/protocols/oauth2/production-readiness/overview).
+-   If the verification error persists after your admin checks the policy, contact Clay support with the error text and client ID so they can check the sign-in app.
+
 **Troubleshooting: No workspace to select on the "Authorize Claude" page, and the Authorize button is greyed out**
 
 When you connect Clay to Claude, Clay opens an **Authorize Claude** page that says "Please select the workspace you want to connect." The Clay workspace selector, labeled **Which workspace should Claude connect to?**, sits below the **This application will be able to:** permissions list, inside a scrollable area of the page. The **Deny** and **Authorize** buttons stay pinned at the bottom, so on smaller screens or at higher browser zoom levels the workspace selector can be hidden below the visible part of the page. The **Authorize** button stays greyed out until you select a workspace.
