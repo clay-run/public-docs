@@ -457,6 +457,12 @@ To call your Custom MCP Server from a table:
 
 The API key you entered for the Custom MCP Server connection is only the credential Clay uses to authenticate to your server. You also need a supported third-party model account connected in the **Account** dropdown for the Claygent itself.
 
+### Why is my custom MCP server rejecting authentication?
+
+If your server reports an invalid token or missing authorization header, open **Settings** → **Connections** and edit the **Custom MCP Server** connection. In **MCP API key**, enter the server's current API key or access token, save, and rerun your test. A saved key is sent in the `Authorization: Bearer` header. If the key field is empty, Clay sends no bearer token.
+
+The **Custom MCP Server** connection supports a bearer token or an unauthenticated endpoint. Connect an endpoint that accepts one of those methods. OAuth sign-in and custom authentication headers are unavailable for this connection type. If the provider offers a REST API, you can configure that separately with [HTTP API](http-api-integration-overview.md).
+
 ### Why does my Claygent show "Tools are not available for the selected model"?
 
 This message appears when you have a Clay parallel model (Neon, Argon, Helium, or similar) selected. These models don't support tool calling — including custom MCP servers, the "Find contacts and jobs" tool, and other tool-based features.
