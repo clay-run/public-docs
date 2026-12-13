@@ -135,6 +135,8 @@ When a workspace reaches a limit, the cell's details name the limit that was hit
 4.  Write a `Prompt`.
 5.  Choose your preferred dimensions and optionally add a reference image URL.
 
+Image generation columns do not show **Try on 5 rows**. To test a sample, save the column, select a few cells in that column, and right-click → **Run [N] cells**. See [running enrichments on specific rows](run-progress.md#running-enrichments-on-specific-rows).
+
 ### **Run settings**
 
 -   **Auto-update**
