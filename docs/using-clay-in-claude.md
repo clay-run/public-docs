@@ -105,6 +105,8 @@ Clay in Claude pulls from a subset of [Clay’s network of 200+ data providers](
 
 If you need additional data points or more advanced workflows, access the full Clay platform at [app.clay.com](http://app.clay.com) with your same account to unlock more powerful enrichment and workflow capabilities.
 
+If a custom research data point returns an answer without sources, review the claims before relying on them. Include a source requirement and a fallback in your request. For example, `Include a source URL for each claim. If you can’t verify a claim, leave it out. If you can’t verify any claims, return “No information found.”`
+
 **Can I search for companies?**
 
 Yes. Ask Claude to find companies by criteria like location, headcount, and industry. For example, `Find B2B SaaS companies in New York with 200–500 employees`. You can also ask about a specific company’s tech stack, funding, or hiring trends.
