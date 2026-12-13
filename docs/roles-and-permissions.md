@@ -164,6 +164,16 @@ If someone has yet to join the workspace, [invite them to the workspace](#add-wo
 
 **These settings control edit access only, not visibility.** All workspace members can see every workbook once they are invited to the workspace — there is no way to hide specific workbooks from specific users. If your goal is to prevent certain users from seeing a workbook entirely, that is not currently supported in Clay.
 
+### Manage workbook edit access for teams or folders
+
+Edit access is set one workbook at a time. Workbooks don't inherit folder permissions. When you create or move a workbook into a folder, set its edit access separately.
+
+In an Enterprise workspace with user groups enabled, [create a user group](https://university.clay.com/docs/user-groups) for each team. In each workbook you want the team to edit, set `Edit access` to `Admins and invited collaborators only` and add the group as a collaborator. Group membership changes also update access to the workbooks shared with that group. To grant access to an individual Viewer, add them directly as a collaborator.
+
+An admin or editor can create a workbook and add a Viewer who needs a place to build. The Viewer can then edit that workbook and create tables inside it.
+
+If [trusted domain access](https://university.clay.com/docs/trusted-domain-access) is enabled in your Enterprise workspace, an admin can choose Viewer as the default role for people who join through an allowed domain. For direct invitations, the inviter chooses the role.
+
 ## Related access controls
 
 Beyond roles, workspace admins have additional tools to control what users can do:
