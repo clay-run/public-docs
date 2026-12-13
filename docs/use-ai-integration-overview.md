@@ -165,6 +165,12 @@ While you don't need your own GPT, Claude, or Gemini API key to use the AI featu
 
 **Note:** Connecting your own OpenAI API key does not enable OpenAI's Batch API. Clay sends all AI column requests in real-time using the standard API — regardless of which account is connected. You will not get OpenAI's batch pricing (50% discount) or the extended processing window (up to 24 hours). If you need to process a large volume of data at batch pricing, the workaround is to export your data from Clay, run it through the OpenAI Batch API externally, then re-import the results.
 
+### What permissions does a restricted OpenAI key need?
+
+The key needs permission to create OpenAI chat completions so Clay can verify it. When the connection test has no model selected, Clay tries to list the models the key can access. Grant read access to the Models endpoint if you want Clay to pick from that list. If no supported model can be listed, Clay tests with GPT-4o.
+
+The connection test sends a small request and checks the token limit OpenAI returns for that model. A key can pass the test with a warning that runs may be slow. See [AI tokens](ai-tokens.md) for token limits.
+
 ### Connecting your own Amazon Bedrock account
 
 Enterprise workspaces can run Use AI and Claygent on models in their own Amazon Bedrock account. See [Connect Clay to Amazon Bedrock](connect-clay-to-amazon-bedrock.md) for setup steps, supported models, and billing.

@@ -29,7 +29,7 @@ When working with AI models, you'll encounter two types:
 
 ### ClayGent Web Research
 
--   **OpenAI**: Requires **Tier 2 or higher** (≥450,000 TPM)
+-   **OpenAI**: Clay’s connection test for web research requires at least **390,000 TPM** for the selected model. Check the model’s limit in your OpenAI project.
 -   **Anthropic**: Requires **Tier 4 or higher** (≥450,000 TPM)
 -   **Gemini**:
     -   Requires **Tier 2**, but only works with the **Gemini 2.0 Flash model**
