@@ -152,7 +152,7 @@ Credit pricing matches standard Clay plans. Claude serves as an alternative inte
 
 **Where can I track how many credits I've used through Clay in Claude?**
 
-Go to `Settings` → `Usage` → `MCP` tab. Your usage appears there, broken down by user — expand your row to see which Clay functions you ran and how many credits each consumed.
+If you have access to workspace usage in Clay, go to `Settings` → `Usage` → `MCP` and expand your row to see spend by Function. The Claude widget shows whether credits are available. For your remaining personal allowance, ask your workspace admin to check your usage and limit in `Agent users`.
 
 **Do I need to invoke Clay manually, or will Claude know to use it?**
 
@@ -252,3 +252,5 @@ For batch workflows like running an email-finder waterfall on a list of companie
 **How does my admin control my credit limit?**
 
 Your workspace admin can set a default credit limit for all reps, or a per-user override, from the `Agent users` page (currently in beta). If you hit your limit, further enrichments will be blocked until the monthly reset on the 1st of each month at midnight UTC. Contact your admin to have your limit adjusted.
+
+An assigned credit budget or an exhausted workspace balance can also block paid MCP activity. [MCP credit limits](https://university.clay.com/docs/mcp-settings) explains how to tell which limit was reached.
