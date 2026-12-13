@@ -10,7 +10,17 @@ Comparing legacy plans to our new plans
 
 In March 2026, Clay introduced a new pricing model to give you more flexibility and value. The new model uses two simple usage meters: **Actions** (measures platform usage of enrichments and GTM execution) and **Data credits** (for accessing data from our marketplace).
 
-**What this means for you:** If you're on and choose to stay on your legacy plan, you'll keep your familiar pricing and all the features you have today. However, you won't have access to new features and integrations that we build going forward.
+**What this means for you:** You can stay on your legacy plan and keep its pricing. Some features introduced on modern plans are also available to eligible legacy workspaces.
+
+## Modern features on legacy plans
+
+Feature access on legacy Starter, Explorer, and Pro depends on your plan and workspace. Legacy Enterprise has separate plan terms.
+
+-   **Audiences:** With legacy access enabled, Starter and Explorer get Launch-level Audiences access. Pro gets Growth-level Audiences access, including daily CRM and data warehouse syncs for up to 250,000 synced records.
+-   **Sequencer:** Workspaces with legacy Audiences access can run campaigns from Audiences. Table-based campaigns follow the workspace's underlying legacy plan.
+-   **Workflows:** See [which plans include Workflows](workflow-faqs.md#which-plans-include-workflows) for access and plan limits.
+
+The [Clay API and CLI](clay-api-cli.md#plan-availability-and-limits) use the feature access of your workspace. For example, a workflow you run through the CLI depends on the same Workflows access as a run in the app.
 
 ## **Key differences between legacy and modern plans**
 
@@ -35,10 +45,10 @@ The table below compares feature availability between legacy plans and modern pl
 
 | Feature Category | Legacy Plans | Modern Plans |
 | --- | --- | --- |
-| New Features (post-Feb 2026) | ❌ Not available | ✅ Available |
-| Ads (Clay Ads) | ❌ Not available | ✅ Growth and Enterprise (unlimited segment-based ad syncs) |
+| New Features (post-Feb 2026) | Selected features on [eligible legacy plans](#modern-features-on-legacy-plans) | Access varies by plan |
+| Ads (Clay Ads) | Legacy Enterprise only, per plan terms | ✅ Growth and Enterprise (unlimited segment-based ad syncs) |
 | New Integrations | ❌ Future integrations blocked | ✅ All new integrations |
-| Advanced Orchestration | Current features only | ✅ New releases prioritized |
+| Advanced Orchestration | [Workflows access varies by plan and workspace](workflow-faqs.md#which-plans-include-workflows) | ✅ New releases prioritized |
 | Functions (Repeatable Workflows) | ✅ Available | ✅ Available |
 | HTTP API | Explorer+ | Growth+ |
 | CRM Integrations | Pro+ | Growth+ |
@@ -104,7 +114,7 @@ Legacy plans will be supported for the foreseeable future with bug fixes, securi
 
 **Can legacy customers get new features if they pay extra?**
 
-No. New features (Ads, new integrations, advanced orchestration) are only available on modern plans. Legacy customers must migrate to modern plans to access them.
+Some [modern features](#modern-features-on-legacy-plans) are included for eligible legacy workspaces. Access to other features depends on your subscription. See [current plans](https://www.clay.com/pricing) for feature availability by plan.
 
 **What happens if a legacy customer changes their plan?**
 
@@ -125,7 +135,7 @@ Here is a breakdown of what you gain, lose, and what changes when migrating from
 
 **Features you will gain:**
 
-- **Access to all new Clay features:** Modern plans receive new features and integrations going forward; legacy plans do not.
+- **Audiences and Sequencer:** Launch includes Audiences and campaigns from Audiences. If your workspace already has [legacy access](#modern-features-on-legacy-plans), compare the features available on each plan before switching.
 - **~50% cheaper enrichments:** Data from 70+ providers costs approximately 50% less on modern plans, so your credits go further.
 - **Better credit top-up pricing:** One-time credit top-ups cost a 30% premium on modern plans, compared to 50% on your current Explorer (Legacy) plan.
 - **Better annual discount:** Annual plans on modern plans carry a 20% discount, compared to 10% on Explorer (Legacy).
@@ -169,7 +179,7 @@ If you're on Explorer (Legacy) and considering a move to Enterprise, here is a s
 -   **Web intent signals** — access website visitor activity data
 -   **CRM integrations** — connect to Salesforce, HubSpot, Marketo, and other CRMs
 -   **Data warehouse connections** — sync with Snowflake and other data warehouses
--   **Audiences** — build and sync contact and account segments to CRMs and ad platforms
+-   **Audiences** — Enterprise adds CRM and data warehouse syncs and lets you send segments to ad platforms. Explorer can build segments when [legacy Audiences access](#modern-features-on-legacy-plans) is enabled.
 -   **SSO and advanced user group controls (RBAC)**
 -   **Workbook-level credit budgets**
 -   **Ads platform syncs**
