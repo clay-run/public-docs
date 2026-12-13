@@ -159,7 +159,11 @@ By default, Use AI uses the Clay-managed account, though you can select other ac
 While you don't need your own GPT, Claude, or Gemini API key to use the AI features, having one may reduce costs.
 
 1.  Select the desired `Model` from the dropdown.
-2.  Click on the `Account` dropdown and click `+ Add account`.
+2.  Open `Account` and select a compatible connection. If you need to add your key, click `+ Add account` or add the provider's API-key connection under `Settings` → `Connections`.
+
+For OpenAI and Anthropic models, use an API-key connection for the selected provider. Clay Parallel models such as Neon and Argon use Clay's managed account, so there is no provider key to select.
+
+Adding a key under `Settings` → `Connections` makes it available for selection. To switch an existing column to your key, edit the column, choose the connection in `Account`, and save.
 
 **Note:** The credit amounts displayed next to models in the model selection dropdown are Clay-managed pricing estimates. They appear regardless of which account you have configured — they will not be charged to your Clay balance when your own API key is active. With your own key selected, model usage is billed directly through your provider (Google, OpenAI, or Anthropic), not from your Clay Data Credits. **Action costs** (1 per AI run) are still consumed from your Clay balance even when using your own key.
 
