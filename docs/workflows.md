@@ -68,7 +68,7 @@ Some triggers depend on your plan. `Webhook`, `Segment`, and `Sequencer activity
 -   `None`, `Manual` — you click `Run workflow` and supply the input, so the trigger needs a defined input schema before a manual run becomes available. Best for testing on one record or a small batch while you build. This is also the trigger behind a workflow called from the CLI or from a Clay table.
 -   `Segment`, `On event` — one run per record that enters an audience segment by default. Choose **Leaves** under **Run when a record** to run on exits. Clay detects membership changes when the segment refreshes, so edits to a record that stays in the segment don't start a run. To act on a signal, build a segment where that signal is true and use **Enters**. See [Connecting a workflow to a segment](https://university.clay.com/docs/audiences#connecting-a-workflow-to-a-segment).
 -   `Segment`, `Scheduled` — reruns the workflow for every member of a segment on a schedule you set. Best for recurring passes over a whole segment, like a nightly re-score.
--   `None`, `Scheduled` — runs on a recurring schedule that isn't tied to a segment. Best for a standalone job, like a daily digest.
+-   `None`, `Scheduled` — starts one run each time the schedule fires, without a segment. Best for a standalone job, like a daily digest.
 -   `Webhook` — Clay generates a URL, and each POST to it becomes a run. Best when the event starts outside Clay, like a form submission. Define the payload by pasting a sample JSON body or a cURL command and Clay infers the input schema, then copy the URL and a ready-made cURL from the trigger card.
 -   `Sequencer activity` — one run per email event from your Clay sequences. Under `Email events`, choose at least one of `Email sent`, `Email opened`, `Link clicked`, `Replied`, `Email bounced`, or `Unsubscribed` (all are selected by default), then choose a single sequence or `All sequences`. Only draft, active, or paused sequences that enroll leads from an audience appear in the list; if none do, add an audience to a sequence first. Best for reacting to what a lead did, like routing a reply to a rep. Sequencer activity is in beta: if the trigger doesn't start runs when your sequence has activity, contact support to turn it on for your workspace.
 -   `CSV` — a run for each row of a file you upload. Best for a one-off list you want to push through a workflow you already have.
@@ -373,6 +373,12 @@ Most cost sits in the enrichment and Claygent steps, and a few habits keep it in
 -   Map an action's parameters yourself so the step doesn't need a model call to fill them in.
 -   Leave a Claygent on `Auto` so simple tasks run on cheaper models and the strongest ones are saved for complex reasoning.
 -   Prune as you go. Graphs collect steps over time, and unreachable ones still add clutter and cost.
+
+### How workflow run limits work
+
+The 100-run allowance is a lifetime total for each workflow. Successful and in-progress runs subject to the limit use the allowance. Failed and canceled runs release that capacity. Deleting runs or publishing a new version keeps the count. Duplicating a workflow creates a separate workflow with its own allowance.
+
+The [trigger](#triggers) determines how many runs are requested. For example, a scheduled pass over a segment of 500 records requests 500 runs. On the Free plan, run history shows activity from the last 30 days. The 100-run allowance still counts eligible older runs.
 
 ### Capping a workflow's spend
 
