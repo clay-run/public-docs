@@ -394,6 +394,14 @@ Add a **HubSpot → Create association** column:
 
 **Note:** The **From Object ID** and **To Object ID** fields appear only after you have selected both object types and an association type.
 
+### How can I track which HubSpot records Clay enriched?
+
+Create a writable custom property in HubSpot, such as a checkbox named **Clay Enriched**. In Clay, use **HubSpot → Update object** and map the HubSpot record ID from your import or lookup to **HubSpot Object ID**. Map the checkbox to `true` and use **Run settings → Only run if** to require the enrichment values you want before writing. See [Conditional runs](conditional-runs.md#running-a-downstream-action-only-after-all-upstream-columns-have-finished).
+
+-   **Track partial enrichment:** Create a number property and map a Formula column that counts populated fields. For example, for two text fields use `[{{Field 1}}, {{Field 2}}].filter(value => value != null && value !== "").length`. Type `/` to insert your columns. To set **Clay Enriched** only when both fields have values, map the checkbox to a formula that checks whether the count is 2.
+-   **Track when the enrichment ran:** Map a formula to a custom HubSpot date or datetime property. Use `moment().toISOString()` for a timestamp, or `moment.utc().format("YYYY-MM-DD")` if the property is date-only. This stores the time or date when the formula last evaluated. See [Formulas](formula-generator.md#how-do-i-use-todays-date-in-a-formula) and [HubSpot property formats](https://developers.hubspot.com/docs/api-reference/legacy/crm/properties/guide).
+-   **Use the status downstream:** Filter a HubSpot view or segment on **Clay Enriched**. If HubSpot syncs to Salesforce, you can use an active [Salesforce inclusion segment](https://knowledge.hubspot.com/salesforce/create-a-salesforce-inclusion-list) based on the flag to control which HubSpot records are eligible for that sync.
+
 ### Is there a single "Create or Update" action for HubSpot contacts or companies?
 
 No — Clay does not have a customer-facing "Create or Update" (upsert) action for HubSpot. To create new records and update existing ones in the same run, use three separate columns:
