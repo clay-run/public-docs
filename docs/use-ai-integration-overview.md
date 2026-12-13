@@ -386,7 +386,9 @@ If a Use AI or Claygent column completes without error — and the cell shows a 
 
 ### Cells showing "This request exceeds your budget limit" (Clay Credit Budget)
 
-For Use AI columns using variable-priced models with Clay's managed account, a **Clay Credit Budget** setting appears in the column configuration. The Clay Credit Budget sets the maximum number of Clay credits that a single row can spend.
+In a Use AI column, open **Edit column** → **Configure** and look below the prompt settings for **Clay Credit Budget**. Use the **Create or modify content** use case and a Clay-managed account. The field is editable for models that support credit budgeting. When it's disabled, the editor says **"Credit budgeting is not available for this model."**
+
+The Clay Credit Budget sets the maximum number of Clay credits that a single row can spend. The minimum editable budget is the model's base cost, and you can change it in half-credit increments.
 
 Before running each row, Clay estimates the row's cost from the length of your prompt, including the column values you insert into it. If the estimated cost is higher than the Clay Credit Budget, the row does not run and the cell shows an error like this one:
 
@@ -406,7 +408,7 @@ To fix the "exceeds your budget limit" error:
 
 You are only charged the actual cost per run; the Clay Credit Budget is a ceiling, not a prepaid amount. If you'd rather keep each row at the model's base cost, shorten the prompt or insert fewer columns, or switch to a model that doesn't use variable pricing.
 
-**Note:** The Clay Credit Budget only applies to expensive variable-priced models when using Clay's managed account. Users who connect their own API key are billed directly by the AI provider and this cap does not apply.
+**Note:** This limit is unavailable for **Web research (Claygent)** and when using your own API key.
 
 ### Cells showing "Invalid credentials: API key is missing"
 
