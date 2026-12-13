@@ -232,6 +232,12 @@ It depends on how the function is set up. By default, Claude does not have acces
 
 If you click `Open in Clay`, a table is created in your Clay workspace. For one-off operations — like finding a single contact's email — a table is not created by default.
 
+**Can the Clay connector read existing tables or build workflows?**
+
+The connector can run Functions and workflows that your ops team has shared. It has no built-in tools for reading existing Clay tables, adding columns, or building workflows.
+
+Use the [Clay Agent Plugin](https://university.clay.com/docs/clay-api-cli) in Claude Code to build workflows. If your workspace has CLI table-read access, you can use the CLI to read rows in an existing table. Find the table ID after `/tables/` in the Clay URL. For structured queries, see the [table query guide](https://developers.clay.com/tables). Structured queries require Enterprise API table sync and a table enabled for API access.
+
 **Can Clay in Claude write to or add rows to my existing Clay tables?**
 
 Not natively. The Clay connector is designed for finding new contacts and companies, enriching them, and drafting outreach — all within the conversation. It doesn't have a built-in action to push rows into a table you've already built in your Clay workspace.
