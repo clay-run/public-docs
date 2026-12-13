@@ -149,4 +149,4 @@ No. Groups are flat lists with no hierarchy or nesting.
 
 **Can I bulk-create groups from a CSV?**
 
-Not currently. Groups must be created individually through `Settings` → `Teams` → `Groups` tab.
+Create groups individually in `Settings` → `Team` → `Groups`. To add several invitees to an existing group during a CSV upload, [select the invitees and use the header's `Groups` dropdown](https://university.clay.com/docs/roles-and-permissions#assign-roles-groups-and-budgets-to-several-invitees-at-once).
