@@ -115,6 +115,10 @@ No. The CLI builds logic via Workflows, not tables. The [structured table query 
 
 Yes. You can build workflows from the CLI and the Plugin, and they run like any other workflow in your workspace.
 
+### Can I edit a function through the Clay CLI?
+
+Use `clay functions list` and `clay functions get` to inspect functions. Create and edit table functions in the Function Editor in Clay. If your workspace has [workflow functions](workflows.md#workflow-functions) enabled and you have edit access, use `clay workflows nodes` commands to edit the steps of the workflow that backs the function.
+
 ### Are credit budgets available via the developer platform?
 
 If credit budgets are enabled in your workspace and you can use more than one, the consent screen for `clay login` lets you [choose a budget for usage billed to you](credit-budgets.md#choosing-a-budget-when-you-connect-an-external-tool). For workflows, use `--budget-id` with `clay workflows create` or `clay workflows update` to set the workflow's own budget. The **Runs** view in Workflows shows run-level credit and Action consumption.
