@@ -98,9 +98,9 @@ The `Enroll in sequence` node identifies each lead by an `Entity ID` from Audien
 
 **Launching a draft sequence when you publish the workflow:** With `Add person to sequence`, you don't have to launch the sequence before publishing the workflow. When the workflow you're publishing has an `Add person to sequence` node pointing at a campaign that's still a draft, the publish dialog shows a `Launch sequence after publishing` checkbox (`Launch sequences after publishing` when there's more than one draft campaign). The checkbox is unchecked by default, and it doesn't appear when none of the campaigns are drafts.
 
--   **Checked** — once the publish completes, Clay launches each of those draft campaigns.
--   **Unchecked** — the workflow publishes and the campaigns stay drafts.
--   **If a campaign fails to launch** — the workflow stays published. The dialog switches to `Workflow published` and lists each campaign that didn't launch, with the reason and a link to the campaign so you can launch it from its own page.
+-   **Checked** — once the publish completes, Clay launches each of those draft sequences.
+-   **Unchecked** — the workflow publishes and the sequences stay drafts.
+-   **If a sequence fails to launch** — the workflow stays published. The dialog switches to `Workflow published` and lists each sequence that didn't launch, with the reason and a link to the sequence so you can launch it from its own page.
 
 The node reports its outcome back into the workflow, so you can branch on it. Re-running it for someone already in that campaign is safe: it reports them as already enrolled instead of enrolling them twice.
 
