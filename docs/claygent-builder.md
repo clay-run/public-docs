@@ -225,7 +225,7 @@ Once you're happy with the output:
 1.  Go to any table and add an AI column.
 2.  Under Claygent options, select `Saved Claygents`.
 3.  Select the agent you just built.
-4.  Variables automatically map to your table columns.
+4.  Clay suggests column mappings for the agent’s inputs. Review [the input mappings](#how-do-i-turn-off-ai-input-mapping-suggestions-on-my-claygent-column) before you run.
 5.  Save and run.
 
 You can also deploy directly from Claygent builder:
@@ -489,6 +489,8 @@ The same rule applies to other providers. GPT models need an OpenAI account (for
 There's no setting to turn off AI input mapping suggestions on a Claygent column. When you add a new Claygent column to a table, the **Map agent inputs** section ("Connect table columns to the agent's inputs") automatically uses AI to suggest which table column feeds each of the agent's inputs. You can also request new suggestions at any time by clicking **Suggest input mappings with AI**.
 
 Automatic input mapping suggestions run only once, when you first create the Claygent column. Reopening the settings of an existing Claygent column doesn't re-run them, so the mappings you saved are kept.
+
+If the agent uses the wrong value or returns empty output, compare the source column shown for each input with the value in the affected row. Correct any mapping that points to the wrong column.
 
 To change an input mapping the AI suggested:
 
