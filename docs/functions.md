@@ -51,6 +51,8 @@ Creating a new custom function from scratch is available on paid plans, includin
 
 **Create a function by duplicating an existing one:** To make a second version of a function you already have (for example, the same enrichment logic with different formulas or a different destination), duplicate it instead of starting from scratch. See [How do I duplicate a function within my workspace?](#how-do-i-duplicate-a-function-within-my-workspace).
 
+To install a prebuilt function maintained by Clay, see [Adding a managed function](https://university.clay.com/docs/managed-functions#adding-a-managed-function). The browse filter starts by showing functions that have yet to be added to your workspace.
+
 ## Calling a function from a table
 
 1.  Open any table where you want to run the enrichment.
