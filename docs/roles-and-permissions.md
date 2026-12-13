@@ -98,8 +98,14 @@ To invite a new member to your workspace:
 
 -   Go to `Settings` → `Team`.
 -   Click the `Invite` button, enter the email address of the person you want to invite, then press **Enter** (or type a comma) to confirm it. You can add multiple addresses this way.
--   Select the appropriate role from the dropdown and click `Send invites`.
--   The invited person will receive an email to join the workspace with the specified role.
+-   Choose a `Role` in each invitee's row and click the send button, for example `Send 3 invites`.
+-   Each invitee receives an email to join the workspace with the chosen role.
+
+### Assign roles, groups, and budgets to several invitees at once
+
+On the `Invite` tab or the CSV review step, use the checkboxes to select invitees. To select everyone, check the header checkbox before selecting individual rows.
+
+Use the header dropdowns to set a `Role` or change `Groups` and `Budgets` for the selected invitees. The `Groups` dropdown appears when user groups are enabled. The `Budgets` dropdown requires credit budgets and permission to manage credit controls. You can still change assignments in individual rows. To remove the selected people from the invite list before sending, click the `X` in the header.
 
 ### **Invite members from a CSV file**
 
@@ -109,7 +115,7 @@ Workspace admins can invite up to 1,000 people at once by uploading a CSV file, 
 2.  In the `Invite members` window, switch from the `Invite` tab to the `Upload CSV` tab.
 3.  Upload a `.csv` file. The file must be under 1 MB and contain at most 1,000 rows. A header row is optional — Clay detects it automatically.
 4.  Choose the column that contains email addresses. Clay pre-selects the column with the most email addresses and shows example values. Click `Continue`.
-5.  Review the invite list. Set a role for each person, or use the `Apply to all` row to set the same role for everyone. If user groups or credit budgets are enabled for your workspace, you can assign those here too.
+5.  Review the invite list and assign a role to each person. To make changes for several invitees at once, [select their rows and use the header dropdowns](#assign-roles-groups-and-budgets-to-several-invitees-at-once).
 6.  Click `Send invites` (the button shows the number of invites, for example `Send 47 invites`). A progress counter shows how many have been sent.
 
 **Which rows a CSV invite skips:** On the review step, Clay leaves out invalid email addresses, duplicates, people who are already in your workspace, your own email, and any email that isn't on your own email domain. A summary line shows how many rows were skipped and why.

@@ -62,15 +62,7 @@ By default, workspace access in Clay is invitation-only. When a new user signs u
 
 **If an invited teammate has already landed in a personal workspace:** See [how to recover access to the company workspace](./workspace-administration-documentation.md#add-a-team-member-to-your-workspace).
 
-To invite a new member to your workspace:
-
--   Go to `Settings` > `Team`.
--   Click the `Invite` button in the top-right corner.
--   Enter the email address of the person you want to invite, then press **Enter** (or type a comma) to confirm it. You can add multiple addresses this way.
--   Select the appropriate role (Editor or Admin) from the dropdown.
--   Click `Send invites`.
-
-The invited person will receive an email to join the workspace with the specified role. The person will appear in your team list with a **Pending** status until they accept.
+In `Settings` → `Team`, click `Invite`. See [Add workspace members](https://university.clay.com/docs/roles-and-permissions#add-workspace-members) for typed and CSV invitations and how to assign roles, groups, or budgets. Members appear as **Pending** until they accept the invite.
 
 **If the invitee sees the error "This invite was sent to a different email address"**
 

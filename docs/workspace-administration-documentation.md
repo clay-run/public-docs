@@ -187,15 +187,7 @@ Clay offers three user roles with different permission levels to help manage you
 
 ## **Add a team member to your workspace**
 
-To invite a new member to your workspace:
-
--   Go to `Settings` > `Team`.
--   Click the `+ Invite` button in the top-right corner.
--   Enter the email address of the person you want to invite.
--   Select the appropriate role (Editor or Admin) from the dropdown.
--   Click `Send invite`.
-
-The invited person will receive an email to join the workspace with the specified role.
+In `Settings` → `Team`, click `Invite`. See [Add workspace members](https://university.clay.com/docs/roles-and-permissions#add-workspace-members) for typed and CSV invitations and how to assign roles, groups, or budgets.
 
 With single sign-on (SSO), a first sign-in can create a Clay account. Workspace access is separate. For manual invitations, assign the Clay app to each user in your identity provider if required, then ask them to open the email invite and sign in with the address you invited. Enterprise workspaces can also use [Trusted domain access](https://university.clay.com/docs/trusted-domain-access) for eligible teammates to join, or [SCIM provisioning](https://university.clay.com/docs/scim-provisioning) to sync workspace membership.
 
