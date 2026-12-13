@@ -61,6 +61,8 @@ Viewers can be granted Editor access to specific tables or workbooks, or added a
 2.  Under `Access permissions`, change `Edit access` to `Admins and invited collaborators only`.
 3.  Click `+ Add collaborator` and select the Viewer.
 
+If you get a workspace access error when using a search source, see [troubleshoot Find People and Find Companies](https://university.clay.com/docs/finding-companies-and-people-in-clay#troubleshooting).
+
 ### Do Viewers use credits?
 
 Adding a Viewer to your workspace doesn't use any credits. By default, a Viewer can't spend credits in the Clay web app: Viewers can't create tables or workbooks, and they can't run enrichments or actions in tables owned by other workspace members.
