@@ -339,6 +339,10 @@ After running your Find Jobs search, add a **Lookup single row in other table** 
 
 ## Troubleshooting
 
+### A Viewer sees “You do not have the proper access to this workspace”
+
+If you're a Viewer and see this message when using **Find People** or **Find Companies**, check whether you're creating a new standalone table. That requires workspace-level creation permission. An admin or editor can create the standalone table. If you need to build inside a workbook, ask an admin or the workbook owner to give you edit access to that workbook. To add a source to an existing table, you need edit access to the destination table. See [Roles and permissions](https://university.clay.com/docs/roles-and-permissions#granting-viewers-additional-access).
+
 ### Find People returns fewer results than expected
 
 Clay uses stored snapshot data rather than live LinkedIn search, so results will never be a perfect mirror of what LinkedIn shows on a company's people page. Common causes:
