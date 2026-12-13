@@ -371,6 +371,12 @@ When selecting a third-party model in Claygent, the **Account** dropdown in your
 
 **Note:** The **Account** dropdown and the option to use your own API key are available in both **table columns** and **Workflow Claygent nodes**. In a Workflow, the account selection is in the step's configuration panel — click the Claygent step node in the workflow canvas to open it. The **Select [provider] account** dropdown (for example, **Select OpenAI account**) appears there. This is a separate panel from the Claygent Builder's Configuration panel, which shows Model, Inputs, Outputs, Skills, and Tools but does not include account selection. After connecting your own API key in a Workflow Claygent node, run a single test record before processing all your contacts to confirm the credit spend shows 0 Data Credits per row.
 
+### Does Claygent cache Anthropic prompts?
+
+Clay adds Anthropic prompt-cache markers on its managed Claygent account so eligible runs can reuse parts of the prompt. With your own Anthropic key, Claygent skips those managed-account cache markers. Caching depends on Anthropic's API and the request it receives.
+
+Prompt caching and batch processing are separate. See [connecting your own API keys](use-ai-integration-overview.md#connecting-your-own-api-keys) for how Use AI sends requests.
+
 ### Can I test different models without changing my prompt?
 
 Yes. Switch models in the configuration panel and rerun tests to compare output quality across different AI models.
