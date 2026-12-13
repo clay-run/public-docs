@@ -265,6 +265,8 @@ If rerunning the AI column for that row continues to return incorrect results an
 
 ### Cells showing "Some inputs missing"
 
+See [how to find the blank input in cell details](run-progress.md#troubleshooting-cells-showing-some-inputs-missing).
+
 When a cell shows **"Some inputs missing"**, one or more column references in your prompt are marked as required but the underlying column is blank for that row. The cell will not run for affected rows.
 
 There are two ways to resolve this:

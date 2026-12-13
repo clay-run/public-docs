@@ -357,6 +357,8 @@ When a cell shows **"Some inputs missing"**, a required input token in the colum
 
 Despite being a "stopped before running" state, these rows are classified as Failed (🔴) and appear in filtered views of errored rows. This is expected behavior: the status indicates the column could not proceed, not that an enrichment failed.
 
+Open an affected cell to see which required input is blank. If the cell has several missing inputs, check the column mapping and the row values for the other required inputs too.
+
 **To resolve rows showing "Some inputs missing":**
 
 -   **Make the input optional.** Open the column settings and find the input field that is blank for those rows. Turn off its **Required to run** toggle. The column will run for all rows; for rows where that input is blank, the column proceeds without it.

@@ -513,6 +513,8 @@ Toggle **Required input** back on if you want the Claygent to skip rows where th
 
 ### Why is my Claygent column showing "Some inputs missing"?
 
+See [how to find the blank input in cell details](run-progress.md#troubleshooting-cells-showing-some-inputs-missing).
+
 When a Claygent cell shows **"Some inputs missing"**, one or more inputs in the **#INPUTS#** section of your column are marked as required but the referenced column is blank for that row. The cell will not run for affected rows.
 
 There are two ways to resolve this:
