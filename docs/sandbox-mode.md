@@ -105,9 +105,9 @@ If your table sends a field that the published workflow version doesn't use, the
 
 ### Can a table's Invoke workflow column run the draft version of a workflow?
 
-No. A table's **Invoke workflow** column always runs the currently published version of the workflow. There's no setting to point a table column — or any other trigger outside the workflow editor, such as a webhook, schedule, or segment — at a draft.
+For an ordinary workflow that has never been published, a **Run workflow** column in a regular table can run its current draft. Once that table trigger is published with the workflow, the column runs the published version.
 
-The only way to run a draft workflow without publishing it is from inside the workflow editor: start a manual run from the editor, or hover a node and click its run button to test that one step.
+To test unpublished edits to a published workflow, start a manual run in the workflow editor, test an individual step, or use a separate test copy as described below.
 
 ### How do I test a new workflow version with new inputs from a test table?
 
