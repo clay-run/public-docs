@@ -195,6 +195,8 @@ When your standard free trial ends, your workspace automatically moves to the Fr
 
 You can track both actions and data credits usage in `Usage`, which you can access from the `Settings` menu in the app. You can also track usage at the table level via `Table history`.
 
+People and company search results from the Public API and CLI count toward a shared workspace limit, separate from Actions and Data Credits. See [how to check your search usage](clay-api-cli.md#checking-your-search-usage).
+
 ### Does Clay charge for seats?
 
 Clay plans include unlimited seats. See [pricing](https://www.clay.com/pricing) for current plan and usage allowances.
