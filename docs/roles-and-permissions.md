@@ -82,6 +82,7 @@ The sales rep role is designed for team members who need to set up email account
 -   Look up company and contact information on demand through their AI tool
 -   Call Functions built centrally by Ops teams (for example, "find LinkedIn from email" or "generate outbound messages")
 -   Run Ops-built workflows directly from their AI chat interface
+-   Search for people and companies if their Reps workspace shows `Prospect`. Open `Prospect` and click `Search people and companies`. To find contacts at companies in the results, select the companies and click `Find people`.
 
 **They cannot:**
 
