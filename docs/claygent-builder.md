@@ -602,6 +602,12 @@ These are two distinct configuration errors that can appear on a Claygent column
 
 **If the column remains broken after these fixes:** Copy your corrected prompt and schema, then recreate the column from scratch — a column with persistent settings errors cannot always be repaired in place. See the FAQ entry above, **My Claygent columns are showing an error or returning blank results**, for step-by-step instructions on recreating a column.
 
+### Why is my Claygent prompt or output schema over the character limit?
+
+Clay Parallel models support up to **15,000 characters** for the serialized output schema and up to **25,000 characters** for the prompt and schema together. The combined limit includes values filled in from input columns for that row and any skill text included in the request.
+
+If a row exceeds the limit, shorten the prompt or skill instructions, pass shorter input values, or simplify the schema by removing unused fields and shortening descriptions. You can also choose another model that fits the task.
+
 ### My object inputs show "Success" in the test panel instead of their actual content — is that normal?
 
 Yes, this is expected. When a Claygent variable is connected to an object value — such as a JSON enrichment payload or a structured data column — the test panel input preview shows **"✅ Success"** rather than rendering the full object contents. This is a known display limitation; your agent receives and processes the complete object data correctly.
