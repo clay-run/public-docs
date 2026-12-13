@@ -90,6 +90,14 @@ No. Legacy plan subscriptions are closed to new and returning subscribers as of 
 
 Compare your current subscription price and billing interval with the options on the [pricing page](https://www.clay.com/pricing). If your legacy plan costs less than the modern option you need, keeping it preserves your current subscription price. A move to a modern plan is permanent.
 
+**How do I estimate usage before moving to a modern plan?**
+
+Modern plans meter Actions and Data Credits separately. Estimate each from the work you expect to do. Your legacy credit total alone can't tell you how many Actions or Data Credits you'll need.
+
+1.  Open `Settings` → `Usage` to review your recent credit use. Use the volume of your typical enrichments and other billable work to estimate your future usage.
+2.  Use the [Clay Pricing Calculator](https://www.clay.com/pricing-calculator) to estimate both allowances. The [Actions & Data Credits guide](actions-data-credits.md#understanding-actions) explains what uses each meter.
+3.  If you have an account team, ask them for a workspace-specific renewal estimate based on your usage.
+
 **How long will legacy plans be supported?**
 
 Legacy plans will be supported for the foreseeable future with bug fixes, security updates, and quality of life improvements. We may sunset legacy plans in the long term as they become a smaller part of our customer base.
