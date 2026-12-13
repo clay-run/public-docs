@@ -460,6 +460,12 @@ OpenAI's data residency keys require API calls to be routed to a regional hostna
 
    This routes to the correct regional hostname and works with data-residency keys, though you won't have access to Use AI's structured output configuration, model comparison, or web research features.
 
+### OpenAI rejects requests from Clay's IP address
+
+If OpenAI reports that the request IP is unauthorized, check your OpenAI API allowlist. Native Use AI and Claygent columns do not offer a static IP option for requests made with your own OpenAI key.
+
+If you need an allowlisted IP for calls to OpenAI, use an HTTP API enrichment with [static IP enabled](http-api-integration-overview.md#ip-allowlisting). Your Clay workspace must have static IP enabled before this option appears. For a native Use AI or Claygent column, you can choose a Clay-managed account in **Account**.
+
 ### AI column stops working after editing with Sculptor
 
 If you used Sculptor to adjust an AI column and the column now shows an error or stops producing results, something in the prompt was likely broken during the Sculptor edit. Here's what to check:
