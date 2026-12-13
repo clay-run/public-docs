@@ -9,19 +9,19 @@ last_synced: 2026-04-26T01:40:54.567Z
 
 Collect visitor information including pages visited, time spent, and traffic sources.
 
-Clay's website tracking enables teams to collect visitor information in order to understand web intent — including pages visited, time spent, and traffic sources.
+Clay’s web intent signal collects visitor information from your website, including pages visited, time spent, and traffic sources.
 
 This tracking provides insights into how visitors engage with your content and helps you identify high-intent accounts at the optimal moment.
 
 **Plan availability:** Web intent is available on Growth and Enterprise plans.
 
-## Using website tracking in Clay
+## Using web intent in Clay
 
 ### **Creating the connection**
 
 1.  Click on your account name → `Settings` → `Web intent`.
-2.  Click `Add connection` and give the connection a unique name – you'll need this later.
-3.  Copy the code under `Install tracking snippet` and install with one of the two methods.
+2.  Click `Add connection` and enter a unique name in **Website name**.
+3.  In **Web intent setup**, select an installation method. For a direct install or Google Tag Manager, copy the code from **JavaScript Snippet**.
     -   **Directly installing a tracking snippet (Recommended):**
         -   We recommend installing the tracking snippet before the closing `</body>` tag on **all pages** of your website to collect comprehensive data. This snippet loads tracking scripts asynchronously, ensuring it won't affect your page loading time.
     -   **Installing via** [**Google Tag Manager**](https://support.google.com/tagmanager/answer/6107167#CustomHTML)**:**
@@ -29,7 +29,7 @@ This tracking provides insights into how visitors engage with your content and h
         -   _Note: While this method works, we recommend installing directly as ad blockers often disable Tag Manager._
 
         1.  Navigate to the `Tags` section in your GTM account.
-        2.  Click `New` in the top-left to create a new tag..
+        2.  Click `New` in the top-left to create a new tag.
         3.  Add a name like `Clay Visitor Tracking`.
         4.  Edit your `Tag Configuration`, and select `Custom HTML` as the tag type.
         5.  Paste the JavaScript snippet from Clay into the text box.
@@ -42,15 +42,15 @@ This tracking provides insights into how visitors engage with your content and h
         4.  Enable your Clay destination to begin sending events.
 4.  Configure which de-anonymization providers you'd like to use. Clay provides a recommended selection or you can manually choose your own provider settings.
     -   **Note:** Pricing is based on unique IP addresses that successfully retrieve data. You'll be charged at most once per 30-day period for each visitor with the same IP address who visits your website.
-5.  Add filters for specific countries or pages.
-    -   You can include a `*` to match any page paths (e.g., `/blog*`).
-6.  Under **Settings**, make sure **Enable connection** is selected and save your changes.
-7.  In a workbook, under `Create`, click `Website visitor tracking`.
-8.  Select your website connection from the dropdown and adjust your filters.
-    -   Configure your table filters using page paths, session time, referrer, or UTM tags to show only relevant visitor data.
-    -   For advanced filtering, create filter groups and adjust visit frequency parameters to refine results.
+5.  In **Tracking filters**, choose which countries and page paths to track.
+6.  Under **Settings**, select **Enable connection**, then click **Save changes**.
+7.  Choose **Web intent** from **Signals**, or in a workbook under **Create**.
+8.  Under **Select website connection**, choose your connection and a **Table configuration**.
+    -   **One row per company** (default) updates the company’s existing row when it returns.
+    -   **New row per visit** adds a separate row for each matched session.
+9.  Under **Configure intent filters**, you can filter by **Company Domain**, **Referrer domain**, **Referrer path**, UTM fields, and visit counts. To filter by page path or session duration, use the website connection’s filters.
 
-Website visitor data appears in your table grouped by company domain. Since we only display completed visitor sessions, data may be delayed up to 30 minutes after user activity.
+Once the signal is set up, matched sessions create or update rows automatically. See [Is visitor tracking data shown in real-time?](#is-visitor-tracking-data-shown-in-real-time) for when rows appear.
 
 ## Sending emails to identified website visitors
 
@@ -111,7 +111,7 @@ To minimize credit usage while maintaining quality results, adjust your **advanc
 
 These filters help narrow your results to visitors who spend more time on site and engage with multiple pages, indicating genuine interest.
 
-**Use Waterfall instead of Best Match:** `Waterfall` stops after the first provider match, while `Best Match` tests all providers and can cost 5-10 times more. Remember that IPs are cached for 30 days to avoid repeat costs.
+**Use Waterfall instead of Best match:** `Waterfall` runs selected providers in sequence and stops at the first match. `Best match` checks the selected providers in parallel and prefers the highest-confidence result when confidence scores are available. Remember that IPs are cached for 30 days to avoid repeat costs.
 
 ### Writing website visits to Salesforce
 
@@ -226,9 +226,9 @@ Toggling the Enabled toggle off and back on will not fix a disabled connection �
 
 **To re-enable the website connection:**
 
-1.  Click your account name → **Settings** → **Web intent** and open your website connection. You can also click the signal column header (📡 icon) in your workbook and click **Edit website connection** in the right-hand panel.
+1.  Click your account name → **Settings** → **Web intent** and open your website connection. You can also click the signal column header (📡 icon) in your workbook and click **Edit website connection** in the right-hand panel to open the settings in a new tab.
 2.  In the **Settings** section, select **Enable connection** ("Clay will automatically identify website visitors and charge credits for successful matches").
-3.  Save your changes.
+3.  Click **Save changes**.
 
 New visits will start flowing into the table as they arrive. Data from the period while the connection was off will not be backfilled.
 
@@ -253,7 +253,7 @@ Note: Some very niche or newly formed businesses may have no coverage across any
 
 ### Credit spend higher than expected
 
-The most common cause is using `Best Match` instead of `Waterfall` for de-anonymization. `Waterfall` stops after the first match, while `Best Match` tests all providers and can cost 5-10 times more. Remember that IPs are cached for 30 days to avoid repeat costs.
+`Best match` can cost more because it checks multiple providers. `Waterfall` stops at the first match. Remember that IPs are cached for 30 days to avoid repeat costs.
 
 Other common causes: adding new pages to tracking, removing exclusions, loosening filters, or surges in site traffic.
 
@@ -301,6 +301,10 @@ Charges begin after you install the tracking snippet and Clay starts receiving e
 **Cost:** Each successful IP enrichment consumes 1 action plus the applicable data credits (based on the de-anonymization provider). Results are cached for 30 days to avoid repeat costs.
 
 To see what visitor identification spent, open **Settings → Usage → Signals** and find your web intent signal. If the signal triggers a workflow, the workflow’s **Cost** card shows spend from the workflow’s steps. It can show **0 credits** while the signal shows visitor identification spend.
+
+### How is web intent different from topic intent?
+
+Web intent identifies companies visiting your own site. [Topic intent](topic-intent.md) finds signals from research across providers’ networks.
 
 ### Can I track person-level information?
 
@@ -390,8 +394,6 @@ The tracking script captures IP address data, which may be considered personally
 Yes — add `/` to **URL paths to exclude** in your tracking settings. Because URL paths use exact matching, `/` matches only the root path and not every page on your site.
 
 Keep in mind that exclude filters are session-level: a session is blocked only if every page the visitor viewed during that session matches an exclude pattern. A visitor who lands on the homepage and then browses to `/pricing` in the same session will still appear in your table, because not all pages they viewed match the `/` filter.
-
-To remove homepage visits from your results without changing your tracking settings, add a view filter in your Clay table that excludes rows where the page URL is `/`. Configure table filters using the **page paths** field under your table's filter options.
 
 ### What cookies and local storage items does the tracking script use?
 
