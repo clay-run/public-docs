@@ -253,7 +253,9 @@ To check or change "Keep existing results": click the table name → **Edit tabl
 
 **For Salesforce, HubSpot, Snowflake, Google Sheets, Google Maps searches, Find People, and other CRM or database sources, re-running the same source after deleting rows will not restore those records.** Clay's import source tracks every record it has ever introduced to the table — including rows you've since deleted. When the source runs again, it recognizes and skips any record it has already seen, preventing both duplicate imports and unintentional revival of deleted rows.
 
-When dedup blocks all records on a re-run, that run's **Rows Added** count in Source history shows **0** — not the number of records in your upstream source. The higher counts visible elsewhere in Source history are from earlier runs when those records were first imported. Your table can appear empty while Source history shows non-zero counts from past imports: the records were added in an earlier run and then deleted from the table, but the source still has them logged.
+A source can report success and find records upstream even when it adds no rows. For example, the HubSpot source can report **Found 89 objects** after you delete the imported rows and rerun the source. If all 89 records were already seen by that source, none are added.
+
+Open **View Run History** from the source column to see how many records came in and how many created new table rows. **Rows imported** can include records matched to existing rows. **Rows added** counts new table rows and can be zero even when the source found records.
 
 **To restore deleted records or get a fresh import:**
 
