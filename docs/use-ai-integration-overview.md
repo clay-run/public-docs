@@ -555,6 +555,12 @@ Clay's Scrape Website action runs on one URL at a time. If the content you need 
 
 This approach works well when each page URL loads its content directly and does not require a login. For pages behind authentication walls, see [Scrape Website returns empty results on login-required pages](#scrape-website-returns-empty-results-on-login-required-pages) above.
 
+### Google Gemini rejects your API key with a permissions error
+
+If a row using your Gemini key says the key does not have permission to use the resource, check that the Google API for that key is enabled and allowed by its service restrictions. Clay uses the **Generative Language API** for AI Studio keys and the **Vertex AI API** for Vertex AI Express Mode keys. See [Gemini key restrictions](ai-tokens.md#personal-api-keys) for the Google Cloud settings.
+
+To run using a Clay account instead, select the Clay-managed Gemini connection in **Account**, save, and rerun the affected cells.
+
 ### AI column runs but Document context PDF is not referenced
 
 If your AI column runs without using the PDF you uploaded to **Document context**, the most likely cause is that the column was saved before the file finished uploading.
