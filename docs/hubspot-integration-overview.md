@@ -370,7 +370,7 @@ Both steps are required — the action needs to know which field to search AND w
 
 ### How do I create a contact-to-company association in HubSpot from Clay?
 
-Use the **Lookup object** and **Create association** actions together in your contacts table — you don't need Send table data for this workflow.
+The **Create object** action does not set associations when **Object type** is **Contact**. Use **Lookup object** and **Create association** in your contacts table to link the contact to its company.
 
 **Step 1 — get the company's `hs_object_id` onto each contact row**
 
@@ -380,7 +380,7 @@ Add a **HubSpot → Lookup object** column to your contacts table:
 2.  Under **Fields to filter by**, select **Domain Name** (or another shared identifier like email domain).
 3.  Map the filter value to the domain column on your contacts table.
 
-This returns the matching company record directly on each contact row, with `hs_object_id` surfaced at the top of the result.
+The lookup needs a company domain or another searchable identifier on each row. Select the ID of the matching company from the result. If the company does not exist, create it first and use the `id` returned by **Create object**.
 
 **Step 2 — create the association**
 
@@ -389,8 +389,8 @@ Add a **HubSpot → Create association** column:
 -   **From object type**: Contact
 -   **To object type**: Company
 -   **Association type**: select the appropriate relationship (e.g., "Contact to Company")
--   **From Object ID**: your contact's `hs_object_id` (from your HubSpot contacts source column)
--   **To Object ID**: the `hs_object_id` returned by the Lookup object column in step 1
+-   **From Object ID**: the contact's record ID from your HubSpot import, or the `id` returned when **Create object** created the contact
+-   **To Object ID**: the matching company ID from the lookup or its creation step
 
 **Note:** The **From Object ID** and **To Object ID** fields appear only after you have selected both object types and an association type.
 
