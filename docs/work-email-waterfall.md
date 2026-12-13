@@ -322,6 +322,8 @@ When the Work Email output column shows **"Waiting for another column to finish"
 2. Look across that row for a cell showing **"Queued"**, **"Running"**, or **"Awaiting Callback"** — that is the step the output column is waiting on.
 3. Once all running steps complete, the "Waiting for another column to finish" status clears automatically and the Work Email output updates with the result.
 
+A provider step can stay **Queued** while it waits for the provider's rate limit. Requests using the same Clay-managed credential share that provider's quota. If rows keep completing, let the queue drain. On a plan that supports bringing your own key, you can [connect your own provider account](clay-credit-conservation.md#leveraging-your-api-keys) to use that account's quota.
+
 **If a provider step in the Work Email waterfall stays "Queued" and isn't progressing**, the Work Email output column keeps showing "Waiting for another column to finish" until that step runs. **Run column** → **Run [N] empty or out-of-date rows** skips cells that are already Queued. To unblock the stuck waterfall rows in one go:
 
 1. Click **Filter** in the table toolbar, select the stuck provider step column, and set the condition to **is queued**. Only the stuck rows are now visible.
