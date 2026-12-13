@@ -129,6 +129,8 @@ You can also add MCP server connections workspace-wide from `Settings` → `Conn
 
 ### Model selection
 
+If an Account Agent’s **Configuration** panel has no **Model** section, Clay chooses the model for that agent. See [Account Research Agents](account-research-agents.md) or [Account Agents in Workflows](account-agents-in-workflows.md#which-model-does-the-agent-use) for details.
+
 New Claygents you build in Claygent builder start on `Auto`, which routes each task to the model that fits it:
 
 -   A fast, inexpensive one for a straightforward lookup
