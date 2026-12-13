@@ -194,9 +194,11 @@ To call a custom or additional LLM from Clay, use the [HTTP API enrichment](http
 
 **Note — Azure OpenAI and other hosted model deployments:** Azure OpenAI API keys are not supported as a native bring-your-own-key provider in Claygent. If you connect your own API key from a provider that appears natively in Claygent's model picker (such as OpenAI, Anthropic, Google Gemini, Mistral, or xAI), you retain all of Claygent's research capabilities (web search, website crawling, and contact finding); only the billing changes — model usage is charged to your provider account instead of Clay Data Credits. Azure OpenAI requires a custom deployment endpoint and Azure-specific authentication that Claygent's native account system does not support, so it must go through the HTTP API enrichment instead — which means the limitations above apply and Claygent's web research features are not available.
 
-### Can I route OpenAI requests through a custom base URL, proxy, or internal LLM gateway?
+### Can I route OpenAI or Anthropic requests through a custom base URL, proxy, or LLM gateway?
 
 No. Clay's OpenAI connection does not support a custom base URL, proxy, or internal LLM gateway — for example, an OpenAI-compatible gateway your company uses to route requests to third-party AI providers. When you add your own OpenAI API key in Clay, the connection form only asks for the **API key** and a connection name (**Name your connection**); there is no field for a custom endpoint URL. Use AI and the other AI columns always send requests made with your OpenAI key directly to OpenAI's standard API at `api.openai.com`.
+
+The native Anthropic connection also sends requests directly to Anthropic. The connection takes an Anthropic API key and cannot use a LiteLLM endpoint or reach Claude through Vertex AI Model Garden.
 
 To send LLM requests through your own gateway or proxy, use the [HTTP API enrichment](https://university.clay.com/docs/http-api-integration-overview) instead:
 
