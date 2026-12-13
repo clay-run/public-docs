@@ -84,6 +84,13 @@ See [Webhooks in Clay](webhook-integration-guide.md) for plan availability, payl
 
 Install the tracking snippet before the closing `</body>` tag, not in the `<head>`. We recommend placing it in a global site template so it appears on all pages of your website.
 
+For site-wide placement, follow your platform’s instructions:
+
+-   [Webflow](https://help.webflow.com/hc/en-us/articles/33961357265299-Custom-code-in-head-and-body-tags) — use **Site settings → Custom code → Footer code**.
+-   [Wix](https://support.wix.com/en/article/wix-editor-embedding-custom-code-on-your-site) — use **Settings → Custom Code** in your site dashboard and choose **Body – end**.
+-   [Squarespace](https://support.squarespace.com/hc/en-us/articles/205815908-Customize-parts-of-your-site-with-code-injection) — use the **Footer** field in **Code Injection**, if your plan includes it.
+-   [WordPress classic themes](https://developer.wordpress.org/reference/functions/wp_footer/) — ask your site maintainer to add it via the `wp_footer` hook if your theme supports it.
+
 ### URL path formatting
 
 Use relative URL paths starting from the root domain:
