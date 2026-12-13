@@ -147,6 +147,18 @@ To remove a member from your workspace:
 -   You cannot remove the last admin from a workspace — at least one admin must remain at all times.
 -   Access is revoked immediately. If the removed member has an active browser session open, they are not logged out of the current page right away — but their workspace permissions are invalidated instantly, so any new action, page refresh, or navigation will return an access-denied error.
 
+## Transfer ownership of a workbook or standalone table
+
+In an Enterprise workspace with `Access permissions` available, workspace admins can transfer ownership of any workbook or standalone table. The current owner can also transfer it. The new owner must already be a workspace member.
+
+1.  Open the settings panel. For a workbook, open **Workbook Overview** at the bottom left and click `Workbook settings`. For a standalone table, open `Table settings`.
+2.  Under `Access permissions`, use the menu for the current `Edit access` setting:
+    -   **Admins and editors in this workspace.** Open the menu on the `Owner` row, select `Transfer ownership`, choose a workspace member, then click `Transfer ownership` in the dialog.
+    -   **Admins and invited collaborators only.** Open the menu on the new owner's collaborator row and select `Transfer ownership`. If the person is missing, add them as an individual collaborator first. The previous owner stays on as an Editor collaborator.
+3.  Click `Save changes`. The panel shows who will become the owner while the transfer is pending. After saving, the new owner appears on the `Owner` row.
+
+Transferring a workbook also transfers the tables inside it. Manual transfers apply to one workbook or standalone table at a time. When you remove a member, Clay automatically reassigns their resources as described in [Remove a team member](#remove-a-team-member).
+
 ## Edit access levels in a workbook _(Enterprise only)_
 
 **Note:** Workbook-level access restriction is available on Enterprise plan workspaces only. Non-Enterprise workspaces do not have the `Edit access` settings shown below.

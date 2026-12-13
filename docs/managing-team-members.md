@@ -143,24 +143,7 @@ On non-Enterprise plans there's no `Transfer ownership` option — removing the 
 
 ## Transfer ownership of a workbook or table (Enterprise only)
 
-**Note:** Manually transferring ownership of a workbook or table is available on the Enterprise plan only. Workspace admins and the current owner of a workbook or table can transfer its ownership.
-
-To transfer ownership of a workbook or table to another workspace member:
-
-1.  Open the settings panel:
-    -   For a workbook, open the workbook, click the workbook name in the top bar, and select `Edit workbook settings`.
-    -   For a standalone table (a table that isn't inside a workbook), click the `Table settings` gear icon in the table's title bar.
-2.  Open the `Access permissions` section.
-3.  Under `Owner`, open the `…` menu on the current owner's row and select `Transfer ownership`.
-4.  Choose the new owner. Any workspace member can be selected, whatever their role.
-5.  Click `Save changes`. Until you save, the panel shows a notice that ownership of the workbook or table "will be transferred to [new owner's name] when you save your changes."
-
-**If you don't see the `Owner` row:** The `Owner` row and `Transfer ownership` option only appear when access is set to `Admins and editors in this workspace`. If the workbook or table is set to `Admins and invited collaborators only`, switch it to `Admins and editors in this workspace` first.
-
-**Things to know about transferring ownership:**
-
--   Transferring ownership of a workbook also transfers every table inside it. Tables inside a workbook don't have their own `Access permissions` section — transfer the workbook instead.
--   Ownership transfers one workbook or table at a time. There's no bulk transfer — to move everything a former member owns at once, remove them from the workspace.
+See [Transfer ownership of a workbook or standalone table](https://university.clay.com/docs/roles-and-permissions#transfer-ownership-of-a-workbook-or-standalone-table) for the steps for each edit access setting.
 
 ## Cancel a pending invite
 
