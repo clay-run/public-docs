@@ -586,7 +586,7 @@ You need to recreate each affected column using the current Claygent action. Her
 
 Repeat for each affected column in your table. After recreating, update any downstream formula columns that reference the old column's outputs to point to the new column instead. Once everything is running correctly, delete the old Claygent column.
 
-**Note:** This error is distinct from the model deprecation warning. If you see an orange **"Deprecated"** badge next to a model name in your column settings, that is a separate indicator — it does not stop the column from running immediately. In that case, simply open the column settings, click the **Model** dropdown, and select a currently supported model to clear the warning.
+**Note:** If the column settings show **"Selected model is deprecated. Please choose a different model."**, open **Model**, select a supported model, and save the column. You need to change the deprecated selection before you can save changes to those settings.
 
 ### My Claygent column shows "Failed to parse formula for 'prompt'" or "Unable to parse the output schema for the column" — what do these mean?
 
