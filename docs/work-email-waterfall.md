@@ -68,6 +68,29 @@ The `Validation` section in `Full configuration` controls how the waterfall eval
 -   `Aggressive` — Higher risk level, good for casting a wide net. Best when volume and coverage take priority over precision.
 -   `Advanced` — Manual configuration for fine-grained control over validation behavior.
 
+The default `Validation strategy` is `Conservative`.
+
+### Which validation strategies each validation provider supports
+
+The `Validation strategy` options you can select depend on the `Validation Provider` you choose. Strategies the selected provider doesn't support are greyed out in the dropdown. For example, `Balanced` is only available with Hunter or Debounce. Some providers support only `Conservative`.
+
+This table shows which validation strategies each Work Email waterfall validation provider supports:
+
+| Validation provider | Conservative | Balanced | Aggressive | Advanced |
+|---|---|---|---|---|
+| Hunter | ✓ | ✓ | ✓ | ✓ |
+| Debounce | ✓ | ✓ | ✓ | ✓ |
+| NeverBounce | ✓ | — | ✓ | ✓ |
+| ZeroBounce | ✓ | — | ✓ | ✓ |
+| LeadMagic | ✓ | — | ✓ | ✓ |
+| Enrichley | ✓ | — | ✓ | ✓ |
+| Kitt | ✓ | — | ✓ | ✓ |
+| Findymail | ✓ | — | — | — |
+| Enrow | ✓ | — | — | — |
+| Listmint | ✓ | — | — | — |
+
+To use a strategy that's greyed out, switch the `Validation Provider` to one that supports it, then select the strategy.
+
 ### Additional column settings
 
 `Output name of successful provider?` (optional): When enabled, adds a column showing which provider successfully found the email.
@@ -251,11 +274,29 @@ To permanently show provider and validation columns going forward, click the wat
 -   Switch to a less strict `Validation strategy` — for example, `Balanced` or `Aggressive` instead of `Conservative`.
 -   Remove the validation provider entirely — any email found will then flow directly to the final output column without being checked.
 
-**A common cause — catch-all domain emails with Conservative strategy:** If your contacts are on catch-all domains (domains configured to accept email sent to any address), the validation provider may report those emails as "Valid" — but the `Conservative` strategy still rejects catch-all results, keeps the waterfall running, and leaves the output column blank. The validation column appears to show success while the waterfall's strategy filter is rejecting the result. To accept catch-all emails, switch to `Aggressive` in the waterfall's Full Configuration validation settings, or use `Advanced` with the catch-all option enabled. (`Balanced` also includes catch-all results but is not available for all validation providers.)
+**A common cause — catch-all domain emails with Conservative strategy:** If your contacts are on catch-all domains (domains configured to accept email sent to any address), the validation provider may report those emails as "Valid" — but the `Conservative` strategy still rejects catch-all results, keeps the waterfall running, and leaves the output column blank. The validation column appears to show success while the waterfall's strategy filter is rejecting the result. To accept catch-all emails, switch to `Aggressive` in the waterfall's Full Configuration validation settings, or use `Advanced` with the catch-all option enabled. (`Balanced` also includes catch-all results, but only Hunter and Debounce support it.)
+
+**If `Conservative` is the only strategy you can select:** Your validation provider supports only `Conservative`, so the other strategies are greyed out. Findymail, Enrow, and Listmint support only `Conservative`. To keep catch-all emails in the Work Email output column:
+
+1.  Open the Work Email waterfall settings and go to the `Validation` section.
+2.  Change `Validation Provider` to one that supports more strategies, such as Hunter.
+3.  Set `Validation strategy` to `Balanced` or `Aggressive`.
+4.  Re-run the rows where the Work Email column is empty.
+
+See [Which validation strategies each validation provider supports](#which-validation-strategies-each-validation-provider-supports) for the full list.
 
 **A related sub-case — same email found by multiple providers:** To avoid paying for validation twice, the waterfall skips re-validation for any email address that was already found and validated (as invalid) by an earlier provider step. If Provider 3 finds the same email address that Provider 1 already returned and confirmed as invalid, the validation column for Provider 3 will show **run conditions not met** and that email will not be written to the final output column. This is expected behavior — the waterfall continues searching because a later provider might still return a different, valid email.
 
 If you need to use an email that a later provider found despite an earlier invalid result, you can manually paste it into your output column, or create a formula column that pulls directly from the individual provider result columns.
+
+### What happens if the validation provider (such as ZeroBounce) is down or returns an error?
+
+If the Work Email waterfall's validation provider — for example, ZeroBounce — is unavailable or returns an error, the validation cell for that provider step ends in an error state instead of a "valid" or "invalid" result. What the Work Email waterfall does next depends on the `Require validation success?` setting:
+
+-   **`Require validation success?` on:** A validation error counts as a failed validation. The email from that provider step is not written to the Work Email output column, and the waterfall moves on to the next provider. If validation errors for every provider step, the Work Email output column stays empty.
+-   **`Require validation success?` off:** A validation error does not block the result. The email from that provider step is written to the Work Email output column without being validated, and the waterfall stops — later providers don't run for that row.
+
+To see which rows were affected by a validation error, reveal the hidden validation columns: click the **columns button** in the toolbar (shown as "N/N columns") and use **Show/Hide columns by color → All columns**. Validation cells that errored show an error state rather than a validation result.
 
 ### If I enable "Require validation success" after the waterfall has already run, will it update existing results?
 

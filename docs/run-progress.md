@@ -3,14 +3,15 @@ title: Run progress
 description: Clay provides multiple ways to track and monitor run progress
   across your tables and workflows, including how to use the built-in Errored
   rows view to filter to failed rows, what happens when a workflow node fails
-  (including why action nodes fail with timeout errors, and how Repeat mode's "If an item fails" setting works), bulk re-run many workflow runs at once
+  (including why action nodes fail with timeout errors, and how the Run settings failure checkbox works for nodes that run on each item), bulk re-run many workflow runs at once
   from the runs dashboard, set a row limit to control which rows are processed,
   manually trigger unrun enrichment cells, run enrichments on a specific subset
-  of rows, troubleshoot cells stuck in Queued status, recover action column cells
-  stuck in Queued status when the Stop button is grayed out, diagnose enrichments
-  that aren't triggering automatically, resolve persistent error messages by
-  clearing the browser cache, and troubleshoot slow cell loading when using
-  multiple tables in a workbook.
+  of rows, troubleshoot cells stuck in Queued status, cancel a queued write-back
+  action column, recover action column cells stuck in Queued status when the
+  Stop button is grayed out, diagnose enrichments that aren't triggering
+  automatically, resolve persistent error messages by clearing the browser
+  cache, and troubleshoot slow cell loading when using multiple tables in a
+  workbook.
 last_synced: 2026-04-26T01:40:34.620Z
 ---
 
@@ -106,6 +107,8 @@ To recover runs that ended because a node failed, fix the underlying issue (for 
 
 In Clay Workflows, an action node that calls an outside provider — for example, adding a lead to an Instantly campaign, finding a personal email, or looking up a phone number — times out if the provider doesn't respond within **100 seconds**. 100 seconds is the default limit for action nodes; some actions have longer limits. A timed-out node shows an error such as `Tool execution failed with status: ERROR_TIMEOUT`.
 
+Audiences write steps have a longer limit. `Create or update Audiences record` (also called `Upsert Audiences Record`) and `Update Audiences Record` steps wait up to **12 hours** for Audiences to finish a queued write before they time out. Audiences writes can wait in a queue behind large imports, so one of these steps can stay running for several hours and still succeed.
+
 A timed-out node is marked **Failed** like any other node error, so the run ends at that node and the nodes after it don't run. A timeout means the provider took longer than 100 seconds to answer that node's request, so changing how the node is batched doesn't change the timeout limit. Workflows don't have a setting to skip a node that times out and continue the run.
 
 To recover runs that failed with a timeout:
@@ -113,12 +116,19 @@ To recover runs that failed with a timeout:
 -   **From the UI:** use **Bulk re-run** (below) to restart the failed runs at their failed step. Steps that already completed successfully are not re-run, so no credits are spent repeating them.
 -   **On a schedule:** use the Clay CLI to find failed runs and re-run them automatically — see **Retrying failed workflow runs via the CLI** (below).
 
-### Continuing past failed items in Repeat mode
+### Continuing past failed items when a node runs on each item
 
-The **If an item fails** setting is available to all Workflows customers. When a node has **Repeat** turned on, it runs once for each item in a list. The node's **If an item fails** setting controls what happens when individual items error:
+Repeating a node and its failure setting are available to all Workflows customers. A workflow node's sidebar has a **Run settings** section that holds the node's **Run condition** and a **Run on** choice that controls whether the node repeats:
 
--   **Continue the run** — The node completes, failed items are left out of its output, and the run keeps going.
--   **Mark the run as failed** — The run is marked **Failed** after all items finish.
+-   **Everything, all at once** — The node runs once and doesn't repeat.
+-   **Each item, one at a time** — The node runs once for each item in the **List** you pick. When an upstream data source in the workflow searches people or companies, choosing this option preselects that search's records, labeled **People search results** or **Company search results** in the list picker, so the node runs once for each person or company the search returns.
+
+The **Run settings** section opens automatically when the node repeats or already has a run condition. Tool-specific settings such as rate limit, static IP, and batches are in a separate **Advanced** section.
+
+When a node runs on each item, the sidebar's credit estimate is shown per run of that unit: **/ person run** or **/ company run** when the list is a people or company search's results, and **/ list item run** for other lists. In **Run settings**, the **Keep going, even if some items fail** checkbox controls what happens when individual items error. The checkbox is checked by default:
+
+-   **Checked** — The node completes, failed items are left out of its output, and the run keeps going.
+-   **Unchecked** — The run is marked **Failed** after all items finish.
 
 ## Bulk re-run for Workflows
 
@@ -130,19 +140,27 @@ Filter or select the runs you care about, choose how to restart them, and kick t
 
 1.  Open the **Runs** dashboard for your workflow.
 2.  Use the dashboard filters — for example, filter by **Failed** status or by time range — to scope to the runs you want to re-run, or select individual runs by checking them manually.
-3.  A bulk actions bar appears at the top of the runs list when runs are selected. Click **Re-run** in that bar.
-4.  Choose a restart mode:
-    -   **From where they failed** — Each run restarts at its failed step. Steps that already completed successfully are not re-run, so no credits are spent repeating work that already succeeded.
-    -   **From a specific node** — Each run restarts from a workflow step you choose. Useful when you want to resume from a particular point rather than only from the point of failure.
-    -   **From the top** — Each run restarts fresh from its original trigger. Runs that were created manually or via API (without a trigger) are excluded from this mode and will not be re-run.
+3.  A bulk actions bar appears at the top of the runs list when runs are selected. Click **Re-run from** in that bar to open the **Re-run options** dialog with a recommended starting point already chosen. To pick the starting point yourself, click the arrow next to **Re-run from** and choose **Trigger**, **Specific node**, or **Failed node** — the same dialog opens with that option selected. Nothing re-runs until you confirm in the dialog.
+4.  In the **Re-run options** dialog, choose where each run restarts:
+    -   **Failed node** — Each run restarts at its failed step. Steps that already completed successfully are not re-run, so no credits are spent repeating work that already succeeded.
+    -   **Run from specific node** — Each run restarts from a workflow step you choose in the dialog. Useful when you want to resume from a particular point rather than only from the point of failure.
+    -   **Run from trigger** — Each run restarts fresh from its original trigger. Runs that were created manually or via API (without a trigger) are excluded from this mode and will not be re-run.
 5.  Review the **preview** before confirming. The preview shows exactly how many new runs will be created and an estimated credit cost, so you can verify the scope before committing any credits.
-6.  Click **Confirm** to start the bulk re-run.
+6.  Click **Re-run [N] runs** (for example, **Re-run 12 runs**) to start the bulk re-run.
 
 **No duplicate work.** Bulk re-run deduplicates runs by record — if the same person or company appears in multiple selected runs, only one new run is created for them. The preview's run count already reflects this deduplication, so the number of runs created may be lower than the number you selected.
 
+### A workflow run hits the user’s monthly credit limit
+
+If the run says the user who started it has hit their monthly credit limit, or the failed step shows `ERROR_WORKSPACE_SALES_REP_CREDIT_LIMIT_REACHED`, ask a workspace admin to check that user in **Orchestration → Agent users**. A personal limit can block a charged step even when the workflow’s budget still has credits. The workspace admin can raise the user’s limit before you retry the run.
+
+Which cap applies depends on how the run was started and which resource or user funds it. When an MCP Function run is charged to the calling user, paid steps in nested Functions can count toward the same user limit. See [MCP credit controls](https://university.clay.com/docs/mcp-settings#setting-credit-limits).
+
 ### Retrying failed workflow runs via the CLI
 
-If you want an agent or script to catch and re-trigger failed workflow runs on a schedule — for example, when records fail due to provider outages — the Clay CLI's `clay workflows runs` command group covers this without opening the UI. Available on all plans; requires the [Clay CLI Agent Plugin](https://github.com/clay-run/agent-plugins), signed in with `clay login` as a workspace Admin or Editor. API keys don't include the `cli:all` scope these commands need. To run the loop from a cron job or server, see [Running the Clay CLI unattended](using-clay-as-an-api.md#running-the-clay-cli-unattended-cron-jobs-scheduled-scripts-and-servers).
+If you want an agent or script to catch and re-trigger failed workflow runs on a schedule — for example, when records fail due to provider outages — the Clay CLI's `clay workflows runs` command group covers this without opening the UI. Available on all plans; requires the [Clay CLI Agent Plugin](https://github.com/clay-run/agent-plugins), signed in with `clay login` as a workspace Admin or Editor. API keys don't include the `cli:all` scope these commands need. For a cron job or server, see [CLI authentication and device sign-in](https://developers.clay.com/concepts/cli-basics#authentication).
+
+**If a run needs approval:** In workspaces where CLI approvals are enabled, a workflow run command can return `approval_required` (HTTP `428`) with a request ID. Use `clay approvals get <requestId>` to review the request, then `clay approvals approve <requestId>` to start the run or `clay approvals deny <requestId>` to decline it. Where offered, a standing approval rule can cover future runs of that workflow.
 
 **Typical agent-driven retry loop:**
 
@@ -211,7 +229,7 @@ To run enrichment or waterfall columns on a targeted subset of rows — for exam
 
 This triggers all enrichment and waterfall columns on those rows only, leaving other rows unaffected.
 
-**To run a single column on specific rows only**, select the cells in that column for your target rows, then right-click → **Run [N] cells**.
+**To run a single column on specific rows only**, select the cells in that column for your target rows, then right-click → **Run [N] cells**. Use **Run [N] cells** (not **Run [N] rows**) when you want to re-run cells that already have results — **Run [N] rows** skips cells that already ran successfully with unchanged inputs.
 
 **If an enrichment column shows a clock icon after "Run [N] rows" and doesn't complete**, this typically occurs on tables with auto-run turned off (shown as **Manual** in the top navigation bar). When Clay runs a row, it dispatches upstream columns first. While upstream columns are in progress, Clay marks any downstream columns that depend on them as out-of-date. On manual tables, those downstream columns are not automatically re-triggered after the upstream run finishes — leaving a clock icon that doesn't resolve on its own. On tables with auto-run enabled, downstream cells can re-run automatically after upstream columns complete.
 
@@ -238,9 +256,9 @@ The column header has the following run options:
 To run a column only on the rows you've highlighted:
 
 1.  Select the cells in that column for the rows you want.
-2.  Right-click and choose **Run [N] cells**. Only the selected cells run.
+2.  Right-click and choose **Run [N] cells**. Only the selected cells run. **Run [N] cells** is a force run: selected cells that already have results run again and use credits again.
 
-If you select whole rows instead (by clicking row numbers), the right-click option is **Run [N] rows**. It runs every enrichment column on those rows only.
+If you select whole rows instead (by clicking row numbers), the right-click option is **Run [N] rows**. It runs every enrichment column on those rows only. **Run [N] rows** skips cells that already ran successfully with unchanged inputs, so those cells aren't charged again.
 
 ## Setting a row limit
 
@@ -271,7 +289,7 @@ If cells remain Queued for an extended period, common causes include:
 
 -   **High concurrency in progress** — Clay runs many rows at once; if a large number are queued simultaneously, later rows wait while earlier ones complete. The queue will clear on its own.
 -   **External API rate limits** — Integrations such as OpenAI or HubSpot enforce per-minute request limits. For Clay's managed integrations (where Clay provides the API key), Clay handles this automatically and the queue resumes once the rate-limit window resets. If you are using your own API key, Clay may send requests faster than your account's tier allows — rows that exhaust the retry window return a **"Rate limit wait time exceeded"** error. To prevent this on enrichment columns that support it (such as HTTP API), configure the **Custom rate limit** setting on the column to match your provider's tier; see [Enrichments](enrichments.md) for details. For AI enrichments using a personal API key, see [AI tokens](ai-tokens.md).
--   **API quota exhausted** — If you've hit a quota ceiling (e.g., OpenAI, Google), new runs are blocked until the quota resets or is increased in the provider's dashboard.
+-   **API quota exhausted** — If you've hit a daily or hourly quota ceiling (e.g., a Marketo daily API limit, OpenAI, Google), rows are blocked from processing until the quota resets or is increased in the provider's dashboard. For **write-back action columns** — columns that push data to an external system such as a CRM or marketing platform — do not trigger a second run while the existing queue is active. The queued rows will process automatically once the quota resets; running the column again before that point creates duplicate queue entries, which causes the same rows to be written to the external system twice.
 -   **Auto-run settings** — If auto-run is enabled and triggering repeated re-runs, rows may accumulate in the queue unexpectedly. See [Auto-run](auto-run.md) for how to adjust auto-run and scheduled run behavior.
 -   **Column edited or stopped mid-run** — If a column's settings were changed while a run was in progress, or if a run was stopped partway through, some rows may remain stuck in Queued status and not resume on their own.
 
@@ -292,6 +310,15 @@ If cells remain Queued for an extended period, common causes include:
 3.  Remove the filter when the run finishes.
 
 > **Note:** **Run column → Run [N] empty or out-of-date rows** will not work here — queued rows are classified as "running," not as empty or stale, so that option shows 0 eligible rows and does nothing for this scenario. Use **Force run all [N] rows** instead.
+
+**If you need to cancel a queued write-back action column without stopping the whole table:** The Stop button stops all columns in the table at once. There is no column-level cancel or pause button for action columns. To clear the queue for one specific write-back column — such as Update Marketo, Update HubSpot, or another CRM or marketing platform action — without affecting other running columns:
+
+1.  Right-click the action column header and select **Duplicate column**. The duplicate is created with auto-run off and starts with no queued rows.
+2.  Delete the original column. Deleting the column removes all of its queued rows.
+
+The duplicate retains your column settings. When you're ready to run it again, trigger it manually or re-enable auto-run.
+
+> **Note:** If rows are queued because an API quota was exhausted, wait for the quota to reset before running the duplicate column. The same quota applies to the duplicate — running it before the quota resets will re-queue the rows but they will remain blocked until the quota window refreshes.
 
 **If action column cells are stuck in Queued status and the Stop button is grayed out:** The Stop button becomes active when there are active run records in the queue. If an action column — a column that pushes data to an external system such as a CRM or marketing platform (for example, Update Marketo or Update HubSpot) — shows cells in "Queued..." status but the Stop button in the run summary panel is grayed out, those cells' run records are no longer present. There is nothing for Stop to cancel, and force-running the column will not clear these cells either.
 
