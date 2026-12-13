@@ -55,11 +55,7 @@ Viewers can be granted Editor access to specific tables or workbooks, or added a
 -   Cannot create workbooks at the workspace level
 -   Cannot manage workbook credit spend limits
 
-**To add a Viewer as a workbook collaborator:**
-
-1.  In the workbook, go to workbook settings on the right side.
-2.  Under `Access permissions`, change `Edit access` to `Admins and invited collaborators only`.
-3.  Click `+ Add collaborator` and select the Viewer.
+To give a Viewer edit access to a workbook, [add them as a workbook collaborator](#edit-access-levels-in-a-workbook-enterprise-only).
 
 ### Do Viewers use credits?
 
@@ -155,13 +151,16 @@ To remove a member from your workspace:
 
 **Note:** Workbook-level access restriction is available on Enterprise plan workspaces only. Non-Enterprise workspaces do not have the `Edit access` settings shown below.
 
-Workspace admins can edit access levels for specific workbooks. This helps prevent accidental changes to important tables.
+Workspace admins and workbook owners can manage who can edit a workbook.
 
-1.  In a workbook, click the title → `Edit workbook settings`.
-2.  Under `Edit access`, select one of the following access levels:
-    -   **Admins and editors in this workspace** — all admins and editors in the workspace can access the workbook.
-    -   **Admins and invited collaborators only** — restricts access to admins and any collaborators you explicitly invite.
-3.  If `Admins and invited collaborators only` is selected, an option to `+ Add collaborators` will appear.
+1.  Open **Workbook Overview** at the bottom left of the workbook and click `Workbook settings`.
+2.  Under `Access permissions` → `Edit access`, select one of these access levels:
+    -   **Admins and editors in this workspace** gives all workspace admins and editors edit access.
+    -   **Admins and invited collaborators only** gives admins, the owner, and the collaborators you add edit access.
+3.  For `Admins and invited collaborators only`, click `Add collaborators`. Select one or more workspace members or, if enabled in your workspace, user groups. The picker filters out members and groups listed individually as collaborators and the workbook owner. Click `Add collaborators` in the dialog.
+4.  Click `Save changes` in workbook settings.
+
+If someone has yet to join the workspace, [invite them to the workspace](#add-workspace-members) first.
 
 **These settings control edit access only, not visibility.** All workspace members can see every workbook once they are invited to the workspace — there is no way to hide specific workbooks from specific users. If your goal is to prevent certain users from seeing a workbook entirely, that is not currently supported in Clay.
 
