@@ -190,6 +190,16 @@ Additional `clay workflows runs` subcommands: `steps <workflowId> <runId>` (list
 
 **Clay does not automatically re-run failed workflow runs.** To build a recurring retry loop, schedule the `list --status failed` → `rerun --from failed` sequence to run a few times a day using a cron job or your agent's scheduler. The agent lists failed runs, identifies which ones failed due to transient provider errors (such as timeouts), and re-runs them from their failed node without manual intervention. For re-running many failed runs at once from the UI instead, use the **Bulk re-run** feature in the **Runs** dashboard described above.
 
+## Checking which model ran
+
+Open a completed Use AI or Claygent cell to see the settings recorded for that run. In Workflows, open the step output or the cell details for a completed record.
+
+-   **Model** names the model that processed the request. **(chosen automatically)** appears when Clay selected the model for the run.
+-   **Reasoning effort** appears when the run recorded an effort level.
+-   **Connection** shows **Clay’s key** for a managed connection, or the name of a private connection you can access. If the name is unavailable to you, it shows **Private API key**.
+
+The details describe that run even if you later change the settings. Rerun a sample cell to confirm a change. Older results may have no recorded settings.
+
 ## Stopping a run
 
 To stop a running table, click the **Stop** button in the run summary panel at the bottom-right of the table.

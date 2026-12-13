@@ -203,6 +203,8 @@ To avoid writing schema by hand, click **Generate from prompt** to have Clay aut
 
 ## Testing before you deploy
 
+Open a test case’s run history to see the model, connection, and any reasoning effort recorded for a completed test. For deployed agents, see [checking which model ran](run-progress.md#checking-which-model-ran).
+
 **Note:** You can have up to 10 test cases at a time for free (you can delete and add new test cases to keep testing). Test runs don't cost credits.
 
 Run test cases to see your Claygent stream its reasoning live. You can:

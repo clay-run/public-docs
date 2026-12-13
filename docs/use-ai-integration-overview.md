@@ -202,6 +202,8 @@ Each row's response is written to the HTTP API column like any other enrichment.
 
 ## AI confidence indicators
 
+To see the model and connection used for a completed run, open [the run details](run-progress.md#checking-which-model-ran).
+
 When a Use AI or Claygent column completes successfully, a small colored icon appears inside each result cell to indicate the AI's confidence level in its output:
 
 -   **Green circle** — `high` or `very high` confidence. The AI completed the task and the result aligns well with the prompt's intent.
