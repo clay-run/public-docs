@@ -107,6 +107,10 @@ The **send table data** option in auto-delete refers to the table's **source**, 
 
 Having a Send Table Data column does not make the **sending table** compatible with auto-delete. The sending table's compatibility depends only on its own source. For example, if the sending table's source is a CSV import or a HubSpot import, it still stops importing after 50,000 records even with auto-delete enabled. If the sending table's own source is a webhook, send table data, signal, or Audiences source, auto-delete lets the sending table keep importing past 50,000 records too.
 
+## Rows waiting for a Success column
+
+In a standard table with a **Success column**, a row stays in the table until that action succeeds. If the action is set to run manually, follow the [column-level Auto-run instructions](auto-run.md#column-level-auto-run-individual-control) and run the skipped cells explicitly. For legacy Audiences bulk enrichment tables, see [why Remaining rows can stop going down](audiences.md#why-is-remaining-rows-stuck-in-a-legacy-enrichment-table).
+
 ## Archive deleted rows
 
 **Note:** Archive deleted rows is in early access. Contact your Clay account team to have it enabled for your workspace.

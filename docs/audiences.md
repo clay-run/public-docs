@@ -718,6 +718,12 @@ On an existing legacy Audience enrichment table, **Start run** can process curre
 
 **Note:** `Upsert Audiences Record` and `Update Audiences Record` support scalar field types only (text, number, date, boolean). Audiences has no native array or object field type, and JSON array columns cannot be selected as write targets in the field mapper. To expand a JSON array field into individual records in another Audience, see [How do I expand a JSON array from a Clay table into Audience records?](#how-do-i-expand-a-json-array-from-a-clay-table-into-audience-records) in the FAQs below.
 
+#### Why is Remaining rows stuck in a legacy enrichment table?
+
+In a legacy Audiences bulk enrichment table that uses auto-delete, the **Run setup** panel shows **Remaining rows** for records still outstanding, including unprocessed rows in the table. Results already written back to your Audience do not mean processing is complete. Clay checks each action column, including write-back, before removing a row. Actions that were skipped because of a run condition or missing input can qualify for cleanup. A required action that has never run can keep the row in the table.
+
+If an action is set to run manually, use **Edit column** → **Run settings** to turn **Auto-run** back on for future records. To process cells that were already skipped, open the enrichment column header menu and choose **Run column** → **Run [N] empty or out-of-date rows**. Check the current view first, since the column run covers eligible rows in that view. If new rows still do not start, check [table-level Auto-run](auto-run.md#table-level-auto-run-master-control).
+
 ### Enrichment run order
 
 When one enrichment step needs another step's result, connect those steps in the same workflow and use the earlier step's output as an input. See [Workflows](https://university.clay.com/docs/workflows) for connecting steps and configuring dependencies.
