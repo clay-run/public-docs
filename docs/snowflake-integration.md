@@ -110,13 +110,13 @@ Insert a row into a Snowflake database.
 -   **Snowflake warehouse**
 -   **Role** (optional)
 
-**Tips**
+To store several Clay column values as JSON text, combine them with `JSON.stringify()` in a Formula column. In **Insert row**, map that formula's result to a Snowflake `VARCHAR` column.
 
--   **Packaging column values as JSON for Snowflake:** Clay formula columns always produce text output — there is no native "object" column type in Clay. To combine multiple column values into a JSON-formatted string for use in the Insert Row action, use `JSON.stringify()` in a formula column:
+```javascript
+JSON.stringify({ accountName: {{Account Name}}, country: {{Country}}, id: {{SFDC Account ID}} })
+```
 
-    `JSON.stringify({accountName: {{Account Name}}, country: {{Country}}, id: {{SFDC Account ID}}})`
-
-    This produces a JSON string that you can map to a Snowflake field using the Insert Row action. A formula that returns a raw JavaScript object without `JSON.stringify()` will display `[object Object]` in the column and cannot be mapped to Snowflake correctly.
+To read the stored text as JSON, use [`PARSE_JSON`](https://docs.snowflake.com/en/sql-reference/functions/parse_json) in a query in Snowflake.
 
 ### `Action` Lookup row
 
