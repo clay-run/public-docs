@@ -30,6 +30,12 @@ To update your account name:
 -   Under the `Your details` tab, edit your name in the `Name` field.
 -   Click `Save` to ensure your changes are updated.
 
+## Google asks for a passkey when you sign in to Clay
+
+When you choose `Sign in with Google` in Clay, Google handles any passkey prompt for your Google account. If Google offers `Try another way`, select it and use one of the verification methods Google offers. If your company manages your Google account, ask your Google Workspace admin for help. See [Google's passkey troubleshooting guide](https://support.google.com/accounts/answer/13548313?hl=en) for help with a missing or unrecognized passkey.
+
+If you still have an active Clay session, you can [switch to email and password](#switch-how-you-sign-in) from Account settings. If Google blocks you from signing in and you have no active Clay session, [contact Clay support](https://www.clay.com/contact) for help with your Clay account.
+
 ## **Change your password**
 
 To change your account password:
