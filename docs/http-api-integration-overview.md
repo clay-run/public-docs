@@ -574,23 +574,19 @@ Pagination always stops at 50,000 rows regardless of other settings.
 
 ## IP allowlisting
 
-If your server or firewall requires incoming requests to originate from a known set of IP addresses, you can enable **Use static IP** on HTTP API columns. This routes requests from those columns through Clay's fixed egress IP addresses, which you can add to your server's allow-list.
-
-**Availability:** This feature is available for Enterprise customers. Contact your Clay account team or support before enabling — static IP must be activated for your workspace first.
+If your server or firewall requires requests from known IP addresses, you can route HTTP API traffic through Clay’s shared pool of fixed outbound IP addresses. Contact your Clay account team or support to request Enterprise workspace activation and get the current list for your allowlist.
 
 ### Enabling static IP for an HTTP API enrichment column
 
-1.  Contact your Clay account team or support to have static IP enabled for your workspace.
-2.  Open the HTTP API column settings in your Clay table.
-3.  At the bottom of the column configuration, toggle on **Use static IP**.
+After activation, open the HTTP API column settings, expand **Static IP** below **Custom rate limit**, and turn on **Use Static IP**. This column setting starts off.
 
-All requests from that column will then originate from Clay's fixed IP addresses. Your account team can provide the current list of IP addresses to add to your allow-list.
-
-**Note:** Static IP for HTTP API is per column, not workspace-wide — you control exactly which columns route through fixed IPs.
+If the **Static IP** section is missing, check whether the selected connection already uses static IP. Clay also hides the section until static IP is enabled for your workspace.
 
 ### Enabling static IP for HTTP API as source
 
 In Step 5 of the source configuration (**Configure optional settings**), toggle on **Use static IP**.
+
+For workflow steps, see [Static IP for HTTP API steps](workflows.md#static-ip-for-http-api-steps).
 
 ### Other integrations
 

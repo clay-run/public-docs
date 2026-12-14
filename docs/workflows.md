@@ -107,6 +107,10 @@ To try several providers for the same value, pick a waterfall instead of a singl
 
 **Hide blank inputs on actions with many fields.** When an `Enrichment` step's action has 10 or more inputs — a CRM `Update object` action, for example — the step's input section shows a `Show only mapped fields` switch. Turn it on to hide every input that doesn't have a value mapped yet, so you can check what the step will send without scrolling past blank fields. Turn it off to see all inputs again. Actions with fewer than 10 inputs don't show the switch.
 
+#### Static IP for HTTP API steps
+
+After Clay enables static IP for your workspace, open the **HTTP API** enrichment step, expand **Advanced**, and turn on **Use static IP**. The switch starts off. Contact your Clay account team or support for the current IP addresses. See [IP allowlisting](http-api-integration-overview.md#ip-allowlisting) for availability and table setup.
+
 ### `Claygent`
 
 Points the step at an existing Claygent rather than configuring one inline. Pick the agent, then pick a `Version` — `Current` to follow the agent as it changes, or a pinned `v#` to hold this workflow steady while the agent evolves.
