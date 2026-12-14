@@ -213,6 +213,8 @@ When **Run in batches** is turned on, every row in a batch must have values in t
 -   **Auto-update**
 -   **Only run if**: The enrichment will only run if conditions are met. ([Learn more about conditional formulas here!](https://www.clay.com/university/lesson/ai-formulas-conditional-runs-clay-101))
 
+To send a segment from Audiences to Snowflake, see [Send an Audience segment to Snowflake](audiences.md#send-an-audience-segment-to-snowflake).
+
 ## Importing Snowflake data into Audiences
 
 Clay Audiences supports importing data directly from Snowflake using a SQL query, letting you bring in product usage signals, website analytics, or any other warehouse data and layer it alongside CRM records and Clay-sourced contacts — all deduplicated around a shared identifier like company domain.

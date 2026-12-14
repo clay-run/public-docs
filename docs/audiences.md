@@ -1728,6 +1728,14 @@ You can also export straight from a segment with Workflows. On the `Exports` tab
 
 See [Workflows](https://university.clay.com/docs/workflows) for supported triggers, enrichment actions, and run controls.
 
+### Send an Audience segment to Snowflake
+
+For a scheduled export, [connect a workflow to your segment](#connecting-a-workflow-to-a-segment) and add a Snowflake action to write the records. Use a stable matching key with [**Create or update row**](snowflake-integration.md#action-create-or-update-row-upsert) to update existing Snowflake rows and insert new ones. The Snowflake action requires an Enterprise plan.
+
+If your workspace has **Add to workbook**, you can also send the segment to a connected table and add **Create or update row** as an enrichment column. New segment records flow into the table automatically. To write changes from existing table rows, enable [Auto-run](auto-run.md) for the table and the action column, turn off **Keep existing results**, and test that a changed mapped value reaches Snowflake before running the full segment. Each row that runs uses one Action, including during the initial backfill. **Run in batches** reduces the number of Snowflake requests while keeping the per-row Action cost.
+
+For a one-time transfer, [download the segment as CSV](#how-do-i-export-an-audience-segment-to-csv-or-excel) and load it into Snowflake. The CSV download uses [zero Actions or Data Credits](actions-data-credits.md#does-csv-export-consume-an-action).
+
 ### How do I export an audience segment to CSV or Excel?
 
 You can export a saved segment in Audiences to a CSV file with **Export to CSV**. CSV exports support up to 100,000 records per segment. Audiences exports to CSV only, not to an Excel (.xlsx) file — open the downloaded CSV in Excel or Google Sheets.
