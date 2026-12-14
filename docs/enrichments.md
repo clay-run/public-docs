@@ -102,7 +102,7 @@ When supported by an enrichment, a **Custom rate limit** collapsible section app
 -   **Request limit** — The maximum number of requests to send within the time window.
 -   **Duration (in ms)** — The length of the time window in milliseconds (between 1 and 900,000 ms / up to 15 minutes).
 
-The request limit and duration together must average at least 1 request per second (for example, 60 requests per 60,000 ms is valid; 1 request per 2,000 ms is also valid).
+The request limit and duration together must average at least 1 request per second. For example, set 1 request per 1,000 ms or 60 requests per 60,000 ms. See [Custom rate limits for HTTP API columns](http-api-integration-overview.md#step-7-custom-rate-limit) for how limits apply when several columns call the same API.
 
 **Tip — set slightly below the provider's documented maximum:** When a request hits a rate limit, Clay's retry fires immediately with no delay between the failed attempt and the next try. If your Request limit is set at exactly the provider's stated maximum, the retry can push you back over the limit right at the edge of the window. To leave headroom for retries, set your Request limit one step below the provider's cap — for example, if the provider allows 5 requests per 1,000 ms, try 4 requests per 1,000 ms.
 

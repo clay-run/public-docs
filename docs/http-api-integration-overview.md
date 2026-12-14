@@ -381,7 +381,7 @@ data.user.email
 
 ### Step 7: Custom rate limit
 
-Throttle how many requests Clay sends to the API within a given time window. This is a **column-level** setting — it applies uniformly to every row the column processes. Open the column settings and scroll to the **Custom rate limit** collapsible section on the **Configure** tab.
+Set how many requests can start within a given time window. Each HTTP API column has its own custom limit, shared by all rows in that column. If several columns call the same API, use their combined traffic when choosing the limits. Open the column settings and scroll to the **Custom rate limit** collapsible section on the **Configure** tab.
 
 **Fields:**
 
@@ -398,6 +398,8 @@ Duration (ms): 60000
 ```
 
 **⚠️ Common mistake — setting Request Limit to your total row count:** The rate limit is a sliding window that repeats throughout the run, not a one-time total. Setting `Request Limit: 4000, Duration: 145000 ms` means Clay tries to send 4,000 requests within every 145-second window — not 4,000 requests total. Check the target API's documentation for its stated rate limit (e.g., "100 requests per minute") and match those values.
+
+Clay manages how many requests can be in flight at once. **Custom rate limit** controls request starts over time, while concurrency also depends on how long each request takes.
 
 ### Step 8: Remove empty values
 
@@ -774,7 +776,7 @@ Duration (ms): 1000
 
 See [Step 7: Custom rate limit](#step-7-custom-rate-limit) for full field details and constraints.
 
-**Tip:** Clay also retries 429 responses once by default (see [Step 9: Retry on failure](#step-9-retry-on-failure)). Configuring a custom rate limit prevents 429s from occurring in the first place, rather than just retrying after they happen.
+**Tip:** Clay also retries 429 responses once by default (see [Step 9: Retry on failure](#step-9-retry-on-failure)). A custom rate limit can reduce 429s. If several columns or other clients call the same API, allow for their combined traffic.
 
 ### "Body parse error" or in-editor JSON syntax error
 
