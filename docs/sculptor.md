@@ -28,6 +28,10 @@ For example, you could:
 4.  **Add enrichments.** Click `Continue` to include any recommended enrichments Sculptor suggests for your table.
 5.  **Finalize your table.** Your table is created automatically. You can exit the chat at any time, and return later by clicking `Chat with Sculptor` to make further updates. To browse and resume any of your previous Sculptor conversations, click the **chat history** button (clock icon) in the Sculptor panel.
 
+### Running a Sculptor suggestion on 10 rows
+
+When a configured enrichment suggestion in table chat offers **Add and run 10 rows**, choosing it adds the column and runs it on up to the first 10 rows of the current view. For a waterfall such as Work Email, open ▶ (**Run column**) on the collapsed output column and choose **Run [N] empty or out-of-date rows** to process the remaining rows in the view. See [Run progress](run-progress.md#why-did-run-column-run-every-row-when-i-only-highlighted-a-few).
+
 ## Chat history
 
 Sculptor saves your conversation history so you can view and continue previous sessions. Click the **chat history** button (clock icon) in the Sculptor panel to browse past conversations.

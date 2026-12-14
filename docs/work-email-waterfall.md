@@ -21,7 +21,11 @@ You only pay credits for the provider that finds a match, making it one of the m
 3.  Choose between `Quick setup` and `Full configuration`
 4.  Map your input columns and click `Save`.
 
-**Note:** Most providers need at minimum a **full name** and **company domain** for each row — make sure those fields are populated in your table before running. Providing a LinkedIn URL or company name as additional inputs gives more providers enough data to run.
+Most providers can run with a person's full name and company domain. Depending on your provider setup, you may also see these inputs:
+
+-   **Company Name** maps to the person's employer.
+-   **Social Profile URL** maps to the person's professional profile.
+-   **Company Social Profile URL** maps to the company's professional profile.
 
 The Work Email waterfall includes two advanced settings — `Infer Email` and `Validation` — that work together to give you more control over credit efficiency and result quality.
 
@@ -109,12 +113,9 @@ Make sure the contact's row has the required input data (full name and company d
 
 ### How do I run the Work Email waterfall on a specific set of rows?
 
-To run the waterfall on multiple contacts at once — without running the full table — you have two options:
+Select the cells you want in the Work Email column, then right-click and choose **Run [N] cells**. To use the current view instead, click ▶ (**Run column**) in the collapsed Work Email column header. Choose **Run first [N] rows** to try up to 10 rows, or **Run [N] empty or out-of-date rows** to process the rows that still need a run. See [Run progress](run-progress.md#why-did-run-column-run-every-row-when-i-only-highlighted-a-few) for the full menu, including how to force-run rows that already have results.
 
-- **Select and run specific cells:** Click the Work Email cell for the first row you want to run, then drag (or **Shift+click**) to extend the selection across additional rows in that column. Right-click the selection and choose **Run [N] cells**. The waterfall runs only on the selected rows.
-- **Run all empty or out-of-date rows:** Click the ▶ button in the Work Email waterfall column header and select **Run empty or out-of-date rows**. This processes every row in the column that hasn't yet returned a result or is marked as out-of-date.
-
-For a full reference on run options — including a row limit and starting row — see [Run progress](run-progress.md).
+If Sculptor ran the waterfall on only the first 10 rows, see [Running a Sculptor suggestion on 10 rows](sculptor.md#running-a-sculptor-suggestion-on-10-rows).
 
 ### What does it mean if no email is found?
 

@@ -168,6 +168,8 @@ When a waterfall is in its **collapsed** view (only the merged output column is 
 
 Running an individual sub-column triggers only that provider. Other providers and their existing results are not affected.
 
+If multiple action columns have the same name, Clay can add a number to distinguish them, such as **Find work email (2)**. To see which provider runs first, check the **Waterfall sequence** in the waterfall settings.
+
 **Note:** Editing the waterfall configuration — such as adding a new provider or changing provider toggles — can mark existing rows as out-of-date. Running the collapsed output on out-of-date rows re-runs all currently enabled providers for those rows, which may produce different results if your provider selection has changed since the last run.
 
 ## Avoiding unintended credit usage
