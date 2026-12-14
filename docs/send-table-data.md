@@ -129,7 +129,7 @@ Because a different provider can fill the list on each row, one Send table data 
 -   **Add one Send table data column per provider.** Map each column to a different provider's `people` field. Give each column a run condition so it only runs when that provider's `people` list has a value.
 -   **Send the first non-empty list.** Create a formula column that returns whichever provider's list is filled, for example `{{Provider A}}?.people || {{Provider B}}?.people`, with one entry per provider in waterfall order. Then select that formula column in **Select a list**. You can also enter the same expression directly in the list input's formula mode.
 
-**Avoid duplicate contacts when you re-run.** `Send row for each item in a list` always creates new rows, and **Update existing rows on re-run** doesn't apply to it. Re-running a row that already sent its contacts sends them again as duplicate rows in the destination table. When you fix the list mapping, re-run only the rows that errored or show **Sent 0 rows**. Don't re-run the whole column.
+**Avoid duplicates when you re-run.** List mode adds a new row for each item every time it runs. After fixing a list mapping, re-run only the source rows that errored or show **Sent 0 rows**. To control re-sends, turn off [auto-run](auto-run.md#column-level-auto-run-individual-control) on the Send Table Data column itself. If the same item can arrive from multiple source rows, use [auto-dedupe](table-management-settings.md#auto-dedupe) on a destination column that uniquely identifies it, such as an email address.
 
 ### Routing data conditionally with multiple Send table data columns
 
@@ -170,6 +170,8 @@ This method only works with tables that have a webhook source, and each request 
 **Update existing rows on re-run**
 
 Controls what happens when you re-run a source row that has already been sent. When on (default), re-running updates the corresponding destination row with the current source values. When off, re-running creates a new destination row instead. **Brand-new source rows — those being sent for the first time — always create a new row in the destination table, regardless of this setting.**
+
+The toggle is disabled and stays off in `Send row for each item in a list` mode. Use `Send row` if you need re-runs to update the same destination row.
 
 This setting controls row-level behavior only. It is separate from the column-level overwrite that occurs when you map a source field to an existing plain-text destination column (see [Mapping table data in the destination table](#mapping-table-data-in-the-destination-table)). Turning this setting off does not prevent column-level overwrites triggered by column mapping or by the **Auto-map existing columns** setting below.
 
