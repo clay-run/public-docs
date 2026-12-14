@@ -946,6 +946,10 @@ Yes. Use the **HTTP API enrichment** with a **POST** method to send enriched rec
 
 **Note:** HTTP API enrichment processes one row at a time — each cell sends a separate POST request to your endpoint. There is no native batch mode.
 
+### Can I send SMS text messages from Clay?
+
+Use an HTTP API enrichment column with your SMS provider’s account, API credentials, and sending number. Set the method and endpoint from the provider’s API docs, then map the recipient and message from your Clay columns using the format the provider expects. Test with one row and confirm delivery with the provider. Clay’s [Quo SMS example](https://www.clay.com/integrations/action/send-speed-to-lead-sms-quo) uses this approach.
+
 ### Does Clay send a run ID or event ID with HTTP API requests?
 
 No. When an HTTP API enrichment column calls your service, Clay doesn't include a run ID, event ID, row ID, or request ID in the request. The run ID you may see in Clay is only available on Clay's side — it can't be inserted into the HTTP API URL, query parameters, body, or headers. The only values you can insert with the `/` picker are your table's columns, and Clay doesn't add an ID header of its own. The headers Clay sends are the ones you enter in the column plus any from a selected HTTP API (Headers) account.
