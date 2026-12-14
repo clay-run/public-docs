@@ -84,9 +84,11 @@ Incoming payloads can trigger enrichment on new rows. When you add a webhook to 
 
 ### Can a webhook table return enriched data to a web form?
 
-A Monitor webhook table acknowledges receipt. Its response contains no enrichment results. Enrichments run asynchronously. If the form needs data before the visitor submits it, use a separate lookup in the form’s backend for that step.
+A Monitor webhook table acknowledges receipt. The response contains no enrichment results, row ID, or run status. Enrichments run asynchronously. If the form needs data before the visitor submits it, use a separate lookup in the form’s backend for that step.
 
-For enrichment after submission, send the lead to the webhook table and use an HTTP API column to post the processed data back to your system. Reference the required upstream enrichment columns and use an [Only run if condition](conditional-runs.md#running-a-downstream-action-only-after-all-upstream-columns-have-finished) or a per-row formula that marks when the required values are present. If a required result is empty, that row can still need follow-up. See [retrying a missing callback](http-api-integration-overview.md#how-do-i-recover-a-missing-callback) or [routing form submissions to Salesforce](salesforce-integration-faqs.md#how-do-i-route-form-submissions-from-a-webhook-table-to-salesforce).
+For enrichment after submission, use an HTTP API column to post the results back to your system or add a [Slack Send message to channel action](slack-integration-overview.md#action-send-message-to-channel) to notify your team. Enable Auto-run for the table and the action column. Reference the upstream enrichment columns and use an [Only run if condition](conditional-runs.md#running-a-downstream-action-only-after-all-upstream-columns-have-finished) or a per-row formula to check that the required values are present. The action runs per row and can run again if its inputs change. A row with an empty or failed result may need follow-up. See [retrying a missing callback](http-api-integration-overview.md#how-do-i-recover-a-missing-callback) or [routing form submissions to Salesforce](salesforce-integration-faqs.md#how-do-i-route-form-submissions-from-a-webhook-table-to-salesforce).
+
+To check progress without sending a notification, inspect the enrichment cells in Clay. See [Run progress](run-progress.md) for the status indicators. If your workspace has Enterprise API table sync and sync is enabled for the table, you can also read each enrichment cell’s status with a [structured table query](https://developers.clay.com/tables).
 
 ### Send enriched data from Clay to a middleware tool
 
