@@ -289,6 +289,12 @@ See [Which validation strategies each validation provider supports](#which-valid
 
 If you need to use an email that a later provider found despite an earlier invalid result, you can manually paste it into your output column, or create a formula column that pulls directly from the individual provider result columns.
 
+### Why can standalone validation and the Work Email waterfall disagree?
+
+First, check that both validators tested the same address. Reveal the waterfall's provider and validation columns to compare the exact email address and the validation result.
+
+Compare the catch-all settings in both places. For example, [standalone ZeroBounce](zerobounce-integration-overview.md) can label a catch-all address as valid when its **Safe to Send** toggle is off. The Work Email waterfall's `Conservative` strategy can still reject that address. The [available validation strategies](#which-validation-strategies-each-validation-provider-supports) depend on your selected provider.
+
 ### What happens if the validation provider (such as ZeroBounce) is down or returns an error?
 
 If the Work Email waterfall's validation provider — for example, ZeroBounce — is unavailable or returns an error, the validation cell for that provider step ends in an error state instead of a "valid" or "invalid" result. What the Work Email waterfall does next depends on the `Require validation success?` setting:
@@ -357,6 +363,10 @@ Once auto-run is enabled at the table level, the waterfall will flow through to 
 ### Can I use both Infer Email and a validation strategy together?
 
 Yes — and this is the recommended setup for cost-efficient workflows. `Infer Email` handles the free first attempt; your validation strategy then controls how the rest of the waterfall evaluates results from paid providers.
+
+### Validating existing email addresses
+
+Use a standalone email validation action such as [ZeroBounce Validate Email](zerobounce-integration-overview.md) and map your existing email column to its email input. To skip blank rows, set an [Only run if](conditional-runs.md) condition such as `/Email is not empty`.
 
 ### Can I run additional validators after the waterfall?
 
