@@ -910,6 +910,8 @@ Use [Webhooks in Clay](webhook-integration-guide.md) to send records into a tabl
 
 No. HTTP API calls consume 1 Action per run but do not use any Data Credits. Since HTTP API calls reach external endpoints directly — rather than purchasing data through Clay's marketplace — no Data Credit charge applies. This holds regardless of which HTTP method you use (GET, POST, PUT, or DELETE). For a full breakdown of how Actions and Data Credits work together, see [Actions & Data Credits](https://www.clay.com/university/guide/actions-data-credits).
 
+Clay refunds the Action when the run ends in a refundable status such as **Timed out** or **Retried but failed**. With **Return response metadata** enabled, the HTTP API action can save an error response as a successful run. A run recorded as **Success** still uses one Action. See [Credit refunds](credit-refunds.md#run-outcomes-that-refund) for how the final run status affects billing.
+
 ### Why do I need quotation marks around dynamic string variables?
 
 As of October 2024, you must enclose dynamic string variables in quotation marks when using the HTTP API enrichment column. This ensures proper JSON formatting.
