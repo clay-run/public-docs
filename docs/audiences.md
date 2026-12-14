@@ -267,8 +267,8 @@ To control how Dynamics 365 records combine with records from your other sources
     -   For People: `email` or `user_id`.
     -   For Companies: `company_id` or `domain`.
 5.  (Optional) Configure a `Timestamp Field` for incremental syncing:
-    -   With a timestamp: syncs run every **15 minutes** on Enterprise plans (once **daily** on Growth plans) and only import new/changed records.
-    -   Without a timestamp: syncs run every **12 hours** on Enterprise plans (once **daily** on Growth plans).
+    -   With a timestamp: Clay imports rows whose timestamp is later than the start of the last successful sync.
+    -   Without a timestamp: Clay compares query results to detect changes.
 6.  Map your Snowflake columns to Audience fields.
 7.  Review and click `Confirm` — Clay begins importing immediately.
 8.  Monitor the import. If records don't appear immediately, refresh the page to see the latest count.
@@ -277,7 +277,7 @@ To control how Dynamics 365 records combine with records from your other sources
 
 Clay syncs data from Snowflake on the following schedules:
 
--   **Incremental sync:** When a `Timestamp Field` is configured (for example, `updatedAt`), runs every **15 minutes** on Enterprise plans or once **daily** on Growth plans, importing only rows whose timestamp changed since the last sync. Without a timestamp field, the sync runs every **12 hours** on Enterprise plans or once **daily** on Growth plans.
+-   **Incremental sync:** With a `Timestamp Field`, the default cadence is every **15 minutes** on Enterprise plans or once **daily** on Growth plans. Without one, the default is every **12 hours** on Enterprise plans or once **daily** on Growth plans. See [how the timestamp cutoff affects late-arriving rows](snowflake-integration.md#why-did-incremental-sync-skip-a-late-arriving-snowflake-row).
 -   **Full sync (every 7 days):** Re-reads all records and reconciles deleted records — catching anything the incremental sync may have missed.
 
 **Manual sync and "Last import sync":** There is no **Sync now** button for a Snowflake import in Audiences — new and changed rows come in on the schedule above. The **Last import sync** time on the Snowflake source page shows when the most recent successful sync run finished. If you added a new column to your Snowflake field mapping and the data isn't showing up yet, see [I added a new Snowflake column to my mapping — when will the data sync in?](#i-added-a-new-snowflake-column-to-my-mapping--when-will-the-data-sync-in) below.
@@ -2628,10 +2628,10 @@ When you add a new Snowflake column to your Audiences field mapping and click **
 
 A record still shows an empty (or outdated) value for the new field if the value in Snowflake was added or changed after Clay last synced that row — for example, because the column was added to your Snowflake table, or populated, after the row's last sync. Those records get the current value when either:
 
--   **The row's `Timestamp Field` value changes in Snowflake** — for example, when your pipeline updates a `LAST_UPDATED_AT` column. The row is picked up on the next incremental sync: within **15 minutes** on Enterprise plans, or on the next **daily** sync on Growth plans. If your timestamp column only updates once a day, the new values arrive after that daily update.
+-   **The next incremental sync finds the row.** If you configured a `Timestamp Field`, its value must be later than the start of the last successful sync. Without a timestamp field, Clay compares the query results to detect changes.
 -   **The weekly full sync runs** — every **7 days**, Clay re-reads all rows from your Snowflake query, regardless of the `Timestamp Field`.
 
-**Can I trigger a Snowflake sync manually?** No. There is no **Sync now** button for a Snowflake import in Audiences. To push specific rows through sooner, update their `Timestamp Field` value in Snowflake so the next incremental sync picks them up.
+**Can I trigger a Snowflake sync manually?** No. There is no **Sync now** button for a Snowflake import in Audiences. For rows that missed the timestamp cutoff, see [the Snowflake troubleshooting steps](snowflake-integration.md#why-did-incremental-sync-skip-a-late-arriving-snowflake-row).
 
 Before building a segment, signal, or workflow that depends on the new field, check that the field is populated on your records — for example, by filtering the segment on the new field and confirming the record count matches what you expect.
 
