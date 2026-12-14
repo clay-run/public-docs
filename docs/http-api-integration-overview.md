@@ -329,7 +329,7 @@ Headers provide authentication and specify data formats. Add them as key-value p
 
 **Basic authentication (username:password):**
 
-Some APIs use HTTP Basic authentication, where credentials are sent as the base64 encoding of `username:password`.
+Some APIs use HTTP Basic authentication, where credentials are sent as the base64 encoding of `username:password`. If your provider uses an API key as the username and specifies an empty password, encode `YOUR_API_KEY:` with the trailing colon.
 
 -   Key: Authorization
 -   Value: Basic YOUR\_BASE64\_ENCODED\_CREDENTIALS
@@ -342,7 +342,7 @@ printf '%s' 'username:password' | base64
 
 Set the header value to `Basic ` (note the space) followed by that output.
 
-**⚠️ Common mistake — trailing newline from `echo`**: Running `echo 'username:password' | base64` adds a newline character before encoding. The resulting value ends in `Cg==` (the base64 of a newline). Clay sends header values exactly as entered, so this trailing newline reaches the external API as part of the credential — causing a 401 even though the same credential works in tools like Postman, which strip trailing whitespace from headers automatically. Use `printf '%s'` or `echo -n` instead to produce a clean encoded value.
+**⚠️ Common mistake — trailing newline from `echo`**: Running `echo 'username:password' | base64` encodes a newline along with the credentials. The API may reject the resulting value with a 401. Use `printf '%s'` as shown above.
 
 **Content type (automatically set in Clay):**
 
@@ -713,11 +713,7 @@ For auth flows not supported by the JWT action (for example, OAuth 2.0 `client_c
 
 ### 401 error with Basic authentication — trailing newline in base64 credential
 
-If you're using HTTP Basic authentication and getting 401 "Unauthorized" responses — but the same credential works in Postman or another API client — the most likely cause is a trailing newline embedded in your base64-encoded credential.
-
-**How to identify it:** Check whether your `Authorization` header value ends in `Cg==`. That suffix is the base64 encoding of a newline character (`\n`). The external API receives your username and password followed by an invisible newline, which doesn't match the stored credential, so authentication fails.
-
-**Why this happens:** The shell command `echo 'username:password' | base64` appends a newline to the input before encoding. Clay sends header values exactly as entered — the trailing newline is preserved in the outgoing request. Tools like Postman generate Basic auth headers internally and strip trailing whitespace before sending, which is why the same credential appears to work elsewhere.
+If an API returns 401 "Unauthorized" with HTTP Basic authentication, check the [credential format](#step-5-header-fields) your provider requires. A command like `echo 'username:password' | base64` includes a newline in the encoded credential. Re-encode with `printf` to send the exact bytes the provider expects.
 
 **How to fix:**
 
