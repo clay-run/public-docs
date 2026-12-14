@@ -216,6 +216,22 @@ Parts of the standard library are unavailable too — anything that needs networ
 
 Return a dictionary with string keys, like `{'score': 42}`, and that dictionary becomes the step's output for the nodes downstream. Imports and constants outside `handler` are fine, and anything you `print()` is captured in the run's logs — the quickest way to see what the step actually received.
 
+**If a Code step reports `No module named 'urllib'`**, remove the import. If the upstream data already includes a path, map that field into **Inputs**. For a known, absolute HTTP or HTTPS URL, you can extract just the path using string operations:
+
+```python
+def handler(context):
+    url = str(context.get_input("url") or "").strip()
+    scheme, _, rest = url.partition("://")
+    if scheme.lower() not in ("http", "https") or not rest:
+        return {"url_path": None}
+
+    host_and_path = rest.split("?", 1)[0].split("#", 1)[0]
+    host, slash, path = host_and_path.partition("/")
+    return {"url_path": slash + path if host else None}
+```
+
+This example leaves the path's trailing slash intact and drops the query and fragment. It assumes a well-formed absolute URL.
+
 ### `Function`
 
 Calls a Clay function — a reusable block of logic shared across tables and workflows. The function has to exist before you can add it, and it charges the actions inside it. Use it to keep standard enrichment or qualification logic in one place rather than rebuilding it in each workflow. See [Functions](https://university.clay.com/docs/functions) and [Managed functions](https://university.clay.com/docs/managed-functions).
@@ -300,9 +316,9 @@ Pin numbers, IDs, booleans, and anything else that has to be exact: if a scoring
 
 -   `$.field` for a top-level field, `$.nested.field` for a nested one, and `$.records[0].Id` to index into an array.
 -   Grouped action parameters use a pipe: `fields|domain`.
--   Tool step outputs are wrapped. A field the action returned as `name` is read as `$.toolResult.result.name`, not `$.name`.
+-   Enrichment action fields are under `$.result`, for example `$.result.name`. Older runs may show the same data under `$.toolResult.result`. Inspect the upstream run's output before entering a path by hand.
 
-That last one is worth committing to memory — a missing `toolResult.result` prefix is the single most common wiring mistake, and it fails quietly by handing the next step an empty value rather than raising an error. In a step's inputs, type `/` to pick an upstream node's field from a menu. When you write a path by hand, run the workflow once and read the actual output structure on the step you're referencing.
+**If an input warns you to use `$.result`**, open the mapping for that input, type `/`, expand the upstream enrichment, and choose the specific output field. For example, choosing **Job Openings** maps the list at `$.result["Job Openings"]`. For a Code step, read the value using the name you assigned under **Inputs**, such as `context.get_input("jobs")` for an input named `jobs`.
 
 **Running a step once per item.** In an enrichment, waterfall, Claygent, or code step, open `Run settings` and set `Run on` to `Each item, one at a time`. Choose a `List` and map the step's inputs from `Current item`. Choose `Everything, all at once` to run the step once. Clear `Keep going, even if some items fail` to fail the run when only some items fail.
 

@@ -110,7 +110,7 @@ Lodash also provides `_.sortBy()`, `_.flatMap()`, `_.groupBy()`, and `_.uniq()` 
 
 **In Clay Workflows:** Clay Workflows has no standalone "for loop" or "while loop" node type. To implement iteration in a workflow, use one of these approaches:
 
--   **Code node:** Add a code node and write a Python `handler` function. You can use `for` loops, `while` loops, list comprehensions, and any other Python iteration construct within the node. The node receives named inputs from upstream nodes and returns a dictionary to the next node.
+-   **Code node:** Use a [Workflow Code step](workflows.md#code) to iterate over the named inputs from upstream nodes in Python.
 -   **Conditional loop:** Draw an edge from a later node back to an earlier node in the workflow. As long as the cycle includes at least one conditional node, Clay allows the loop — the conditional node controls when execution exits the loop. Conditional loops are limited to 50 uninterrupted steps; the conditional node displays a warning when this limit applies.
 
 ### **How do I use today's date in a formula?**
