@@ -261,6 +261,10 @@ To add one, open the node palette and choose `Delay`, then pick how it waits:
 
 The longest single delay is 45 days, and the delay applies every time the branch runs.
 
+#### Check an external job's status after a delay
+
+If **Delay** is available in your workflow’s node palette, place it between two **HTTP API** enrichment steps. Use the first step to submit the job. Configure the second step to call the provider’s status endpoint with the job ID returned by the first step. This checks the status once. Use the provider’s response to decide how to handle a job that is still pending.
+
 ### `Merge`
 
 Combines values from several upstream steps into one set of outputs, which is useful where split branches come back together. Each output lists the steps it can read from in order and takes the first value that isn't empty.
