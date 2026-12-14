@@ -185,6 +185,8 @@ Use `Clay.getCellStatus()` in a formula column to read the current processing st
 Clay.getCellStatus({{Column Name}})
 ```
 
+Type `/` and select the action column to insert its reference. A quoted display name such as `Clay.getCellStatus("Find phone number")` returns no status and creates no dependency on that column.
+
 This returns a string representing the cell's current state. Possible values include:
 
 -   **Success**: `"SUCCESS"` (data returned), `"SUCCESS_NO_DATA"` (ran successfully but returned no data), `"SUCCESS_BLOCKED_DATA"`
@@ -195,8 +197,8 @@ This returns a string representing the cell's current state. Possible values inc
 
 A few important notes:
 
--   **The formula preview sidebar will show nothing** — this is expected. `Clay.*` functions are evaluated on the backend and cannot run in the preview. Save the column and the values will populate.
--   **Only works for enrichment (action) columns.** The function reads the cell's stored status; it returns `"UNKNOWN"` for formula columns or cells that have never been processed. Cells that were skipped due to a run condition return `"ERROR_RUN_CONDITION_NOT_MET\"`, not `"UNKNOWN"`.
+-   **Cell statuses are evaluated after saving.** In the preview, a formula that joins statuses with text may show just the text, such as the separator between two status values.
+-   **Only works for enrichment (action) columns.** The function reads the cell's stored status; it returns `"UNKNOWN"` for formula columns or cells that have never been processed. Cells that were skipped due to a run condition return `"ERROR_RUN_CONDITION_NOT_MET"`, not `"UNKNOWN"`.
 -   The function returns the cell's **stored** status at the moment the formula evaluates, and in-progress values such as `"RETRY"` or `"QUEUED"` are possible return values. However, a formula that references an action column does not recalculate while that action is in progress — see the next question.
 
 ### **Can `Clay.getCellStatus()` show a "busy" or "please wait" message while an action column is running?**

@@ -344,6 +344,15 @@ With **Auto-run** enabled, Clay re-evaluates an action column's \"Only run if\" 
 
 **When upstream enrichments have their own run conditions**: If an upstream enrichment was skipped because its own \"Only run if\" condition wasn't met, `Clay.getCellStatus()` returns `\"ERROR_RUN_CONDITION_NOT_MET\"` for that cell — not `\"SUCCESS\"` or `\"SUCCESS_NO_DATA\"`. To gate a downstream action on \"enrichment finished, whether it ran or was skipped,\" check for each possible final state explicitly. See [Formulas](formula-generator.md) for the full list of `getCellStatus()` return values.
 
+**Waiting for a waterfall step that may find nothing.** A step can finish with `SUCCESS_NO_DATA` or be skipped with `ERROR_RUN_CONDITION_NOT_MET` when an earlier step finds a value. A blank result alone can't tell either case from a step that has yet to run. To continue after a step finds data, finds nothing, or is skipped, add a condition like this in the downstream action's **Run settings → Only run if**. Use the `/` picker to insert the step column:
+
+```javascript
+["SUCCESS", "SUCCESS_NO_DATA", "ERROR_RUN_CONDITION_NOT_MET"]
+  .includes(Clay.getCellStatus({{Find mobile phone number}}))
+```
+
+This condition leaves failures such as a timeout blocked. A skipped status can also come from the step's own run condition, so include it only if that case should allow the downstream run. With Auto-run enabled, Clay can evaluate the condition again after another upstream change.
+
 ### Gating a run on data from another table
 
 Run conditions can only reference columns in the **current row** — there is no formula syntax that directly queries another table from inside a run condition.
