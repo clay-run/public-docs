@@ -61,6 +61,12 @@ You can update or rotate your Snowflake credentials — for example, when your s
 
 The connection updates in place — the same connection ID is preserved, so no columns or sources need to be reconfigured.
 
+### Disabled Snowflake user
+
+If Clay can't validate your Snowflake key-pair connection, ask your Snowflake administrator to check the user's [login history](https://docs.snowflake.com/en/sql-reference/functions/login_history). Snowflake error `390101` can indicate that the user is disabled, even when Clay shows a generic connection error.
+
+If the user was disabled unintentionally, the Snowflake administrator can [re-enable the user](https://docs.snowflake.com/en/user-guide/admin-user-management#disabling-or-enabling-a-user). Ask them to check that the connection's role is still granted to the user, then retry the connection or failed run. If the key changed, [reconnect with the updated credentials](#rotating-or-updating-your-snowflake-credentials).
+
 ## Creating a table with Snowflake
 
 1.  In a workbook, click `+ Add` at the bottom.
@@ -300,18 +306,3 @@ After your query runs, Clay displays the columns it pulled in and lets you map t
 
 -   Click `Auto-map` to automatically match Snowflake columns to existing Clay fields.
 -   To add additional mappings, click `+ Add mapping`. If the destination Clay field doesn't exist yet, select `Create field`, choose a field type (Text, Email, URL, Number, Date, or Checkbox), and name it.
-
-## Troubleshooting
-
-### Authentication error: Snowflake service user account is disabled
-
-If your Snowflake connection returns an authentication error and your key file and username are correct, one possible cause is that the Snowflake user account used in the Clay connection has been disabled by a Snowflake administrator. When this happens, Snowflake rejects the login with error 390101 ("User access disabled. Contact your local system administrator.") even though the key pair itself is valid — Clay will show a generic authentication failure in this case.
-
-**How to resolve:**
-
-1.  Ask your Snowflake admin to check whether the user account is disabled and, if so, re-enable it: `ALTER USER <your_username> SET DISABLED = FALSE;`
-2.  Confirm that the role specified in your Clay connection is still granted to that user.
-3.  In Clay, go to `Settings` > `Connections`, find your Snowflake Key-Pair connection, click the `…` menu, and select **Reconnect**. Re-enter your credentials and click **Save**.
-4.  Re-run your Snowflake source or enrichment column.
-
-If the error persists after re-enabling the user, verify that the RSA public key assigned to your Snowflake user matches the private key (`.p8` file) stored in your Clay connection. A mismatch between the public and private keys will also produce an authentication failure.
