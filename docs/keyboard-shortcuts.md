@@ -124,6 +124,7 @@ Workflow canvas shortcuts only work when the canvas has focus — they don't fir
 -   `V` — Switch the canvas to select mode
 -   `H` — Switch the canvas to pan mode
 -   `Space` + `drag` — Pan the canvas temporarily in any direction
+-   `Middle-click` + `drag` on empty canvas area — Pan the canvas while staying in select mode, without switching to pan mode or holding `Space`. A middle-click drag that starts on a node doesn't pan the canvas.
 -   `Click and drag` on empty canvas area — Draw a selection rectangle to select multiple nodes at once
 -   `Cmd/Ctrl` + `A` — Select all
 
