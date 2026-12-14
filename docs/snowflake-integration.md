@@ -259,14 +259,20 @@ Once your source is connected, toggle on `Import sync` to keep your Audiences da
 
 When enabled, `Import sync` runs:
 
--   **Incremental imports:** when a timestamp field (cursor) is configured, every **15 minutes** on Enterprise plans or once **daily** on Growth plans — picks up rows whose timestamp changed; when no timestamp field is set, every **12 hours** on Enterprise plans or once **daily** on Growth plans
--   **A full sync once a week** — refreshes all data and reconciles deleted records
+-   **Incremental imports:** with a timestamp field, Clay imports rows whose timestamp is later than the start of the last successful sync. The default cadence is every **15 minutes** on Enterprise plans or once **daily** on Growth plans. Without a timestamp field, the default is every **12 hours** on Enterprise plans or once **daily** on Growth plans.
+-   **A full sync once a week** — refreshes all data and reconciles deleted records.
 
-There is no manual **Sync now** button for a Snowflake Audiences import. To get specific rows into Audiences sooner, update their timestamp field value in Snowflake so the next incremental sync picks them up. If you add a new column to your field mapping, see [I added a new Snowflake column to my mapping — when will the data sync in?](audiences.md#i-added-a-new-snowflake-column-to-my-mapping--when-will-the-data-sync-in).
+There is no manual **Sync now** button for a Snowflake Audiences import. For rows that missed the timestamp cutoff, see [Why did incremental sync skip a late-arriving Snowflake row?](#why-did-incremental-sync-skip-a-late-arriving-snowflake-row). If you added a column to your field mapping, see [when a newly mapped field fills in](audiences.md#i-added-a-new-snowflake-column-to-my-mapping--when-will-the-data-sync-in).
 
 To check sync status or update settings, click `Add data` in your Audiences workspace, find the Snowflake integration, click the `⋯` menu, and select `Settings`.
 
 ![](https://cdn.prod.website-files.com/687e604972375496b891fe58/69d69a5b28b82f127cdc128d_Snowflake%20Integration%20Image%20\(2\).webp)
+
+#### Why did incremental sync skip a late-arriving Snowflake row?
+
+Suppose a successful sync starts at 06:00. A row arrives at 06:05 with an upstream timestamp of 05:46. The next incremental sync skips it because that timestamp is earlier than 06:00. Clay compares the timestamp with the previous successful sync's start time. The weekly full sync reads every row returned by your query.
+
+Use a UTC timestamp that records when a row is inserted or updated in the Snowflake table your query reads. If you correct timestamps for affected rows at the source, the next incremental sync can pick them up. Avoid using `CURRENT_TIMESTAMP()` as the timestamp field in the import's `SELECT`. It gives every returned row a fresh timestamp on each run.
 
 ### Setting a unique identifier
 
