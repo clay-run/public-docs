@@ -109,6 +109,8 @@ When configuring the list field by hand, select the **list itself** (e.g., `Peop
 
 **If the column holds a stringified JSON array** — for example, a text value that looks like `[{"name": "Alice"}, {"name": "Bob"}]`, common when data arrives from an HTTP API call or webhook — Clay won't recognize it as a native list and will show the same **"Please add a valid list."** error. To fix this, click the **gear icon** on the right side of the list input to switch to formula mode, then enter `JSON.parse(/YourColumn)`, replacing `YourColumn` with the name of your column (use `/` to reference it). This converts the text string into a native array that Clay can iterate over.
 
+If a text formula column builds the list, return it as JSON text with `JSON.stringify(...)`. Then use `JSON.parse(/YourColumn || "[]")` in the Send Table Data list field. The fallback sends zero rows when the source value is blank.
+
 If your table has no rows with data yet, Clay skips this validation and accepts the formula as-is. In that case, run a few rows first so the enrichment column has real output, then re-open the Send Table Data configuration to confirm the list field is valid before running the full table.
 
 **Which sub-field to select when the list comes from a waterfall or a function**
@@ -127,7 +129,7 @@ If you select a provider's whole result instead of its `people` field, Clay show
 Because a different provider can fill the list on each row, one Send table data column only sends contacts from the provider you mapped. Rows where that provider didn't run fail with `Invalid send table data inputs … "listData" … "Required"`. To send contacts from every row, use one of these options:
 
 -   **Add one Send table data column per provider.** Map each column to a different provider's `people` field. Give each column a run condition so it only runs when that provider's `people` list has a value.
--   **Send the first non-empty list.** Create a formula column that returns whichever provider's list is filled, for example `{{Provider A}}?.people || {{Provider B}}?.people`, with one entry per provider in waterfall order. Then select that formula column in **Select a list**. You can also enter the same expression directly in the list input's formula mode.
+-   **Send the first non-empty list.** In the **Select a list** field, use formula mode to return the first provider's list that has items. For two providers, use `{{Provider A}}?.people?.length ? {{Provider A}}.people : ({{Provider B}}?.people || [])`. Reference providers in waterfall order.
 
 **Avoid duplicate contacts when you re-run.** `Send row for each item in a list` always creates new rows, and **Update existing rows on re-run** doesn't apply to it. Re-running a row that already sent its contacts sends them again as duplicate rows in the destination table. When you fix the list mapping, re-run only the rows that errored or show **Sent 0 rows**. Don't re-run the whole column.
 
