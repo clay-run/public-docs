@@ -42,6 +42,14 @@ Audiences holds the records and the segments; Workflows acts on them. The usual 
 
 That write-back is what makes the loop useful. Results land on the record rather than in the run, so a field a workflow produced is immediately available as a filter in every other segment, including segments that trigger other workflows. Keeping Audiences as the source of truth is also what lets separate runs coordinate at all.
 
+### How do I send workflow results to a Clay table?
+
+Add an **HTTP API** step after the step that produces the data, such as a **Code** step that parses an incoming webhook. Set the method to POST, use your [table webhook URL](webhook-integration-guide.md#creating-a-table-with-webhook), and put the fields to send in the JSON body. If the table webhook uses an authentication token, add it in the `x-clay-webhook-auth` header.
+
+A POST creates one row by default, even if the body is a JSON array. To send one row per item, set the HTTP API step to **Each item, one at a time** and select the output list. See [webhook request body format](webhook-integration-guide.md#request-body-format) and [idempotency keys](webhook-integration-guide.md#use-an-idempotency-key-to-stop-retries-from-creating-duplicate-rows) for how payloads and repeat requests are handled.
+
+To save people or companies directly to their Audiences profiles, use **Write to Audiences**. See [How do Workflows and Audiences work together?](#how-do-workflows-and-audiences-work-together).
+
 ### What happens when a run fails?
 
 The run stops at the step that failed and keeps everything it produced up to that point, so you can open it and read that step's input, its error, and any partial output. Failed runs generally cost little or nothing, since you're only charged for the lookups and AI that actually ran before the failure.
