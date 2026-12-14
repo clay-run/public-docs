@@ -144,42 +144,7 @@ You can edit or add enrichments while using the graph view to refine your data.
 
 ## Auto-delete (passthrough tables)
 
-**Note:** This is a feature available to enterprise customers only.
-
-Passthrough tables in Clay are a powerful feature designed to help you process and enrich large volumes of data efficiently.
-
-They allow you to bypass the standard row limit by automatically processing incoming data, enriching it, and then forwarding it to a designated destination before deleting the original entries from the table.
-
-This ensures your tables remain manageable while continuously handling new data.
-
-**Note:** Passthrough features do not apply to CSVs, including bulk uploads at high volumes.
-
-### How passthrough tables work
-
-When enabled, passthrough tables fully bypass the 50,000 record import limit for data added via **webhooks**, **send table data**, or **signal sources**. Following is a step-by-step process of passthrough tables.
-
-1.  **Data ingestion**: New rows are added to a Clay table via a compatible source.
-2.  **Enrichment**: Clay runs all configured enrichments and operations on the new data.
-3.  **Review interval**: Clay reviews the table to identify rows ready for passthrough after a 60-second interval.
-    -   Criteria for passthrough: Rows that meet the following conditions are selected:
-        -   The total number of rows in the table exceeds a specified threshold of 5,000 rows. If you need to raise the threshold, contact support.
-        -   All enrichment processes have been completed for those rows.
-4.  **Data transfer**: Selected rows are automatically transmitted to your designated destination (e.g., Snowflake, HubSpot, Google Sheets) via an API integration.
-5.  **Deletion**: Once the data transfer is confirmed successful, the original rows are deleted from the Clay table.
-
-### Enabling or disabling passthrough tables
-
-To enable or disable passthrough tables:
-
-1.  Open your table.
-    -   To fully bypass the 50,000 record source limit, the table source must be **webhooks**, **send table data**, or a **signal source**. A warning appears if your table includes incompatible sources. See [auto-delete documentation](auto-delete.md) for details on source compatibility and warnings.
-2.  Click the **auto-delete icon** (archive icon) in the bottom toolbar, or click the **table title** and select **Enable auto-delete** from the dropdown.
-3.  In the auto-delete settings dialog, select your **Auto-delete mode**:
-    -   **Disabled** — Rows will not be automatically deleted.
-    -   **Delete when all actions finish** — Deletes rows once all action columns have finished running.
-    -   **Delete based on conditional rules** — Deletes rows that match custom filter conditions you define.
-
-    See [Auto-delete in tables](auto-delete.md) for details on each mode and additional configuration options.
+Auto-delete removes eligible rows from a Clay table to make space for incoming records. See [Auto-delete in tables](auto-delete.md) for setup, supported sources, and deletion rules.
 
 ## Rename your table
 
