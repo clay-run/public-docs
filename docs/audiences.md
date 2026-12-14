@@ -1752,6 +1752,14 @@ Workspace Admins and Editors can create the enrichment table; Workspace Viewers 
 
 **If the list came from a people or companies search:** you can also run the search again and save the results to a Clay table instead of to Audiences. In the search, click **Continue** and choose **Save to new table** (or **Save to new workbook and table**) instead of **Save to People** or **Save to Companies**. Then download the table with **Tools** → **Export** → **Download CSV**.
 
+### How do I reuse an archived run from a legacy enrichment table?
+
+If your legacy Audience enrichment table has archived runs, click **View archive** and select a run. The archive is read-only and loads up to 1,000 rows in the preview. To start a CSV export of the whole archived run, click **Export full archive** in the toolbar.
+
+To reuse the values without running the enrichment again, [import the rows you need into a Clay table](csv-import-overview.md#importing-a-csv-into-clay). If the export contains the original **Audiences ID** values, keep those IDs. Add **Update Audiences record**, choose the matching **Record type**, map the ID column to **Record Id**, and map the values to existing Audience fields. This updates records that already exist in that Audience. See [Using Audiences from a Clay table](#adding-enrichments) for the table actions.
+
+Archived Audience records can be restored from **Archived** in Audiences. A legacy enrichment run archive remains a read-only view.
+
 ### What happens to a contact's ad targeting when they become a customer?
 
 If your segment has an exclusion condition (e.g., Account Type ≠ "Customer"), the contact is automatically **removed** from the synced ad audience as soon as that condition is met. See [Clay Ads](https://university.clay.com/docs/clay-ads) for platform-specific guidance.
