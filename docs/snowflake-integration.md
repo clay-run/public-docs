@@ -118,6 +118,14 @@ Insert a row into a Snowflake database.
 -   **Snowflake warehouse**
 -   **Role** (optional)
 
+To store several Clay column values as JSON text, combine them with `JSON.stringify()` in a Formula column. In **Insert row**, map that formula's result to a Snowflake `VARCHAR` column.
+
+```javascript
+JSON.stringify({ accountName: {{Account Name}}, country: {{Country}}, id: {{SFDC Account ID}} })
+```
+
+To read the stored text as JSON, use [`PARSE_JSON`](https://docs.snowflake.com/en/sql-reference/functions/parse_json) in a query in Snowflake.
+
 ### `Action` Lookup row
 
 Check if a row exists in your Snowflake database.
