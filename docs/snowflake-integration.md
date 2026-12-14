@@ -308,3 +308,11 @@ After your query runs, Clay displays the columns it pulled in and lets you map t
 
 -   Click `Auto-map` to automatically match Snowflake columns to existing Clay fields.
 -   To add additional mappings, click `+ Add mapping`. If the destination Clay field doesn't exist yet, select `Create field`, choose a field type (Text, Email, URL, Number, Date, or Checkbox), and name it.
+
+### Why does an Audiences import fail with no current schema?
+
+If the import says `Failed to read staged file` and `This session does not have a current schema`, Snowflake could not create the temporary file format Clay uses to read the staged results. Fully qualifying tables in your `SELECT` leaves the session's current schema unchanged.
+
+1.  Check the **Database** and **Schema** in the import setup. The import values take precedence over the values on the Snowflake Key-Pair connection. To edit the connection defaults, go to **Settings** → **Connections**, open the connection's menu, and select **Reconnect**.
+2.  Ask your Snowflake administrator to confirm that the database and schema exist, the connection role can use them, and the role can [create a temporary file format](https://docs.snowflake.com/en/sql-reference/sql/create-file-format#access-control-requirements) in that schema.
+3.  Save the corrected settings and check the next import run.
