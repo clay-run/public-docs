@@ -8,6 +8,12 @@ last_synced: 2026-12-08T16:34:14.887Z
 
 Manage account and workspace settings, integration accounts, and billing.
 
+## Sign up for Clay with a personal email
+
+You can use a work email or a personal address such as Gmail to create a Clay account. If you already have an account, sign in using the method you originally chose.
+
+If Clay shows `Please use a work email` during sign-up, check that you entered the right email address. Try another address you can access if the error persists. Some domains are restricted for new accounts, and a workspace invitation cannot override that restriction. If you still need help, [contact Clay support](https://www.clay.com/contact) with the address you tried and the error message.
+
 # **Account settings**
 
 Your account settings allow you to keep your personal data up to date and ensure your account remains secure. Below are the steps for updating key details like your profile picture, name, and password.
