@@ -61,6 +61,12 @@ You can update or rotate your Snowflake credentials — for example, when your s
 
 The connection updates in place — the same connection ID is preserved, so no columns or sources need to be reconfigured.
 
+### Disabled Snowflake user
+
+If Clay can't validate your Snowflake key-pair connection, ask your Snowflake administrator to check the user's [login history](https://docs.snowflake.com/en/sql-reference/functions/login_history). Snowflake error `390101` can indicate that the user is disabled, even when Clay shows a generic connection error.
+
+If the user was disabled unintentionally, the Snowflake administrator can [re-enable the user](https://docs.snowflake.com/en/user-guide/admin-user-management#disabling-or-enabling-a-user). Ask them to check that the connection's role is still granted to the user, then retry the connection or failed run. If the key changed, [reconnect with the updated credentials](#rotating-or-updating-your-snowflake-credentials).
+
 ## Creating a table with Snowflake
 
 1.  In a workbook, click `+ Add` at the bottom.
