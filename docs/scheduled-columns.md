@@ -53,6 +53,16 @@ Scheduled column runs force-run **only the selected columns**. After the schedul
 
 To prevent the downstream column from running on every row on every cycle — for example, if you only want it to execute when the upstream value meets a condition — add a run condition. In the downstream column's **Run settings**, enable **Add run condition** and enter a formula that references the upstream column's value (for example, `Only run when [Sentiment] contains "BULLISH" & [Full Name] is not empty`). Clay evaluates the condition on each row and skips rows where it is not met, so you only consume credits for rows where the upstream result warrants it. See [Conditional runs](conditional-runs.md) for setup details.
 
+### Schedule a lookup after its source table refreshes
+
+If one table refreshes on a schedule and a second table looks up its results, give the source table time to finish before the lookup runs.
+
+1.  In the dependent table's **Run settings**, enable **Re-run columns on a schedule**. Under **Columns to re-run**, select the lookup column.
+2.  Set the lookup to run after the source table normally finishes. For example, if a weekly source refresh starts at 10 AM Monday and normally finishes well before noon, schedule the lookup for noon Monday in the same timezone. Check run history and adjust the buffer if refreshes take longer.
+3.  If a downstream enrichment must run on the same cycle, include it in the scheduled columns. To skip rows without a match, add a [run condition](conditional-runs.md) that checks the lookup result, such as `!= null` for a single-row lookup.
+
+A scheduled lookup runs independently of source-table completion. If the lookup must wait for confirmed completion, run it after verifying the source refresh has finished.
+
 ## Troubleshooting
 
 ### Some rows show old timestamps after a scheduled run

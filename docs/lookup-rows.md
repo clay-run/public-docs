@@ -300,8 +300,7 @@ A lookup reads the target table at the exact moment it runs — it doesn't wait 
 **Ways to make it more reliable (most to least effective):**
 
 -   **Remove the cross-table dependency:** Run the enrichment (e.g., a "Find People at Company" action) directly in the same table where you need the results, rather than populating a separate people table and then looking it up. This eliminates the timing dependency entirely and is the most reliable fix.
--   **Restructure to a sequential flow:** Make sure the source table fully finishes running before the dependent table reads from it. For scheduled tables, offset the second table's schedule by enough time for the first to complete — see [Custom signals](custom-signals.md) for an example of staggering table schedules.
--   **Use a scheduled lookup:** A table run on a schedule reads other tables that have already completed their prior runs, so it is less susceptible to this issue than a lookup triggered in real time alongside an in-progress enrichment.
+-   **Run the lookup after the source table finishes:** For recurring refreshes, [schedule only the lookup column to run after the source table refreshes](scheduled-columns.md#schedule-a-lookup-after-its-source-table-refreshes).
 -   **Add a delay:** Insert a delay column before the lookup (up to 600 seconds). This reduces failures but does not guarantee they disappear, since enrichment time varies per row.
 
 ### **Lookup keeps returning old values after you edited the other table (sandbox mode)**
