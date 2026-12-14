@@ -51,6 +51,8 @@ Because this step costs zero credits, it can meaningfully reduce per-row spend w
 
 **Tip:** Email naming conventions vary by company and industry. Test on a small sample before running at scale to assess how well a given pattern performs for your dataset.
 
+If you want a list of candidate addresses, see [Generate email permutations](clay-enrichments-integration-overview.md#generate-email-permutations).
+
 ## Validation
 
 The `Validation` section in `Full configuration` controls how the waterfall evaluates whether an email result is good enough to stop on. Getting this right is what ties the whole waterfall together — too strict and you'll over-spend chasing elusive emails; too loose and you'll accept results that bounce.

@@ -25,3 +25,9 @@ By default, new rows within your Clay table will automatically run this enrichme
 To run enrichment only under specific conditions, use formulas that trigger the column when the formula is true. Learn more about AI formulas in [this Clay University lesson](https://www.clay.com/university/lesson/ai-formulas-conditional-runs-clay-101).
 
 **Step 3:** Run your enrichment to find mobile number and social URL of your contact.
+
+### Generate email permutations
+
+**Generate email permutations** takes a person's full name and company domain. It applies up to 17 naming patterns and returns a list of candidate addresses. The list follows the order of the patterns. An address's position gives no indication of how likely it is to be correct.
+
+To verify a candidate with an action such as `Kitt Verify Email`, map a single item from **Permutations** to the email input. To check several candidates in one table row, add a separate verifier column for each candidate you want to check. Verification can use credits even when the address is invalid. See [Credit refunds](credit-refunds.md) for provider-specific exceptions.
