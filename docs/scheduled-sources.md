@@ -167,10 +167,8 @@ This error appears when your workspace has reached its scheduled source limit (L
 
 ### Why did my scheduled source stop importing records after previously working?
 
-If a source was running on a schedule and has now stopped importing new records — even though the schedule is still enabled and the table appears to have space — the most likely cause is that the source has reached its 50,000 total records processed limit.
+If a scheduled source stops importing new records while the schedule is enabled and the table still has space, check whether the source has reached its own record limit.
 
-Certain source types, including **Import records from a Salesforce list**, track the cumulative number of records pulled over the source's entire lifetime, not the rows currently visible in the table. Once that running total reaches 50,000, the schedule stops.
-
-**Auto-delete does not reset this limit.** For these source types, auto-delete clears rows from the table, but the source reimports those same records on the next scheduled run, continuing to accumulate toward the 50,000 total. Your table may show far fewer than 50,000 visible rows while the source has already reached its processed-record ceiling.
+Some imports, including Salesforce list imports, track records against a per-source cap. Once the source reaches its cap, refreshes can add zero new rows even when the schedule is enabled. Deleting table rows, including through auto-delete, leaves that import count unchanged.
 
 For details and options to continue importing records, see [Salesforce integration FAQs](salesforce-integration-faqs.md) if you are using a Salesforce list source, or [Auto-delete in tables](auto-delete.md#source-compatibility) for a full explanation of which source types are subject to this limit.
