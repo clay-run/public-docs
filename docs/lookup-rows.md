@@ -151,7 +151,7 @@ When you want to work only with contacts that are **not** already in a reference
     4.  Click **Save** and run the lookup on a few rows (for example, 10) to confirm matches are found.
 -   **`Row value` and `Target column` must hold the same kind of identifier**: The multiple rows lookup compares the `Row value` to the `Target column` as-is (only leading and trailing spaces are trimmed) — it doesn't convert one identifier type into another. For example, if your table only has a company professional profile URL and the other table's `Target column` holds company domains such as `acme.com`, the lookup returns **❌ 0 Records Found** for every row. To match on domain when you only have company names, first add a **Find company domain** enrichment to your table (search for **Find company domain** in the enrichment panel), map your company name column as the input, and then reference the resulting domain column in `Row value` with `/`.
 -   **Match lookup key types**. See [Troubleshoot an unexpected-type lookup error](#troubleshoot-an-unexpected-type-lookup-error) for matching identifiers stored as text.
--   Remember the UI shows up to 10 matches, but the count reflects all matches found
+-   The UI previews up to 10 matches. The reported count can exceed your configured return limit, up to 100 matches.
 -   Only use `Add as column` for the few results you actually need to avoid clutter and keep tables readable
 -   **100-record cap**: Lookup multiple rows returns at most 100 records per row — this is a hard limit that cannot be changed. If your source table has more than 100 matching records, only the first 100 are returned. To work around this, split the source table into smaller segments (e.g., by category, region, or product line), create a separate lookup column per segment, and merge the results in a formula or AI prompt. Each segment lookup stays under 100 records while the AI prompt still gets the full set.
 -   Use the lookup result as a gate to control downstream actions (enrich/send/route only when criteria are met) — for a step-by-step example using a run condition, see [Conditional runs](conditional-runs.md).
@@ -212,6 +212,28 @@ You can also use `Lookup multiple rows` within the same table to find duplicates
 -   **Prevent duplicate enrichment for shared company data** — Enrichment columns run independently per row with no awareness of sibling rows. When multiple rows share the same company (e.g., several contacts who work at the same account), each row can trigger the same company-level enrichment separately. To run the enrichment only once per company: add a **Lookup single row** (same table, matching on company domain) that checks for any other row where the company-level enrichment result is already populated. Then add a [conditional run](conditional-runs.md) to your enrichment column that fires only when the lookup finds no existing result. The first row to process writes the company data; subsequent rows with the same domain find the existing result via lookup and skip the enrichment.
 -   Consolidate paired or related rows (e.g., pull a duplicate account's ID or attributes into the master record row) — run a self-lookup on the shared group key (such as a duplicate set number or shared parent ID) to find all rows in the group, then use `Add as column` or a formula column to extract the specific fields you need from the matched rows
 -   **Rank or compare rows within a group** — find the highest-scoring row among rows sharing a value in a group column, or determine each row's position within its group. Add a self-lookup matched on the group column, then add a formula column that iterates over the returned records — for example, using `findIndex` to locate the current row by its Unique ID within the result list. The self-lookup always includes the current row itself, so account for that offset (position 0 = rank 1). To pick the highest scorer instead, sort the lookup by your score column and compare the first returned record's Unique ID against the current row's.
+
+**Example: Calculate the percentage of rows with a value**
+
+Use a self-lookup when the table has at most 100 rows. The calculation needs every row, so leave the lookup's optional limit blank and confirm the returned list covers the table before using the percentage.
+
+1.  Add a Text formula column named `Coverage status`. Return `"present"` when the source cell is filled and `"blank"` otherwise. This also counts `0` and `false` as values:
+
+    ```javascript
+    {{Your Column}} == null || {{Your Column}} === "" ? "blank" : "present"
+    ```
+
+2.  Add a Text formula column named `Match Key` with the same expression on every row: `"all"`.
+3.  Add a **Lookup Multiple Rows in Other Table** column named `Coverage lookup`. Choose the same table, set **Target column** to `Match Key` and **Filter operator** to **Equals**, then use the `/` picker to insert the current row's `Match Key` as **Row value**. Run the lookup after the two formula columns populate.
+4.  Add a Number formula column. Use the returned list for both the count of filled rows and the total:
+
+    ```javascript
+    {{Coverage lookup}}?.records?.length
+      ? Math.round(100 * {{Coverage lookup}}.records.filter(row => row["Coverage status"] === "present").length / {{Coverage lookup}}.records.length)
+      : null
+    ```
+
+    For example, 3 filled rows out of 4 return `75`. Rerun the lookup after source values change to refresh the percentage.
 
 **Example: Enrich only one row per company group (without deleting duplicates)**
 
