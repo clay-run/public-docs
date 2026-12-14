@@ -119,6 +119,10 @@ There is no way to wait for the workflow to finish or return a custom response b
 
 For throughput and retry guidance for Workflow triggers, see [Webhook trigger limits](workflows.md#webhook-trigger-limits).
 
+### Receive results from an asynchronous provider
+
+If your provider can POST results to a callback URL, give it your **Monitor webhook** table source URL or your published workflow’s **Webhook** trigger URL when you submit the job. The provider’s later POST adds a row to the webhook table or starts a workflow run. Include the provider’s job ID or your own record key so you can match the result to the request that started it. If your table source uses an auth token, the provider must send the `x-clay-webhook-auth` header.
+
 ## FAQs
 
 ### How can I see webhook logs?
