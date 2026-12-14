@@ -19,6 +19,10 @@ _Clay uses two pricing structures for AI models—fixed and variable—so you pa
 
 You can always see which pricing structure applies when selecting a model in the product.**‍**
 
+### **How Auto is priced**
+
+Where `Auto` is available for web research, Clay chooses a model for each row before starting the task. The Data Credit cost uses that model's rates, so rows in the same column can cost different amounts. Clay withholds an estimate and reconciles it against the final charge using [variable pricing](#how-variable-pricing-works). See [Use AI](./use-ai-integration-overview.md#using-auto-for-web-research) for setup.
+
 ### **How Classify is priced**
 
 Classify, the Use AI `Use case` and Workflows node that sorts each record into one of the categories you define, is free for a limited time during alpha. Unlike other AI prompts, a Classify run doesn't use data credits or count as an action. Usage limits still apply.
