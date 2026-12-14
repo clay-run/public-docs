@@ -277,6 +277,12 @@ When enriching a person or company, providers match on name or profile data — 
 1. Filter the table to rows where the domain-match column is `false`.
 2. Re-enrich the company using the email domain as the primary input instead of the company name. A validated work email domain is a more reliable signal than a profile-based best-match result.
 
+### Find professional profile URLs from a name and company
+
+If you have names and company details, you can use a professional profile URL waterfall before you have email addresses. In your table, open **Tools**, select **Enrich**, and search for the professional profile waterfall. Choose the setup optimized for name and company. Map the person's full name and the company name or domain requested by the setup, then save.
+
+If a row still has no profile URL, you can use a [Claygent](claygent-builder.md) to search for the person's profile using their name and company. Set an [Only run if](conditional-runs.md) condition so the Claygent runs only on rows where the profile URL is empty.
+
 ### Why did my professional profile URL waterfall return the wrong person?
 
 A waterfall that finds a professional profile URL can return the wrong person when one of its providers finds more than one possible match for the same contact. For example, when the LiveData **Find professional profile** step finds several matches, its cell shows **✅ Found 2 profiles** (or any number above 1), and its results hold a list of candidate people.

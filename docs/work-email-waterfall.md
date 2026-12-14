@@ -197,7 +197,7 @@ No. A LinkedIn URL is **not required** to run the Work Email waterfall. The mini
 
 **If you only have company names, not domains:** Use the [Company Domain waterfall](building-a-data-waterfall.md) to look up each company's domain first, then run the Work Email waterfall.
 
-**If you want to find LinkedIn URLs to maximize provider coverage:** Add a Claygent column with a Google search prompt using the `site:linkedin.com/in` operator — for example, searching `site:linkedin.com/in "First Last" "Company Name"` — to locate each contact's LinkedIn profile URL. Map the returned URL to the waterfall's optional LinkedIn URL input before running.
+To find profile URLs first, use the [professional profile URL waterfall](building-a-data-waterfall.md#find-professional-profile-urls-from-a-name-and-company), then map its output to the Work Email waterfall's optional profile URL input.
 
 ### How can I improve my email match rate?
 
