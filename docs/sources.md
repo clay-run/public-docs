@@ -388,6 +388,14 @@ Clay's source continues to run normally after the limit is reached — the sched
 
 For large ongoing Salesforce, HubSpot, Snowflake, or other CRM/database imports that regularly approach or exceed 50,000 records, consider [Audiences](audiences.md) instead of a standard table. Audiences scale to millions of records without the per-source limit.
 
+### Why is Edit inputs disabled for my source?
+
+Open the source column menu, select **Sources**, and select your source. For action sources such as **Import from Snowflake**, click **Edit inputs** to change the query or other settings.
+
+If the button shows **Editing sources is disabled for Import from Snowflake**, check whether your source is near its [50,000-record limit](#my-salesforce-hubspot-snowflake-or-crm-import-is-returning-0-new-records) or whether Clay disabled the schedule after repeated failures. Check **View Run History** for the latest results.
+
+If you need to change inputs while editing is disabled, add a fresh source of the same type with the new settings. If the sources may import the same records, configure [auto-dedupe](table-management-settings.md) on a unique identifier before running the replacement. Check that the new source works before removing the old one.
+
 ### Why did my source run automatically even though it's set to "Run manually"?
 
 **"Run this source: Manually" only prevents the source from running on a recurring schedule — it does not prevent all forms of automatic triggering.**

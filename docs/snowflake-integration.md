@@ -81,6 +81,8 @@ You can use Snowflake as a source for a new or existing table.
 -   **Snowflake warehouse**
 -   **Role** (optional)
 
+To edit the query or other inputs, open the source panel and click **Edit inputs**. If that button is disabled, see [Why is Edit inputs disabled for my source?](sources.md#why-is-edit-inputs-disabled-for-my-source).
+
 ### Scheduling imports
 
 The Import from Snowflake source supports scheduled refreshes. To configure a schedule, click the source column title → **Sources** → **Run this source** → **On a schedule**, then choose your frequency. Available options depend on your plan:
