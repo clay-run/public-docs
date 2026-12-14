@@ -88,6 +88,14 @@ For example, to check whether any competitor name from a known list appears in a
 
 The formula generator will produce a JavaScript expression that performs the match row-by-row without any credit cost, regardless of how many rows your table has. For a full list of features that don't consume credits, see [Actions and data credits](actions-data-credits.md).
 
+### **How do I match a number against a text range like "10,001+ employees"?**
+
+In the Formula generator, describe both formats and use `/` to insert the **Employee Count** and **Size** columns. For example:
+
+> Return true if Employee Count is within Size. For "51-200 employees", include both 51 and 200. For "10,001+ employees", treat 10,001 as the minimum with no upper bound. Remove commas before comparing numbers. Return false for a missing count or an unrecognized range.
+
+Check the preview at the boundaries. For `10,001+ employees`, `10000` should return `false` and `10001` should return `true`. If an output is wrong, [enter the expected result and regenerate](#improve-formula-accuracy).
+
 ### **Can I loop or iterate over a list of items in a formula?**
 
 Formula columns in Clay run a JavaScript expression once per row and cannot loop across rows. To process a list within a single row, use standard JavaScript array methods or Lodash utilities, both available in Clayscript.
