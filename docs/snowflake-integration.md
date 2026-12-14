@@ -233,6 +233,8 @@ Move the private key somewhere easy to find for the next step:
 4.  **Finding your Account Identifier:** In Snowflake, click your name or initials in the bottom-left corner, then click `View account details`. Copy the Account Identifier — it will look something like `ABCDEFG-XYZ12345`.
 5.  Click `Test Account and Save`.
 
+If your Snowflake account restricts connections by IP address, see the static IP allowlisting guidance under [Connecting to Snowflake](#connecting-to-snowflake).
+
 ### Writing your SQL query
 
 After your account connects, Clay prompts you to enter a SQL query. This determines exactly which data is imported into Audiences.
