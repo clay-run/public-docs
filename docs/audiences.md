@@ -700,11 +700,7 @@ See [Why is `Upsert Audiences Record` creating duplicate people instead of updat
 
 **Note:** `Create or update Audiences record` and `Update Audiences Record` support scalar field types only (text, number, date, boolean). Audiences has no native array or object field type, and JSON array columns cannot be selected as write targets in the field mapper. To expand a JSON array field into individual records in another Audience, see [How do I expand a JSON array field in one Audience into individual records in another?](#how-do-i-expand-a-json-array-field-in-one-audience-into-individual-records-in-another) in the FAQs below.
 
-### Reviewing enrichment results
-
-After a bulk enrichment runs, there are two ways to see which records were successfully enriched:
-
-**View enrichment status and row-level results**
+### Troubleshooting an existing legacy enrichment table
 
 Click `Enrich` in the top-right toolbar to open the enrichments sidebar. The **Bulk enrichments** tab lists all your enrichments grouped as **Active** and **Inactive**. Each card shows a completion count — for example, "1,234 / 5,000 completed." Completed enrichments appear in the **Inactive** section.
 
@@ -713,6 +709,12 @@ If you're viewing a specific segment, use the dropdown at the top of the list to
 To inspect row-level results, click `⋮` on any enrichment card and select **Open bulk enrichment**. This opens the underlying bulk enrichment table where you can see each row's output and status.
 
 The bulk enrichment table has two tabs at the top — **Queued rows** and **Errored rows** — that let you switch between rows waiting to process and rows that encountered an error. It is not possible to filter within the bulk enrichment by specific error type; the Errored rows tab shows all rows with errors together. To see the error message for a specific row, open the bulk enrichment, click the **Errored rows** tab, and hover over the relevant cell.
+
+If the run asks you to re-run errored rows, open **Errored rows**, fix the cause, and re-run the affected rows. A legacy bulk enrichment table normally holds up to 10,000 rows at a time. If errored rows fill the table, Clay waits for space before bringing in more rows.
+
+If enrichment columns returned results and rows still appear in **Errored rows**, check the table's **Deletion criteria**, if configured. A conditional rule can leave completed enrichment rows in the table if they never meet the rule. For example, a rule that requires a specific creation date will leave out rows added after that date. If you export the results before removing rows, use a condition that confirms the export succeeded.
+
+On an existing legacy Audience enrichment table, **Start run** can process current segment members even with **Auto-enrich new records** off. If a recurring schedule is configured, choose **Immediately** or **On next scheduled date**. Enrichment actions can use credits when the run starts.
 
 **Note:** `Upsert Audiences Record` and `Update Audiences Record` support scalar field types only (text, number, date, boolean). Audiences has no native array or object field type, and JSON array columns cannot be selected as write targets in the field mapper. To expand a JSON array field into individual records in another Audience, see [How do I expand a JSON array from a Clay table into Audience records?](#how-do-i-expand-a-json-array-from-a-clay-table-into-audience-records) in the FAQs below.
 
