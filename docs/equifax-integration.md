@@ -20,7 +20,7 @@ Equifax is a business data provider whose directory covers US companies down to 
 
 ### `Source` Find businesses with Equifax
 
-Imports the businesses that match your search into a company table, each with its Equifax ID, business name, legal and doing-business-as names, address, phone, and site type.
+Imports the businesses that match your search into a company table, each with its Equifax ID, business name, legal and doing-business-as names, address, phone, and site type, plus `Internal legal business name`, `Parent indicator`, `Legal linkage indicator`, and `Affiliate linkage indicator`.
 
 **Inputs**
 
@@ -70,7 +70,7 @@ Set at least one filter in the Business, Location, Industry, Marketability and r
 
 ### `Action` Get marketing report
 
-Returns firmographics for a business site, including its executives, industry codes, and employee and revenue figures.
+Returns firmographics for a business site, including its executives, industry codes, employee and revenue figures, credit and failure risk scores, and corporate hierarchy.
 
 **Inputs**
 
@@ -93,15 +93,32 @@ Optional:
 -   **Business:** `Equifax ID`, `Business name`, `Website`, `Year established`, `Business size`, and `Sole trader or company`.
 -   **Match:** `Match confidence` and `Match string`, Equifax's rating of how well the business it returned matches your inputs.
 -   **Location:** `Street address`, `City`, `State`, `State abbreviation`, `Postal code`, `Country`, `Latitude`, `Longitude`, `Location precision`, and `Address verification scores`.
--   **Phone:** `Main phone` and `Country access code`.
--   **Executives:** Up to five executives, each with `Full name`, `Job title`, `Email`, `Phone`, and `Ownership percentage`.
+-   **Mailing address:** `Street address`, `City`, `State`, `State abbreviation`, `FIPS state code`, `Postal code`, `ZIP+4`, `Region`, `Country`, `Latitude`, `Longitude`, and `Location precision`.
+-   **Detailed geography:** `ZIP+4`, `FIPS state code`, `Region`, `County name`, `County code`, `Metro area code`, `Metro area`, `Congressional district`, `Country numeric code`, `Country ISO 2 code`, and `Country ISO 3 code`.
+-   **Phone:** `Main phone`, `Country access code`, and `Fax number`.
+-   **Executives:** Up to five executives, each with `Full name`, `First name`, `Last name`, `Job title`, `Job title code`, `Email`, `Phone`, and `Ownership percentage`.
+-   **Officers:** `Chief executive officer`, `Chief financial officer`, and `Chief information officer`, each with `Full name`, `First name`, `Last name`, `Job title`, and `Job title code`. Each role is filled from the executive whose job title matches it.
 -   **Industry:**
     -   `Primary SIC code` and `Primary SIC description`.
     -   `Secondary SIC codes`, each with its code and description.
     -   `Primary NAICS code` and `Primary NAICS description`.
     -   `Secondary NAICS codes`, each with its code and description.
 -   **Employees:** `Corporate employee count` and `Corporate employee band` for the whole company, and `Location employee count` and `Location employee band` for the site.
--   **Revenue and assets:** `Corporate revenue`, `Corporate revenue year`, `Corporate revenue band (thousands of USD)`, and `Corporate revenue precision` for the most recent year Equifax reports, plus `Corporate assets` and `Location sales`.
+-   **Revenue and assets:** `Corporate revenue`, `Corporate revenue year`, `Corporate revenue band (thousands of USD)`, and `Corporate revenue precision` for the most recent year Equifax reports, plus `Corporate assets` and `Location sales`. Also returns `Corporate amount type`, `Location amount type`, `Location sales band code`, `Location sales band`, and `Location sales precision`.
+-   **Risk:**
+    -   `Business credit risk`: `Credit risk score`, `Risk class`, `Percentile`, and `Reason codes` (each with `Code` and `Description`).
+    -   `Business failure risk`: `Failure risk rating`, `Risk level`, and `Reason codes` (each with `Code` and `Description`).
+    -   `Bankruptcy indicator`.
+-   **Corporate hierarchy:**
+    -   `Legal corporate hierarchy`: `Subsidiary parent`, `Second subsidiary parent`, `Legal entity parent`, `Domestic ultimate`, and `Global ultimate`.
+    -   `Affiliate hierarchy`: `Subsidiary parent`, `Second subsidiary parent`, `Domestic ultimate`, and `Global ultimate`.
+    -   Each related company has `Equifax ID`, `Business name`, `Legal business name`, `Doing business as`, `Street address`, `City`, `State`, `State abbreviation`, `Postal code`, `ZIP+4`, `Region`, and `Country`.
+    -   Linkage indicators: `Has legal linkage`, `Is legal entity`, `Has legal entity parent`, `Has legal subsidiary parent`, `Has legal domestic ultimate`, `Has legal global ultimate`, `Has affiliate linkage`, `Has affiliate subsidiary parent`, `Has affiliate domestic ultimate`, `Has affiliate global ultimate`, `Is subsidiary`, and `Is franchised location`.
+    -   `Franchise indicator` and `Foreign-owned company indicator`.
+-   **Classification:** `Business classification flags` (`Nonprofit` and `Government entity`) and `Government entity type`.
+-   **Marketability:** `Marketability attributes` (each with `Description`, `Score`, and `Score level`), `Overall marketability level`, `Phone verified indicator`, and `Vacant address indicator`.
+-   **Public company:** `Public company indicator`, `Public company classification`, `Stock exchange code`, `Stock exchange`, and `Ticker symbol`.
+-   **Record:** `Record extraction date`, the date Equifax extracted the record.
 
 ### Run settings
 
