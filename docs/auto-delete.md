@@ -8,7 +8,7 @@ last_synced: 2026-04-26T01:39:41.622Z
 
 Efficiently process and enrich large volumes of data.
 
-**Note:** This is a feature available to users on the Enterprise Plan.
+**Note:** Enterprise workspaces have the full auto-delete settings by default. Tables with an Audiences source can also offer basic auto-delete settings.
 
 Auto-delete removes eligible rows from a Clay table to make room for incoming records. To enrich or export incoming data before deletion, configure action columns on the table. Auto-delete leaves data already written to a destination such as a CRM or data warehouse in place.
 
@@ -22,9 +22,10 @@ Follow these steps to set up auto-delete:
 
 1.  Open a table.
     -   Note: To fully bypass the 50,000 record source limit, the table source must be **webhooks**, **send table data**, a **signal source**, or an **Audiences source**. For all other source types, the source will still accumulate rows toward the 50,000 limit even with auto-delete enabled. A warning appears during setup if your table includes incompatible sources.
-2.  Open the auto-delete settings using either access path:
-    -   Click the **table title** and select **Enable auto-delete** from the dropdown, or
-    -   Click the **auto-delete icon** (archive icon) in the bottom toolbar of the table.
+2.  Open the auto-delete settings:
+    -   Click the **table title** and select **Enable auto-delete**.
+    -   Click the **auto-delete icon** (archive icon) in the bottom toolbar.
+    -   If the continuous data warning appears and you can edit the table, click **Set up auto-delete** in the banner.
 3.  In the dialog that appears, check **This table uses a webhook, send table data, signal, or Audiences source.**, then click **Configure auto-delete**.
     -   If your table uses an incompatible source type, auto-delete will still delete rows, but the source record count continues accumulating toward the 50,000 limit.
 4.  Under **Auto-delete mode**, select one of the following options:
@@ -78,6 +79,10 @@ Clay checks the 50,000-row table limit before writing incoming records. Cleanup 
 **Rejected records are not queued or retried.** If a record is turned away because the table is full, it is permanently lost — it will not be created once auto-delete runs and frees up space. For webhook sources, the sending system receives an error response (not a `200` status code), so you can detect the failure on the sending side and re-send if needed.
 
 **Best practice:** Set **Number of rows to keep** to a value well below 50,000. For example, setting it to 40,000 creates a 10,000-row buffer — auto-delete continually trims the table back to 40,000, leaving room for new records to arrive before the limit is reached. Keeping this value too close to 50,000 increases the risk of the table bursting past the limit during a high-volume burst.
+
+## Continuous data warning
+
+A standard table can show this warning at any row count when auto-delete is off, your workspace has the passthrough feature, and the table has a webhook or webhook subscription with no incompatible sources attached. You can dismiss the warning. See [Webhooks in Clay](webhook-integration-guide.md#limits) for the warning text and webhook limits.
 
 ## Source compatibility
 
