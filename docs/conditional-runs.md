@@ -353,7 +353,7 @@ With **Auto-run** enabled, Clay re-evaluates an action column's \"Only run if\" 
 
 This condition leaves failures such as a timeout blocked. A skipped status can also come from the step's own run condition, so include it only if that case should allow the downstream run. With Auto-run enabled, Clay can evaluate the condition again after another upstream change.
 
-**Continue only after a step completes with no data.** For a custom waterfall, add this condition to the next enrichment's **Run settings**. Use the `/` picker to insert the previous enrichment column:
+**Continue only after a step completes with no data.** When an enrichment finds nothing, the cell can display a label such as **No mobile found** while its result is empty. For a custom waterfall, add this condition to the next enrichment's **Run settings**. Use the `/` picker to insert the previous enrichment column:
 
 ```javascript
 Clay.getCellStatus({{Find Work Email}}) === "SUCCESS_NO_DATA"
