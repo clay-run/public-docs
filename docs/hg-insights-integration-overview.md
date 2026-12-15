@@ -72,6 +72,10 @@ Enrich your company records to provide you critical, hard-to-find data, such as 
 
 -   **Company domain or HG company ID**
 
+**Location output**
+
+`Enrich company` provides city, state, country, and postal code fields. For a street address, use a provider with an address field, such as [Datagma](datagma-integration-overview.md), or use [Claygent](claygent-builder.md) to look up the headquarters address and its source.
+
 ### `Action` Verify technology usage
 
 Determine whether specific companies use a particular product.
