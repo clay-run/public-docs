@@ -71,6 +71,8 @@ A provider's **Provider output** and **Validator output** in **All waterfall ste
 
 A waterfall in Clay Workflows picks up the **All waterfall steps** output when the waterfall is saved. If a waterfall you built earlier doesn't offer **All waterfall steps** when you map from it, open its Enrich node and save the waterfall again.
 
+In the waterfall node's raw `result` output, `status` describes how the waterfall finished. `accepted` means the waterfall found a result it could use. `exhausted` means it reached the end without an accepted value. When a result is accepted, `outputProvider` gives the winning provider's display name. Existing mappings to the legacy `attempts` field can still resolve. Use **All waterfall steps** for new provider-level mappings.
+
 ## Editing an existing waterfall
 
 To add, remove, or reorder providers in a waterfall you've already saved:
