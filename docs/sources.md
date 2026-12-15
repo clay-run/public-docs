@@ -146,6 +146,15 @@ This gives you account-level attributes (company name, industry, revenue, etc.) 
 -   **Scope your source before the first sync.** When connecting Salesforce or HubSpot, use a pre-filtered list view or segment (e.g., filtered by account stage, owner, or segment) as your source. This ensures you bring in only the records you plan to work with — not your entire CRM.
 -   **Sources are additive.** Once records are imported, narrowing your source filter does not remove rows already in the table. See [Will rows already in my table be removed if they no longer match the source filter?](#will-rows-already-in-my-table-be-removed-if-they-no-longer-match-the-source-filter) below.
 
+## Combining data from multiple sources
+
+Adding a second import source to a Clay table brings in separate rows. For example, a HubSpot import and a Salesforce import can feed the same table, but rows from the two CRMs won't automatically match on email or domain.
+
+-   **Pull matching data onto existing rows.** Keep the second source in a separate table. Add a [Lookup Multiple Rows in Other Table](lookup-rows.md) column to your existing table and match on the same kind of identifier in both tables, such as company domain for accounts or email for people. Run the lookup, then open a result cell and use **Add as column** to extract the fields you need. If your goal is to check intent for companies already in your table, see [Topic intent](topic-intent.md) for ways to use your existing list.
+-   **Pool records for reporting.** Import from [HubSpot](hubspot-integration-overview.md) and add [Salesforce](salesforce-integration-overview.md) from **Tools** → **Import** in the same table. To put a field such as email in one shared column, keep the two source fields in separate columns and use [Merge columns](table-columns-overview.md#merge-columns) to take the first populated value on each row. Use [Auto-dedupe](table-management-settings.md#auto-dedupe) only if you want Clay to keep one row and delete the others. To keep values from both matched records, use the two-table lookup above.
+
+CRM imports pull records when you run them or on their configured [schedule](scheduled-sources.md). To send updates back to a CRM, add a write action from that integration. For reporting, download the table from **Tools** → **Export** → **Download CSV**, or use the [Google Sheets](google-sheets-integration-overview.md) **Add row** action.
+
 ## Modifying sources
 
 1.  In a table, click the source column title.
