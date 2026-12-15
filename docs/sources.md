@@ -152,6 +152,14 @@ This gives you account-level attributes (company name, industry, revenue, etc.) 
 2.  Click `Sources` and the name of the source.
 3.  Click `Edit source` and adjust the settings as needed.
 
+### Use a different source type with the same table setup
+
+To try a different input type without changing the original table, start with a [duplicate](table-management-settings.md#duplicate-table). The copy includes the existing source configuration and published column setup. If you're changing the inputs for the same source type, use **Edit source** instead.
+
+1.  In the copy, use **Tools** → **Import** to add and configure the new source. If you add a webhook, use the URL for the new webhook and send a test payload. See [Webhooks in Clay](webhook-integration-guide.md).
+2.  Use a sample row from the new source to update any formulas, enrichment inputs, or run conditions that reference fields from the old source. Test the updated columns on that row.
+3.  Once the new source and downstream columns work, [delete the old source](#deleting-sources) from the copy.
+
 ## Deleting sources
 
 1.  In a table, click the source column title.
