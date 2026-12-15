@@ -156,6 +156,10 @@ To verify a technology detected by HG Insights, you can search the company's web
 
 ## Troubleshooting
 
+### Missing company domain or HG company ID
+
+If **Enrich company** shows **Missing input**, including when it runs as a waterfall step, check the mapped **Company domain or HG company ID** value on the affected row. If you have company names and need to fill gaps in your domain column, see [Fix missing input in a domain-dependent waterfall](building-a-data-waterfall.md#fix-missing-input-in-a-domain-dependent-waterfall).
+
 ### Fewer companies returned than expected
 
 The `Source Companies by product usage` action returns up to **100 companies by default**. If your target accounts aren't all appearing, increase the **Max companies** input to capture more results. Keep in mind that a higher limit will consume more enrichment credits.

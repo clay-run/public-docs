@@ -322,7 +322,13 @@ Provider order: **Clearbit → Google → HG Insights**
 
 Each provider step that runs costs 1 credit. The waterfall stops at the first provider that returns a domain, so you pay only for the steps that run before a result is found. Best case (Clearbit finds a match): 1 credit. Worst case (no provider finds a domain): 3 credits.
 
-**Tip:** To avoid running the waterfall on rows that already have a domain, add an **Only run if** condition — for example, `Domain is empty` — in the waterfall's run settings.
+### Fix missing input in a domain-dependent waterfall
+
+If a waterfall step shows **Missing input**, open the cell details to see which input is blank. When the step needs a company domain and you have company names for those rows, use the Company Domain waterfall to fill the gaps.
+
+1. In the **Company Domain** waterfall's run settings, set **Only run if** to **Domain is empty**, using the column with your existing domains.
+2. Add a formula column such as **Resolved domain**. Use the formula `{{Domain}} || {{Company Domain}}`, inserting your existing domain column first and the waterfall's domain output second. The formula keeps your existing domain when present and otherwise uses the domain the waterfall found.
+3. Map **Resolved domain** to the downstream waterfall's domain input. Rows still need a domain before a step that requires one can run.
 
 ### Google step: accuracy and workarounds
 
