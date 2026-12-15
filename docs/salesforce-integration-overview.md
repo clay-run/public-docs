@@ -12,6 +12,8 @@ Salesforce is a customer relationship management (CRM) platform that helps busin
 
 ## Connecting to Salesforce
 
+Salesforce is included on Growth and Enterprise plans and during Clay's trial. If your workspace uses an older plan, see [Legacy plans](legacy-plans.md) for CRM integration availability.
+
 Clay uses OAuth 2.0 for all Salesforce authentication. Two methods are available — you can choose the one that fits your organization's setup when adding a new connection or when reconnecting an existing one.
 
 -   **User Sign In** — the default method. A standard OAuth 2.0 browser-based flow where you authenticate as a Salesforce user via a browser prompt.
