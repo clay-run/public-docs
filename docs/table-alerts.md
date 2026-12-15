@@ -96,6 +96,8 @@ By default, alerts appear inside the `Table alerts` panel. You can also receive 
 
 ### **Slack notifications**
 
+Connect Slack once per Clay workspace, then choose a channel for each table you want to monitor.
+
 1.  Go to **Settings → Workspace** and scroll to the **Notifications** section ("Connect Slack to your workspace"). There is no separate **Alerts** page in Settings.
 2.  Click **Connect to Slack** and authorize in Slack. Only workspace admins can do this; other members see the button disabled with the message *"Only workspace admins can configure notifications. Contact your admin to set this up."* This connection uses a separate Slack app called **Clay Alerts Bot**, not the **Clay** app used for Slack actions in tables, so a Slack account listed in **Settings → Connections** does not count. If your Slack workspace restricts app installs, your Slack admin must approve **Clay Alerts Bot** separately. See [Clay vs. Clay Alerts Bot](slack-integration-overview.md#clay-vs-clay-alerts-bot-two-separate-slack-apps).
 3.  Return to the `Table alerts` panel.
@@ -109,6 +111,10 @@ By default, alerts appear inside the `Table alerts` panel. You can also receive 
 For workflow run failures, see [Testing and observability in Workflows](workflows.md#testing-and-observability).
 
 ## **FAQs**
+
+### **What if Slack blocks installation of Clay Alerts Bot?**
+
+If Slack shows an approval or Marketplace restriction, ask a Slack workspace owner or app manager whether they can approve **Clay Alerts Bot** under your workspace's [app approval policy](https://slack.com/help/articles/222386767-Manage-app-approval-for-your-workspace). After approval, have a Clay workspace admin return to **Settings → Workspace → Notifications** in Clay and click **Connect to Slack**. Review the permissions on the Slack authorization screen before connecting.
 
 ### **How do I get more or fewer alerts?**
 
