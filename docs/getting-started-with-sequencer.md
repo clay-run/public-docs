@@ -99,6 +99,6 @@ The hard limits, in one place:
 | Copy variants per sequence | 2 |
 | Enrollments per lead, per sequence | 1 |
 | Lead enrollments per billing month (Flex plan only) | 1,000 across all sequences |
-| Send limit per email account, per day | 10–500 (30 for accounts bought in Clay) |
+| Send limit per email account, per day | 10–500 for connected accounts. For purchased accounts, see [Ramping up new accounts](buying-email-accounts.md#ramping-up-new-accounts). |
 
 How credits are charged, plan differences, and what happens to existing table-based sequences are covered in [Sequencer FAQs and best practices](https://university.clay.com/docs/sequencer-faqs-and-best-practices).
