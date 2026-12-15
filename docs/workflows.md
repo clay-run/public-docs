@@ -342,7 +342,7 @@ Narrow the list by time (`All`, `1d`, `1w`, `1m`), or by `Status`, `Versions`, a
 
 Open one to see its `Inputs` and `Outputs`, its step-by-step trace with per-step duration and credit usage, and the routing decision behind an `AI` conditional. From the list you can re-run a run with the same inputs, or pause and resume one that's still going. A new run can take around 30 seconds to appear, so give it a moment before assuming a trigger didn't fire.
 
-Select several runs to act on them together with `Pause`, `Resume`, `Stop`, or `Re-run`. `Stop` cancels the runs for good, so Clay asks you to confirm first.
+Select several runs to act on them together with `Pause`, `Resume`, `Stop`, or `Re-run`. For selected runs, `Stop` cancels runs that are pending, running, or waiting, and leaves paused runs paused. Clay asks you to confirm because cancellation is permanent.
 
 **Alerts.** In Enterprise workspaces where workflow alerts are enabled, `Alerts` in the `Runs` view tells you when a workflow needs attention, like when too many runs fail or no runs arrive during a timeframe, and can send to Slack or email. A workflow is watched only while it has a live automatic trigger.
 
