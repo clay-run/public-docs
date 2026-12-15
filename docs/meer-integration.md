@@ -28,6 +28,8 @@ With this integration, you can check phone numbers against regularly updated DNC
 
 Check if a phone number appears in National Do Not Call registries. Currently supports US (National Do Not Call Registry and state registries in Colorado, Florida, Indiana, Louisiana, [Massachusetts](https://donotcall.mass.gov/), Missouri, Pennsylvania, Texas, and Wyoming), UK (TPS/CTPS), Ireland ([comreg.ie](http://comreg.ie/)), Belgium (DNCM), Germany ([Robinsonliste.de](http://robinsonliste.de/)), Spain ([Lista Robinson](http://listarobinson.es)), New Zealand, and Australia (Do Not Call Register). Refresh frequency varies by registry. Returns DNC status and source information if found. Clay doesn't cache these results, so re-running the action screens the number again rather than replaying an earlier answer.
 
+The Clay-provided account uses Data Credits for both listed and unlisted results. Check the cost shown next to the action in your workspace before running it. See [Actions & Data Credits](https://university.clay.com/docs/actions-data-credits) for details.
+
 **Inputs**
 
 -   **Phone Number (Required):** The phone number to check against DNC registries. E.164 format is strongly recommended for reliable results (a `+` followed by the country code and number with no spaces or dashes, e.g., `+19199463022`). Numbers in international format with spaces or dashes — such as `+1 919-946-3022` — may fail to parse and return an "Invalid input" error. To avoid this, add a **Clay Formatters → Normalize Phone Number** step and map the **E164** output field as the Meer column's **Phone Number** input.
@@ -37,10 +39,6 @@ Check if a phone number appears in National Do Not Call registries. Currently su
 -   **Do Not Call:** Boolean value indicating whether the phone number is on a DNC registry (`true`) or not (`false`). A `false` result — shown as **Can call** in the Clay cell preview — means only that the number was **not found on the relevant suppression list**. It does not mean the number is legally eligible for outbound calling. Meer's screening result is a suppression signal only; it does not establish country-specific legal basis, presumed consent, or calling eligibility. Apply your own country-level calling rules and risk policies before routing numbers into call-first sequences, especially in markets such as Germany where regulations may require additional legal basis (for example, presumed consent for B2B telephone advertising) beyond registry absence.
 -   **Timestamp:** The date and time when the DNC status was checked.
 -   **DNC List Source:** URL of the official registry where the phone number was found (if applicable).
-
-**Pricing**
-
-Screening a number costs 0.6 credits per record on current Clay plans, or 0.9 credits on older plans that predate Clay's latest pricing update. You're charged whether or not the number turns out to be on a registry.
 
 **Rate Limits**
 
