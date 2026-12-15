@@ -10,7 +10,7 @@ Normalize and format your Clay table data using Clay's built-in tools.
 
 ### Clay Formatters Overview
 
-Clay Formatters allow you to format and normalize your cell data. Most tools on this page run at no credit cost — the Normalize First and Last Names action costs 1 credit per run.
+Clay Formatters clean and standardize your cell data. Clay tracks [Actions and Data Credits](actions-data-credits.md) separately.
 
 ### `Action` Format Date/Time
 
@@ -63,7 +63,7 @@ To run enrichment only under specific conditions, use formulas that trigger the 
 
 Normalize first and last names by stripping unwanted characters and suffixes. Use this after running enrichments like Enrich Person, which return raw name data from data providers without any normalization applied.
 
-**Note:** This action costs 1 credit per run.
+**Cost:** Each run uses 1 Action and 0 Data Credits.
 
 To normalize:
 
@@ -86,7 +86,9 @@ The action outputs a **Normalized First Name** and a **Normalized Last Name** fi
 
 ### `Action` Normalize a Domain
 
-Extract and standardize a domain URL to the format you need. To add this action to your table, click **+ Add Column → Enrich Data** and search for **"Normalize a Domain."**
+Extract and standardize a domain URL to the format you need. To add this action to your table, open **Add enrichment** and search for **Normalize domain**.
+
+**Cost:** This action uses 0 Actions and 0 Data Credits in tables.
 
 To normalize a domain:
 
