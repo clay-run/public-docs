@@ -21,6 +21,10 @@ When working with AI models, you'll encounter two types:
 
 **Note:** In Clay, you can control usage by setting a maximum output length in your model configuration.
 
+## Why web research can use more input tokens than your prompt
+
+Claygent adds up the input tokens sent to the model across the run. Later steps can include context from earlier steps, such as search results and page content. That extra context can make **Total Input Tokens** in the cell output much higher than the token count of your original prompt.
+
 ## What Is TPM?
 
 **TPM (Tokens Per Minute)** refers to how many tokens a model can process within one minute—across both input and output. Different features and providers have different TPM requirements, often tied to your API tier.

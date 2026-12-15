@@ -82,6 +82,8 @@ For models from OpenAI, Anthropic, Google, and other third-party providers, you 
 
 **Note:** Clay's proprietary models—Neon, Helium, and Argon—run on Clay's own infrastructure and are only available via Clay credits. Because they don't have an external provider API, there is no personal API key option for these models.
 
+For more on token counts and provider cost estimates, see [AI Tokens](./ai-tokens.md#why-web-research-can-use-more-input-tokens-than-your-prompt).
+
 ## **FAQs**
 
 **How do I know if a model uses fixed or variable pricing?**
