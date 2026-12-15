@@ -66,7 +66,7 @@ If your goal is to build a list of companies using a vendor's products — witho
 
 ### `Action` Enrich company
 
-Enrich your company records to provide you critical, hard-to-find data, such as parent-child company relationships and revenue numbers, alongside foundational details like the company domain.
+Enrich your company records with firmographic data such as company domain, revenue, and headcount. For parent-child relationships, use [Find company corporate structure](#action-find-company-corporate-structure).
 
 **Inputs**
 
@@ -131,6 +131,12 @@ Your actual spend is cost per result × the total number of technologies found a
 Find all corporate parents, domestic parents, and lower level entities managed by a group headquarters company.
 
 -   **Company domain or HG company ID**
+
+**If an expected parent or Group HQ is missing**
+
+Look up the subsidiary's exact **HG company ID** if you have it, and set **Mode** to **Parents** to see the chain from Group HQ to the matched company. Check the matched company before using the result, especially when several entities share a domain.
+
+If the expected parent still does not appear, use a [Claygent](claygent-builder.md) column to research the relationship. Pass in the company name and domain and ask for the parent company name, domain, and supporting source URLs. After the HG Insights run finishes, run Claygent on the rows you flagged for follow-up and check the sources before using the result.
 
 ### `Action` **Find domain from company name**
 
