@@ -294,7 +294,7 @@ When adding a new source to an existing table, you must have the appropriate col
 
 ### I see "You do not have update access to the source's subscribed tables" when saving a search
 
-**This error is not a permissions problem. It means a table the source feeds into is in sandbox mode.** Workspace admins and table owners see this error too. Clay shows "You do not have update access to the source's subscribed tables" when you save changes to a source's search (for example, editing the filters of a Find Companies or Find People search), re-run the source, or delete the source while a table that the source adds rows to is in [sandbox mode](sandbox-mode.md).
+**Cannot save changes to this table while it has an active sandbox. Publish or turn off the sandbox to continue.** This message can appear when saving search results to an existing table or updating its search source. If you see "You do not have update access to the source’s subscribed tables," check your edit access to each table the source updates and whether it has an active sandbox.
 
 While a table is in sandbox mode, the original table is locked: changes can only be made in the sandbox copy. Saving a search writes directly to the original table, so Clay blocks it. Sandbox mode can be turned on without you clicking **Sandbox Mode** yourself. When the AI chat ([Sculptor](sculptor.md)) builds or updates columns in a table, it automatically puts that table into sandbox mode.
 

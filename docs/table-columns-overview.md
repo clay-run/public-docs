@@ -205,6 +205,8 @@ If you try to add a waterfall (for example a Work Email, Personal Email, or Mobi
 
 **Example:** A Mobile Phone waterfall with 15 providers and validation turned on uses 15 provider columns + 15 validation columns + 1 merge column = **31 columns**. Removing 10 providers you don't need frees up 20 of those columns.
 
+**Swap providers at the column limit.** Remove the old providers and add their replacements in the same edit. The replacements can use the slots freed in that edit, including validation slots. The number of new total columns and new action columns must each fit within the corresponding slots being freed. If the save shows **Failed to update waterfall** at the limit, remove more providers in the same edit or free other columns first.
+
 **How to read the column count in the toolbar.** The columns button in the table toolbar (for example **75/75 columns**) shows how many columns are visible in the current view out of all columns in the table, including hidden ones. It doesn't show your column limit. **75/75 columns** means the table has 75 columns and none of them are hidden.
 
 **To free up columns from a waterfall, remove the providers you don't need:**
@@ -214,7 +216,7 @@ If you try to add a waterfall (for example a Work Email, Personal Email, or Mobi
 3.  In the waterfall sequence, click the trash (delete) icon next to each provider you want to remove.
 4.  Click **Save**.
 
-Clay deletes each removed provider's column and its validation column from the table. To decide which providers to keep, check which ones actually return results in your table. Removing providers that rarely return results frees up far more space than deleting columns one at a time. Before you delete any columns, check whether another table looks up data from this one, because a dependency like that isn't visible from this table. See [Editing an existing waterfall](building-a-data-waterfall.md#editing-an-existing-waterfall) for more about changing a waterfall's providers.
+Clay deletes each removed provider's column and its validation column from the table. Turning off validation also frees the validation columns while keeping the providers. To decide which providers to keep, check which ones actually return results in your table. Removing providers that rarely return results frees up far more space than deleting columns one at a time. Before you delete any columns, check whether another table looks up data from this one, because a dependency like that isn't visible from this table. See [Editing an existing waterfall](building-a-data-waterfall.md#editing-an-existing-waterfall) for more about changing a waterfall's providers.
 
 If you still need more columns after cleaning up, contact support. Clay support can raise the column limits for your workspace.
 
