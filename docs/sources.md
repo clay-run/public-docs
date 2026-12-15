@@ -366,25 +366,24 @@ For standard source imports (CSV, CRM, list builders), Clay stops importing sile
 
 ### Does manually deleting rows free up space toward the 50,000-row limit?
 
-**No.** Manually deleting rows removes them from the table view but does not decrement the underlying source record count. Tables and their data sources are separate entities — the source tracks its own total independently. This means a table can show far fewer than 50,000 visible rows while the source has already accumulated 50,000 records, causing a "Record limit reached" error even when the table appears mostly empty.
-
-To free up source capacity, enable **auto-delete**. For compatible source types (webhooks, send table data, and signal sources), auto-delete removes rows from both the table and the source, keeping the source record count in check. See [auto-delete](auto-delete.md) for setup instructions and source compatibility details.
+Deleting rows frees space in the table. For standard CRM and database imports, the source keeps its cumulative count. A source can reach its own limit while the table still has room. Table webhook sources handle row deletion differently. See [Webhooks in Clay](webhook-integration-guide.md#limits) for that behavior and [Auto-delete in tables](auto-delete.md#source-compatibility) for passthrough source compatibility.
 
 ### My Salesforce, HubSpot, Snowflake, or CRM import is returning 0 new records
 
-**If a Salesforce, HubSpot, Snowflake, or other CRM/database source is returning 0 new records — whether on a scheduled run or triggered manually — the most likely cause is that the source has accumulated 50,000 records and is now silently discarding all incoming data.**
+If a Salesforce, HubSpot, Snowflake, or other CRM or database import returns zero new records, check whether the source has reached its record limit.
 
-Clay's source continues to run normally after the limit is reached — the schedule is not broken, and manually triggering a run also appears to succeed. But at the point of record insertion, Clay silently discards every incoming record without displaying an error or sending a notification. From the outside, it looks exactly as if the source has stopped running.
+At the cap, a scheduled or manual refresh can return zero new rows even when your query finds new records. Check the source count before changing the query or schedule.
 
 **Important:** This is the *source record count*, not the table's visible row count. The source tracks every record it has ever introduced to the table, including rows you have since deleted. A table can show far fewer than 50,000 visible rows while the source has already accumulated 50,000 records. Deleting rows from the table does not reset the source record count.
 
-**Auto-delete does not help for these source types.** Auto-delete only resets the source record count for webhooks, send table data, and signal sources. For Snowflake query imports, HubSpot, Salesforce, and other CRM or database connections, auto-delete removes rows from the table view but the source record count keeps accumulating. See [auto-delete](auto-delete.md) for source compatibility details.
+Auto-delete can make space in the table while the CRM or database source keeps its existing count. See [source compatibility](auto-delete.md#source-compatibility) for supported passthrough sources.
 
 **To resolve this:**
 
-1.  **Create a new import source.** Delete the old source definition and add a new one with the same query or connection settings. A new source starts at a fresh 0/50,000 record count. Before adding the new source, enable [auto-dedupe](table-management-settings.md) on a unique identifier column (such as email or company domain) — this automatically removes any duplicate rows if the new source re-imports records already present in your table.
+1.  **Stop recurring runs on the old source.** Open its settings, change **Run this source** to **Manually**, and save. The rows it imported stay in the table.
+2.  **Add a new import source.** If the old source column has a **+** button, use it to add a fresh source to that column. A new source starts with its own count. Narrow the query or date range to avoid importing records the old source already brought in, since records re-imported by the new source can count toward its limit. [Auto-dedupe](table-management-settings.md#auto-dedupe) can help manage duplicate rows in the table.
 
-2.  **Set a row count alert.** Use [table alerts](table-alerts.md) to get notified before the next source approaches the limit. The default threshold is 45,000 rows, giving you time to act before importing stops.
+Check the new source's record count to monitor its import limit. [Table alerts](table-alerts.md) can warn you as the table fills up. Their default threshold is 45,000 table rows.
 
 For large ongoing Salesforce, HubSpot, Snowflake, or other CRM/database imports that regularly approach or exceed 50,000 records, consider [Audiences](audiences.md) instead of a standard table. Audiences scale to millions of records without the per-source limit.
 
