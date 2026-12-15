@@ -22,7 +22,7 @@ Sandbox mode is a special table mode that lets you safely build, test, and publi
 1.  Click the `Sandbox Mode` button in the toolbar.
 2.  After a few seconds, a new sandbox will be set up with sample rows, ready for you to make changes.
     -   **To discard changes and start a fresh copy of the sandbox:** Click `⚙️` → `Reset sandbox`.
-    -   **To turn off sandbox mode:** Click `Exit Sandbox` in the toolbar. This will return you to your normal table and discard all unpublished changes in your sandbox.
+    -   **To turn off sandbox mode:** Click `Exit Sandbox` in the toolbar. Confirming discards all unpublished columns and results in the sandbox. The discarded sandbox does not appear in workspace Trash and cannot be restored from there. To keep your changes, use **Review changes** to publish before you exit.
     -   **If you close your browser tab or navigate away:** Your sandbox is saved automatically — no changes are discarded. When you return to the table, Clay redirects you back to your sandbox where you left off.
 
 **Note on tables created from a source:** Sandbox mode requires a table that already has data in it — the **Sandbox Mode** button is disabled on empty tables. If you are creating a new table from a credit-consuming source (for example, a "Companies by product usage with HG Insights" table), the initial source run happens before sandbox mode is available. Use the **Maximum credit cost per run** setting in the source setup to cap spending during that first run. Once the table is created and rows are imported, enable sandbox mode before running any enrichment columns.
