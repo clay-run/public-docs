@@ -31,6 +31,8 @@ To delete multiple rows at once:
 
 **Note:** Deleted rows do not go to Trash. A brief **Undo** alert appears immediately after deletion — click it to restore the rows before the alert closes. See [Recover deleted rows](#recover-deleted-rows) for options after the alert has closed.
 
+For recurring cleanup, see [Auto-delete in tables](auto-delete.md) for availability and setup.
+
 ## Delete tables and workbooks
 
 ### Within table or workbook
