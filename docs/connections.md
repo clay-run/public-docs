@@ -34,6 +34,8 @@ From the `Connections` page, you can:
 
 Click the resource count in the `Resources` column to open a side panel listing every resource that uses the connection. Filter the panel by `Workbooks`, `Tables`, `Functions`, `Claygents`, `Signals`, `Ads`, and `Audiences`.
 
+Use the links in the panel to open resources before you change credentials or move work to a different connection. A dash (`—`) appears when the count is zero or Clay couldn't load it.
+
 ### Seeing who has access
 
 **Note:** The Shared with column and connection access controls are available on Enterprise plans.

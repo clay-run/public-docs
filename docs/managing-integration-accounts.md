@@ -31,7 +31,7 @@ When the account behind a connection changes — someone leaves the workspace, o
 
 Every column, workflow, and scheduled run tied to that connection now uses the new account. Nothing needs updating column by column.
 
-This works because the connection itself is the thing your columns reference, and reconnecting changes only its authentication. It's the right move when you're **replacing** an account. It is not how you move work between two accounts that both already exist as their own connections in the workspace — there, the columns reference two different connections, and each has to be repointed.
+To move only some columns to a different connection that already exists, use the [Resources panel](./connections.md#seeing-where-a-connection-is-used) to find where the original connection is used. Open each column you want to move and select the other connection in its `Account` settings.
 
 ## Add an integration account
 
