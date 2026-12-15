@@ -170,13 +170,16 @@ This means a condition like `!!{{DNC}} && {{DNC}} == 0` is **always false** and 
 
 No value of `{{DNC}}` can satisfy both clauses simultaneously.
 
-**Use `!!` only to check \"this column has a non-empty value\":**
+Use `!!` for truthiness checks, such as checking for non-empty text. Test numeric and checkbox values explicitly.
 
 | Purpose | Correct formula |
 |---|---|
 | Column is not empty | `!!{{Email}}` |
 | Numeric column equals zero | `{{DNC}} == 0` |
 | Column is not empty AND another column equals zero | `!!{{Email}} && {{DNC}} == 0` |
+| Checkbox is checked | `{{Checkbox Column}} === true` |
+
+An unchecked checkbox has the value `false`. An explicit comparison with `true` passes only for checked rows.
 
 **Never write** `!!{{Column}} && {{Column}} == 0` — that is a self-contradicting condition and will always evaluate to false.
 
@@ -419,16 +422,9 @@ With this setting off, the enrichment re-runs whenever the condition is met — 
 
 ### Run condition is set but new rows never execute — verify column auto-run is on
 
-When a column has an "Only run if" condition AND column-level auto-run is OFF, new rows are marked out-of-date (the clock indicator appears) but the column never fires — even when the condition would evaluate to true for those rows. The run condition is only evaluated after Clay confirms that auto-run is enabled for the column; if column-level auto-run is off, the cell is marked stale and skipped before the condition is checked.
+When column-level **Auto-run** is off, a true run condition alone won't start an automatic run. Clay can mark an affected cell out of date, shown by the clock icon. The cell details card may read **This cell is out of date** and explain that its inputs have changed since its last run.
 
-**This is the most common cause of a pattern like:** "I have a run condition set to `/Work Email is not empty`, Work Email is populated for several rows, but the action column never ran for those rows."
-
-The cell status you will see is **out-of-date** (a clock icon), **not** "Run condition not met" — because Clay never reached the point of evaluating the condition.
-
-To distinguish the two states:
-
--   **Clock icon (out-of-date)**: column auto-run is OFF — the run condition was never evaluated for that row
--   **"Run condition not met"**: column auto-run is ON but the condition evaluated to false for that row
+The clock icon describes how current the cell is. **Run condition not met** means Clay recorded that the condition evaluated to false for that row.
 
 **To fix:** Click the column header → **Edit column** → scroll to **Run settings** → enable the **Auto-run** toggle → click **Save**. With column-level auto-run on, Clay evaluates the run condition for each new row and fires the column only when the condition is met.
 
