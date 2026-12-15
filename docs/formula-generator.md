@@ -50,12 +50,18 @@ Clay formulas are powered by **Clayscript**, a JavaScript-based language that ev
 
 **What's available in formulas:**
 
--   **Standard JavaScript**: All standard JavaScript objects and methods including `Math`, `String`, `Array`, `Date`, `RegExp`, `Number`, `Object`, and more. Node.js-only APIs such as `Buffer` are not available; to Base64-encode text, use `btoa()` (see the FAQ below).
+-   **JavaScript built-ins**: Clay exposes built-ins such as `Math`, `String`, `Array`, `Date`, `RegExp`, `Number`, `Object`, `JSON`, `Set`, and `URL`. Globals such as `Map`, `Promise`, and `fetch` are unavailable. Node.js-only APIs such as `Buffer` are not available; to Base64-encode text, use `btoa()` (see the FAQ below).
 -   **Lodash**: Access the full [Lodash](https://lodash.com) library using `_` for advanced data manipulation.
 -   **Moment.js**: Use [Moment.js](https://momentjs.com) with `moment` for powerful date and time operations.
 -   **Excel and Google Sheets functions**: Clay supports hundreds of familiar spreadsheet functions like `VLOOKUP`, `IF`, `SUM`, `CONCATENATE`, and many more through the [FormulaJS](https://formulajs.info) library.
 -   **Column references**: When you reference a column like {{Email}}, Clay automatically passes the value from that column into your expression.
 -   **Clay utilities**: A set of Clay-specific helper functions under the `Clay.*` namespace for reading cell metadata — for example, `Clay.getCellErrorMessagePreview()` and `Clay.getCellStatus()`.
+
+### JavaScript syntax in formulas
+
+Clay evaluates a single expression per row. Use a ternary (`condition ? a : b`), the spreadsheet-style `IF(condition, a, b)` function, or array methods such as `.map()` and `.filter()`. Variable declarations, loops, and `try`/`catch` statements aren't supported.
+
+An arrow callback can have an expression body (`x => x + 1`) or a block with a single `return` (`x => { return x + 1; }`). Backtick strings can contain static text. For interpolation, join values with `+` or `.join()`. See [formula size limits](#why-do-i-see-this-formula-is-too-long-to-save) if an expression is too large to save.
 
 ### FAQs
 
@@ -75,6 +81,8 @@ To view or edit the expression without regenerating:
 2.  Expand the **Formula** section to see the JavaScript expression.
 3.  Click in the formula editor to make changes directly.
 4.  Click **Save column**.
+
+**Save column** saves the current expression without regenerating it. **Generate** and **Regenerate** can replace it with AI-generated code based on the description.
 
 **Tip:** If you inherited a formula and want to understand what it does before modifying it, copy the expression text and paste it into an AI assistant (like ChatGPT or Claude) with the prompt: *"Explain what this formula does."* The assistant can walk through the logic step by step and suggest modifications in plain language. Once you have an updated expression you're happy with, paste it back into Clay's formula editor.
 
@@ -329,6 +337,8 @@ This appears when a formula references an entire enrichment or AI column — suc
 -   **Using dot notation:** Access the field directly in the expression — for example, `{{My AI Column}}.response` or `{{My Enrichment Column}}?.fieldName`.
 
 For Use AI and Claygent columns specifically, the main text output is stored in the `.response` field. See [AI column output shows as a JSON object](use-ai-integration-overview.md#troubleshooting) for more on navigating AI column fields.
+
+For an AI column whose `response` is a structured object, read its fields directly. For example, `{{My AI Column}}?.response?.score ?? 0` returns `0` if the response or score is missing. If the column stores JSON as text, use `JSON.parse()` only on valid JSON. Malformed text causes an error even with optional chaining.
 
 ### **Why does my formula that combines lists show a warning on every row?**
 
