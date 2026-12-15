@@ -10,7 +10,7 @@ Efficiently process and enrich large volumes of data.
 
 **Note:** This is a feature available to users on the Enterprise Plan.
 
-Auto-delete is a powerful feature designed to help you process and enrich large volumes of data efficiently. It allows you to bypass the standard row limit by automatically processing incoming data, enriching it, and then forwarding it to a designated destination before deleting the original entries from the table. This ensures your tables remain manageable while continuously handling new data.
+Auto-delete removes eligible rows from a Clay table to make room for incoming records. To enrich or export incoming data before deletion, configure action columns on the table. Auto-delete leaves data already written to a destination such as a CRM or data warehouse in place.
 
 **Tip:** You can receive advance warning before your table reaches the row limit by enabling the **Row count limit** alert in [Table alerts](table-alerts.md). The default threshold is 45,000 rows, and notifications can be delivered via email or Slack. Table alerts are opt-in and configured per table — no notification is sent automatically when a table hits the 50,000-row limit.
 
@@ -40,7 +40,7 @@ Follow these steps to set up auto-delete:
 
 ## How conditional rules decide which rows auto-delete removes
 
-In **Delete based on conditional rules** mode, auto-delete only considers rows where every action column has finished running. Rows with an action still running are skipped until they complete. Clay then applies your filter rules to those completed rows.
+In **Delete based on conditional rules** mode, auto-delete checks your filters on rows with no action still in progress.
 
 **Number of rows to keep** in conditional rules mode applies only to rows that match your rules. Auto-delete keeps the most recent matching rows (100 by default) and deletes the older matching rows. Rows that don't match your rules are never deleted by auto-delete.
 
@@ -71,7 +71,7 @@ To have auto-delete remove contacts who are no longer in your HubSpot list:
 
 ## Keeping space for incoming records
 
-Auto-delete runs after records are written to the table, not before. When records arrive, Clay checks whether the table is below the 50,000-row limit and creates the records first — the auto-delete cleanup job then runs separately, typically about a minute later. This means that if records keep arriving faster than auto-delete can clear space, the table can temporarily reach the 50,000-row limit and new records will be rejected.
+Clay checks the 50,000-row table limit before writing incoming records. Cleanup runs separately. A write that leaves a row with no actions in progress can queue a cleanup about a minute later. If records arrive faster than cleanup clears space, the table can reach the limit and reject new records.
 
 **The "Number of rows to keep" setting is not an insert barrier.** Setting it to, for example, 30,000 does not stop new rows from being created once the table contains 30,000 rows. New records continue to enter the table up to the 50,000-row hard ceiling. Auto-delete then trims completed rows back down to your keep-limit each time it runs. The table will temporarily hold more rows than the keep-limit between auto-delete runs — this is expected behavior, not a sign that something is broken.
 
