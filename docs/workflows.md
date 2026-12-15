@@ -30,7 +30,7 @@ Workflows is the Clay surface built for this; tables can't be created through th
 
 ### Build a workflow from the CLI
 
-**With our global agent.** Open Clay, our global agent, from the workflow editor and describe what you want, and it builds or edits the graph for you. It can see the workflow you have open, so you don't need to name or link it first. Giving it work takes editor or admin access to the workspace. See [Global agent](https://university.clay.com/docs/global-agent) for what else it can do and when it waits for your approval.
+**With our global agent.** Open Clay, our global agent, using the **Tasks** button in the workflow editor toolbar and describe what you want, and it builds or edits the graph for you. It can see the workflow you have open, so you don't need to name or link it first. Giving it work takes editor or admin access to the workspace. See [Global agent](https://university.clay.com/docs/global-agent) for what else it can do and when it waits for your approval.
 
 **Note: The global agent is in beta.** The step types it can add depend on what your workspace has enabled, so read what it builds before you publish.
 
@@ -328,7 +328,9 @@ You can see exactly how a workflow reached any result — visually trace the pat
 
 The workflow editor has three views: `Graph`, `Results`, and `Runs`.
 
-**Testing as you build.** To try one step on its own, find a record in the workflow's results table, hover that step's cell, click its play button and choose `Run only this node`. `Run from here` in the same menu continues through the rest of the graph. You can also test a step from its sidebar while you configure it.
+**Testing as you build.** To try the draft on sample records, open the **Test data** panel, then use **Add** to select records for the trigger. You can keep up to 50 test records per trigger. Run the selected records from the test panel and inspect the results there.
+
+To try one step on its own, find a record in the workflow's results table, hover that step's cell, click its play button and choose `Run only this node`. `Run from here` in the same menu continues through the rest of the graph. You can also test a step from its sidebar while you configure it.
 
 Use a single step to prove out its config, and a manual trigger to prove out a whole path. Runs started from a step carry a `Partial` badge in the list so they're easy to tell apart.
 
@@ -361,6 +363,8 @@ What reaches your live triggers is a version you publish.
 1.  Build and test freely. While a published workflow has unpublished changes, the badge next to the version selector reads `Edit` rather than `Live`, and a trigger you haven't published sits in `Draft` and won't fire.
 2.  When it's ready, click `Publish` and give the version a `Version name`, such as `V4`. Optionally, use the `Notes` field under `Version name` to record why you made the changes and what reviewers should know; notes are saved with the published version and can be up to 2,000 characters. To publish on its own, leave `Run workflow after publishing` unchecked if shown, then confirm with `Publish`. Publishing moves triggers to the new version. Draft triggers go live and paused triggers stay paused. If you publish from the [Clay CLI](https://university.clay.com/docs/clay-api-cli) with `clay workflows publish`, pass `--notes "<notes>"` to add the same notes.
 3.  To also run the workflow when publishing, select `Run workflow after publishing` and click `Next`. On `Run after publishing`, configure the run. For a segment, choose which members to run and review the record count and any available credit estimate. Confirm with `Publish and run`. If the workflow has reached its run limit, you can still publish on its own.
+
+If the toolbar shows **Open guide**, open it and go to **Review & run** → **Run** → **Publish and run**. This opens the publish dialog, where you can choose whether to run existing records. For the Audience enrichment guide, see [Reviewing and running](enrichment-in-workflows.md#reviewing-and-running).
 
 The `Versions` dropdown in the topbar lists published versions by name or number alongside when each went live. For the full picture, open workflow settings and click `History` to see `Workflow history`, which shows published versions with their autosaves underneath.
 
