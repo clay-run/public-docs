@@ -18,7 +18,7 @@ To create a user group:
 
 1.  Go to `Settings` → `Teams` → `Groups` tab.
 2.  Click `Create group`.
-3.  In the modal, enter a `Group name`. Names must be unique across your workspace and cannot exceed 50 characters.
+3.  In the modal, enter a `Group name`. Names must be unique across your workspace (not case-sensitive) and cannot exceed 128 characters.
 4.  Optionally, use the `Add members` field to search for and select workspace members. You can leave this empty and add members later — groups do not need members to be saved.
 5.  Click `Create group`.
 
@@ -91,8 +91,8 @@ This table shows what each group change in your identity provider does to the SC
 
 | In your IdP | In Clay |
 | --- | --- |
-| Push a group | Clay creates a user group with the same name. |
-| Rename a group | The user group's name updates to match. |
+| Push a group | Clay creates a user group with the same name. If the group name is longer than 128 characters, the Clay user group uses its first 128 characters. |
+| Rename a group | The user group's name updates to match, up to the first 128 characters. |
 | Add a user to a group | The user is added to the user group and inherits access to every workbook, connection, and credit budget the group has been granted. |
 | Remove a user from a group | The user is removed from the user group and loses the access granted through it. |
 | Delete a group | The user group is deleted from Clay, and its members lose the access granted through it. |
