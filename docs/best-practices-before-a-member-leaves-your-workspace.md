@@ -36,7 +36,7 @@ Confirm the billing details on file don't belong to the person leaving.
 
 ## Replace personal connection credentials
 
-Columns and workflows that run on someone's personal account stop working once that account is switched off at the provider. Swap the credentials rather than rebuilding the work that depends on them.
+Connections a member added stay in the workspace after you remove them from Clay. If their credentials are revoked at the external provider, columns and workflows using those credentials can fail. Use `Reconnect` before the credentials are revoked to keep the existing connection in place.
 
 1.  Go to `Settings` and select `Connections`.
 2.  Select `All` next to `Account type`, then choose `User-added` to set aside Clay-provided connections.
@@ -44,6 +44,8 @@ Columns and workflows that run on someone's personal account stop working once t
 4.  For each of their connections, open the three-dot menu and select `Reconnect`, then sign in with an account that will stay with your team.
 
 Before you change a connection, select the icon in its `Resources` column to see everywhere it is used. From there you can sort by resource type and jump straight to each one.
+
+After the handoff, use `Verify` where available to check the connection in [Settings → Connections](./connections.md#verifying-and-reconnecting-a-connection).
 
 A shared integration account isn't tied to one person, so it's worth considering for the connections your team depends on most. The doc on [managing integration accounts](https://university.clay.com/docs/managing-integration-accounts) covers the difference between personal and shared accounts.
 

@@ -145,7 +145,7 @@ You can swap the restricted connection out for any connection you're allowlisted
 
 **What happens when an employee leaves the workspace?**
 
-When a user is deactivated, their personal credentials are disabled by default.
+Removing a member from the Clay workspace leaves the connections they added in place. If the external provider revokes their credentials, runs that rely on those credentials can fail. See [Best practices before a member leaves your workspace](./best-practices-before-a-member-leaves-your-workspace.md#replace-personal-connection-credentials) for how to hand off those connections.
 
 **How do I set up controls for my workspace?**
 
