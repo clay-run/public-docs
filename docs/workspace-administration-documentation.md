@@ -137,6 +137,15 @@ To update your billing email:
 -   In `Workspace settings`, edit the `Billing email` field to update the email address used for all billing-related communication.
 -   Click `Save` to ensure the new email is recorded.
 
+## Disable an enrichment provider or action
+
+Workspace admins can control which enrichment providers and actions are available across their workspace. Providers that Clay keeps enabled have locked switches.
+
+1.  Go to **Settings** → **Enrichments** → **Enablement**.
+2.  Find the provider. If you see **Manage provider**, open it. Turn off **Provider enabled** to disable its actions, or turn off **Enabled in workspace** for an individual action. Click **Save changes**. If controls appear inline, use the provider's switch or expand the provider to switch off a single action.
+
+Clay blocks disabled actions before calling the provider. Any Actions and Data Credits charged for a run that ends with **Action disabled** are [refunded](credit-refunds.md#run-outcomes-that-refund).
+
 ## **Delete your workspace**
 
 You can permanently delete your Clay workspace through workspace settings. This action is permanent and cannot be undone.
