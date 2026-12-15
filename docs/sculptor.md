@@ -48,6 +48,12 @@ Sculptor conversations cannot be deleted or cleared — there is no control to r
 -   **Check your work.** All results are inspectable—review and validate before scaling.
 -   **Use Sculptor as a strategist.** Treat it like a partner to help shorten your learning curve, navigate complex systems faster, and accelerate iteration.
 
+## Extracting values from an enrichment column
+
+In your table, open `Chat with Sculptor` and name the enrichment column, the values you want, and the format for the new column. For example, ask: “Count the locations in the Cognism Location column and return a number,” or “List the location names from that column, separated by commas.”
+
+Sculptor can propose a formula column to extract or count nested values. Check the results on a few rows, including a row with an empty result if you have one. If the change opens in [sandbox mode](#sandbox-mode), use `Review changes` to publish it.
+
 ## Sandbox mode
 
 By default, when Sculptor builds new columns for your table, it automatically puts the table into [sandbox mode](https://www.clay.com/university/guide/sandbox-mode) first. This gives you a chance to review and validate the new columns before they go live—reducing unintended credit burn and giving you more control over changes.
