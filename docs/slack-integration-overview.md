@@ -44,7 +44,7 @@ Use this action to send messages to Slack channels through a bot directly from C
 
 #### Sending a direct message (DM)
 
-To send a Slack direct message to an individual user instead of posting to a channel:
+The simplest way to send a Slack direct message to an individual user is the [Send message to DM](#action-send-message-to-dm) action, which accepts the recipient's email address or Slack user ID. You can also send a DM with the **Send message to channel** action:
 
 1. In the **Slack channel** field, click the gear icon and switch to **Text with tokens** mode.
 2. Enter the recipient's Slack User ID (for example, `U012AB3CD`). User IDs start with `U` — when passed as the channel value, Slack opens a DM with that user automatically.
@@ -61,6 +61,26 @@ If your Clay table stores a Slack channel ID for each row (for example, each acc
 4. Run one row first to confirm the message arrives, then run the full table.
 
 Slack delivery problems don't fail silently. If Slack rejects a message, that row's **Send message to channel** cell shows an error containing Slack's response, so you can spot delivery issues directly in the table. See [Slack errors when sending a message to a channel](#slack-errors-when-sending-a-message-to-a-channel) for what each error means.
+
+### `Action` Send message to DM
+
+Use the **Send message to DM** action to send a Slack direct message to an individual user, identified by their email address or Slack user ID. The message is sent by the Clay bot, so unlike **Send message to channel** there are no bot name or emoji inputs. Each run costs 1 credit.
+
+**Inputs**
+
+-   **Recipient identifier type:** Choose `Email address` (the default) or `Slack user ID`.
+-   **Recipient:** The recipient's email address or Slack user ID (for example, `U0123456789`), matching the identifier type you selected. When you use an email address, Clay looks up the matching Slack user in your workspace.
+-   **Message (Optional):** The text of the DM. Supports [Slack markdown](https://api.slack.com/reference/surfaces/formatting#basic-formatting).
+-   **Form information (Optional):** Structured form data to include in the message (for example, "First Name → Kareem"), sorted alphabetically by field name.
+-   **Thread message ID (Optional):** To reply in an existing thread, enter the parent message ID (for example, `1731427200.123456` or `p1731427200123456`) or a Slack message link. Leave it empty to send a new message.
+
+The **Send message to DM** action needs at least one of **Message** or **Form information**. If both are empty, the action returns *"You must include a message, form information, or both."*
+
+**Outputs**
+
+-   `Was sent`, `Slack user ID`, `DM channel ID`, `Message ID`, `Thread message ID`, `Request ID`, and `Message text`.
+
+If no Slack user in your workspace matches the email address, the **Send message to DM** cell shows `❌ User not found`, `Was sent` is false, and the credit is refunded.
 
 ### `Action` Find list of channel members
 
