@@ -80,15 +80,25 @@ For example, you can find out if a company uses Salesforce for their CRM or Nets
 
 **Inputs:**
 
--   **Company domain or HG company ID**
--   **Vendor domains (Optional)**
--   **Product categories (Optional)**
--   **Product attributes (Optional)**
--   **Products**
--   **Include total product locations count (Optional)**
--   **Include total product signals count (Optional)**
--   **Include product first verified date (Optional)**
--   **Limit (Optional):** The maximum number of technology results returned per row. Defaults to **10**; maximum **100**.
+-   **Company domain or HG company ID (Required)**
+-   **Products (Optional)** — Select specific products from the HG Insights catalog.
+-   **Product names (substring match) (Optional)** — Enter up to **10** names to match part of a product name, ignoring case.
+-   **Vendors (Optional)** — Select vendors from the HG Insights catalog.
+-   **Vendor names (substring match) (Optional)** — Match part of a vendor name, ignoring case.
+-   **Product categories**, **Product category names (substring match)**, and **Product attributes** (Optional)
+-   **Country codes** and **Localized installs only** (Optional)
+-   **Product last verified date (min)** and **Product last verified date (max)** (Optional) — Use `YYYY-MM-DD`.
+-   **Limit (Optional)** — Maximum installs returned per row. Defaults to **10** and can be raised to **100**.
+-   **Offset (Optional)** — Start from a later result when paging through installs.
+-   **Fields (Optional, Clay-provided account)** — Select extra fields for total product locations, total product signals, or the product's first verified date. Each selected field adds to the per-result cost. Clay requests these fields automatically when you use your own HG Insights API key.
+
+**Choosing a product or vendor filter**
+
+-   To check for one specific product, select its exact entry under **Products**. Each entry matches its own catalog ID, even when product names look similar.
+-   To check for any product from a vendor, leave **Products** empty and select that vendor under **Vendors**. Use **Vendor names (substring match)** to look for vendors by name.
+-   To match a word or phrase in the product's name, use **Product names (substring match)**. Use the vendor filter if you want to include products whose names omit the vendor.
+
+Browse [HG Data Discovery](https://discovery.hginsights.com/) to look up entries in the provider's catalog.
 
 **Checking an existing account list for technology usage**
 
@@ -101,11 +111,11 @@ If you already have a list of companies — for example, accounts imported from 
 
 **Credit cost**
 
-The HG Insights `Verify technology usage` action charges credits **per technology result returned**, not a flat amount per row. The price badge at the bottom of the column settings shows the rate as `/ result` — for example, `8 / result` means each matched technology costs 8 credits. The per-result rate can differ by billing plan, so check the badge in your workspace. By contrast, actions billed per row show `/ row` — for example, the BuyerCaddy `Verify technology usage` action shows `3 / row`.
+With the Clay-provided account, the HG Insights `Verify technology usage` action charges Data Credits **per install returned**. The price badge at the bottom of the column settings shows the rate as `/ result` — for example, `8 / result` means each returned install costs 8 Data Credits. The rate can vary by billing plan and by which extra fields you select. With your own HG Insights API key, the action consumes zero Data Credits. See [Actions and Data Credits](actions-data-credits.md) for how Clay counts Actions separately. By contrast, actions billed per row show `/ row` — for example, the BuyerCaddy `Verify technology usage` action shows `3 / row`.
 
 Hover over the `/ result` badge to see how the per-row maximum is calculated:
 
--   **Cost per result:** the credits charged for each technology found (for example, 8 credits).
+-   **Cost per result:** the credits charged for each returned install (for example, 8 credits).
 -   **Estimated results per row:** your **Limit** setting (10 by default).
 -   **Max cost per row:** cost per result × Limit — for example, 80 credits (8 × 10).
 
@@ -120,9 +130,9 @@ No. With the HG Insights `Verify technology usage` action, you're only charged f
 
 The `Save and run 10 rows` and `Save and run [N] rows in this view` options show a **worst-case total**: cost per result × Limit × number of rows. The estimate assumes every row returns the maximum number of results. For example, a table of 28,063 accounts with the default Limit of 10 at 8 credits per result shows an estimate of about 2.25M credits (28,063 × 10 × 8 = 2,245,040).
 
-Your actual spend is cost per result × the total number of technologies found across all rows. For example, if HG Insights finds 2,000 matching technologies across those 28,063 accounts, the run costs 16,000 credits (2,000 × 8).
+Your actual spend is cost per result × the total number of installs returned across all rows. For example, if HG Insights returns 2,000 installs across those 28,063 accounts, the run costs 16,000 credits (2,000 × 8).
 
-**To reduce the maximum cost per row:** Lower the **Limit** in the enrichment configuration. Setting Limit to 2 caps the maximum at 16 credits per row (2 × 8); setting it to 3 caps it at 24 credits per row (3 × 8). If you're checking for a specific set of competitor products, set Limit to the number of products you're checking.
+**To reduce the maximum cost per row:** Lower the **Limit** in the enrichment configuration. Setting Limit to 2 caps the maximum at 16 credits per row (2 × 8); setting it to 3 caps it at 24 credits per row (3 × 8). Choose a limit based on how many installs you need to inspect per row.
 
 **To estimate actual spend before running a large table:** Run a sample first — select a few hundred rows, right-click, and choose **Run [N] rows**. Check the credits used and the results on that sample (which reflect your run condition and how often technologies are actually found) before running the rest of the table or writing results back to your CRM.
 
@@ -162,12 +172,7 @@ The `Source Companies by product usage` action returns up to **100 companies by 
 
 ### "Required inputs missing" error in the Verify Product Usage waterfall
 
-Unlike other tech stack providers that scan all technologies on a domain, the HG Insights **Verify technology usage** action requires you to specify exactly which products to check for — the **Products** field is required. If HG Insights is added to the **Verify Product Usage** waterfall without this field configured, a "Required inputs missing" error appears.
-
-This typically happens when the products you want to look up don't appear in HG Insights' product catalog. To resolve this:
-
--   **Check HG Insights' data directory.** Browse [HG Data Discovery](https://discovery.hgdata.com/) to see what products and categories HG Insights has indexed, then configure the **Products** field using a product from that catalog.
--   **Remove HG Insights from the waterfall.** If you're running a broad tech stack enrichment and aren't targeting specific named products, click the **delete icon** next to HG Insights in the waterfall sequence to remove it. The remaining providers will run normally without requiring a product selection.
+Open the failing cell to check which input is missing. If the HG Insights step asks for a product selection, pick a catalog entry available in that step. For a broader lookup, add the current standalone **Verify technology usage** action, which accepts a company identifier with **Products** left empty. To edit which providers run in a waterfall, see [Using pre-built waterfalls](building-a-data-waterfall.md#using-pre-built-waterfalls).
 
 ### Technology not found in HG Insights
 
