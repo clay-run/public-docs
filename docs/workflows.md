@@ -303,6 +303,11 @@ Two separate things move data through a workflow, and mixing them up is the most
 
 **References say where a value is read from.** You don't add an edge to pull a value from a node several steps back — you reference that node and field by name. The source only has to sit upstream on the path that leads to this step. If it sits on a different branch, its output won't exist when this step runs, and Clay flags it as not upstream.
 
+**If a required input is missing on some paths**, open the node and review the warning beside the input. The referenced step may run on one branch and be skipped on another.
+
+-   If the node needs the value on every run, map it from a step that runs on every path to the node. If the branches produce equivalent values, use a [Merge step](#merge) to pass along the first available value.
+-   If the node can run without the value, open the input's three-dot menu and choose **Make optional** where available. Test the branch that skips the source to make sure the node handles an empty input.
+
 **Filling a Claygent's prompt.** A prompt contains `{{placeholders}}`, and each one is filled one of two ways.
 
 -   **Letting the Claygent fill it** — the step immediately before writes the value in as it hands off. Good for free-form text, but the value is model-decided, so it can vary, and it only reaches back one step.
