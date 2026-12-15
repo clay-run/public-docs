@@ -117,6 +117,8 @@ Points the step at an existing Claygent rather than configuring one inline. Pick
 
 The `Prompt` and `Model` show read-only here; `Edit in Builder` opens the Claygent builder if you need to change them. If the agent has moved on since you wired the step, Clay surfaces `Not using current Claygent version` with a one-click update.
 
+Workflow inputs can reference fields declared in the selected Claygent version's [output schema](claygent-builder.md#output-schema). To add a field, update the schema in Claygent builder and save it. If the workflow uses a pinned version, select the version with the new field before mapping it downstream.
+
 A new Claygent's `Model` reads `Auto`, where a model router classifies each web research task and runs it on a model that fits:
 
 -   A cheap, fast one for a simple lookup
@@ -215,6 +217,17 @@ Parts of the standard library are unavailable too — anything that needs networ
 `context` holds the step's inputs, and only the fields listed under `Inputs` reach it — to use another node's output, add it as an input first. Read one with `context.get_input('field_name')`, passing `default=` or `type=` to mark it optional or typed. `context` is a dict, so `context.get('field_name', default)` and `context['field_name']` work too.
 
 Return a dictionary with string keys, like `{'score': 42}`, and that dictionary becomes the step's output for the nodes downstream. Imports and constants outside `handler` are fine, and anything you `print()` is captured in the run's logs — the quickest way to see what the step actually received.
+
+To supply an update timestamp to an upsert or another downstream step, add a `Code` step upstream and return the timestamp as a named field:
+
+```python
+from datetime import datetime, timezone
+
+def handler(context):
+    return {"updated_date": datetime.now(timezone.utc).isoformat()}
+```
+
+Save and test the `Code` step, then map its `$.updated_date` output in the downstream step.
 
 **If a Code step reports `No module named 'urllib'`**, remove the import. If the upstream data already includes a path, map that field into **Inputs**. For a known, absolute HTTP or HTTPS URL, you can extract just the path using string operations:
 
