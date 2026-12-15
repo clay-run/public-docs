@@ -28,34 +28,19 @@ Build lists of companies based on what technology they use, including "back of h
 
 **Inputs**
 
--   **Vendor domains**
--   **Product categories**
--   **Product attributes**
--   **Products**
--   **Max products per company**
--   **Max companies:** Limits the number of companies returned. Defaults to **100** if not specified — increase this value if you need to capture more target accounts.
--   **Revenue**
--   **Employee count**
--   **Allowed industries (HG Insights):** Filter companies by their HG Insights-defined industry.
--   **Allowed industries (NAICS):** Filter companies by their NAICS-defined industry.
--   **Allowed industries (SIC):** Filter companies by their SIC-defined industry.
--   **Allowed locations**
--   **Domains to exclude**
--   **Include total product locations count**
--   **Include total product signals count**
--   **Include product first verified date**
+-   **Primary filters** — Select at least one of **Products**, **Vendors**, **Product categories**, **Product attributes**, **Company IDs (include)**, or **Company IDs (include corporate relatives)**.
+-   **Filter modifiers** — Use the relevant inclusion method to include any match, require all matches, or exclude matches. **Vendor product count (min)** and **Vendor product count (max)** filter by the number of distinct products from a vendor.
+-   **Firmographic filters** — Refine by country, company level, industry IDs, NAICS or SIC code IDs, region, state ID, revenue, or employee count.
+-   **Max companies** — Limits the number of companies returned. Defaults to **100**.
+-   **Maximum credit cost per run** — Caps the credits spent on a run with the Clay-provided account. Clay stops returning results once the next result would exceed the cap.
 
 **Credit cost**
 
-**Note:** These credit charges apply when using the Clay-provided account. If you bring your own HG Insights API key, no Clay credits are consumed for this source.
+With the Clay-provided account, the current source charges **8 Data Credits per company returned**, regardless of how many products matched. Runs using your own HG Insights API key consume zero Data Credits for this source.
 
-The `Source Companies by product usage with HG Insights` action charges **8 credits per company per product matched**, capped at your **Max products per company** setting. A company that uses only 1 of your selected products costs 8 credits — the same as a company that uses all 7. Selecting more products only increases total credit spend if companies actually match those additional products.
+Existing sources labeled **(Deprecated)** that offer **Max products per company** use a per-product rate. In that version, the setting defaults to **3** and caps the number of matched products returned per company. Any paid extra fields contribute to the per-product cost.
 
-Running separate per-product searches does not reduce costs. A company that matches 3 of your selected products is billed 24 credits (3 × 8) whether you run one combined search or three separate per-product searches — but in three separate runs, that company appears in each run and is billed each time. **One combined run across all products is the most efficient approach.**
-
-**Lower-cost alternative for building a company universe**
-
-If your goal is to build a list of companies using a vendor's products — without needing to know exactly which products each company uses — the built-in **Technographics** filter in [Find Companies](find-companies.md) costs **3 credits per matching company row** (powered by [BuyerCaddy](https://university.clay.com/docs/buyercaddy-integration)). Use `Source Companies by product usage with HG Insights` when you specifically need the full product breakdown per company.
+If you only need a company list filtered by installed technology, see the **Technographics** filters in [Find Companies](find-companies.md).
 
 ## **Enriching data with HG Insights**
 
@@ -158,7 +143,7 @@ To verify a technology detected by HG Insights, you can search the company's web
 
 ### Fewer companies returned than expected
 
-The `Source Companies by product usage` action returns up to **100 companies by default**. If your target accounts aren't all appearing, increase the **Max companies** input to capture more results. Keep in mind that a higher limit will consume more enrichment credits.
+The `Source Companies by product usage` action returns up to **100 companies by default**. If your target accounts aren't all appearing, increase the **Max companies** input to capture more results. With the Clay-provided account, a higher limit can increase the total credit cost if more companies are returned.
 
 ### "Required inputs missing" error in the Verify Product Usage waterfall
 
