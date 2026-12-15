@@ -1423,6 +1423,12 @@ Sub-selects (semi-joins) such as `Id NOT IN (SELECT AccountId FROM Contact)` are
 2.  Run it in Salesforce's Developer Console (**Setup → Developer Console → Query Editor**). If Salesforce returns an error there, fix the query (for example, a misspelled field name, a missing `__c` suffix on a custom field, or a field your connected Salesforce user can't access) and save the updated query in your import settings.
 3.  If the query runs in the Developer Console but the Clay import still fails, contact Clay support and include the link to the failing import.
 
+### Troubleshoot Salesforce connection access
+
+If `Continue` shows **You do not have the proper access for this app account**, check access to the **Connected Salesforce account** shown in Audiences. A SOQL preview can succeed before Clay checks whether you can use that connection to set up the import.
+
+If the connection is restricted, ask its owner or a workspace admin to open it under `Settings` → `Connections` and add you or your group under `Specific people and groups`. After they save, retry `Continue`. See [Access settings for connections](https://university.clay.com/docs/access-settings-for-connections) for Enterprise sharing options.
+
 ### Why does my Salesforce SOQL query time out with "Your query request was running for too long"?
 
 When you set up a Salesforce **Record subset** import in Audiences, the **Preview** pane can show **"Salesforce rejected the SOQL query: Your query request was running for too long."** This timeout comes from Salesforce, not from Clay. Your Clay connection to Salesforce is working. Salesforce stops a SOQL query that runs for longer than about two minutes and returns this error (Salesforce's `QUERY_TIMEOUT` error) to Clay.

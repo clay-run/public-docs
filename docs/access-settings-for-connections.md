@@ -128,6 +128,8 @@ When setting up a table source — for example, importing records from a Salesfo
 
 To allow all workspace members to import from the same connected account, change the connection's access setting to **Anyone in the workspace**.
 
+For the Salesforce import in Audiences, see [Troubleshoot Salesforce connection access](./audiences.md#troubleshoot-salesforce-connection-access).
+
 ## FAQs
 
 **Can admins access every connection in the workspace?**Admins do not, by default, have access to build workflows with every connection in the workspace. All admins can, however, add themselves to any connection in the workspace. Admins are always able to manage and view all connections in the workspace.
