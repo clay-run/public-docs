@@ -68,7 +68,7 @@ Sculptor rewrites the prompt and shows a "Prompt updated by Sculptor" confirmati
 
 ### Resuming previous conversations
 
-Sculptor saves conversation history for each Claygent. Click the **chat history** button (clock icon) in the Sculptor panel to browse and resume previous conversations for the Claygent you are currently viewing.
+Sculptor saves conversation history for each Claygent. Click the **chat history** button (clock icon) in the Sculptor panel to browse and resume previous conversations for the Claygent you are currently viewing. See [Weekly Sculptor conversation limits](sculptor.md#weekly-sculptor-conversation-limits) for how new Claygent Builder chats count toward your workspace's limit.
 
 ## Configuring your agent
 

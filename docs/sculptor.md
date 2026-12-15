@@ -108,7 +108,7 @@ The following table covers common Sculptor use cases and key notes for each.
 
 While Sculptor is powerful, there are a few things to keep in mind:
 
--   **Weekly conversation limits apply** — Each workspace is limited to **20 in-table Sculptor conversations per week** and **50 homepage conversations per week**, on a rolling 7-day window. A "conversation" is an entire chat thread — every back-and-forth message within a single session counts as one conversation. If you hit the limit, you'll see a message like "You've reached the maximum number of conversations this week for your workspace." Contact support to have your workspace limit increased.
+-   **Weekly conversation limits apply** — See [Weekly Sculptor conversation limits](#weekly-sculptor-conversation-limits) for the table and Claygent Builder limits.
 -   **Daily limits apply when testing actions and code via Claude** — When using Sculptor through the [Clay connector in Claude](https://university.clay.com/docs/using-clay-in-claude), you can test-run Clay actions directly up to **25 times per day** per user, and test-run code snippets up to **10 times per day** per user. Limits reset after 24 hours. If you hit a limit, you'll see a message like "You can only test-run Clay actions directly 25 times a day — add the action to a workflow node or table column and run it there instead." Production workflow runs are not affected by these limits.
 -   **Supported sources are limited** — Sculptor can only generate sources using companies, people, jobs, Google Maps, CSV imports, or web search. If you want to use a different source, you'll need to manually create it before using Sculptor.
 -   **No direct CRM integration (yet)** — Connections must be set up manually for now.
@@ -141,13 +141,11 @@ Sculptor includes your table's schema and field configuration with every message
 
 If Sculptor is consistently slow regardless of conversation length, this is a known performance area the team is actively improving.
 
-### "You've reached the maximum number of conversations this week"
+### Weekly Sculptor conversation limits
 
-This error means your workspace has hit its weekly Sculptor conversation limit. Workspaces are limited to **20 in-table conversations per week** (launched from within a table) and **50 homepage conversations per week** (launched from the [app.clay.com](http://app.clay.com/) homepage), on a rolling 7-day window.
+When conversation limits apply to your workspace, you can start up to **20 in-table Sculptor conversations** and **100 Claygent Builder conversations** per rolling seven days. Each limit is shared across the workspace. A conversation counts when someone sends its first message and drops out of the count seven days after it started. You can keep sending messages in an existing conversation after you reach the limit.
 
-A "conversation" is a full chat thread — multiple back-and-forth messages within one session count as a single conversation. The limit resets automatically after 7 days.
-
-If you hit the limit and need it increased, contact support.
+Sculptor's chat panel shows a message when you reach the limit. It has no counter for remaining conversations. To continue an existing chat, open the **chat history** button in the same table or Claygent. If you need an exception for your workspace, contact support.
 
 ### I asked Sculptor to update an existing column but can't find the changes
 
