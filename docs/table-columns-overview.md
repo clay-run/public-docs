@@ -164,25 +164,26 @@ Each Clay table enforces two independent column limits — one for the total num
 
 -   Clay tables have a default column limit of **100** (all column types combined).
 -   Clay tables have a default enrichment column limit of **40**. This is a separate, independent cap — your table's enrichment column count is tracked on its own, regardless of how high the total column limit is.
--   Tables using phone or email waterfalls can have this limit raised to a maximum of **60** (for that table only).
+-   Eligible phone and email waterfall action columns automatically add one slot each to that table’s enrichment limit, up to 20 extra slots. This can bring the default limit of 40 to 60.
 -   Note: Enterprise Plans may have custom column limits. Each limit (total and enrichment) is set independently — a custom total column limit does not automatically raise the enrichment column limit.
 -   Columns that [Send table data](send-table-data.md) creates through **Auto-extract new columns** count toward the total column limit. The limit is checked against all the new columns one Send table data column needs to create at once: if they would put the table over its column limit, none of them are created. See [Send table data troubleshooting](send-table-data.md#best-practices--troubleshooting).
 
 ### "Cannot create new computable field due to table size limit"
 
-If you see the error **"Table cannot create new computable field due to table size limit"** — whether you're adding a new enrichment column, connecting a new data source, or saving a workflow as a Function ("Replace columns with function") — your table has reached the **40 enrichment column limit**. Despite the phrase "table size," this error is about column count — not row count or data volume. It can appear even on a table that has very few or no rows.
+If you see the error **"Table cannot create new computable field due to table size limit"** — whether you're adding a new enrichment column, connecting a new data source, or saving a workflow as a Function ("Replace columns with function") — your table has reached its enrichment column limit (40 by default). Despite the phrase "table size," this error is about column count — not row count or data volume. It can appear even on a table that has very few or no rows.
 
 The error message includes the ID of the affected table. If that table ID does not match the table you are currently editing, the enrichment limit has been reached on a different table in your workbook — for example, a company table or reference table that your current table reads from via a Lookup Rows or Company Lookup action. Open your workbook, navigate to the table shown in the error message, and resolve the enrichment column count there (delete or consolidate columns on that table, not the one you started from). If you cannot identify the table by its ID, contact support and share the table ID from the error message.
 
-If your table's enrichment limit was previously raised (for example, to 60 for a phone or email waterfall table) and you hit that higher cap, the in-product error instead reads **"This table has reached the [N] enrichment columns limit"** — where [N] is your table's current limit. The cause and resolutions are identical.
+If your table has a higher enrichment limit and you hit that cap, the in-product error instead reads **"This table has reached the [N] enrichment columns limit"** — where [N] is your table's current limit. The cause and resolutions are identical.
 
-Enrichment (action) columns include any column that runs an integration, waterfall, AI enrichment, lookup, or other data action. Your table can hold up to 40 of these before new ones are blocked. This cap is enforced independently from your workspace's total column limit — even if your workspace has a custom total column limit (such as 99 instead of the default 100), the enrichment column limit remains at 40 unless it was separately raised.
+Enrichment (action) columns include columns that run integrations, waterfalls, AI enrichments, lookups, or other data actions. Source columns also take up slots under this limit. A custom total column limit leaves the enrichment limit unchanged.
 
 **To resolve this:**
 
 -   **Delete unused enrichment columns.** Click the column header dropdown → `Delete column` for any enrichment columns you no longer need. Hidden enrichment columns still count toward the limit, so open the columns panel to check for any hidden ones.
 -   **Consolidate with Functions.** [Functions](https://university.clay.com/docs/functions) run multiple enrichment steps in a background mini-table and return a single column to your main table — collapsing 20–50 enrichment columns into one. This is the most effective way to stay within the limit while keeping your workflows intact.
--   **Request a higher limit.** Tables using email or phone waterfalls can have the enrichment column limit raised to 60. Contact support if you need a higher limit for your use case.
+-   **Split the work across tables.** Use [Send table data](send-table-data.md) to send the identifiers you need to a second table. Run additional enrichments there using that table’s own column limits.
+-   **Request a higher limit.** Contact Clay support to ask about a custom limit for your workspace.
 
 ### "You have reached the maximum number of columns allowed"
 
