@@ -230,6 +230,12 @@ To remove rows that no longer match your filter, you have two options:
 
 **Note:** This additive behavior applies to CRM and filter-based sources. If you edit the SQL query text itself on a Snowflake or BigQuery source, the behavior is different — see [What happens to existing rows when I change the SQL query on my source?](#what-happens-to-existing-rows-when-i-change-the-sql-query-on-my-source) below.
 
+### Re-import records removed by Replace
+
+If you replaced the results of a Find People or Find Companies search, open the source, restore your original filters, and run the search again. When Clay asks how to import the results, choose **Add new results to table**. This can bring back previously replaced records that still match the search and aren't already in the source's current results.
+
+The search imports these records as new rows. To populate their enrichment columns, run the enrichments again or let the table's auto-run settings handle them.
+
 ### What happens to existing rows when I change the SQL query on my source?
 
 **For SQL-based sources (Snowflake, BigQuery), changing the query text and re-running causes Clay to fully invalidate the existing import and reimport from the new query.** The practical result:
