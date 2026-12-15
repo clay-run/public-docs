@@ -12,7 +12,7 @@ Find and validate work emails faster — the Work Email waterfall cascades acros
 
 The Work Email waterfall finds and validates a person's work email address by cascading across multiple email finding providers in sequence — stopping as soon as one returns a valid result.
 
-You only pay credits for the provider that finds a match, making it one of the most credit-efficient ways to build email coverage at scale.
+The waterfall can use Data Credits for a lookup that returns an email and for the validation step, even if validation rejects that email. See [How waterfall credits are charged per provider](building-a-data-waterfall.md#how-waterfall-credits-are-charged-per-provider).
 
 ## **Setting up the Work Email waterfall**
 

@@ -186,7 +186,7 @@ A waterfall doesn't charge you the combined cost of every provider in it. Clay r
 
 -   **Each provider has its own credit cost.** In the waterfall's **Waterfall sequence** section, each provider has a badge next to its name showing its credit cost per row (a coin icon plus a number, for example `2 / row`). Costs differ by provider and data point, so a waterfall's cost per row depends on which provider finds the result.
 -   **The waterfall stops at the first valid result.** Once a provider returns a result that passes validation, the providers after it don't run for that row (their cells show **Run condition not met**) and aren't charged.
--   **Default providers refund credits when they find nothing.** The default providers in the pre-built Work Email and Mobile Phone waterfalls automatically refund their credits when they return no result. Refund behavior is set per provider, so if you add a provider that isn't in the default lineup, check how it bills before running at scale.
+-   **Refunds for no data depend on the action.** Many providers in the pre-built Work Email and Mobile Phone waterfalls refund Data Credits when they return no data. Check [Credit refunds](credit-refunds.md) for the action you plan to run.
 -   **Email waterfalls charge for a found email even if validation rejects it.** When a provider returns an email, you pay for that provider's lookup and for the validation step that checks the email. If validation rejects it, the waterfall moves on to the next provider. See [How waterfall validation works](#how-waterfall-validation-works).
 
 To see a waterfall's total estimated cost, hover over the credit badge next to the run button at the bottom of the waterfall panel. The tooltip shows the **Average credit cost** and **Max credit cost** per row.
@@ -228,6 +228,12 @@ After a waterfall runs, click the **»** arrow on the waterfall column header to
 -   Click into any individual provider sub-column cell to open that provider's details panel for that specific row.
 
 To add a dedicated column per row showing the winning provider's name, enable **Output name of successful provider?** in the waterfall's output settings.
+
+### Finding results after a partial run
+
+When a run stops partway through, for example because your workspace runs out of Data Credits, results can appear anywhere in the table. Rows can run at the same time and finish in a different order than they appear.
+
+Expand the waterfall and filter a provider sub-column by **has results** to find the rows where that provider returned data. A provider result can be present even when the merged output is blank, for example if validation rejected the result. Check the provider and validation cells before selecting rows to [run again](#running-a-waterfall-on-specific-rows).
 
 ## Expanding contacts from a people waterfall into a new table
 
