@@ -206,15 +206,17 @@ Cost isn't the only factor. Provider coverage and accuracy vary by region and da
 
 ## How waterfall validation works
 
-Email waterfalls include a validation step after each provider to confirm whether the email found is valid. However, validators are designed to skip if the same email address has already been returned and found invalid by an earlier step in the sequence.
+Use **Full configuration** to choose a validator for a pre-built Work Email or Personal Email table waterfall. When a validator is configured, Clay adds a validation step after each provider.
 
 If two providers in a waterfall both return the same email address, and the first validator already confirmed it's invalid, the second validator won't run — its column will show **Run condition not met**. This is expected behavior, not an error. Re-validating an email that was already tested would waste credits without adding new information.
 
-Because the waterfall can't predict what any given provider will return, all providers in the sequence still run normally. Only the validation step is skipped when the returned value is already known to be invalid.
+The later provider still runs its lookup when the waterfall needs another result.
 
 Validation steps skipped with **Run condition not met** do not consume credits.
 
 To limit the number of providers the waterfall calls when the same invalid email keeps appearing across multiple steps, use the **Threshold for duplicate results** setting in the Work Email waterfall's **Additional column settings**. Setting this to `2` or higher stops the waterfall from calling additional providers once the same email has appeared that many times consecutively. See [Work Email waterfall](work-email-waterfall.md) for full configuration details.
+
+To verify an email from a custom table waterfall created with **Add column → Waterfall**, add a verifier such as ZeroBounce or NeverBounce as a separate enrichment column. Map the merged email output and use an [Only run if condition](conditional-runs.md) to run the verifier only when that output has a value. This checks the merged email after the waterfall runs. For validation at each provider step, start with the pre-built **Work Email** or **Personal Email** waterfall.
 
 ## Viewing per-provider results
 
