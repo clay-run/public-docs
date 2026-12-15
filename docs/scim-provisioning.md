@@ -55,8 +55,8 @@ Here's what each change in your identity provider does in Clay.
 | Unassign or deactivate a user | The user is removed from the workspace. Their Clay account isn't deleted. |
 | Change a user's name | Not synced. Members can update their own name in Clay Account settings. |
 | Change a user's email | See Account emails below. |
-| Push a group | Clay creates a SCIM-managed user group with the same name. |
-| Rename a group | The user group's name updates to match. |
+| Push a group | Clay creates a SCIM-managed user group with the same name. If the group name is longer than 128 characters, the Clay user group uses its first 128 characters. |
+| Rename a group | The user group's name updates to match, up to the first 128 characters. |
 | Add or remove a user in a group | The user is added to or removed from the user group, gaining or losing the access granted through it. |
 | Delete a group | The user group is deleted from Clay. |
 
