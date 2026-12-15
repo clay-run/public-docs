@@ -75,9 +75,9 @@ Recovery only applies to deleted rows — **individual cell data cannot be recov
 
 ## Request deletion of records for data privacy compliance
 
-If your end-customers request that their data be deleted — for example, under GDPR or CCPA — and that data has been processed in Clay (imported from a source, enriched, or stored in a table or audience), you need to submit a formal deletion request to Clay's Privacy team.
+If an end-customer asks you to delete their data, identify where Clay processed or stored it. Workspace admins can [permanently delete people from Audiences](audiences-security-privacy.md#deleting-people-with-the-privacy-deletion-api) in workspaces where the privacy deletion API is enabled. For requests involving tables, other data outside Audiences, or an Audiences deletion that you can't complete through the API, submit a formal deletion request to Clay's Privacy team.
 
-**Important:** Disabling a source sync prevents future records from being imported but does not remove data that has already been imported into Clay. To have existing records removed, you must submit a deletion request.
+**Important:** Disabling a source sync prevents future imports. To remove data that's already in Clay, use the applicable deletion option above.
 
 **Before submitting, gather the following:**
 
