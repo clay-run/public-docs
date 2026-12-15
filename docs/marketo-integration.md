@@ -19,7 +19,7 @@ Marketo is a marketing automation platform for managing leads and campaigns. Wit
 3.  In the modal, you will be asked to `Select Marketo account`.
     -   If you haven't already connected your Marketo account, click `+ Add account` and go through authentication.
 
-**Note:** When setting up a role in Marketo to connect with Clay, the role requires two minimum permissions: `Read-Write Schema Standard Field` and `Read-Write Schema Custom Field`. You will also need to grant access to any objects you'd like to work with in Clay (e.g., Leads, Companies). You can edit the role later to include other objects.
+In Marketo, give the API-only user's role access to the objects you use in Clay. For **Lookup object**, the role needs **Read-Only Lead** for `Person` or **Read-Only Company** for `Company`. For **Create object** and **Update object**, use **Read-Write Lead** or **Read-Write Company** for the corresponding object.
 
 ### Connecting Marketo sandbox and production accounts
 
@@ -97,9 +97,9 @@ Use the Marketo **Lookup object** action to check a lead's existing Marketo reco
 3.  Set **Filter type** to `Email`.
 4.  Set **Filter values** to the email column in your table.
 
-The action returns the lead's full Marketo record. You can use the returned fields — such as a lead status or last-contacted date — in a Clay formula or an **Only run if** condition to skip leads who have already been reached out to.
+The action returns fields from the lead's Marketo record. You can use the returned fields, such as a lead status or last-contacted date, in a Clay formula or an **Only run if** condition to skip leads who have already been reached out to.
 
-If expected custom fields are missing from the results, see [Custom fields are missing from Lookup object results](#custom-fields-are-missing-from-lookup-object-results) below.
+If expected fields are missing from the results, see [Fields are missing from Lookup object or Update object](#fields-are-missing-from-lookup-object-or-update-object) below.
 
 ### Write outreach results back to a Marketo lead after a cadence
 
@@ -161,15 +161,13 @@ Use webhooks to send data from Marketo to Clay for real-time lead enrichment. Th
 
 ## Troubleshooting
 
-### Custom fields are missing from Lookup object results
+### Fields are missing from Lookup object or Update object
 
-Clay builds the field list for the Lookup object action from Marketo's schema API. The schema API only returns fields that your API user's role has permission to read. If custom fields are missing from the lookup results, the API user's Marketo role likely lacks the required schema permissions:
+If **Lookup object** returns fewer fields than expected or **Update object** shows an empty field list, check the Marketo account selected in the Clay action and the permissions of its API-only user.
 
-1.  In Marketo, go to **Admin** → **Users & Roles**.
-2.  Open the role assigned to your API user.
-3.  Confirm that both **Read-Write Schema Standard Field** and **Read-Write Schema Custom Field** are enabled for that role.
-
-Once the role permissions are updated, the schema API will return the accessible fields and they will appear in future Clay lookup results.
+1.  In Marketo, go to `Admin` → `Users & Roles` and open the `Roles` tab.
+2.  Edit the role assigned to the API-only user and check the [object permissions](#enriching-data-with-marketo) for the action you're using. If a field is missing only from **Update object**, check that the field is writable in Marketo.
+3.  After saving the permissions, reopen the Clay action. If the fields are still missing, [reconnect the Marketo account](https://university.clay.com/docs/managing-integration-accounts) and reopen the action. If **Lookup object** still returns the previous fields, allow up to three minutes for its field list to refresh, then rerun the lookup.
 
 ### Field values containing special characters are split incorrectly in Clay
 
