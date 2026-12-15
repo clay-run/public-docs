@@ -758,6 +758,11 @@ After you add a signal:
 -   Multiple signals each get their own column; the `Signal Summary` column aggregates all results. Click any row to see per-signal detail.
 -   Any other segment that filters on this signal type will also surface these results.
 
+**Result limits for News & Fundraising and Job Posting signals:** When a News & Fundraising or Job Posting signal monitors more than one segment, its result limit is a total for each check across all of those segments, not a separate limit for each segment. For example, a News & Fundraising signal with a limit of 500 that monitors three segments returns at most 500 news results per check in total, not 500 per segment. The shared limit applies to the first check, to **Run now**, and to scheduled checks.
+
+-   **News & Fundraising:** Set the limit in **Max news results total**. If you leave it blank, the limit is 500. When a check reaches the limit, the most recent articles are kept.
+-   **Job Posting:** Set the limit in the **Limit** field under **Limit results**. The shared total applies only when you enter a value.
+
 **Note:** The three auto-created draft segments have different entity types. **New hires** is a **People** segment — each record is an individual new hire contact detected at a monitored company. **Companies of job changers** and **Web visitors** are **Companies** segments — each record is a company where a job change or website visit was detected.
 
 **Monitoring signal progress**
