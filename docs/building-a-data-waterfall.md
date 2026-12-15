@@ -389,3 +389,13 @@ See [HG Insights integration](hg-insights-integration-overview.md) for more deta
 **Claygent** supplements database-backed tech stack enrichment by searching the web for signals of technology adoption. It is most useful for open-source or infrastructure frameworks — such as LangChain or AWS Bedrock — that leave no footprint in website source code and may not appear in database provider catalogs. Add a Claygent column to your table, use the company domain as an input variable, and write a mission prompt such as: *"Does {{company_domain}} use [technology name]? Search the company's website, blog posts, GitHub repositories, case studies, and press mentions, and return yes or no with the evidence found."* See [Claygent](claygent-builder.md) for setup details.
 
 **Note:** 6sense is not available as a waterfall provider in Clay. Store Leads enriches e-commerce site traffic data and is not part of any technographic waterfall.
+
+## Personal Email waterfall
+
+The **Personal Email** waterfall tries a sequence of providers to find a person's personal email address. In your table, click **Add enrichment**, search for **Personal Email**, and select the waterfall. Map your inputs and click **Save**.
+
+Several providers can search with a professional profile URL alone. Other input combinations vary by provider. Check the inputs for the providers you plan to use in **Full configuration**, where you can also choose a validator.
+
+The recommended order prioritizes email quality and coverage. To test a different order, [edit the waterfall](#editing-an-existing-waterfall), compare the prices in **Waterfall sequence**, and run a small sample. The average credit cost shown in the editor is an estimate. See [How waterfall credits are charged per provider](#how-waterfall-credits-are-charged-per-provider).
+
+If some rows already have a personal email in another column, use an **Only run if** condition to run the waterfall when that column is empty.
