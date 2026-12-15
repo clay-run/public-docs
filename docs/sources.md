@@ -285,16 +285,11 @@ To get one Clay row per sheet row, set **"Fields to deduplicate by"** to a field
 
 When adding a new source to an existing table, you must have the appropriate columns set up. For example, to add a `Find company` source, you need professional social URLs or Company Domains columns.
 
-**If you see "You must be able to update a table to create a source within it."** — the destination table is in Sandbox mode, which makes it read-only. Sources cannot be created or edited while a table is in Sandbox mode. To fix this:
-
-1. Click **Exit Sandbox** in the top right corner of the table to return to your normal, editable table.
-2. Retry adding the source.
-
-**Note:** If Sculptor put the table into Sandbox mode, use the **Review changes** button instead of **Exit Sandbox** — clicking Exit Sandbox discards all of Sculptor's proposed changes without saving them. See [Sandbox mode](sandbox-mode.md) for the full publishing step-by-step.
+**If you see "You must be able to update a table to create a source within it."** Clay couldn't confirm you can edit the destination table. Choose a table you can edit, or ask its owner or a workspace admin to check your access. If you can create tables in the workspace, you can also save the results to a new table. See [Roles and permissions](roles-and-permissions.md).
 
 ### I see "You do not have update access to the source's subscribed tables" when saving a search
 
-**Cannot save changes to this table while it has an active sandbox. Publish or turn off the sandbox to continue.** This message can appear when saving search results to an existing table or updating its search source. If you see "You do not have update access to the source’s subscribed tables," check your edit access to each table the source updates and whether it has an active sandbox.
+**Cannot save changes to this table while it has an active sandbox. Publish or turn off the sandbox to continue.** Clay shows this error when an active sandbox blocks an otherwise permitted change, such as saving search results to an existing table or updating its search source. If you see "You do not have update access to the source’s subscribed tables," check your edit access to each table the source updates and whether it has an active sandbox.
 
 While a table is in sandbox mode, the original table is locked: changes can only be made in the sandbox copy. Saving a search writes directly to the original table, so Clay blocks it. Sandbox mode can be turned on without you clicking **Sandbox Mode** yourself. When the AI chat ([Sculptor](sculptor.md)) builds or updates columns in a table, it automatically puts that table into sandbox mode.
 
