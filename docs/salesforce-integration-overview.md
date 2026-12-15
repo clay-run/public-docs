@@ -554,6 +554,16 @@ Salesforce's `AnnualRevenue` field is a **currency (number)** type — it expect
 
 To fix this, add a formula column after the enrichment that converts the text range to a single numeric value. Where a provider also returns a separate numeric field (for example, Apollo's `annual_revenue` field returns a number alongside `annual_revenue_printed`), map the numeric field directly instead.
 
+## Split a full name before writing to Salesforce
+
+Splitting a full name on spaces can lose parts of a name. For example, taking only the first and last words of `Lisa van den Heuvel` would send `Lisa` and `Heuvel`. If your source already has reliable first and last name fields, map those directly.
+
+1. Add a [Use AI](use-ai-integration-overview.md) column before your Salesforce write. Use **Create or modify content** and insert the full-name column into the prompt with `/`. Ask the model to preserve compound first names such as `Mary Ann` and complete surnames such as `van den Heuvel`. Ask it to flag ambiguous names for review.
+2. Under **Fields**, define text outputs for `first_name` and `last_name` and a boolean output for `needs_review`. Add middle name or suffix outputs if you need them.
+3. Test the split on sample rows with compound names, surname particles, and suffixes before enabling the Salesforce write.
+4. In **Create record**, **Update record**, or **Create or update record**, select **Lead** or **Contact** and map the parsed outputs to **First Name** and **Last Name**. Use a Salesforce connection with write access to the object and fields.
+5. Add a [run condition](conditional-runs.md) to the Salesforce column that permits the write only when `needs_review` is explicitly `false` and the required name fields are populated. Review flagged or missing results before writing those rows.
+
 ## Batch processing
 
 The Salesforce `Create record`, `Update record`, and `Upsert object` (shown in Clay as **Create or update record**) actions support a **Run in batches** mode. Batch mode is **off by default** — enable it in the action column's **Run settings** to send many rows to Salesforce in a single API call instead of one call per row.

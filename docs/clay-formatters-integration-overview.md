@@ -84,6 +84,10 @@ To run enrichment only under specific conditions, use formulas that trigger the 
 
 The action outputs a **Normalized First Name** and a **Normalized Last Name** field.
 
+**If a name output is blank:** Check the mapped input on that row. When only one name is provided, the other output stays blank. Open the formatter cell to see whether a [run condition](conditional-runs.md) skipped the row. After correcting the input or condition, you can run that cell again.
+
+If you have a single full-name field, split it before using this formatter. The formatter takes separate inputs and keeps only the first word of the supplied first name. For example, `Mary Ann` becomes `Mary`. If you need to preserve a compound name before writeback, see [Split a full name before writing to Salesforce](salesforce-integration-overview.md#split-a-full-name-before-writing-to-salesforce).
+
 ### `Action` Normalize a Domain
 
 Extract and standardize a domain URL to the format you need. To add this action to your table, open **Add enrichment** and search for **Normalize domain**.
