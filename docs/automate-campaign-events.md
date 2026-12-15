@@ -66,8 +66,16 @@ A few patterns come up again and again. Each one starts the same way: filter the
 
 -   **Draft and send replies for you.** Filter to reply events, add an AI column that reads `Last reply content` and drafts a response, then run the reply action on the result. When the reply is predictable, a saved template or a booking link works just as well as generated copy.
 -   **Put a person in the loop first.** Rather than sending the draft straight out, post it to a Slack channel for approval using Clay's Slack actions, and only run the reply action once someone signs off. This is the usual middle ground for teams that want the speed without an unreviewed send.
--   **Hand the reply to whoever owns the relationship.** `Forward email` passes the thread on to the rep assigned to the sending account, and it comes pre-built in the table.
+-   **Hand the reply to whoever owns the relationship.** Use [Forward replies to a rep](#forward-replies-to-a-rep) to send the thread to the assigned rep or another email address.
 -   **Keep your blocklist current.** Run `Add email to blocklist` on unsubscribe events so those addresses are skipped by future sequences.
+
+### Forward replies to a rep
+
+You can forward a reply to a rep's regular inbox, even if the recipient doesn't have a Clay seat. Someone with edit access to the events table sets up forwarding.
+
+1.  Open `Campaign events`. The prebuilt `Forward email` column uses the rep assigned to the sending account when Clay records an email reply. If you're working in a table without that column, add `Forward lead email in campaign` and map `Campaign ID` and `Lead ID` from the event row.
+2.  To forward to a different address, set `Recipient email addresses` to the email you want to use. If your table already uses a `Get rep data` lookup for older events, you can map its `Rep email` output.
+3.  Test the action on one `EMAIL_REPLY` row. Then set it to run automatically only when `Event type` is `EMAIL_REPLY` and the recipient email is present.
 
 ## Syncing to your CRM
 
