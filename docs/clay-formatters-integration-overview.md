@@ -1,6 +1,6 @@
 ---
 title: Clay formatters overview
-description: Normalize and format your Clay table data using Clay's built-in tools.
+description: Normalize and format your Clay table data, and map job titles to personas, using Clay's built-in tools.
 last_synced: 2026-04-26T01:39:44.557Z
 ---
 
@@ -174,3 +174,33 @@ By default, new rows within your Clay table will automatically run this enrichme
 To run enrichment only under specific conditions, use formulas that trigger the column when the formula is true. Learn more about AI formulas in [this Clay University lesson](https://www.clay.com/university/lesson/ai-formulas-conditional-runs-clay-101).
 
 **Step 4:** Run your enrichment. The output includes a **Deduped List Object** (the unique values as an array) and a **Deduped String** (the unique values joined with commas).
+
+### `Action` Map Job Title to Persona
+
+Use **Map job title to persona** to group contacts by role and tailor your outreach. The action uses 0 Data Credits and 0 Actions and can run without a connected account. In a Clay table, open **Add enrichment** and search for **Map job title to persona**.
+
+To map job titles to personas:
+
+**Step 1:** Input the **Job Title** column you want to map.
+
+**Step 2:** In **Personas & Keywords**, add one row per persona. Enter the persona label in the **Persona** column and a comma-separated list of job title keywords in the **Keywords** column. For example:
+
+- **RevOps Leader** → `RevOps, Revenue Operations, Sales Operations`
+- **Engineering Leader** → `VP Engineering, Head of Engineering, CTO`
+- **Marketing IC** → `Demand Gen, Growth Marketing, Content Marketing`
+
+**Step 3:** Configure run settings.
+
+Use [Auto-run](auto-run.md) to process new rows automatically, or add a [run condition](conditional-runs.md) to limit which rows run.
+
+**Step 4:** Run your enrichment. The action outputs a **persona** field containing the matched persona label.
+
+**How Map job title to persona matches titles:**
+
+- Matching ignores case. The action removes punctuation from the title and collapses repeated spaces before comparing it with your keywords.
+- Keywords longer than 3 characters match anywhere in the cleaned title. For example, `Revenue Operations` matches `VP of Revenue Operations`.
+- Keywords of 3 characters or fewer must match a space-separated word in the cleaned title. For example, `CTO` matches `Chief Technology Officer (CTO)`.
+- The action returns one persona per title. Choose keywords that distinguish personas if their titles overlap.
+- If a nonblank title matches no keywords, the action returns `Other`.
+
+Once each row has a persona, use the persona column in your messaging logic, campaigns, or [conditional copy](conditional-statements.md) to personalize outreach for each persona.
