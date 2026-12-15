@@ -58,6 +58,8 @@ When you restore a table, all of your row data and column configurations are ful
 
 When you restore a workbook, all of its tables are automatically restored as well.
 
+For workflows, see [Delete or restore a workflow](workflows.md#delete-or-restore-a-workflow).
+
 ## Recover deleted rows
 
 If you accidentally delete a row within a table, a brief confirmation alert appears immediately after deletion — click **Undo** in that alert to restore the row before it disappears.
