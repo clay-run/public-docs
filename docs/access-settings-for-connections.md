@@ -44,7 +44,7 @@ Connection access settings are available in Enterprise workspaces only. Workspac
 2.  Find the connection you want to manage (e.g., OpenAI, Salesforce, HubSpot).
 3.  Under access settings, choose one of the following options:
     -   `Anyone in the workspace` — All workspace members can configure columns or workflows with this connection
-    -   `Specific people and groups` — Only admins and the people or user groups you name can configure workflows or columns with this connection
+    -   `Specific people and groups` — The connection owner and the people or user groups on the access list can configure workflows or columns with this connection. Workspace admins can manage the list and add themselves to it.
 4.  If you selected `Specific people and groups`:
     -   Search for and add individual  members or user groups who should have access
     -   Add [user groups](https://university.clay.com/docs/user-groups) to grant access to all members of that group
@@ -52,6 +52,15 @@ Connection access settings are available in Enterprise workspaces only. Workspac
 5.  Click `Save` to apply the changes
 
 To update access later, just edit the connection and add or remove users or user groups from the allowlist.
+
+### Limit who can set up Salesforce write actions
+
+Clay grants permission to build with a connection as a whole. The permissions of the Salesforce user the connection authenticates as determine which reads and writes can succeed.
+
+1.  Share a Salesforce connection authenticated by a user with read access and no write permissions on the relevant objects. Choose `Anyone in the workspace` if everyone should be able to build with it. See [Creating a restricted Salesforce user](https://university.clay.com/docs/creating-a-restricted-salesforce-user) for how to set Salesforce permissions.
+2.  For the connection authenticated by a user with write permissions, choose `Specific people and groups` and add the people who should be able to configure actions with it.
+
+Review existing columns that use the write-capable connection too. Members can still run a column that's already configured with it.
 
 ## What users can and cannot do
 
