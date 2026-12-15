@@ -106,6 +106,8 @@ By default, alerts appear inside the `Table alerts` panel. You can also receive 
     -   **Daily digest** — a single message per day with all alerts
     -   **Weekly digest** — a weekly summary of all alerts
 
+For workflow run failures, see [Testing and observability in Workflows](workflows.md#testing-and-observability).
+
 ## **FAQs**
 
 ### **How do I get more or fewer alerts?**
