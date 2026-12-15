@@ -45,6 +45,14 @@ In **Delete based on conditional rules** mode, auto-delete checks your filters o
 
 **Number of rows to keep** in conditional rules mode applies only to rows that match your rules. Auto-delete keeps the most recent matching rows (100 by default) and deletes the older matching rows. Rows that don't match your rules are never deleted by auto-delete.
 
+### Delete rows based on age
+
+A date filter uses a fixed date and time. For a cutoff you update manually, add a **Created At** filter with **less than** and enter the cutoff.
+
+For a rolling cutoff, use a checkbox formula that compares the row's date with a scheduled action column that returns the current date. A formula based only on **Created At** and today's date keeps its last value as time passes. Auto-delete checks that stored value, so a row can age past the cutoff while its checkbox is still unchecked.
+
+Follow [Scheduled columns](scheduled-columns.md#formula-column-date-value-didnt-update-after-a-scheduled-run) to set up a scheduled date input and keep table-level Auto-run on. In auto-delete, add a filter where your checkbox **is checked**. Verify the checkbox values on a small sample before saving the deletion rule.
+
 ### What the "is from source" and "is not from source" filters check
 
 The **is from source** and **is not from source** filter conditions check which source originally created each row. Clay records that source when the row is created, and it never changes afterward, even if the record later changes or leaves the list in your CRM.
