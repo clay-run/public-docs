@@ -1932,6 +1932,12 @@ The following table shows the Audience field type Clay assigns when you create a
 
 **Leads:** The Audiences export sync writes to Salesforce Contacts and Accounts only. To write a "Clay Sourced" value to Salesforce Leads, use a Salesforce **Update Record** action in a workflow — see [How do I write enriched fields back to existing Salesforce records from a workflow?](#how-do-i-write-enriched-fields-back-to-existing-salesforce-records-from-a-workflow).
 
+### Writing Salesforce picklist values from Audiences
+
+For scheduled Salesforce exports from Audiences, map picklist fields to an Audience **Text** field. Salesforce receives the stored text and validates it against the destination field. For restricted picklists, use the exact Salesforce API name for an option available to the record's type. For multi-select picklists, separate API names with semicolons.
+
+If a Clay table supplies the value, use a formula column to return only valid API names, such as `Enriched` or `Not_Enriched`. Write that text to the Audience field using a [table action that writes to Audiences](#adding-enrichments). In the Salesforce source settings, map the Audience field to the picklist field and choose the appropriate [scheduled export rule](#writing-back-to-your-crm).
+
 ### Do people I save from Find People to All People sync to Salesforce automatically?
 
 Saving a Find People search to **All People** adds those people to your Clay Audience only. Whether they also reach Salesforce depends on the **`Create new Salesforce records`** toggle in your Audiences Salesforce export settings — you don't need to add a separate enrichment or Salesforce column to the search for the Audiences export sync to pick these people up. Salesforce export from Audiences is available on Growth and Enterprise plans and requires the workspace **Admin** role to configure.
