@@ -41,6 +41,12 @@ To run enrichment only under specific conditions, use formulas that trigger the 
 
 **Tip — CRM date compatibility:** To push a date to a CRM or other system that requires a numeric timestamp, select **Unix Timestamp** from the Format dropdown in Step 1. After running the formatter, keep the output column type set to **Text** (not Date) — storing a Unix timestamp in a Date-type column can cause formatting issues because Clay's Date column type expects a date-formatted string, not a number.
 
+**Tip — Timestamp a row after enrichment:** Type `now` in the **Date** input to record when the formatter runs. Choose **ISO 8601 Datetime** if you want the output to include the date and time.
+
+1. Enable Auto-run on both the table and the **Format Date/Time** column.
+2. Add a [run condition](conditional-runs.md) that checks the upstream values you need. For example, if the last enrichment must return a value, require that column to be populated before the formatter runs.
+3. Enable [Keep existing results](auto-run.md#keep-existing-results) in the table's **Run Settings**. Later automatic runs will preserve a successful timestamp.
+
 ### `Action` Normalize Company Name
 
 Normalize your company names by removing terms like Inc., LLC, and other suffixes for a cleaner format.
