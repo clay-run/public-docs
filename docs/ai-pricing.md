@@ -37,6 +37,7 @@ The table below lists the data credit cost per task for select AI models availab
 | Clay | Argon | — | 3 |
 | Anthropic | Claude 4.5 Haiku | 1 | variable |
 | Anthropic | Claude 4.6 Sonnet | 1 | variable |
+| Anthropic | Claude Sonnet 5 | 0.7 | variable |
 
 _Costs are in data credits._
 
