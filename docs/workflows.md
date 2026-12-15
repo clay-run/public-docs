@@ -44,6 +44,8 @@ On the empty canvas, choose `Import a workbook` to scaffold the graph or `Build 
 
 **From a template.** When someone shares a workflow template link with you, open it while you're in the workspace you want the workflow in. Clay asks `Copy this workflow?`, and `Copy workflow` creates a new workflow there and opens it, leaving the template unchanged. Steps that read Audiences fields come over without those field references, so remap them before you publish.
 
+**From a workflow you already have.** Choose `Duplicate workflow` to make a separate copy of its steps. You can edit the copied steps without changing the original workflow. A step in the copy can still call the same [Clay Function](functions.md) as the original. If you want separate Function logic, [duplicate the Function](functions.md#how-do-i-duplicate-a-function-within-my-workspace) and point the copied step to it.
+
 **Who can do what.** Workspace members can create, edit, and run workflows, and can delete the ones they created. Workspace admins can delete any workflow. To limit who can change a workflow, open workflow settings and set `Edit access` under `Access permissions` to `Admins and invited collaborators only`, then use `Add collaborators`. People with edit access can also run the workflow, and the rest of the workspace can still view it.
 
 `Integrations` in workflow settings is the section that exposes a workflow as a routine, so it can be called from the Clay API, CLI, and MCP clients or as a tool inside a Claygent. The `Claygent` option is rolling out gradually, so you may not see it in your workspace yet. Everyone can see that section, but only workspace admins and editors can change what it exposes.
