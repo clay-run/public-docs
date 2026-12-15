@@ -92,13 +92,13 @@ The product displays the pricing type when you select a model. Fixed-price model
 
 **Will I always know what a task will cost before I run it?**
 
-For fixed-price models, yes—the cost shown is exact. For variable-price models, you'll see an estimate upfront. The final cost may differ, but credits are withheld before the run starts so there are no surprises to your balance.
+For fixed-price models, the cost shown is exact. For variable-price models, Clay withholds the estimated amount before the run and reconciles it against the final charge.
 
 **Could a variable-priced task cost significantly more than the estimate?**
 
-In most cases, the final cost will be at or below the estimate. Complex, multi-step tasks can cost more, but these are a small minority of runs. Most customers pay less under variable pricing than they would under a flat rate for the same model.
+Yes. The estimate reflects the 75th percentile of past runs for that model. A row can cost more, especially if the model does more work, such as running more searches or reading more pages. The [Clay Credit Budget](./use-ai-integration-overview.md#cells-showing-this-request-exceeds-your-budget-limit-clay-credit-budget) sets a separate per-row limit.
 
-Customers who are configuring complex, multi-step web research tasks may wish to run their prompt on 10 or 50 rows so they are able to see the credit charge for each row before running the prompt across their full table.
+For a Clay-managed account, test your prompt on 10 representative rows before running the full table. Open each completed cell and look for **Charged** in **Cell details** to see what that row cost. If a running row shows **Withheld**, that amount is what Clay set aside for the run.
 
 **What happens if I run out of data credits mid-run?**
 
