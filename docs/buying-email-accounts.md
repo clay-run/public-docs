@@ -147,7 +147,7 @@ Clay fulfills orders through Smartlead, which in turn uses Zapmail to provision 
 
 ### **How can I look up the rep's details for a purchased account?**
 
-Use the **Get rep data** enrichment in a Clay table. Provide the SmartSender account email address as the input — the action returns the rep's email address and full name (when available). This is useful for personalizing campaign messages with the sender's name.
+Use the **Get rep data** enrichment in a Clay table. Provide the SmartSender account email address as the input — the action returns the rep's email address and full name (when available). This is useful for personalizing campaign messages with the sender's name. To send a lead's reply to a rep's inbox, see [Forward replies to a rep](automate-campaign-events.md#forward-replies-to-a-rep).
 
 ### **How do I see or download attachments from replies to my purchased email accounts?**
 
