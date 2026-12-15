@@ -29,10 +29,10 @@ Follow these steps to set up auto-delete:
     -   If your table uses an incompatible source type, auto-delete will still delete rows, but the source record count continues accumulating toward the 50,000 limit.
 4.  Under **Auto-delete mode**, select one of the following options:
     -   **Disabled** — Rows will not be automatically deleted.
-    -   **Delete when all actions finish** — Deletes rows once all action columns have finished running.
-        -   Optionally, select a **Success column** from the dropdown. When set, a row will only become eligible for deletion after that specific column has run successfully. If no column is selected, rows are deleted as soon as all actions finish.
-    -   **Delete based on conditional rules** — Deletes rows that match a set of custom filter conditions you define. Use this mode to trigger deletion based on more complex logic, such as time created or updated, values in a column, or column run status.
-        -   Click `Add filter` to build your conditions. At least one filter rule is required to save this mode.
+    -   **Delete when all actions finish** — A row becomes eligible for deletion when none of its action columns are in progress. Without a Success column, even a row with failed, skipped, or never-run actions can qualify.
+        -   You can select one **Success column**. That action must report success on the row. An action skipped because its run condition was unmet cannot satisfy this requirement. If your workflow intentionally skips that action on some rows, use conditional rules to define which rows can be deleted.
+    -   **Delete based on conditional rules** — Deletes eligible rows that match your filters. Use this mode to check dates, column values, or action results.
+        -   Click **Add filter** and add at least one rule. Use **And** to require every condition, or **Or** to match any condition. For example, to require results from two export actions, add a **has results** filter for each action and combine the filters with **And**. The rules control deletion eligibility. The table's run settings still control which actions run.
 5.  Optionally, enter a value in the **Number of rows to keep** field. This sets how many of the most recent rows are retained in the table when auto-delete runs. Leave the field empty to use the default of 100 rows. **This value does not block new inserts** — the table continues accepting new rows until it reaches the 50,000-row hard ceiling, regardless of the keep-limit setting.
 6.  Click `Save changes`.
 
