@@ -90,6 +90,14 @@ This error means the Salesforce Connected App (or external client app) has no OA
 3.  Click `Save`. Salesforce can take up to 10 minutes to propagate scope changes.
 4.  Return to Clay and reconnect: `Settings` → `Connections` → add or reconnect your Salesforce `Client Credentials` connection.
 
+-   **`Please check your credentials and try again` when connecting via Client Credentials**
+
+This is a general connection error. Check the app and user settings before retrying.
+
+1.  Check that `My Domain URL`, `Consumer key`, and `Consumer secret` all belong to the same Salesforce org. Use the credentials for the target environment when switching between production and sandbox.
+2.  Verify that the **Run As** user is active and has the permissions your integration needs. If that user has a Salesforce Integration user license and needs permissions beyond its profile, check the user's **Permission Set License Assignments** for the **Salesforce API Integration** permission set license, then verify that the needed permission sets are assigned. See [Salesforce's integration user documentation](https://help.salesforce.com/s/articleView?id=sf.integration_user.htm&language=en_US&type=5).
+3.  Save any changes to the external client app's settings and policies in Salesforce, then retry in Clay.
+
 ### Testing your connection
 
 To verify a Salesforce connection is working — and to confirm which Salesforce user it is authenticated as:
