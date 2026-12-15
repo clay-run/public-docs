@@ -14,6 +14,8 @@ You can also open the global agent from the Agent icon in the top right bar, whi
 
 **Note:** `Agent` is in Beta and available on Enterprise, Growth, Launch, and Flex plans, and for a limited time on legacy Starter, Explorer, and Pro plans. Results may not always be accurate while it is in Beta, so check its work before you rely on it.  
 
+When you open the global agent in a side panel, use `Undock` in its header to make it float. Drag the floating panel by its header or focus the move handle and use the arrow keys. Use `Dock` to return it to the side of the page.
+
 Working with the global agent spends data credits. Running what it sets up — enrichments, workflow runs, and other actions — spends credits just as it does when you run them yourself.
 
 ## Global agent capabilities
