@@ -431,6 +431,8 @@ When a new record arrives, Audiences checks whether the alias value already exis
 
 You can configure one alias field per entity type (one for People, one for Companies). Import record matching runs when each record is first imported — later updates to a record don't trigger matching again, and records already in Audiences are not retroactively merged.
 
+**What happens when a matching value is shared by more than 100 people?** If the alias field value on an incoming People record matches more than 100 active people in your Audience — for example, a shared office switchboard phone number used as the alias field — Clay skips that record. The record isn't created, isn't merged, and doesn't update any of the matching people. Values that match 100 or fewer people merge as described above, and deleted records don't count toward the 100. Clay doesn't show a separate message for a skipped record. To keep these records, choose an alias field that's unique to each person, such as `Email`. This limit applies to People records only; Companies matching is unchanged.
+
 **Why do I see "Choose how to match records before saving." in my import settings?**
 
 When **Import sync** is turned on for an Audiences import, you must choose an Import record matching option before you can save the import settings. If you haven't made a choice yet, Clay shows **"Choose how to match records before saving."** under `Import record matching` and next to the **Save and review** button. This applies to any change you save — for example, adding new field mappings to an existing import — not only to new imports. The message isn't caused by the fields you just mapped.
