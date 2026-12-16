@@ -781,6 +781,14 @@ Filter your Audience on the signal's results field and save the filtered view as
 
 The **Send to workflow** action is unavailable on draft segments, including the automatically created signal views. Use a saved segment for this setup.
 
+#### Track key contacts who leave target accounts
+
+1.  Set up a **Job change** signal on a People segment of contacts at your target accounts. Each monitored contact needs a professional profile URL.
+2.  In **People**, filter for **Job change results**. To narrow the results, use **Previous employment title(s)** or **Job change confidence**. Check **Previous companies** and **Current companies** on each result to identify the account the person actually left. Account filters such as territory or revenue cannot establish that direction.
+3.  Save the filtered People view as a named segment. [Connect a workflow to the segment](#connecting-a-workflow-to-a-segment) to review departures and, where appropriate, update your CRM or create a task for the account owner.
+
+The **Companies of job changers** draft segment is useful for exploring companies surfaced by job changes. Use the People result to confirm a departure before acting on an account. To research possible successors, use **New Hire** or **Find People** for the account, or use **Promotion** to monitor title changes among people you already track. Confirm who took over the role before updating ownership or starting outreach.
+
 ### Claygent-managed columns
 
 In a **Companies** audience, columns written by a Claygent display a four-diamond icon in the column header. Workspace admins and members can click the column header and select **View Claygent** from the dropdown to open the configuration for the Claygent that populates that column. This option does not appear in People audiences or in archived audiences.
