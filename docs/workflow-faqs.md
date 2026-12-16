@@ -116,9 +116,13 @@ No. When you start a workflow by sending a request to its webhook, the response 
 
 To get credit usage for each workflow run in your own system, use the workflow runs query endpoint of Clay's Public HTTP API, which is currently in beta:
 
-1.  Create a workspace API key: open **API and CLI** in the left sidebar (under **Orchestration**), select the **API keys** tab, and click **Add API key**.
+1.  Create a workspace API key: open **API and CLI** in the left sidebar (under **Orchestration**), select the **API keys** tab, and click **Add API key**. Choose the **Public API** scope. The user tied to the key needs permission to read workflows in the workspace.
 2.  Send `POST https://api.clay.com/public/v0/workflows/runs/query` with the key in the `clay-api-key` request header. For the query syntax, call `GET https://api.clay.com/public/v0/workflows/runs/query/reference`.
 3.  Each run in the response includes `data_credits_used` (data credits) and `action_credits_used` (actions) for that run.
+
+Querying workflow runs is read-only and uses no Actions or Data Credits. A select query returns up to 100 runs per page. Use the response cursor to get more results. See the [runs query reference](https://developers.clay.com/api-reference/workflowsruns/search-runs-by-query-beta) and [Public API rate limits](https://developers.clay.com/public-api/rate-limits).
+
+To see which steps failed in a run, use `clay workflows runs steps <workflowId> <runId> --status failed`. See [Retrying failed workflow runs via the CLI](run-progress.md#retrying-failed-workflow-runs-via-the-cli) for CLI access and retry steps.
 
 To review workflow spend in Clay instead, go to `Settings` → `Usage` and open the **Workflows** tab. It shows credit spend per workflow for the date range you choose. Click the chart icon next to a workflow to see its spend by run. See [Credit usage](https://university.clay.com/docs/credit-usage).
 ### How do I pause a workflow so it stops running and spending credits?
