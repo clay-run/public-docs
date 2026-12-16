@@ -27,6 +27,8 @@ You can run enrichments in several ways:
 3.  In the modal, select your account.
     -   Clay provides API keys for certain enrichments, but you can save [credits](https://www.clay.com/university/guide/credits) by using your own account—click `+ Add account` to set it up.
 
+To manage which providers or actions are available to everyone in the workspace, see [Disable an enrichment provider or action](workspace-administration-documentation.md#disable-an-enrichment-provider-or-action).
+
 ## Enrichment search
 
 When you click `Add enrichment` and start typing, the search panel surfaces the most relevant options for your query.
