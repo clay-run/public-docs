@@ -71,6 +71,8 @@ After that alert closes, there is no self-serve way to recover deleted rows. The
 
 Note: rows cannot be restored if doing so would put your table over the 50,000-row limit.
 
+For rows removed by **Replace existing results in table** in a Find People or Find Companies search, see [Re-import records removed by Replace](sources.md#re-import-records-removed-by-replace).
+
 ## Cell data cannot be recovered
 
 Recovery only applies to deleted rows — **individual cell data cannot be recovered**, by you or by Clay support. If a cell's value is cleared or overwritten (for example, by clearing a cell, editing its contents, or re-running an enrichment that returns a different result), the previous value is gone. [Table versions](table-versions.md) do not help here either: they capture your table's structure and configuration, not cell data.

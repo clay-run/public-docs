@@ -365,11 +365,9 @@ Deduplication is based on each company's unique profile ID, not your filter conf
 
 ### Re-running Find People returns 0 new results
 
-This is expected behavior. The Find People source deduplicates results against rows already in the table — re-running the same source on a table that already contains those contacts returns 0 new records. There is no setting to disable this: deduplication is always on for the Find People source.
+When the same Find People search returns zero new records, it may have already imported everyone who matches. Find People excludes previously imported contacts from subsequent runs, even after you manually delete their rows.
 
-**To get the same contacts back** (for example, when testing your table setup): delete the existing rows from your People table first, then re-run the source. Once the rows are cleared, the search will import the same contacts as before.
-
-**Note:** Deduplication is based on each person's unique profile ID, not your search filters. If the data source returns genuinely new profiles matching your criteria that aren't already in the table, those will still come through on re-run. Only contacts already in the table are filtered out.
+To pull the same contacts again, create a new table with the same search settings. If you used **Replace existing results in table**, see [Re-import records removed by Replace](sources.md#re-import-records-removed-by-replace).
 
 **If each run adds only 0–1 new people (on a manual or scheduled run):** The search's total matching universe is likely nearly exhausted — the total number of people matching your criteria is small, and nearly all have already been imported. The **Limit results** setting is a ceiling on new additions per run, not a cap on results fetched before filtering. Clay passes already-imported contacts as exclusions to the search before fetching, so the search returns up to **Limit results** genuinely new people. When the pool of unimported matches is nearly empty, even a high limit will add only 0–1 new people per run — raising the limit won't change this.
 
