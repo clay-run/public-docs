@@ -244,6 +244,8 @@ Running the column directly rather than the rows bypasses the dependency timing 
 
 Remove the filter when the run finishes to return to the full table view.
 
+To refresh only out-of-date cells in a column, use **Filter** to select that enrichment column and the **is stale** condition. Then use **Run column → Run [N] empty or out-of-date rows** in the filtered view. Marking a cell out of date does not itself consume credits. A subsequent enrichment run can consume credits. See [Understanding the out-of-date indicator](auto-run.md#understanding-the-out-of-date-indicator).
+
 ### Why did Run column run every row when I only highlighted a few?
 
 The run options on an enrichment column's header don't use the rows or cells you've highlighted. Column header runs cover every row in the current view: all rows in the table, unless you've applied a filter or [row limit](#setting-a-row-limit). For example, say you highlight rows 1–50 and then choose **Run [N] empty or out-of-date rows** from the column header. Clay runs that column on every empty, errored, or out-of-date row in the view, not just the 50 you highlighted, and uses credits for each one. If your workspace runs out of credits partway through, the remaining cells show **Not enough Clay credits 😢**.
