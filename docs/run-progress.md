@@ -150,6 +150,10 @@ Filter or select the runs you care about, choose how to restart them, and kick t
 
 **No duplicate work.** Bulk re-run deduplicates runs by record — if the same person or company appears in multiple selected runs, only one new run is created for them. The preview's run count already reflects this deduplication, so the number of runs created may be lower than the number you selected.
 
+### Why some runs show Failed after re-running from a specific node
+
+A re-run from **Specific node** uses outputs from earlier nodes in the selected run. If a required output is missing, Clay creates a **Failed** run with no executed steps or step charges. Open the failed run to see which node output is missing, then select an earlier run where that node completed.
+
 ### A workflow run hits the user’s monthly credit limit
 
 If the run says the user who started it has hit their monthly credit limit, or the failed step shows `ERROR_WORKSPACE_SALES_REP_CREDIT_LIMIT_REACHED`, ask a workspace admin to check that user in **Orchestration → Agent users**. A personal limit can block a charged step even when the workflow’s budget still has credits. The workspace admin can raise the user’s limit before you retry the run.
