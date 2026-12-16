@@ -34,16 +34,16 @@ Each allowlist can contain up to **50 IP addresses or CIDR ranges**. Accepted fo
 ## Adding an allowlist
 
 1.  In the **IP access restrictions** card, click **Add allowlist**.
-2.  Enter an **Allowlist name** (for example, `NYC HQ` or `VPN range`).
+2.  Enter an **Allowlist name** of up to **100 characters** (for example, `NYC HQ` or `VPN range`).
 3.  Enter IP addresses or CIDR ranges in the **IP addresses** field, one per line.
 4.  Under **Applies to**, select **Web app** or **API**.
 5.  Click **Add allowlist** to save.
 
-The page shows your current IP address and offers a one-click button to add it to the list — use this to make sure you don't lock yourself out.
+If the form shows your current IP address, click **Add it** to include it in the allowlist. Add your current IP address to a web app allowlist to avoid locking yourself out.
 
 ## Enabling restrictions
 
-Adding an allowlist does not enforce restrictions automatically. Each category has a separate toggle:
+IP access restrictions are off by default. Adding an allowlist does not enforce restrictions automatically. Each category has a separate toggle:
 
 -   **Web app** toggle — when on, only browser sessions from IPs in your web allowlists can access the workspace.
 -   **API** toggle — when on, only API keys, webhooks, and integrations from IPs in your API allowlists can reach the workspace.
