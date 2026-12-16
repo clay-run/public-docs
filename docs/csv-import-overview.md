@@ -82,6 +82,10 @@ If you need field IDs, names, or types from a table with API access, see the [Ta
 
 Downloading a table as CSV does not consume any Actions or Data Credits.
 
+**Leading apostrophes in exported values**
+
+When you download a Clay table as CSV, Clay prefixes text values and column names that begin with `=`, `+`, `-`, `@`, a tab, or a carriage return with an apostrophe (`'`). This helps spreadsheet apps read those values as text. For example, a phone number stored as text `+14155550100` appears in the CSV as `'+14155550100`.
+
 ## Next steps after importing
 
 Once your data is in Clay, you can enrich rows to pull in additional information.
