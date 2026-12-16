@@ -758,6 +758,12 @@ After you add a signal:
 -   Multiple signals each get their own column; the `Signal Summary` column aggregates all results. Click any row to see per-signal detail.
 -   Any other segment that filters on this signal type will also surface these results.
 
+**Re-running a Job Change signal on a People segment**
+
+A run checks eligible people in the monitored segment when it runs. If contacts finish importing after the run, they can be picked up on the next scheduled run once they join the segment.
+
+To start a run sooner, open the saved People segment and click **Signals**. Open the Job Change signal card menu, select **Edit signal**, then click **Save and re-run**. If the signal has never run, click **Save and run**. Editing requires permission to manage signals in Audiences. Review the cost estimate before running again because Clay charges based on the records it checks.
+
 **Result limits for News & Fundraising and Job Posting signals:** When a News & Fundraising or Job Posting signal monitors more than one segment, its result limit is a total for each check across all of those segments, not a separate limit for each segment. For example, a News & Fundraising signal with a limit of 500 that monitors three segments returns at most 500 news results per check in total, not 500 per segment. The shared limit applies to the first check, to **Run now**, and to scheduled checks.
 
 -   **News & Fundraising:** Set the limit in **Max news results total**. If you leave it blank, the limit is 500. When a check reaches the limit, the most recent articles are kept.
