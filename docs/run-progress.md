@@ -279,6 +279,8 @@ To remove the limit and return to the full table, click **Show all rows** in the
 
 > **Note:** The column and table-level progress bars always count _all_ rows in the table — including rows outside your current row limit. The limit controls which rows are visible and eligible to run, but the progress percentages reflect the full table.
 
+The live view of a table-backed function has its own [limit on retained completed rows](functions.md#is-there-a-row-limit-for-functions).
+
 ## Troubleshooting cells stuck in Queued status
 
 There is no limit on how many rows you can trigger to run at once. You can queue an entire table of any size — Clay dynamically queues all rows and processes them concurrently without requiring you to batch or stagger your triggers. Very large runs take time to complete because rows queue rather than all fire at the same instant, but Clay manages this automatically. When individual enrichments use third-party APIs with their own rate limits, Clay handles those constraints through queuing as well.
