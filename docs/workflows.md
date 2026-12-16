@@ -61,6 +61,16 @@ To move a workflow into a folder:
 
 The workflow now appears inside that folder, next to any workbooks and tables stored there.
 
+### Manage an existing workflow
+
+Open the menu on a workflow's row in the workspace's workflow list. Choose `Rename` to change its name or `Duplicate` to [make a separate copy of its steps](#building-a-workflow). If you have billing access, choose `Credit usage` to view that workflow's spend.
+
+### Delete or restore a workflow
+
+If you have permission to delete a workflow, choose `Delete` from its row menu and confirm. The workflow moves to workspace **Trash**.
+
+To recover a workflow listed in **Trash**, open its row menu and choose `Restore`, then confirm. The restore action requires permission to delete that workflow. Its triggers come back turned off. Turn on the triggers you want to use and recreate any workflow alerts you still need.
+
 ## Triggers
 
 Every workflow starts at its trigger node: it defines the run's initial input, and it's the only step with nothing upstream of it. Click the empty trigger node to open `Create trigger`. Pick a `Source`, then a `Type` if the source supports more than one. Add more than one trigger if the same logic should fire from several places.
