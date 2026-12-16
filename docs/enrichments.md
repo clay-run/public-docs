@@ -91,6 +91,10 @@ To configure a delay:
 
 **If some rows still come back empty or out-of-date after the delay:** Right-click the column header → **Run column** → **Run N empty or out-of-date rows**. This re-runs only the rows that returned empty or errored results without re-charging rows that already matched.
 
+**To retry a lookup on a schedule:** After allowing time for the external record to become available, you can [schedule the lookup column](scheduled-columns.md#retry-a-lookup-on-a-schedule). Each scheduled run considers every row in the table, including rows that already matched.
+
+**A time-based condition needs a changing input.** With Auto-run on, a condition can re-evaluate when an upstream value changes. If the condition evaluates to false, the row stays at **Run condition not met** until something triggers another evaluation. For a short wait, use **Run after delay**. For longer waits, use the scheduled date input described below.
+
 **Need a delay longer than 10 minutes?** Chain multiple enrichment columns — each set to `Run after delay` (up to 600 seconds) — and use [conditional runs](conditional-runs.md) to gate each step on the previous column completing. For example, six chained delay columns each set to 600 seconds creates a 60-minute total delay.
 
 **Need a delay of multiple hours, days, or weeks?** The chaining approach above maxes out at around 60 minutes. For longer waits — such as holding columns until a set number of days or weeks after a row was processed — use a date-based run condition instead: add a formula column that compares a timestamp in the current row against today's date plus your desired interval, then gate your downstream enrichments on that formula column using **Only run if → is not empty**. To keep the formula re-evaluating automatically each day, pair the formula column with a scheduled HTTP API column that fetches the current date once per day; the formula column updates automatically whenever the HTTP API column runs. For step-by-step instructions and example formulas, see [How do I use today's date in a formula?](formula-generator.md#how-do-i-use-todays-date-in-a-formula).
