@@ -742,6 +742,8 @@ For **Companies** audiences, five built-in signal types are available:
 
 **Custom signals are not available within Audiences.** To track a more specific or custom signal (for example, website changes, RSS feed mentions, or technology adoption), build that logic in a workflow connected to the audience segment — see [Adding enrichments](#adding-enrichments) above.
 
+For **People** audiences, use **Job change** to track contacts who move to a new company. A Job Change Signal set up on a workbook table writes to its own results table. To populate **Job change results** on People records in Audiences, set up the signal on a People segment. Importing the same contacts from a CRM does not transfer earlier results from the workbook signal.
+
 **To add a signal to a segment:**
 
 1.  Navigate to an audience and click `Signals`.

@@ -39,6 +39,8 @@ To set up Job Change Signals in your workbook:
 
 **Need regular data updates instead of specific change monitoring through Signals?** Check out [scheduled columns](https://www.clay.com/university/guide/scheduled-columns) and [scheduled sources](https://www.clay.com/university/guide/scheduled-sources).
 
+To track job changes for contacts in Audiences, [add the signal to a People segment](audiences.md#signals).
+
 ## FAQs
 
 ### Does Clay have a built-in persistent contact ID that follows someone across job changes?
