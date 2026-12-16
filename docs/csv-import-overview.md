@@ -62,7 +62,15 @@ To download the data in a Clay table as a CSV file:
 3.  In the sidebar that opens, click the **Export** tab.
 4.  Click **Download CSV**.
 
-A modal appears while your export is processing. Once it is ready, the CSV file downloads automatically to your browser's default download location. If the automatic download does not start, you can retrieve the file from the **Exports** tab in your workspace homepage (accessible from the profile icon in the top bar). Exports are available in the Exports tab for up to 24 hours after they complete — after that they are no longer accessible and you will need to re-run the export from the table.
+A modal appears while your export is processing. If you stay on the page, your browser downloads the CSV when it is ready.
+
+**If the file doesn’t download automatically:**
+
+1.  From your workspace home, click **Exports** in the left sidebar.
+2.  Find the export by **Name**. The **Exported** and **Expires** columns show when you started the export and when the download expires.
+3.  Open the three-dot menu on the export’s row and choose **Download**.
+
+You can download table exports you started in that workspace. Each download is available for up to 24 hours after the export finishes. If it expires, export the table again.
 
 The exported CSV includes only the columns and rows visible in your current view. Columns hidden in the view and rows filtered out by active view filters are not included. To export your full table, make sure no view filters are active and all columns are visible before starting the download.
 
