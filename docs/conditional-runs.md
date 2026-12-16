@@ -339,6 +339,12 @@ Alternatively, restructure so the condition-determining step happens fully upstr
 3. Save those columns — re-saving recompiles the formula into an up-to-date dependency record, clearing the stale cycle.
 4. Return to your original column and try saving the run condition again.
 
+### Fix a run condition that references a deleted column
+
+If the column header shows `Settings contains deleted column for "Conditional Run" input`, open **Edit column** and find **Only run if** under **Run settings**. Remove the invalid reference from the formula, or type `/` and select the replacement column. Check that the remaining condition still matches the rows you want to run, then save.
+
+If you need the name of the deleted column, look for the deletion in **History → Change log**, where available. See [View table history](table-management-settings.md#view-table-history) for access and retention by plan.
+
 ### "Only run if" re-evaluates each time an upstream column changes
 
 With **Auto-run** enabled, Clay re-evaluates an action column's \"Only run if\" condition each time a value in the current row changes — including each time an upstream enrichment column finishes running. The condition is **not a one-time gate**: if it evaluates to `true` on multiple occasions as different enrichments complete, the action column can run multiple times on the same row.
