@@ -31,6 +31,9 @@ To set up Job Change Signals in your workbook:
     -   **Professional profile URL stored in Salesforce?** If the professional profile URL exists in Salesforce but isn't yet a column in your Clay table, add a [Salesforce Lookup Record](salesforce-integration-overview.md) column first — it returns all fields on the Contact record, including any profile URL fields.
 3.  Optionally, enable `Initial check`.
     1.  The Job Change Signal monitors for new changes **going forward** from when you set it up — it will not automatically surface contacts who had already changed jobs before monitoring started. Enable Initial check to also scan for recent past job changes. It checks each contact's **work history** for role changes within your chosen lookback window: **3 months**, **6 months**, or **1 year**.
+
+    **Cleaning up CRM contacts?** Save a copy of the contacts and their profile URLs in a Clay table before bulk-removing records from your CRM. The lookback uses profile work history and needs no CRM company field. Review the results against your current CRM data before updating records.
+
 4.  Set how often the Signal should run.
 5.  Optionally, add enrichments to gather additional data.
 6.  Optionally, `Add sample results`.
@@ -45,7 +48,7 @@ To set up Job Change Signals in your workbook:
 
 No. Clay does not have a native persistent person identifier equivalent to a third-party data provider's contact ID (such as a ZoomInfo Contact ID). Instead, **the contact's professional profile URL** is the practical stable anchor — because a person's professional profile follows them across employers, it lets Clay continue tracking that contact after a job change.
 
-For this reason, the Job Change Signal requires each contact's professional profile URL as input. When Clay detects that the person's current employer no longer matches your records, it fires an event so you can re-enrich or update your CRM.
+For this reason, the Job Change Signal requires each contact's professional profile URL as input. When Clay detects a change in the person's employment, it fires an event you can use to re-enrich the contact or update your CRM.
 
 ### Can I change which contacts my Job Change Signal monitors?
 
