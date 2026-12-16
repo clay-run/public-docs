@@ -21,7 +21,7 @@ You can create an API key two ways:
 
 The key is shown only once when you create it — copy it somewhere safe.
 
-**Note:** Some older integrations, such as Zapier, still use the legacy single-token key. To find it, go to `Settings` → `Account` → `API key (legacy)`.
+**Note:** Some older integrations, such as Zapier, still use the legacy single-token key. To find it, go to `Settings` → `Account` → `API key (legacy)`. See [Clay API key access](workspace-administration-documentation.md#clay-api-key-access) for help regenerating it.
 
 ### Can't find "API keys (beta)" in Settings → Account?
 
