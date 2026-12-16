@@ -180,6 +180,8 @@ If you want an agent or script to catch and re-trigger failed workflow runs on a
     ```
     Returns run status, per-node progress, and error messages. Add `--verbose` for full node inputs and outputs.
 
+    For a waterfall node with public outputs, `waterfallResult` is available with or without `--nodes`. It shows the status (`accepted`, `exhausted`, or `continue`) and each attempt's provider, outcome, validation, and reason. When a provider returns the accepted result, look for `output` and `outputProvider`. You can inspect these details from the parent run.
+
 3.  **Re-run the failed runs** from the node where they failed:
     ```
     clay workflows runs rerun <workflowId> <runIds...> --from failed
