@@ -87,6 +87,17 @@ Some triggers depend on your plan. `Webhook`, `Segment`, and `Sequencer activity
 -   `Find leads` — a people or company search, run manually or on a schedule, with one run for each record it returns. Choose `Find people` or `Find companies` to build a new search, or start from a saved one; each time it runs, the search can return up to 5 million records. Best for sourcing a whole market into one workflow instead of splitting it across tables. `Find companies` can also search Google Maps for local businesses by location and category. This option is rolling out gradually, so you may not see it in your workspace yet.
 -   `More sources` — one run for each record a provider's source returns, run manually or on a schedule, like OpenMart's local business search, a Salesforce report, or a Google Sheets sheet. Best when the list you want to act on lives in another tool. `More sources` is rolling out gradually, so you may not see it in your workspace yet.
 
+### Use Audiences signal results in a segment-triggered workflow
+
+A segment trigger passes the Audiences record's fields and ID. A People segment trigger can also include linked company data. To retrieve signal results, such as a contact's previous and current companies after a job change, add a lookup after the trigger.
+
+1.  Add a **Look up in Audiences** step. Set **Object type** to **People** for job change results.
+2.  Under **Fields to filter by**, select **Audiences Person ID** and map it to the trigger's **id**.
+3.  Under **Data to include**, select **Signals**. Use **Signal data to include (days)** to adjust the lookback.
+4.  Reference the returned signal results in the steps that need them.
+
+Signal results are stored on the record and can be retrieved even when a different segment triggered the workflow. See [Connecting a workflow to a segment](audiences.md#connecting-a-workflow-to-a-segment) for setup and access requirements.
+
 ### Webhook trigger limits
 
 The URL for a published **Webhook** trigger accepts 100 requests per second per webhook stream, with a burst of up to 100 requests. Each trigger URL has its own budget.
