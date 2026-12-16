@@ -66,6 +66,10 @@ Each Job Change Signal creates its own results table. Duplicating the old table 
 3.  Name the function and check its inputs and outputs.
 4.  In the new results table, add the function and map its inputs to columns in that table. For details, see [Functions](functions.md).
 
+### Will correcting a profile URL give an existing row a fresh check?
+
+The signal keeps its comparison snapshot by source row. If a row already has a snapshot, editing its profile URL or choosing **Save and re-run** does not reset that snapshot. A new row in the monitored view can get a fresh first check once it has a valid profile URL. If you need to use a different identifier column, rebuild the signal and select that column during setup.
+
 ### How do I track contacts who change jobs ("movers") and refresh their details?
 
 Use the **Job Change Signal** (see setup steps above). It monitors each contact's professional profile URL on a schedule you set. When a job change is detected, you can attach enrichment columns — such as Enrich Person, Find Work Email, or Find Phone — to pull the contact's updated company, title, and contact information automatically.
