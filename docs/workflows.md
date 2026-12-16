@@ -422,6 +422,8 @@ If your workspace uses [credit budgets](https://university.clay.com/docs/credit-
 
 Most runs finish in seconds to a couple of minutes, and because runs go in parallel, throughput comes from concurrency rather than from any single run being fast. Within one run, branching independent lookups from the start instead of chaining them shortens data-heavy runs noticeably. A single heavy Claygent — a research-and-compile step, say — can take several minutes and use tens of data credits on its own; that's a step doing more work, not a problem.
 
+Large batches with Claygent or Account Agent steps can take longer because their AI requests queue and model providers limit how quickly requests can run. For a Claygent step using Claude, you can select your own Anthropic account in the step's [account settings](claygent-builder.md#how-much-does-it-cost-to-run-a-claygent-in-production). The step then uses that account's rate limits. Compare those limits before switching, since [Clay's managed account](ai-pricing.md#using-your-own-api-keys) often has more capacity.
+
 ### Scale
 
 Workflows is built for scale. Unlimited records and unlimited steps.
