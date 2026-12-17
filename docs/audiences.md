@@ -2382,7 +2382,7 @@ Archiving or deleting the records in Audiences doesn't change the original Clay 
 
 To remove people or company records from your Audience, you archive them. Archiving moves a record to the **Archived** section in the left sidebar — it is no longer visible in any active segment, including All People or All Companies.
 
-**You archive records through a saved segment.** The People and Companies lists in Audiences have no row checkboxes, no bulk-action toolbar, and no **Archive record** option in a record's **⋮** menu. To remove records — whether that's one person, a few hundred people, or everyone in your People list — create a segment that matches exactly the records you want to remove, save it, and then archive the records in that segment. Workspace Admins can archive records. Viewers do not see the option.
+**You archive records through a saved segment.** The People and Companies lists in Audiences have no row checkboxes, no bulk-action toolbar, and no **Archive record** option in a record's **⋮** menu. To remove records — whether that's one person, a few hundred people, or everyone in your People list — create a segment that matches exactly the records you want to remove, save it, and then archive the records in that segment. Workspace Admins and Editors can archive records. Viewers do not see the option.
 
 **Note:** Removing a data source from your import settings (for example, disconnecting HubSpot from your Sources) does not remove the contacts or companies already imported — records persist in Audiences even after their source is removed. To remove those records, archive them using the steps below.
 
