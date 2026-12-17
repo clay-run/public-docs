@@ -38,6 +38,8 @@ Build lists of companies based on their intent activities.
 
 **Note:** Each intent activity per company costs 10 credits. Your total run cost varies based on how many intent activities are returned. To control your credit usage, set limits on activities per company, total companies, or maximum credit cost.
 
+**Re-runs and duplicate companies:** When a TrustRadius source runs again (manually or on a schedule), companies that the source already added to your table are skipped instead of being added a second time. You're only charged for the intent activities of the companies newly added to the table — skipped duplicate companies aren't charged.
+
 ## TrustRadius glossary
 
 The table below defines each TrustRadius activity type that can be returned by the integration.
