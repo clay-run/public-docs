@@ -1,7 +1,7 @@
 ---
 title: Workflows
 description: "Build Clay workflows: graphs of connected nodes that start on a trigger, branch on your logic, and run once per record, with node types, testing, versioning, and credit guidance."
-last_synced: 2026-12-08T18:08:55.759Z
+last_synced: 2026-12-17T21:48:24.728Z
 ---
 
 # Workflows
@@ -27,8 +27,6 @@ Workflows lives under `Orchestration` in the left sidebar, or under `Workflows &
 **From your terminal or a coding agent.** The Clay CLI and agent plugin create workflows, edit steps, look up actions and their input schemas, test runs, inspect them step by step, and manage version history — and they print JSON, so they script cleanly.
 
 Workflows is the Clay surface built for this; tables can't be created through the API or CLI. See [Clay API & CLI](https://university.clay.com/docs/clay-api-cli) for installing the plugin and signing in.
-
-### Build a workflow from the CLI
 
 **With our global agent.** Open Clay, our global agent, using the **Tasks** button in the workflow editor toolbar and describe what you want, and it builds or edits the graph for you. It can see the workflow you have open, so you don't need to name or link it first. Giving it work takes editor or admin access to the workspace. See [Global agent](https://university.clay.com/docs/global-agent) for what else it can do and when it waits for your approval.
 
