@@ -1,7 +1,7 @@
 ---
 title: Audiences
 description: "Clay Audiences is available on Growth and Enterprise plans. Launch workspaces can import via CSV, people/company search, and Clay table sends; connecting a CRM or data warehouse requires Growth or above. Trial workspaces do not have access to Audiences."
-last_synced: 2026-12-08T16:54:55.962Z
+last_synced: 2026-12-17T20:47:56.125Z
 ---
 
 # Audiences
@@ -79,7 +79,7 @@ The Salesforce import flow in Audiences has been redesigned. You can import **al
 2.  Select the **object type** to import: Contact, Account, Lead, Opportunity, or Custom Object.
 3.  Choose the **record selection method**:
     -   **All records** — imports every record of the selected object type from Salesforce.
-    -   **Record subset** — imports only the records returned by a custom SOQL query. Available for Contacts, Accounts, and Leads. Opportunities support "All records" only.
+    -   **Record subset** — imports only the records returned by a custom SOQL query. Available for Contacts, Accounts, Leads, and Opportunities.
 4.  If you chose **Record subset**:
     -   Enter a **Subset name** to identify this import (for example, "Enterprise Accounts" or "West US Leads").
     -   Write your **SOQL query** in the query editor. To get help, click the wand icon and describe in plain English which records you want — Clay generates a valid SOQL query automatically. Click **Test** to preview matching records before confirming.
