@@ -1,14 +1,14 @@
 ---
 title: Credit spend limits FAQ
 description: Answering questions about the credit spend limits feature.
-last_synced: 2026-11-19T07:28:48.978Z
+last_synced: 2026-12-17T20:49:15.229Z
 ---
 
 # Credit spend limits FAQ
 
 Answering questions about the credit spend limits feature.
 
-**Credit spend limits** let workspace admins control credit usage by setting spending caps on workbooks and tables. This helps teams manage budgets, prevent overspending, and allocate resources across projects and users.
+**Credit spend limits** let workspace admins control credit usage by setting spending caps on workbooks, tables and users. This helps teams manage budgets, prevent overspending, and allocate resources across projects and users.
 
 **Note:** This feature is only available for Enterprise Plan.
 
@@ -30,7 +30,7 @@ Since Viewers can't create workbooks, an Admin must create one on their behalf a
 
 **Can I cap workbook spend by user or workspace role?**
 
-Workbook credit limits apply to the workbook as a whole. Clay has no separate per-person or per-role cap for workbook usage. To cap several workbooks together, assign them to a shared [credit budget](credit-budgets.md). For usage billed to an individual through an AI tool, admins can [set a monthly credit limit in Agent users](mcp-settings.md#setting-credit-limits).
+Workbook credit limits apply to the workbook as a whole. Clay has no separate per-person or per-role cap for workbook usage. To cap several workbooks together, assign them to a shared [credit budget](credit-budgets.md). For usage billed to an individual through an AI tool, the Clay API or the Clay CLI, admins can [set a monthly credit limit in Agent users](mcp-settings.md#setting-credit-limits).
 
 ## What can have credit limits?
 
@@ -42,8 +42,13 @@ You can apply credit limits to:
 -   Standard tables
 -   Signal tables
 -   Campaigns
+-   Users, for their usage through MCP, the Clay API and the Clay CLI
 
-All of these exist within workbooks, making workbook-level limits the primary control mechanism.
+Tables and campaigns exist within workbooks, making workbook-level limits the primary control mechanism for them. User limits are set per person, outside any workbook.
+
+**How do I set a limit on a user?**
+
+Admins set user limits on the `Agent users` page, in each user's `Credit limit` column. A user limit covers what that user spends through MCP, the Clay API and the Clay CLI. For step-by-step instructions, see [Setting credit limits](mcp-settings.md#setting-credit-limits).
 
 **What about legacy tables created outside of workbooks?**
 
@@ -68,6 +73,10 @@ Yes. Admins can adjust workbook credit limits up or down at any time.
 **How long does a credit limit last?**
 
 Limits are designed with a monthly cadence in mind, aligning with how most enterprise customers plan their budgets and credit usage.
+
+**Does a credit limit pay for the credits it counts?**
+
+No. A credit limit only counts spend, and a credit budget pays for it. Each credit comes out of exactly one budget, and that same credit counts toward every credit limit that applies to it. To set up the pools that pay for credits, see [Credit budgets](credit-budgets.md).
 
 **Does past credit usage count towards the credit limit?**
 
