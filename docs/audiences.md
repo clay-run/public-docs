@@ -50,7 +50,7 @@ The location of these controls varies by interface. Adding or configuring a sour
 You can import data from:
 
 -   A new people or companies search
--   CSV
+-   [CSV](audiences-csv-import.md)
 -   Snowflake
 -   Google BigQuery
 -   Amazon Redshift (alpha — see [Connect Clay to Amazon Redshift](connect-clay-to-amazon-redshift.md))
@@ -331,22 +331,7 @@ The search setup includes an **Excluded people** panel (or **Excluded companies*
 
 ### Importing from CSV
 
-You can import a CSV file of people or companies directly into Audiences as a one-time import. You do not need to create a Clay table first.
-
-1.  Open **All People** or **All Companies** → **Sources** → **Add source**, then select **CSV file**.
-2.  Name your import, select whether you're importing **People** or **Companies**, and upload your CSV file.
-3.  On the mapping screen, set the **Unique identifier** — the CSV column that uniquely identifies each record (such as email for People or domain for Companies). This determines whether an incoming row updates an existing record or creates a new one.
-    -   On a people import, a **Company association** setting appears as an optional field. It shows a fixed **Company ID** label next to a column picker — select the CSV column that holds each person's company identifier. The value must match the **Unique identifier** value used for that company when it was imported into Audiences (for example, the value from the column you chose as the Unique identifier in your Companies CSV import). It is not the Clay company ID shown on the company record. See [Why isn't my person linked to their company after a CSV import?](#why-isnt-my-person-linked-to-their-company-after-a-csv-import).
-4.  Map your remaining CSV columns to Audience fields. Click **Auto-map** to automatically suggest mappings based on column names, or **Add mapping** to add a row and configure it manually.
-5.  Click **Import** to complete the import.
-
-CSV imports are one-time — they do not re-sync automatically. To update your Audience with new CSV data, repeat the import process with an updated file.
-
-**CSV records go into your overall audience, not into a segment.** Even if you start the upload while viewing a segment, the records are added to **All People** or **All Companies**. They appear in every segment whose filters they match, including segments with no filters. To keep an uploaded list in its own segment, filter the segment on **Sources** and select the CSV import. See [Why did my uploaded list show up in the wrong segment (or in every segment)?](#why-did-my-uploaded-list-show-up-in-the-wrong-segment-or-in-every-segment) in the FAQs below.
-
-**To add columns or correct values on records you already imported from a CSV:** Start a new CSV import and set the same **Unique identifier** column, with the same values, that you used in the original import. Matching rows update the existing records instead of creating duplicates, so you don't need to archive the old records first. Don't archive records before you re-import them: Audiences skips CSV rows that match archived records. See [How do I add columns to or update records from a CSV import?](#how-do-i-add-columns-to-or-update-records-from-a-csv-import) in the FAQs below.
-
-**Note:** CSV source entries remain listed in the Sources tab after import. There is no self-serve option to remove or disconnect a CSV source listing, and the source name cannot be changed after the import is set up — both are retained for filtering and audit purposes.
+See [Import a CSV file](audiences-csv-import.md#import-a-csv-file) for the upload and field mapping steps.
 
 ### Sending data from Clay table
 
@@ -2548,50 +2533,11 @@ Turning off **Export sync** or setting field write rules to **Never write** does
 
 ### How do I add columns to or update records from a CSV import?
 
-Audiences CSV imports are one-time, and you can't re-upload, edit, rename, or delete an existing CSV source from the **Sources** tab. To add new columns (fields) to records you already imported from a CSV, or to correct their values, run a new CSV import that uses the same unique identifier. You don't need to archive the old records first.
-
-1.  Prepare an updated CSV that contains the unique identifier column from your original import (for example, a company registration number such as SIREN, a domain, or an email), plus the new or corrected columns.
-2.  Open **All People** or **All Companies** → **Sources** → **Add source**, then select **CSV file**.
-3.  Name the import, select **People** or **Companies** (the same type as the original import), and upload the updated file.
-4.  On the mapping screen, set **Unique identifier** to the same column you used in the original import.
-5.  Map the new and corrected columns to Audience fields.
-6.  Click **Import**.
-
-**How Audiences matches the rows in your new CSV import:**
-
--   **Matching rows update existing records.** If a row's unique identifier value matches a record from an earlier CSV import, Audiences updates that record instead of creating a duplicate. Newly mapped fields are added. For fields that both CSV imports supply, the most recent CSV import's value is shown.
--   **Matching works across all CSV imports.** Audiences matches the unique identifier value against every CSV import in your workspace, not only the import with the same name.
--   **New values create new records.** If a row's unique identifier value doesn't match any existing record, Audiences creates a new record.
--   **Both imports stay listed in the Sources tab.** The original CSV source stays in the **Sources** tab next to the new one.
-
-**CRM and data warehouse values take priority over CSV values.** By default, CSV ranks below Salesforce, HubSpot, Snowflake, and BigQuery in conflict resolution. If a field already has a value from one of those sources, Audiences keeps showing that value after a CSV import supplies a different one. See the conflict resolution priority table in [Entity resolution and deduplication](#entity-resolution-and-deduplication).
-
-**Don't archive records before re-importing them.** Archiving a record also stops future imports from updating it. If you archive records and then import a CSV with the same unique identifier values, Audiences skips the matching rows. They aren't created again as new records, and the archived records aren't restored.
-
-**If you already archived the records:** Restore them before you run the new CSV import.
-
-1.  Open the **Archived** section in the Audiences left sidebar.
-2.  Click **Restore** to restore the records.
-3.  Run the new CSV import with the same unique identifier, following the steps above. The restored records are updated with the new columns.
-
-**To remove the records from a CSV import entirely** (for example, if you imported a file you don't want in Audiences), archive them in bulk with a saved segment filtered on that CSV source. See [How do I remove records from an audience?](#how-do-i-remove-records-from-an-audience).
+See [Update records with a CSV re-import](audiences-csv-import.md#update-records-with-a-csv-re-import) for how to add columns or correct values.
 
 ### Why isn't my person linked to their company after a CSV import?
 
-When you import people from a CSV into Audiences, the **Company association** setting links each person to a company in your Companies audience. The value in the column you map to **Company ID** must exactly match the company's **Unique identifier** from its import — the value from the column you selected as the Unique identifier when you imported that company (for example, a Companies CSV column like `Company Unique ID`). Clay does not match Company association against the Clay company ID shown on the company record, so entering that number won't link the person.
-
-Linking also isn't instant. Person-to-company linking from a CSV import runs in the background on a 15-minute cycle, so a correctly mapped person can take up to about 25 minutes to appear on the company's **People** tab.
-
-To fix a person who isn't linked to their company:
-
-1.  Find the Unique identifier value for the company. Clay stores the Unique identifier for matching only — it isn't shown as a field on the company record and can't be exported from Audiences — so look it up in the original file you used to import the company.
-2.  Put that exact value in the person's Company association column in your People CSV.
-3.  Re-import the People CSV using the same Unique identifier column for people as before. Clay updates the existing person record instead of creating a duplicate, and links the person to the company.
-4.  Wait up to about 25 minutes, then refresh the company's **People** tab.
-
-A company link created by an earlier import isn't removed when you re-import with a different company value. If an earlier import linked the person to the wrong company, contact support to remove that link.
-
-**Tip: keep the Unique identifier visible for future imports.** When you import companies, map the column you select as the Unique identifier to a regular Audience field as well (for example, a custom field called `External Company ID`). The same column can be both the Unique identifier and a mapped field, so the value appears on each company record and you can copy it into future People CSVs without the original file.
+See [A person is not linked to their company](audiences-csv-import.md#a-person-is-not-linked-to-their-company) for how to check the company mapping and fix the link.
 
 ### Why does my Upsert Audiences Record column fail with "Record was not upserted"?
 
