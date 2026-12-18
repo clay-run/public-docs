@@ -1,35 +1,34 @@
 #!/usr/bin/env python3
-"""Lint GitHub-flavoured Markdown tables in docs/*.md.
+r"""Lint GitHub-flavoured Markdown tables in docs/.
 
 Catches tables that were mangled when University HTML was converted to
 Markdown, which typically happens with merged cells:
 
   * cell-count   a row has a different number of cells than the header
                  (rowspan cells dropped, so values shift left)
-  * separator    the |---|---| row is missing or isn't directly under the
-                 header row
+  * separator    the delimiter row is missing, misplaced, or has the wrong
+                 number of cells
   * divider      a row with a single non-empty cell in a table of 3+ columns
                  (a colspan "tier label" row flattened into one cell)
 
 Usage:
-  python3 scripts/lint_tables.py              # all docs/*.md
+  python3 scripts/lint_tables.py              # all Markdown files in docs/
   python3 scripts/lint_tables.py FILE [...]   # only these files
 
-Prints FILE:LINE: [check] reason for each finding, then exits 1 if there
-were any findings and 0 otherwise. When run in GitHub Actions it also emits
-::error annotations so findings show inline on the PR. Standard library only.
+Prints FILE:LINE: [check] reason for each finding. Cell-count and separator
+errors fail the check. Divider findings are warnings because a sparse row
+may be intentional. GitHub Actions also shows findings as inline annotations.
+Standard library only.
 
-Parsing notes: a table is a run of consecutive lines that start with "|"
-(after up to three spaces of indentation). Lines inside fenced code blocks
-(``` or ~~~) are ignored. Escaped pipes (\\|) and pipes inside inline code
-spans don't split cells. Strict GFM would split on a pipe inside a code span,
-but here we assume the author meant it literally.
+Checks runs of lines with leading pipes and up to three spaces of indentation,
+outside fenced code blocks. Escape literal pipes (\|), including inside code
+spans, so they aren't treated as column delimiters.
 """
 
-import glob
 import os
 import re
 import sys
+from pathlib import Path
 
 FENCE_RE = re.compile(r"^ {0,3}(`{3,}|~{3,})")
 TABLE_LINE_RE = re.compile(r"^ {0,3}\|")
@@ -39,41 +38,14 @@ SEP_CELL_RE = re.compile(r"^:?-+:?$")
 def split_cells(line):
     """Split a table row into stripped cell strings."""
     s = line.strip()
-    cells, buf, i, code_ticks = [], [], 0, 0
-    while i < len(s):
-        ch = s[i]
-        if ch == "\\" and i + 1 < len(s):
-            buf.append(s[i:i + 2])
-            i += 2
-            continue
-        if ch == "`":
-            run = len(s[i:]) - len(s[i:].lstrip("`"))
-            if code_ticks == 0:
-                # Only open a code span if a matching closing run exists.
-                if s.find("`" * run, i + run) != -1:
-                    code_ticks = run
-            elif run == code_ticks:
-                code_ticks = 0
-            buf.append("`" * run)
-            i += run
-            continue
-        if ch == "|" and code_ticks == 0:
-            cells.append("".join(buf))
-            buf = []
-        else:
-            buf.append(ch)
-        i += 1
-    cells.append("".join(buf))
-    # Drop the empty strings produced by the leading and trailing pipes.
-    if cells and cells[0].strip() == "":
-        cells = cells[1:]
-    if cells and cells[-1].strip() == "" and s.endswith("|"):
-        cells = cells[:-1]
+    cells = re.split(r"(?<!\\)\|", s[1:] if s.startswith("|") else s)
+    if len(cells) > 1 and cells[-1] == "":
+        cells.pop()
     return [c.strip() for c in cells]
 
 
 def is_separator(cells):
-    return bool(cells) and all(SEP_CELL_RE.match(c.replace(" ", "")) for c in cells)
+    return bool(cells) and all(SEP_CELL_RE.fullmatch(c) for c in cells)
 
 
 def find_tables(lines):
@@ -83,7 +55,9 @@ def find_tables(lines):
     for n, line in enumerate(lines, 1):
         m = FENCE_RE.match(line)
         if fence:
-            if m and m.group(1)[0] == fence[0] and len(m.group(1)) >= len(fence):
+            if (
+                m and m.group(1).startswith(fence) and not line[m.end():].strip()
+            ):
                 fence = None
             continue
         if m:
@@ -117,20 +91,22 @@ def lint_table(block):
                              "table has no |---| separator row"))
         return findings  # without a header/separator pair, counts are meaningless
 
+    separator_line, separator = block[1]
+    separator_width = len(split_cells(separator))
+    if separator_width != width:
+        findings.append((separator_line, "separator",
+                         f"{separator_width} cells, header has {width}"))
+
     for n, text in block[2:]:
         cells = split_cells(text)
         if is_separator(cells):
             findings.append((n, "separator", "extra separator row inside table"))
-            continue
-        non_empty = [c for c in cells if c]
-        if width >= 3 and len(non_empty) == 1:
-            findings.append((n, "divider",
-                             f"only one non-empty cell ({non_empty[0][:40]!r}) in a "
-                             f"{width}-column table; looks like a flattened "
-                             "colspan divider row"))
         elif len(cells) != width:
             findings.append((n, "cell-count",
                              f"{len(cells)} cells, header has {width}"))
+        elif width >= 3 and sum(bool(cell) for cell in cells) == 1:
+            findings.append((n, "divider",
+                             "only one non-empty cell, possible flattened colspan divider"))
     return findings
 
 
@@ -144,20 +120,22 @@ def lint_file(path):
 
 
 def main(argv):
-    paths = argv[1:] or sorted(glob.glob("docs/*.md"))
-    total = 0
+    paths = [Path(arg) for arg in argv[1:]] or sorted(Path("docs").rglob("*.md"))
+    paths = [path for path in paths if path.suffix == ".md"]
+    errors = warnings = 0
     for path in paths:
-        if not path.endswith(".md"):
-            continue
         for line, check, reason in lint_file(path):
+            level = "warning" if check == "divider" else "error"
             print(f"{path}:{line}: [{check}] {reason}")
             if os.environ.get("GITHUB_ACTIONS"):
-                # Inline annotation on the PR's "Files changed" view.
-                print(f"::error file={path},line={line},title=table {check}::{reason}")
-            total += 1
-    files = len([p for p in paths if p.endswith(".md")])
-    print(f"\n{total} table finding(s) in {files} file(s) checked.", file=sys.stderr)
-    return 1 if total else 0
+                print(f"::{level} file={path},line={line},title=table {check}::{reason}")
+            if level == "warning":
+                warnings += 1
+            else:
+                errors += 1
+    print(f"\n{errors} table error(s), {warnings} warning(s) in {len(paths)} file(s) checked.",
+          file=sys.stderr)
+    return 1 if errors else 0
 
 
 if __name__ == "__main__":
