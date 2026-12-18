@@ -287,6 +287,8 @@ To check or adjust it:
 
 There is also a **Limit per company** option in the same section that caps how many job postings are returned for each individual company in your source table. Check this setting too if some companies appear to return fewer results than you expect.
 
+New Job Posting signals created through the guided signal setup start with **Limit per company** set to **10**, so each company returns at most 10 job postings per run unless you change it. To get more postings per company, edit the signal and enter a higher number in **Limit per company** (up to 100, or lower depending on your plan), then click **Save and re-run**.
+
 **Important:** The credit cost for a Job Posting signal is based on the number of **companies checked** in your source table view — not the number of job postings returned. Setting a lower result limit reduces your output, but does not reduce the credits charged for that run.
 
 ### Does pausing or deleting a results table stop the signal from running?
