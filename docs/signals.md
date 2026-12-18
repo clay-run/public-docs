@@ -45,6 +45,8 @@ For a table-based signal, prepare a source table with the companies or contacts 
 2.  Click **Edit signal** and make your changes.
 3.  For a scheduled signal, use **Save only** to keep the changes without running it, or **Save and re-run** to run it immediately. If it has never run, the second option is **Save and run**. Signals without a schedule show a single **Save** button.
 
+After **Save and re-run** or **Save and run**, Clay confirms whether a new signal check started. You'll see `Signal saved · Check started` when the check starts. If Clay saved your changes but couldn't start a new check, you'll see the warning `Signal saved, but a new check couldn’t start. Try again in a few minutes.` Wait a few minutes, then try again. **Save only** saves your changes without a confirmation message.
+
 ## Monitoring a segment in Audiences
 
 To monitor records in [Audiences](audiences.md), open the segment's **Signals** tab and select **Add signal**.
@@ -128,7 +130,7 @@ For a Company Topic Intent signal on an Audience, also check the remaining balan
 
 Where **Credit spend limit** is available, an admin can increase the cap or use **Reset spend**. The limit counts cumulative spend. An Audience signal can show a warning when it reaches 80% of the cap and an error when it reaches the cap.
 
-After fixing the balance or limit, click **Retry** if the error panel offers it. You can also open **Edit signal** and use **Save and run** or **Save and re-run** to start the signal again. If you use **Save only** after the schedule has paused, turn on **Enabled** to resume its schedule.
+After fixing the balance or limit, click **Retry** if the error panel offers it. After you click **Retry**, Clay shows `Signal check started` when a new signal check starts, or the warning `Couldn’t start a new check. Try again in a few minutes.` when it can't start one yet. If the retry request itself fails, you'll see `Couldn’t retry this signal. Try again.` You can also open **Edit signal** and use **Save and run** or **Save and re-run** to start the signal again. If you use **Save only** after the schedule has paused, turn on **Enabled** to resume its schedule.
 
 ### My signal results on an Audience segment appear read-only — how do I analyze or act on them?
 
