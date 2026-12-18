@@ -6,7 +6,7 @@ last_synced: 2026-12-17T20:47:56.125Z
 
 # Audiences
 
-**Plan availability:** Clay Audiences is available on **Growth** and **Enterprise** plans (including legacy Enterprise). Launch workspaces have access to core Audiences features — importing via CSV, people/company search, and Clay table sends — but connecting a CRM or data warehouse as a data source requires **Growth or above**. **Flex** workspaces can import people and companies via CSV and Clay's people/company search, but can't connect a CRM or data warehouse as a data source. Flex workspaces can hold up to **1,000,000** people and company records in Audiences, counting records from every source (archived records don't count); imports that would exceed this limit are blocked with a prompt to delete records or upgrade. Free, Trial, and legacy non-Enterprise plan workspaces do not have access to Audiences. Growth plans can sync up to 250,000 CRM/DWH records; Enterprise plans support up to 25,000,000 records. Only imported Account, Contact, and Lead records count toward this limit — Activities (Salesforce Tasks and Events) and Opportunities associated with those accounts do not count toward the record limit. Records imported via CSV upload, Clay People/Company search, or Clay table sends are not counted against the CRM/DWH record limit (250,000 for Growth; 25,000,000 for Enterprise).
+**Plan availability:** Growth and Enterprise (including legacy Enterprise) support CRM and data warehouse sources. Launch supports CSV, people and company search, and Clay table sends. Flex supports CSV and people and company search. Free, Trial, and legacy non-Enterprise plans do not have access. See [Audiences record limits](#how-does-the-audiences-record-limit-work-what-counts-toward-it) for caps and which records count.
 
 Clay Audiences is the unified data layer for your workspace.  It combines your CRM, data warehouse, and third-party enrichments into one persistent profile per contact and account, updated in real time.
 
@@ -43,9 +43,7 @@ To add a data source, open `All People` or `All Companies`, go to the `Sources` 
 
 If Audiences has no data yet, the **All People** or **All Companies** page opens on **Get started with Audiences** instead. Pick a source there or click **Browse all sources**.
 
-The location of these controls varies by interface. Adding or configuring a source still requires Admin access. Most sources open a guided wizard that takes the import one step at a time — `CSV file`, `Clay table`, `Snowflake`, `Google BigQuery`, and `Databricks` all work this way. Salesforce and HubSpot ask you to connect an account first, then add each object through a wizard.
-
-**Note:** Non-admin workspace members (Editors and Viewers) can view, browse, and filter audience data, but adding or configuring data sources requires Admin access. Non-admins do not see source setup or configuration controls — those controls are hidden for Editors and Viewers, who instead see a prompt to contact a workspace Admin. If you need to add a data source, ask a workspace Admin to do it, or have your role upgraded to Admin.
+Salesforce and HubSpot ask you to connect an account before adding individual objects. Source setup controls are available to workspace Admins. See [Roles and permissions](#roles-and-permissions).
 
 You can import data from:
 
@@ -115,9 +113,9 @@ Record subsets let you bring exactly the Salesforce data you need without import
 5.  (Optional) Click **Generate with AI** to write a SOQL query from a plain-language description.
 6.  Click **Preview** to verify the query returns the expected records, then save.
 
-You can add multiple SOQL subsets per object type to bring in distinct groups of records from the same Salesforce org. Each subset syncs on the standard Audiences schedule — 15-minute incremental syncs on Enterprise plans, plus a weekly full sync.
+You can add multiple SOQL subsets per object type to bring in distinct groups of records from the same Salesforce org. Each subset follows the standard [Salesforce import schedule](#salesforce-sync-timing-and-behavior).
 
-**Sync timing and behavior**
+#### Salesforce sync timing and behavior
 
 **API method:** Audiences uses different Salesforce API methods depending on the sync operation. The initial full import and weekly full re-sync use Salesforce's **Bulk API 2.0**, which runs under a separate daily quota from your standard Salesforce REST API — Enterprise Salesforce orgs typically have very high Bulk API limits, so the full sync rarely constrains your available API capacity. Full syncs process records in batches of approximately 50,000 per API call. The **15-minute incremental sync** uses Salesforce's **standard REST API** to query only records changed since the last sync. Export from Audiences back to Salesforce also uses Bulk API 2.0.
 
@@ -130,7 +128,7 @@ Clay pulls data from Salesforce on two schedules:
 
 **Deleted records:** How quickly a Salesforce deletion is reflected in Audiences depends on the deletion type:
 
--   **Soft-deleted records** (records moved to the Salesforce Recycle Bin, still queryable with IsDeleted=true): Picked up by the **15-minute incremental sync** and marked **Deleted in source** in your audience within that cycle.
+-   **Soft-deleted records** (records moved to the Salesforce Recycle Bin, still queryable with IsDeleted=true): Picked up by the next incremental sync and marked **Deleted in source** in your audience.
 -   **Hard-deleted records** (records permanently purged from Salesforce, no longer queryable): Not visible to the incremental sync. Clay marks these **Deleted in source** during the next **weekly full sync**.
 
 In both cases, the record is not removed from Audiences — it persists with **Deleted in source** status, which you can filter on in any segment to exclude it from your active audiences. If a Salesforce record is deleted and recreated (assigning it a new Salesforce ID), it will temporarily appear as a duplicate entry until the next weekly full sync resolves it. There is no self-serve option to trigger an early full sync — contact Clay support if you need an expedited cleanup. To remove records deleted in Salesforce from your Audience, see [Records I deleted in Salesforce are still in my Audience — how do I remove them?](#records-i-deleted-in-salesforce-are-still-in-my-audience--how-do-i-remove-them) in the FAQs below.
@@ -172,9 +170,7 @@ A record subset import works alongside any standard Salesforce import. You can a
 6.  Map the SOQL fields to Audience columns.
 7.  Click **Save** to activate the import.
 
-**Multiple subsets:** You can add more than one record subset for the same Salesforce object type. Each appears as a separate named entry under your Salesforce source in Settings and syncs independently.
-
-**Sync timing:** SOQL record subset imports follow the same schedule as standard Salesforce imports — incremental sync every 15 minutes on Enterprise plans, plus a full sync every 7 days. Clay uses the `SystemModstamp` field to detect which records changed since the last sync.
+**Sync timing:** Record subsets follow the [Salesforce import schedule](#salesforce-sync-timing-and-behavior).
 
 ### Importing from HubSpot
 
@@ -194,7 +190,7 @@ A record subset import works alongside any standard Salesforce import. You can a
 
 **Troubleshooting — "Export permission required":** If the HubSpot account you select is missing the **Export CRM data** permission, Clay displays a warning and disables the Connect button. Click **Re-authorize HubSpot** in the warning to reconnect your account with the required permission enabled, then continue setup.
 
-**Sync timing and behavior**
+#### HubSpot sync timing and behavior
 
 HubSpot data sync in Audiences is currently in open beta — contact your Growth Strategist to enable it for your workspace.
 
@@ -209,7 +205,7 @@ Clay syncs data from HubSpot automatically on the following schedules:
 
 To clean up records marked **Deleted in source**, see [How do I handle deleted or merged HubSpot records in Audiences?](#how-do-i-handle-deleted-or-merged-hubspot-records-in-audiences) in the FAQs below.
 
-**Record scope:** For each object type, you can import **All records** or a single **HubSpot list**. To bring in only the contacts, companies, or deals in one of your HubSpot lists, see [Importing a HubSpot list](#importing-a-hubspot-list) below. If your HubSpot has more records than your plan's limit (250,000 for Growth; 25,000,000 for Enterprise), see [My HubSpot has more records than my plan limit — how do I limit what gets imported?](#my-hubspot-has-more-records-than-my-plan-limit--how-do-i-limit-whats-imported) in the FAQs below.
+**Record scope:** For each object type, you can import **All records** or a single **HubSpot list**. To bring in only the contacts, companies, or deals in one of your HubSpot lists, see [Importing a HubSpot list](#importing-a-hubspot-list) below. If HubSpot exceeds your [plan’s record cap](#how-does-the-audiences-record-limit-work-what-counts-toward-it), see [how to limit what gets imported](#my-hubspot-has-more-records-than-my-plan-limit--how-do-i-limit-what-gets-imported-into-audiences).
 
 **Write-back to HubSpot:** Unlike Salesforce, the HubSpot source in Audiences does not include per-field export rules or a scheduled export toggle — there is no write-back configuration in the HubSpot source settings panel. To push enriched data from Audiences to HubSpot, use a workflow with a HubSpot action — see [How do I write enriched data back to HubSpot from Audiences?](#how-do-i-write-enriched-data-back-to-hubspot-from-audiences) in the FAQs below.
 
@@ -296,13 +292,11 @@ Clay syncs data from Snowflake on the following schedules:
 4.  Define the `Unique Identifier`:
     -   For People: `email` or `user_id`.
     -   For Companies: `company_id` or `domain`.
-5.  (Optional) Configure a `Timestamp Field` for incremental syncing:
-    -   With a timestamp: syncs run every **15 minutes** on Enterprise plans (once **daily** on Growth plans) and only import new/changed records.
-    -   Without a timestamp: syncs run every **12 hours** on Enterprise plans (once **daily** on Growth plans).
+5.  (Optional) Configure a `Timestamp Field` so incremental syncs import only new and changed rows. See the [BigQuery sync schedule](#bigquery-sync-timing-and-behavior).
 6.  Map your BigQuery columns to Audience fields.
 7.  Review and click `Confirm` — Clay begins importing immediately.
 
-**Sync timing and behavior**
+#### BigQuery sync timing and behavior
 
 Clay syncs data from Google BigQuery on the following schedules:
 
@@ -376,7 +370,7 @@ Each source listed on the **Sources** tab of **All People** or **All Companies**
 
 | Status | Meaning |
 |--------|---------|
-| **Sync on** | The source is actively syncing. New and updated records flow into Audiences on the standard sync schedule — every 15 minutes on Enterprise plans, or once daily on Growth plans. |
+| **Sync on** | The source is actively syncing. New and updated records flow into Audiences on its [source-specific schedule](#importing-your-data). |
 | **Sync off** | Syncing is paused. New and updated records from this source will not flow into Audiences until sync is turned back on. Records already imported remain in Audiences. |
 | **Syncing** | An import run is actively in progress right now. |
 | **Not syncing** | The last sync attempt returned an error. Check your connection settings and try reconnecting the source. |
@@ -687,20 +681,9 @@ In the `Add enrichment` picker, `Upsert Audiences Record` is listed as **Create 
     -   `Lookup in Audiences` pulls data from your Audience into a table row. Use it to reference enriched or signal data in a table workflow without making Salesforce API calls. By default, signal data is returned for the past **90 days** and the action returns **5 signal results** per record by default — adjust the **Signal data to include (days)** setting in the column settings to retrieve older signals, or increase the result limit (up to 50) when you need more results per record. Use `Get Audiences Activity` when you need a larger set of results. To return only records that belong to particular segments, choose up to **20** segments in **Segments to filter by** (the field appears after you pick the record type). `Lookup in Audiences` then returns a record only if it's in at least one of the selected segments, based on each segment's last refresh; leave **Segments to filter by** blank to search all records. The same setting is on the `Look up in Audiences` workflow step, so you can check segment membership partway through a workflow. If a selected segment hasn't refreshed yet, the step fails with `Segment membership snapshot is not available yet. Retry after the next segment refresh.`
     -   `Get Audiences Activity` retrieves signal and activity data for an Audiences record — including signal events and, if Gong is connected to your workspace, Gong call records. Use it when you need more results or want to query a longer time window than `Lookup in Audiences` provides by default. Set **Object type** (People or Companies) and map the Audiences **Record ID**; optionally filter by **Activity types** — for example, select `Job posting` to retrieve only job posting events, or leave it empty to return all types. Configure **Max activities per type** (default 5, max 200) and **Days lookback** (default 90, max 365). For job posting signals, each event includes the job title, URL, location, posted date, seniority, description, company name, and company domain — data you can parse in downstream columns to qualify and route companies based on the specific roles they are hiring for.
 
-**How `Upsert Audiences Record` finds the existing record**
+**Updating existing people:** If a lookup by email, profile URL, or phone creates duplicates, [match by Audiences record ID](#why-is-upsert-audiences-record-creating-duplicate-people-instead-of-updating-existing-ones).
 
-The **Look up fields** you configure (Email, professional network URL, or Phone for People) are matched against **identifiers that were registered on each person when they first entered your Audience** — not against the email address or other field values stored in your Audience columns.
-
-People who entered Audiences through a Clay table import (via **Add data → Clay table** or **Continue → Save to People**) are registered under a source identifier, not an email identifier. An email-based lookup cannot find those records, so instead of updating the existing person the action creates a new duplicate on every run.
-
-**To update existing records without creating duplicates:**
-
-1. Add a **`Lookup in Audiences`** column to your table first — this returns each person's Audiences record ID.
-2. In your **`Upsert Audiences Record`** column, set **Look up fields** to **Audiences record ID**. A record-ID write always updates the matched record and can never create a new one.
-
-See [Why is `Upsert Audiences Record` creating duplicate people instead of updating existing ones?](#why-is-upsert-audiences-record-creating-duplicate-people-instead-of-updating-existing-ones) in the FAQs below for more detail.
-
-**Note:** `Create or update Audiences record` and `Update Audiences Record` support scalar field types only (text, number, date, boolean). Audiences has no native array or object field type, and JSON array columns cannot be selected as write targets in the field mapper. To expand a JSON array field into individual records in another Audience, see [How do I expand a JSON array field in one Audience into individual records in another?](#how-do-i-expand-a-json-array-field-in-one-audience-into-individual-records-in-another) in the FAQs below.
+**Supported field types:** `Create or update Audiences record` and `Update Audiences Record` write text, numbers, dates, and booleans. To turn a JSON array into individual records, [expand it in a Clay table first](#how-do-i-expand-a-json-array-from-a-clay-table-into-audience-records).
 
 ### Troubleshooting an existing legacy enrichment table
 
@@ -717,8 +700,6 @@ If the run asks you to re-run errored rows, open **Errored rows**, fix the cause
 If enrichment columns returned results and rows still appear in **Errored rows**, check the table's **Deletion criteria**, if configured. A conditional rule can leave completed enrichment rows in the table if they never meet the rule. For example, a rule that requires a specific creation date will leave out rows added after that date. If you export the results before removing rows, use a condition that confirms the export succeeded.
 
 On an existing legacy Audience enrichment table, **Start run** can process current segment members even with **Auto-enrich new records** off. If a recurring schedule is configured, choose **Immediately** or **On next scheduled date**. Enrichment actions can use credits when the run starts.
-
-**Note:** `Upsert Audiences Record` and `Update Audiences Record` support scalar field types only (text, number, date, boolean). Audiences has no native array or object field type, and JSON array columns cannot be selected as write targets in the field mapper. To expand a JSON array field into individual records in another Audience, see [How do I expand a JSON array from a Clay table into Audience records?](#how-do-i-expand-a-json-array-from-a-clay-table-into-audience-records) in the FAQs below.
 
 ### Enrichment run order
 
@@ -976,7 +957,7 @@ You can also go directly to `https://business.facebook.com/ads/manage/customaudi
 
 After accepting, return to Clay and hard-refresh your browser (Mac: **Cmd + Shift + R**; Windows: **Ctrl + F5**) to reload the account list. Meta's API may take a few minutes to reflect the accepted terms — if the message still appears immediately after accepting, wait a moment and refresh again. Make sure you accepted the terms for the specific ad account you are connecting; terms must be accepted separately for each Meta Ads account.
 
-**Syncing to multiple ad platforms**
+#### Syncing to multiple ad platforms
 
 You can add multiple ad platforms to a single audience sync. After your initial sync is active, an **Expand your reach** section appears on the Sync tab showing available platforms you haven't yet connected. Click **Add** next to any platform to configure field mappings for that provider — it will sync on the same schedule as your existing provider.
 
@@ -1050,7 +1031,7 @@ The **`Create new Salesforce records`** toggle is in your Salesforce source sett
 
 **Note:** Saving records to Audiences does not create anything in Salesforce. Record creation only happens once Export sync is enabled, field mappings are configured, and the `Create new Salesforce records` toggle is on.
 
-Export sync behavior:
+#### Salesforce export schedule
 
 -   **Export frequency:** Once every 24 hours. Clay automatically assigns each Salesforce export (for example, your Contacts export and your Accounts export) its own stable daily export time, so exports for different objects can run at different times of day. The schedule is not user-configurable.
 -   **First export:** After you enable Export Sync, the first export does not run immediately — it fires at that export's next scheduled export time, which may be up to 24 hours away. The Exports panel shows **Not set up** until the first export completes successfully.
@@ -1109,8 +1090,6 @@ The simplest framing: Tables are how you _work on_ data. Audiences is where your
 Use the `Create or update Audiences record` table enrichment as a bridge. Bring your data into a Clay table from any source, then use `Create or update Audiences record` to push those records permanently into your Audience. This works for any source Audiences doesn't yet natively support.
 
 ### How do I remove accounts that are already in my Audience (for example, my Salesforce accounts) from a Clay table?
-
-Audiences has no native array or object field type. The `Create or update Audiences record` and `Update Audiences Record` field mappers expose only scalar field types (text, number, date, boolean) — JSON array columns cannot be selected as write targets. To expand a JSON array field — for example, a `providers` array on a Company record — into individual records in another Audience (for example, People records), use a table as an intermediate processing step:
 
 An Audience is not a Clay table. It doesn't appear in the table picker for **Lookup single row in other table** or **Lookup multiple rows in other table**, and you don't need to copy the Audience into a table first. `Look up in Audiences` reads your Audience directly.
 
@@ -1291,7 +1270,7 @@ Not directly. Audiences imports Salesforce Accounts, Contacts, Leads, Opportunit
 
 The formula field then becomes available as a filter in your Companies audiences after the next sync. In the field mapping, Clay marks it with the tooltip **"This field comes from a related object and will only sync once a week."**
 
-**Sync timing for User fields copied with a formula field:** When the User field changes in Salesforce (for example, the account owner's region is updated), the formula field on the Account recalculates, but the Account's `SystemModstamp` does not update. The incremental sync (every 15 minutes on Enterprise plans, once daily on Growth plans) therefore doesn't pick up the change. The new value appears in Audiences after the next full sync, which runs every 7 days — or sooner if the Account record itself is edited in Salesforce, which updates `SystemModstamp`.
+**Sync timing for User fields copied with a formula field:** When the User field changes in Salesforce (for example, the account owner's region is updated), the formula field on the Account recalculates, but the Account's `SystemModstamp` does not update. The [incremental sync](#salesforce-sync-timing-and-behavior) therefore doesn't pick up the change. The new value appears in Audiences after the next full sync, which runs every 7 days — or sooner if the Account record itself is edited in Salesforce, which updates `SystemModstamp`.
 
 ### What happens when I edit the SOQL query on an existing Salesforce record subset import?
 
@@ -1339,9 +1318,9 @@ When you add a field to your Salesforce import mapping after the initial import,
 
 **Does adding a new Salesforce field to my mapping trigger a large backfill that uses Salesforce API calls?** No. Filling in a newly mapped field on existing records reads only Clay's stored copy of your Salesforce records — Clay doesn't call Salesforce for this backfill, so it doesn't use your Salesforce API quota or start a new import. After that, values for the new field come in through the regular Salesforce syncs described below, which run on the same schedule whether or not you change your mapping.
 
-The 15-minute incremental sync does **not** re-read every record — it only picks up records whose `SystemModstamp` changed in Salesforce since the last sync. So a record still shows an empty (or outdated) value for the new field if its value in Salesforce was set or changed after Clay last synced that record — for example, because the field was created in Salesforce after that record's last sync, or because it's a formula field (formula recalculations don't update `SystemModstamp`). Those records get the current value when either:
+The [Salesforce incremental sync](#salesforce-sync-timing-and-behavior) does **not** re-read every record — it only picks up records whose `SystemModstamp` changed in Salesforce since the last sync. So a record still shows an empty (or outdated) value for the new field if its value in Salesforce was set or changed after Clay last synced that record — for example, because the field was created in Salesforce after that record's last sync, or because it's a formula field (formula recalculations don't update `SystemModstamp`). Those records get the current value when either:
 
--   **The record is modified in Salesforce** — any change that updates `SystemModstamp` (a user edit, a workflow update, or an integration write-back) triggers the record to be re-synced on the next incremental sync (every 15 minutes on Enterprise plans, once daily on Growth plans). Making a small edit to the record in Salesforce is sufficient.
+-   **The record is modified in Salesforce** — any change that updates `SystemModstamp` (a user edit, a workflow update, or an integration write-back) triggers the record to be re-synced on the next incremental sync. Making a small edit to the record in Salesforce is sufficient.
 -   **The weekly full sync runs** — every 7 days, Clay re-reads all Salesforce records regardless of `SystemModstamp`. Missing field values are filled in automatically at that point.
 
 This applies to standard Salesforce object imports. For record subset (SOQL) imports, Clay only imports the fields in your query's `SELECT` clause — see [What happens when I edit the SOQL query on an existing Salesforce record subset import?](#what-happens-when-i-edit-the-soql-query-on-an-existing-salesforce-record-subset-import).
@@ -1391,7 +1370,7 @@ No. The Clay UI shows only that the Salesforce full sync runs weekly — it does
 
 There is no self-serve option to trigger a full sync manually. If you need an expedited full sync — for example, to pick up formula field updates that are not captured by incremental syncs — contact Clay support.
 
-**Workaround for specific records:** The incremental sync (every 15 minutes for Enterprise, once daily for Growth) picks up any Salesforce record whose `SystemModstamp` has been updated. To re-sync specific records sooner, make a small edit to those records in Salesforce — for example, add and remove a space in any field. This updates `SystemModstamp` and Clay will pick up those records on the next incremental sync, without waiting for the weekly full sync.
+**Workaround for specific records:** [Update their Salesforce modification timestamp](#i-added-a-new-salesforce-field-to-my-mapping-but-some-records-are-missing-data-for-it) so the next incremental sync picks them up.
 
 ### What does the API usage percentage on my Salesforce settings page mean? Is that all Clay's usage?
 
@@ -1416,7 +1395,7 @@ If the **API usage** card shows a large number right after you connect, remember
 **When Clay starts pulling records from Salesforce:** only after you click **Add records** on the Salesforce source page, choose the object and records to import, and click **Confirm**. After that, the Salesforce sync in Audiences runs as follows:
 
 1.  **First sync:** a full import of every record in the import you set up.
-2.  **Incremental syncs:** run every **15 minutes** on Enterprise plans, or once **daily** on Growth plans. Each one pulls only records whose `SystemModstamp` changed since the last sync.
+2.  **Incremental syncs:** pull only changed records on the [Salesforce import schedule](#salesforce-sync-timing-and-behavior).
 3.  **Full sync every 7 days:** re-reads every record in the import to catch anything the incremental syncs missed.
 
 The first import and the weekly full sync use Salesforce's **Bulk API 2.0**. Bulk API 2.0 processes records in large batches, so Clay makes far fewer API calls than the number of records it imports. For more on sync schedules and API methods, see [Importing from Salesforce](#importing-from-salesforce).
@@ -1577,42 +1556,26 @@ Yes. Audience segments refresh automatically as records enter or exit your filte
 -   **Enterprise plan:** segment membership refreshes about every 20 minutes.
 -   **Launch and Growth plans:** segment membership refreshes about every 60 minutes, so a change can take up to about 80 minutes to show in a segment.
 
-How often your CRM and data warehouse data reaches Audiences in the first place depends on your plan:
-
--   **Enterprise plan:** CRM and data warehouse **imports** (CRM → Clay) run every 15 minutes.
--   **Growth plan:** CRM and data warehouse **imports** run daily, so CRM changes reach your segments after that daily import.
-
-The 15-minute (or daily) cadence applies to the **import direction only** — it reflects changes from your CRM in Clay. The reverse direction — exporting enriched data from Clay back to Salesforce — runs on a **separate 24-hour schedule**. See [I enriched data in my Audience. Why hasn't it appeared in Salesforce yet?](#i-enriched-data-in-my-audience-why-hasnt-it-appeared-in-salesforce-yet) for details.
+For how often record data updates, see [the source-by-source breakdown](#what-updates-automatically-in-an-audience-new-records-segment-membership-or-record-data). Salesforce imports follow the [Salesforce import schedule](#salesforce-sync-timing-and-behavior). Salesforce write-back follows the [export schedule](#writing-back-to-your-crm).
 
 Enrichments configured with `Continuous Enrichment` enabled automatically process new records entering a segment, typically within 15 minutes. No manual runs are required after initial setup.
 
 ### What updates automatically in an Audience: new records, segment membership, or record data?
 
-When people say an Audience "updates constantly," they can mean three different things. Audiences handles each one differently:
+Segments refresh [on a schedule](#does-audiences-update-automatically) and include records from any source that match their filters. New records and changes to existing fields arrive when an import, a table action, or a workflow writes them. A segment refresh on its own does not re-enrich records.
 
--   **Segment membership — automatic for every source.** Audience segments are filter-based. Each segment recalculates its membership from every record's current data, so a record joins the segment when it starts matching the filters and leaves when it stops matching. This applies no matter how the record got into Audiences — Clay search, Clay table, CSV, CRM, or data warehouse. See [Does Audiences update automatically?](#does-audiences-update-automatically) for how often segments refresh.
--   **New records — depends on the source.** Only sources that re-run or sync bring in new records on their own. Existing search sources with live search enabled re-run once a day. Searches saved through a workflow write new results when the workflow runs.
--   **Field data on existing records — never automatic.** Audiences doesn't re-enrich records in the background. A record's fields change only when something writes to them: a CRM or data warehouse sync, a CSV re-import, re-running a Clay table send or `Upsert Audiences Record` column, or an enrichment workflow that writes back to the record.
-
-The following table shows how each Audiences source keeps records up to date:
-
-| Source | New records added automatically | Field data on existing records refreshes automatically | Segment membership updates |
-|---|---|---|---|
-| Existing live search source | Yes — when live search is on | No | Yes |
-| Search saved through a workflow | When the workflow runs. New workflows start without a schedule. | Depends on the **Write to Audiences** settings | Yes |
-| Salesforce or HubSpot | Only with **Import sync** turned on | Only with **Import sync** turned on | Yes |
-| Data warehouse (Snowflake, BigQuery, Databricks, Redshift) | Yes — on each sync | Yes — on each sync | Yes |
-| Clay table | No — records are written each time you send the table or the column runs | No — re-run the send to update | Yes |
-| CSV upload | No — one-time import | No — re-import an updated file | Yes |
+| Source | New records | Updates to existing records |
+|---|---|---|
+| Existing live search | Added on each run while live search is on | Live search only adds new results |
+| Search saved through a workflow | Added when the workflow runs. New workflows start without a schedule. | Depends on **Write to Audiences** settings |
+| Salesforce or HubSpot | Added when **Import sync** is on | Updated when **Import sync** is on. See [Salesforce timing](#salesforce-sync-timing-and-behavior) or [HubSpot timing](#hubspot-sync-timing-and-behavior). |
+| Data warehouse | Added on each sync | Updated on each sync. See the [source setup instructions](#importing-your-data). |
+| Clay table | Added when you send records or the write action runs | Re-run the send or the table action |
+| CSV upload | Added on import | [Re-import an updated file](#how-do-i-add-columns-to-or-update-records-from-a-csv-import) |
 
 ### How do I keep my own TAM up to date in Audiences?
 
-If you brought your own total addressable market (TAM) list into Audiences instead of building it from a Clay search, how it stays current depends on where the list comes from:
-
--   **Salesforce or HubSpot:** Turn on **Import sync** for the source (click **⋮** next to the source → **Settings** → **Import sync**). New and changed CRM records then flow into Audiences every 15 minutes on Enterprise plans, or once daily on Growth plans.
--   **Data warehouse:** Incremental sync brings in new and changed rows on each sync. See [Importing from Snowflake](#importing-from-snowflake) and [Importing from Google BigQuery](#importing-from-google-bigquery) for sync timing.
--   **Clay table:** A table send is a snapshot of the table at the time it runs. To keep it current, re-run the push — for example, schedule the table and use an `Upsert Audiences Record` column. `Upsert Audiences Record` matches existing records on identifiers such as email, professional network URL, or phone for people, and domain or professional network URL for companies, so re-running it updates changed fields instead of creating duplicates.
--   **CSV:** CSV imports don't sync. Re-import an updated file using the same **Unique identifier** column to update existing records.
+Use [the update behavior for your source](#what-updates-automatically-in-an-audience-new-records-segment-membership-or-record-data). For Salesforce or HubSpot, enable **Import sync** from [the source settings](#understanding-source-import-statuses). To update matching records from a Clay table on a schedule, schedule the table and use [an Audiences write action](#adding-enrichments).
 
 For any source, two practices keep a TAM Audience accurate:
 
@@ -1730,24 +1693,11 @@ The search panel opens with the full search setup, including filters, target com
 
 ### How do I check when a live search last ran?
 
-The segment page for a live search doesn't show when the search last ran. To check a live search's status and last run time:
-
-1.  In Audiences, open **All People** (or **All Companies**).
-2.  Click the **Sources** tab.
-3.  Find the row for your search source.
-
-The **Status** column shows one of the following:
-
--   **On** — live search is enabled and waiting for its next daily run.
--   **Importing** — a live search run is in progress.
--   **Error** — the last live search run failed.
--   **Off** — live search is turned off.
-
-The **Last import sync** column shows when the live search last ran.
+Open **All People** or **All Companies** → **Sources** and find the search. **Last import sync** shows when it last ran. See [Understanding source import statuses](#understanding-source-import-statuses) for the meaning of each live search status.
 
 ### Can I sync an audience to multiple ad platforms?
 
-Yes — you can add multiple ad platforms to a single audience sync. After your initial sync is active, an **Expand your reach** section appears on the Sync tab. Click **Add** next to any available platform to configure field mappings for that provider. The new platform will sync on the same schedule as your existing provider.
+Yes. See [Syncing to multiple ad platforms](#syncing-to-multiple-ad-platforms) for setup and platform eligibility.
 
 ### How do I send audience records to another tool?
 
@@ -1824,16 +1774,7 @@ For this to work, you need both:
 
 ### I've mapped fields to Salesforce but the data isn't syncing — why?
 
-The most common cause is that the **Export sync toggle is off**. Even if your field mappings are fully configured and individual fields are set to "Always write," no data flows to Salesforce until Export sync is enabled. This toggle is off by default.
-
-To enable it (admin-only):
-
-1.  Open **All People** or **All Companies**, click the **Sources** tab, then click the **⋮** menu next to your Salesforce import and select **Settings**.
-2.  Select the object tab you want to export (for example, **Accounts**).
-3.  Under **Export [Object] data**, toggle on **Export sync**.
-4.  Click **Save and review** → **Confirm**.
-
-Once enabled, the first export does not run immediately — it fires at that export's next scheduled export time, which may be up to 24 hours away. See [Writing back to your CRM](#writing-back-to-your-crm) for the full schedule and behavior details.
+Check **Export sync** first. The toggle is off by default, and even fields set to **Always write** wait for it to be enabled. See [Writing back to your CRM](#writing-back-to-your-crm) for the Admin setup steps and first-run timing.
 
 If Export sync is enabled but **specific fields** are still not updating in Salesforce — and you see no export errors — check each field's **write rule**. A field set to **Write if empty** only sends its value to Salesforce when the corresponding Salesforce field is blank. If that Salesforce field already contains a value, Clay skips the update silently without recording an error. Your data may look correct in Audiences while those fields remain unchanged in Salesforce.
 
@@ -1845,7 +1786,7 @@ To allow Clay to overwrite existing Salesforce values for a field:
 4.  Change the write rule from **Write if empty** to **Always write**.
 5.  Click **Save and review** → **Confirm**.
 
-The updated value will be pushed to Salesforce on the next export cycle (within 24 hours).
+The updated value is eligible for the [next scheduled export](#salesforce-export-schedule).
 
 **"Bi-directional" doesn't mean every field is exported.** On your Salesforce source settings page, the **Overview** card shows **Sync direction: Bi-directional** when both **Import status** and **Export status** are **Sync on**. Even with a Bi-directional sync, the Audiences export only sends fields that are mapped to a Salesforce field and set to **Always write** or **Write if empty**. Audience fields that aren't mapped to a Salesforce field — for example, fields a workflow fills in on your Audience records — stay in Clay. To send one of those fields to Salesforce, create a matching field on the Salesforce object, map it in your Salesforce source settings, and set its write rule to **Always write** or **Write if empty**.
 
@@ -1855,7 +1796,7 @@ The updated value will be pushed to Salesforce on the next export cycle (within 
 
 -   **Export sync** is turned on for that Salesforce object (for example, **Accounts** or **Contacts**).
 -   The field's write rule is **Always write** or **Write if empty**. New field mappings default to **Never write**, which never exports the field.
--   The next scheduled Audiences export has run. Exports run once every 24 hours.
+-   The next [scheduled export](#salesforce-export-schedule) has run.
 
 See [I've mapped fields to Salesforce but the data isn't syncing — why?](#ive-mapped-fields-to-salesforce-but-the-data-isnt-syncing--why) if a mapped value isn't appearing in Salesforce.
 
@@ -1865,11 +1806,9 @@ See [I've mapped fields to Salesforce but the data isn't syncing — why?](#ive-
 
 ### Will a blank Audience field overwrite my Salesforce value with NULL when the write rule is "Always write"?
 
-No. The Audiences export to Salesforce never sends blank values. Before each export, Clay drops any field whose Audiences value is blank, for both **Always write** and **Write if empty** fields, so a populated Salesforce field is left unchanged. This applies to every field type (text, number, date, and so on) and also applies when you first enable a field mapping and Clay sends all records for it.
+No. The Audiences export to Salesforce never sends blank values. Before each export, Clay drops any field whose Audiences value is blank, for both **Always write** and **Write if empty** fields, so a populated Salesforce field is left unchanged. This applies to all field types, including the first export after you enable a field mapping.
 
-With **Always write**, Clay replaces an existing Salesforce value only with a non-blank Audiences value.
-
-**Workflows writing to your Audience:** The **Upsert Audiences record** workflow action has its own per-field write mode. The default, **Write unless blank**, skips blank workflow values so they don't overwrite your Audience record. **Write if empty** only writes when the Audience field is currently empty. Only the **Always write** mode writes blank values into the Audience record — and even then, the blank is not sent on to Salesforce by the Audiences export. If your Audiences workflow step has no write rule option, see [Why doesn't my Audiences workflow step show a Write rule option?](#why-doesnt-my-audiences-workflow-step-show-a-write-rule-option) below.
+To [clear the stored value in Audiences](#how-do-i-clear-blank-out-a-field-on-audience-records-like-the-professional-network-url), use a workflow step with a write rule that accepts blanks. Salesforce export still skips the blank value.
 
 ### Why doesn't my Audiences workflow step show a Write rule option?
 
@@ -1909,9 +1848,7 @@ To send a record before the next scheduled export, see [How can I export records
 
 ### How do I make my Salesforce export conditional on a field match?
 
-The native Audiences export write rules — **Never write**, **Always write**, and **Write if empty** — apply uniformly to all records in the export. There is no per-row condition that prevents a field from being written based on a value comparison, such as "only update this contact if its Salesforce Account ID matches the Account ID on the Audience Company Record."
-
-For that kind of conditional write-back, connect a **Workflow** to your audience segment:
+For per-record conditions, such as checking whether two Salesforce Account IDs match, connect a **Workflow** to your audience segment. [Scheduled export rules](#writing-back-to-your-crm) apply to the whole export.
 
 1. Navigate to the segment and click **Send** → **Send to workflow**.
 2. In the workflow editor, add a **Lookup** step to retrieve the values you want to compare — for example, the contact's current Salesforce Account ID and the Account ID from the Audience Company Record.
@@ -2046,7 +1983,7 @@ Choosing **All records** pulls every record for that object type. Filtering in A
 
 This gives you control over both which records enter Audiences and how their fields are mapped, independent of the native Audiences HubSpot source connector.
 
-**Note:** There is no add-on available to increase the Audiences record limit above 250,000 while staying on the Growth plan. To increase the limit, upgrade to the Enterprise plan, which supports up to 25,000,000 CRM/DWH records.
+See [Audiences record limits](#how-does-the-audiences-record-limit-work-what-counts-toward-it) for caps and upgrade options.
 
 ### Why can't I turn on Import sync for my Salesforce Opportunities?
 
@@ -2069,24 +2006,17 @@ When a HubSpot record is deleted or merged in HubSpot, Clay does not automatical
 **To reduce errors from deleted and merged records:**
 
 1. **Exclude deleted records from workflows.** In any HubSpot enrichment or update workflow, add a run condition to skip records whose sync status is **Deleted in source** and whose HubSpot record ID is blank. This prevents workflows from repeatedly trying to look up records that HubSpot no longer recognizes.
-2. **Archive the stale records.** To remove **Deleted in source** records from your Audience:
-   1. Go to **All People** or **All Companies** in your Audiences view.
-   2. Click **+ Filter** → **Source** → select your HubSpot import → set status to **Deleted in source**.
-   3. Click **Create segment** to save the filter as a named segment — the **Archive records** option is available only on saved segments.
-   4. In the left sidebar, click the **⋮** (three-dot) menu next to the segment name.
-   5. Select **Archive records** and confirm. All matched records are moved to the Archived section and removed from all active segments.
-
-   If you need records permanently deleted from Audiences rather than archived, contact Clay support.
+2. **Archive the stale records.** In **All People** or **All Companies**, add a **Source** filter for the HubSpot import and select **Deleted in source**. Then [archive the matching records through a saved segment](#how-do-i-remove-records-from-an-audience). If you need records permanently deleted, contact Clay support.
 
 3. **Prevent future duplicates on re-import.** If you plan to clean up and re-import your HubSpot data, configure **Import record matching** (currently in beta — contact your Growth Strategist to enable) before the initial sync, using a stable identifier such as a company domain or external record ID. This helps prevent the same company from appearing twice if it is re-imported under a new HubSpot ID after a merge. Note that matching applies only to records imported after the setting is enabled — it is not retroactive.
 
 ### Do Activities or Opportunities count toward my plan's record limit?
 
-No. The record limit — 250,000 for Growth plans and 25,000,000 for Enterprise plans — counts only your imported **Account**, **Contact**, and **Lead** records. When you enable **Import activities** on a Salesforce Accounts import, the resulting Tasks and Events are stored as activity events linked to each account's detail view and are not counted as separate records. Similarly, Opportunity data imported from Salesforce is associated with your existing Company (Account) records and available as a filter in Companies audiences, but Opportunities are not counted as separate records against your plan limit.
+Salesforce Activities and Opportunities do not count toward the [CRM and data warehouse record cap](#how-does-the-audiences-record-limit-work-what-counts-toward-it). Tasks and Events appear on the Account's detail view. Opportunities are linked to Company records and are available as filters in Companies segments.
 
 ### I changed a field value in Salesforce but it's not updating in Clay
 
-Clay's incremental sync picks up Salesforce changes via `SystemModstamp` — any modification to a Salesforce record triggers a re-sync of all its mapped fields on the next incremental cycle (every 15 minutes on Enterprise, once daily on Growth). However, if the field's current value in Clay was set by a **bulk enrichment** or **Create or update Audiences record**, Clay's conflict resolution keeps that bulk-enriched value rather than accepting the incoming CRM value. Bulk enrichments and Create or update Audiences record are Priority 1; Salesforce Account/Contact/Opportunity imports are Priority 2 (see **Conflict resolution when sources provide different field values** under [Entity resolution and deduplication](#entity-resolution-and-deduplication) above).
+Clay's incremental sync picks up Salesforce changes via `SystemModstamp` — any modification to a Salesforce record triggers a re-sync of all its mapped fields on the [next incremental sync](#salesforce-sync-timing-and-behavior). However, if the field's current value in Clay was set by a **bulk enrichment** or **Create or update Audiences record**, Clay's conflict resolution keeps that bulk-enriched value rather than accepting the incoming CRM value. Bulk enrichments and Create or update Audiences record are Priority 1; Salesforce Account/Contact/Opportunity imports are Priority 2 (see **Conflict resolution when sources provide different field values** under [Entity resolution and deduplication](#entity-resolution-and-deduplication) above).
 
 This means: if you clear or change a field in Salesforce that was previously populated by Upsert Audiences Record, Clay's import sync will pick up the Salesforce change — but discard it in favor of the existing higher-priority enriched value.
 
@@ -2157,14 +2087,7 @@ To show the professional network URL from Salesforce instead:
 
 ### I enriched data in my Audience. Why hasn't it appeared in Salesforce yet?
 
-Clay Audiences syncs in two separate directions on different schedules:
-
--   **Salesforce → Clay Audiences (import):** Changes made in Salesforce appear in your Audience automatically — every **15 minutes** on Enterprise plans, or once **daily** on Growth plans.
--   **Clay Audiences → Salesforce (export):** Enrichments and field updates you make in Clay Audiences are exported back to Salesforce automatically **once every 24 hours**. No manual "Start run" is needed to trigger this.
-
-The 15-minute (or daily) sync applies to the **import direction only** — it reflects Salesforce changes in your Audience. Enriched data written in Clay flows back to Salesforce on the 24-hour export cycle.
-
-After you enable Export sync, the first export does not run immediately — it fires at that export's next scheduled export time, which may be up to 24 hours away. Subsequent exports run on the same 24-hour schedule. See [Writing back to your CRM](#writing-back-to-your-crm) for the full export schedule and behavior.
+Check when your next [Salesforce export](#salesforce-export-schedule) is due. Enrichments written in Audiences follow the export schedule, including the first run after you enable **Export sync**. Changes made in Salesforce follow the separate [import schedule](#importing-from-salesforce).
 
 To push enriched data to Salesforce before the next scheduled export, see [How can I export records to Salesforce immediately without waiting for the 24-hour sync?](#how-can-i-export-records-to-salesforce-immediately-without-waiting-for-the-24-hour-sync)
 
@@ -2280,7 +2203,7 @@ Clay audience segments count only the records that currently match your filters 
 
 To resolve this:
 1. Check which field your range condition targets. If two similarly named fields appear in the filter picker, use the one that was part of the original import — not a recently added copy.
-2. To fill in missing values for specific records right away, make a small edit to those records in Salesforce (for example, add and remove a space in any text field). This updates `SystemModstamp` and Clay re-syncs the record — with all its current field values — on the next incremental sync (within 15 minutes on Enterprise plans, once daily on Growth plans). All records are backfilled automatically on the next weekly full sync.
+2. To fill in missing values for specific records right away, make a small edit to those records in Salesforce (for example, add and remove a space in any text field). This updates `SystemModstamp` and Clay re-syncs the record — with all its current field values — on the [next incremental sync](#salesforce-sync-timing-and-behavior). All records are backfilled automatically on the next weekly full sync.
 
 For more on how newly added fields are populated, see [I added a new Salesforce field to my mapping but some records are missing data for it](#i-added-a-new-salesforce-field-to-my-mapping-but-some-records-are-missing-data-for-it).
 
@@ -2451,37 +2374,15 @@ To remove the people or companies a source added, for example after you imported
 
 1.  In **All People** or **All Companies**, click **+ Filter**, choose **Sources**, keep the operator as **contains**, and select the source.
 2.  Click **Create segment** to save the filtered list as a named segment.
-3.  In the left sidebar, click the **⋮** (three-dot) menu next to the segment's name.
-4.  Select **Archive records in segment**, or, to remove the records permanently, **Delete records in segment** (available only to workspace Admins).
+3.  Follow the [archive or permanent deletion steps](#how-do-i-remove-records-from-an-audience) for the saved segment.
 
 Archiving or deleting the records in Audiences doesn't change the original Clay table the source imports from. The table and its rows stay as they are. For the difference between archiving and deleting, see [How do I remove records from an audience?](#how-do-i-remove-records-from-an-audience) below.
 
 ### How do I remove records from an audience?
 
-You can remove records from your Audience in two ways:
-
--   **Archive records (can be restored):** available to workspace Admins and Editors.
--   **Delete records permanently (cannot be restored):** available only to workspace Admins. See **To permanently delete records** later in this section.
-
-Archiving moves a record to the **Archived** section in the left sidebar — it is no longer visible in any active segment, including All People or All Companies. Archived records can be restored from the **Archived** section at any time.
-### Why is `Upsert Audiences Record` creating duplicate people instead of updating existing ones?
-
-The most common cause: **Look up fields** is set to Email (or professional network URL or Phone), but the people already in your Audience were not registered with that value as an identifier.
-
-`Upsert Audiences Record` resolves an existing person by matching the lookup field value against **identifiers registered at import time** — not against the email address or other field values stored on your audience record. People who entered Audiences through a Clay table import are registered under a source identifier (not an email identifier). An email-based lookup finds nothing, so a new duplicate record is created on every run.
-
-**Fix:**
-
-1. Add a **`Lookup in Audiences`** column to your table — this returns each person's Audiences record ID.
-2. In your **`Upsert Audiences Record`** column, set **Look up fields** to **Audiences record ID**. A record-ID write always updates the matched record and can never create a new one.
-
-**To clean up duplicates already created:** filter your Audiences view by the duplicate import source using the **Person source** filter, select the unwanted records, then archive them. See [How do I remove records from an audience?](#how-do-i-remove-records-from-an-audience) below for steps.
-
-### How do I remove records from an audience?
-
 To remove people or company records from your Audience, you archive them. Archiving moves a record to the **Archived** section in the left sidebar — it is no longer visible in any active segment, including All People or All Companies.
 
-**You archive records through a saved segment.** The People and Companies lists in Audiences have no row checkboxes, no bulk-action toolbar, and no **Archive record** option in a record's **⋮** menu. To remove records — whether that's one person, a few hundred people, or everyone in your People list — create a segment that matches exactly the records you want to remove, save it, and then archive the records in that segment. Archiving records in a segment requires the Admin or Member workspace role; Viewers don't see the option.
+**You archive records through a saved segment.** The People and Companies lists in Audiences have no row checkboxes, no bulk-action toolbar, and no **Archive record** option in a record's **⋮** menu. To remove records — whether that's one person, a few hundred people, or everyone in your People list — create a segment that matches exactly the records you want to remove, save it, and then archive the records in that segment. Workspace Admins and Editors can archive records. Viewers do not see the option.
 
 **Note:** Removing a data source from your import settings (for example, disconnecting HubSpot from your Sources) does not remove the contacts or companies already imported — records persist in Audiences even after their source is removed. To remove those records, archive them using the steps below.
 
@@ -2502,7 +2403,7 @@ To remove people or company records from your Audience, you archive them. Archiv
 
 Only workspace Admins can permanently delete records. If you don't see **Delete records in segment** in the segment menu, contact Clay support.
 
-1.  Save the records you want to delete as a segment, as in steps 1–2 of the bulk-archive instructions above. The delete option, like the archive option, appears only on saved segments.
+1.  Filter the records you want to delete and save them as a segment, as in steps 1–3 of the archive instructions above. The delete option, like the archive option, appears only on saved segments.
 2.  In the left sidebar, click the **⋮** (three-dot) menu next to the segment's name.
 3.  Select **Delete records in segment**.
 4.  In the **Permanently delete people in this segment?** dialog (it says "companies" for a Companies segment), tick the confirmation checkbox and click **Delete permanently**.
@@ -2513,23 +2414,32 @@ How permanently deleted records differ from archived records:
 -   **A syncing source can bring a deleted record back.** If the record still exists in a source that keeps syncing, such as a connected CRM, a future sync can import it again as a new record. Archived records aren't re-imported this way. Use archiving to keep records out for good while the source keeps syncing, and use deleting for cleanup, such as removing test data or a source you imported by mistake.
 -   **The original source data is unchanged.** Deleting records in Audiences doesn't delete rows from the Clay table the source imports from, or records in your CRM.
 
-Workspace Admins can also delete records in two other places: **Delete record** in the **⋮** menu of a single record's detail panel, and **Delete records** in the **Archived** section.
+Workspace Admins can also use **Delete record** in a record's **⋮** menu. For the **Delete records** option in **Archived**, see [the availability and filter requirements](#why-does-my-upsert-audiences-record-column-fail-with-record-was-not-upserted).
 
 **Note:** Archived records can be restored from the **Archived** section in the left sidebar. Archiving a record also stops sources from updating it. If a source sends an archived record again — for example, when the underlying Salesforce record is modified and re-synced, or when a CSV import includes the same **Unique identifier** value — Audiences skips it. The record isn't created again as a new record, and it stays in **Archived**. For a source to update the record again, restore it from **Archived** first.
 
+### Why is `Upsert Audiences Record` creating duplicate people instead of updating existing ones?
+
+The most common cause: **Look up fields** is set to Email (or professional network URL or Phone), but the people already in your Audience were not registered with that value as an identifier.
+
+`Upsert Audiences Record` resolves an existing person by matching the lookup field value against **identifiers registered at import time** — not against the email address or other field values stored on your audience record. People imported from a Clay table through **Add data → Clay table** or **Continue → Save to People** are registered under a source identifier. An email-based lookup finds nothing, so a new duplicate record is created on every run.
+
+**Fix:**
+
+1. Add a **`Lookup in Audiences`** column to your table — this returns each person's Audiences record ID.
+2. In your **`Upsert Audiences Record`** column, set **Look up fields** to **Audiences record ID**. A record-ID write always updates the matched record and can never create a new one.
+
+**To clean up existing duplicates:** Use the **Person source** filter to identify records from the duplicate import, then [archive the matching records through a saved segment](#how-do-i-remove-records-from-an-audience).
+
+### How do I remove records from an audience?
+
+See [the archive and permanent deletion steps](#how-do-i-remove-records-from-an-audience).
+
 ### Records I deleted in Salesforce are still in my Audience — how do I remove them?
 
-When you delete an Account, Contact, or Lead in Salesforce, Clay Audiences does not automatically delete or archive the matching record. This is by design: Clay keeps the record so you can decide what to do with its data. Instead, Clay detects the Salesforce deletion and sets the record's **Sync status** for that Salesforce import to **Deleted in source**. Records deleted to the Salesforce Recycle Bin are marked on the next incremental sync (every 15 minutes on Enterprise plans, once daily on Growth plans); records permanently purged from Salesforce are marked on the next weekly full sync — see [Importing from Salesforce](#importing-from-salesforce).
+Clay keeps deleted Salesforce records marked **Deleted in source**. See [Salesforce import timing](#salesforce-sync-timing-and-behavior) for when that status appears for soft-deleted and hard-deleted records.
 
-To remove records deleted in Salesforce from your Audience, archive them in bulk with a segment:
-
-1.  In **People** or **Companies**, click **+ Filter** and select the filter named after your Salesforce import (for example, your Salesforce Contacts import). This filter checks each record's sync status for that import.
-2.  Set the value to **Deleted in source**.
-3.  Click **Create segment** to save the filtered list as a named segment. The archive option only appears on saved segments.
-4.  In the left sidebar, click the **⋮** (three-dot) menu next to the segment's name and select **Archive records in segment**.
-5.  Click **Archive** to confirm. The records are removed from all segments and won't be included in any future activity.
-
-Clay does not archive **Deleted in source** records automatically, so repeat these steps whenever you want to clean up newly deleted Salesforce records. To keep records deleted in Salesforce out of a specific segment without archiving them, add a filter to that segment that excludes the **Deleted in source** sync status for your Salesforce import.
+In **People** or **Companies**, add a filter named after your Salesforce import and set it to **Deleted in source**. Then [archive the matching records through a saved segment](#how-do-i-remove-records-from-an-audience). To keep those records out of one segment, exclude **Deleted in source** in that segment’s filters.
 
 ### I merged two Accounts in Salesforce, but both companies are still in my Audience — how do I fix the duplicate?
 
@@ -2623,6 +2533,9 @@ Records that do **not** count toward the Audiences record limit:
 -   Records added from Clay People or Company search
 -   Records sent from a Clay table (including `Upsert Audiences Record`)
 -   Segment memberships (a record in 10 different segments still counts as one record)
+-   [Salesforce Activities and Opportunities](#do-activities-or-opportunities-count-toward-my-plans-record-limit)
+
+**Flex plan:** Flex workspaces can hold up to **1,000,000** people and company records across all sources. Archived records do not count. Imports that would exceed the cap are blocked with a prompt to delete records or upgrade.
 
 **Launch plan:** Launch workspaces have no Audiences record limit. Launch doesn't include CRM or data warehouse sources, and records added by CSV upload, Clay search, or Clay table sends are not capped.
 
@@ -2684,7 +2597,7 @@ If you imported people or companies you didn't intend to keep — for example, r
 
 **Remove the imported records**
 
-Archive the records to remove them from all audience segments and enrichments. To target just the records from a specific import, create a segment with an **Origin source** filter set to the import's source name, then click **⋮** next to the segment name and select **Archive records**. See [How do I remove records from an audience?](#how-do-i-remove-records-from-an-audience) for full steps.
+Archive the records to remove them from all audience segments and enrichments. To target just the records from a specific import, filter on **Origin source**, select the import by name, and [archive the matching records through a saved segment](#how-do-i-remove-records-from-an-audience).
 
 **Remove the custom fields the import created**
 
@@ -2696,12 +2609,4 @@ If the import added new fields to your Audiences that you no longer need, you ca
 
 When you update your Snowflake SQL query to exclude records — for example, removing rows below a revenue threshold — those records are marked **Deleted in source** in your Audience on the next full sync (within 7 days). They are not automatically archived; they remain in All People or All Companies with a **Deleted in source** status.
 
-To remove them from your Audience, archive them in bulk with a saved segment:
-
-1.  Go to **All People** or **All Companies** in your Audiences view.
-2.  Add a filter: **Source** → select your Snowflake import → set status to **Deleted in source**.
-3.  Click **Create segment** to save the filtered list as a named segment. The archive option only appears on saved segments.
-4.  In the left sidebar, click the **⋮** (three-dot) menu next to the segment's name and select **Archive records in segment**.
-5.  Click **Archive** to confirm.
-
-Archived records can be restored at any time from the **Archived** section in the left sidebar.
+In **All People** or **All Companies**, add a **Source** filter for your Snowflake import and set its status to **Deleted in source**. Then [archive the matching records through a saved segment](#how-do-i-remove-records-from-an-audience).
