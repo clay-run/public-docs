@@ -42,7 +42,8 @@ Clay applies the first-party requirement for you: contacts whose only source is 
 
 1.  Go to `Ads` in Clay, click `Create`, and choose `People`.
 2.  Under `Sync destinations`, click `Add sync destinations`, then select Bing Ads from `Select ad providers` — it's labeled `For use with first-party data only.` in that list.
-3.  Authenticate with Microsoft Advertising and supply your developer token when prompted, then pick the destination from `Select account`.
+3.  Enter your developer token in the `Bing Developer Token` field. Clay asks for the token before it opens Microsoft sign-in.
+4.  Authenticate with Microsoft Advertising, then pick the destination from `Select account`.
 
 ## How Bing matches your contacts
 
