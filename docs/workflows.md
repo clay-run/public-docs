@@ -287,6 +287,15 @@ Writes what the run produced back to the contact or account in Audiences. Result
 
 If the mapping has a `Write rule` column, choose a rule for each field. See [How to clear an Audience field](audiences.md#how-do-i-clear-blank-out-a-field-on-audience-records-like-the-professional-network-url) for the rules and how to tell whether your step supports clearing.
 
+**Copying field mappings to another `Write to Audiences` step.** You can copy a `Write to Audiences` step's field mappings into another `Write to Audiences` step, in the same workflow or a different one, instead of mapping each field again:
+
+1.  In the step you want to copy from, open the field mapping editor, click the caret button next to the auto-map button, and choose `Copy mappings`. Clay copies the mappings to your clipboard as JSON.
+2.  In the step you want to paste into, open the field mapping editor, click the same caret button, and choose `Paste mappings`.
+3.  Paste the JSON into the `Paste mappings JSON` box and click `Add mappings`.
+4.  Review the mappings and click `Save` to keep them.
+
+`Paste mappings` in a `Write to Audiences` step is available only while no fields in the step are mapped yet, so remove any mappings already in the step before you paste. Clay skips a pasted mapping when its Audiences field doesn't exist in your workspace, or when its source can't be matched in the step: Clay looks for exactly one earlier step that runs the same action and has the same field. After you paste, Clay shows how many field mappings were pasted and how many were skipped. Click `Undo` in that message to put the mappings back the way they were before the paste.
+
 ### `Add person to sequence`
 
 The `Add person to sequence` node sends a person from a workflow to a Clay sequence. It saves the person to Audiences and builds the segment the sequence enrolls from, so you don't need a separate `Write to Audiences` step before it. You can create and edit the sequence from the node itself. The node requires both Sequencer and Audiences on your plan. Setup steps and inputs are in [Get leads ready to sequence](https://university.clay.com/docs/get-leads-ready-to-sequence).
