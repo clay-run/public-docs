@@ -624,7 +624,7 @@ To connect your Bing Ads account, ask your Microsoft admin to approve Clay in on
 -   **During sign-in:** Start the Bing Ads connection in Clay again. On the **Need admin approval** screen, click **Have an admin account? Sign in with that account** and have your admin sign in. Your admin reviews the permissions, checks **Consent on behalf of your organization**, and clicks **Accept**.
 -   **From the Microsoft Entra admin center:** Your admin goes to [entra.microsoft.com](https://entra.microsoft.com), opens **Enterprise applications**, and searches for **Clay**. In **Permissions**, they click **Grant admin consent** and accept. In **Properties**, they make sure **Enabled for users to sign in** is set to **Yes**. If **Assignment required** is set to **Yes**, they add your account under **Users and groups**.
 
-Once Clay is approved, connect Bing Ads in Clay again. After you sign in with Microsoft, Clay asks for your Bing Ads **developer token**, which you can find in Microsoft Advertising under developer settings. If you still see **Need admin approval** after your admin has approved Clay, contact [Clay support](https://www.clay.com/contact) and include a screenshot.
+Once Clay is approved, connect Bing Ads in Clay again. Clay asks for your Bing Ads **developer token** (the **Bing Developer Token** field) before it opens Microsoft sign-in. You can find the token in Microsoft Advertising under developer settings. If you still see **Need admin approval** after your admin has approved Clay, contact [Clay support](https://www.clay.com/contact) and include a screenshot.
 
 ### **Why did I receive an email saying my Meta account will disconnect soon?**
 
