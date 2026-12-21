@@ -1,7 +1,7 @@
 ---
 title: Legacy plans
 description: Comparing legacy plans to our new plans
-last_synced: 2026-04-26T01:40:14.933Z
+last_synced: 2026-12-21T17:44:25.982Z
 ---
 
 # Legacy plans
@@ -15,6 +15,13 @@ In March 2026, Clay introduced a new pricing model to give you more flexibility 
 ## Modern features on legacy plans
 
 Feature access on legacy Starter, Explorer, and Pro depends on your plan and workspace. Legacy Enterprise has separate plan terms.
+
+Legacy Starter, Explorer, and Pro workspaces have two usage allowances for these features, counted separately:
+
+-   **Workflows:** up to 15,000 workflow runs per workspace, counted all-time rather than monthly.
+-   **Audiences:** up to 15,000 records across all your audiences. Archived records don't count toward the allowance.
+
+Modern plans aren't subject to these legacy allowances. Their own plan limits apply instead.
 
 -   **Audiences:** With legacy access enabled, Starter and Explorer get Launch-level Audiences access. Pro gets Growth-level Audiences access, including daily CRM and data warehouse syncs for up to 250,000 synced records.
 -   **Sequencer:** Workspaces with legacy Audiences access can run campaigns from Audiences. Table-based campaigns follow the workspace's underlying legacy plan.
