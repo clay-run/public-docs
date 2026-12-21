@@ -1,7 +1,7 @@
 ---
 title: Enterprise governance
 description: Overview of the governance controls Clay gives workspace admins over access, connections, credit spend, and sign-in security, with links to set up each one.
-last_synced: 2026-12-17T18:39:25.495Z
+last_synced: 2026-12-21T17:41:52.526Z
 ---
 
 # Enterprise governance
@@ -100,6 +100,12 @@ Learn more in [Trusted domain access](https://university.clay.com/docs/trusted-d
 IP access restrictions limit which IP addresses can reach your workspace, such as your office network or VPN, and you can restrict the web app and the API separately. API restrictions also apply to AI tools connected through Clay MCP and to the Clay CLI, Clay's command-line tool, so add their addresses to an allowlist before you turn API restrictions on. IP access restrictions are available on the Enterprise plan.
 
 Learn more in [IP access restrictions](https://university.clay.com/docs/ip-access-restrictions).
+
+### Audit logs
+
+Audit logs give workspace admins a record of activity in the workspace, which helps with security reviews and compliance checks. Admins pull them through Clay's API. Audit logs are available on the Enterprise plan.
+
+Learn more in [Audit logs](https://developers.clay.com/compliance/audit-logs).
 
 ## Related docs
 
