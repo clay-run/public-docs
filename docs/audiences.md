@@ -1,7 +1,7 @@
 ---
 title: Audiences
 description: "Clay Audiences is available on Growth and Enterprise plans. Launch workspaces can import via CSV, people/company search, and Clay table sends; connecting a CRM or data warehouse requires Growth or above. Trial workspaces do not have access to Audiences."
-last_synced: 2026-12-17T20:47:56.125Z
+last_synced: 2026-12-21T17:42:39.334Z
 ---
 
 # Audiences
@@ -14,7 +14,7 @@ Use it to build dynamic segments across millions of records, run automated enric
 
 Setting up Audiences is four major steps:
 
-1.  **Import your data** — connect Salesforce, HubSpot, Snowflake, or Google BigQuery and bring your records into Audiences.
+1.  **Import your data** — connect Salesforce, HubSpot, Microsoft Dynamics 365, Snowflake, or Google BigQuery and bring your records into Audiences.
 2.  **Create audiences** — build dynamic segments using filters to target the right contacts and accounts.
 3.  **Enrich and monitor** — run enrichment workflows and signals that write data permanently back to each record.
 4.  **Write back to your CRM** — sync enriched data and segment membership back to Salesforce.
@@ -43,7 +43,7 @@ To add a data source, open `All People` or `All Companies`, go to the `Sources` 
 
 If Audiences has no data yet, the **All People** or **All Companies** page opens on **Get started with Audiences** instead. Pick a source there or click **Browse all sources**.
 
-Salesforce and HubSpot ask you to connect an account before adding individual objects. Source setup controls are available to workspace Admins. See [Roles and permissions](#roles-and-permissions).
+Salesforce, HubSpot, and Microsoft Dynamics 365 ask you to connect an account before adding individual objects. Source setup controls are available to workspace Admins. See [Roles and permissions](#roles-and-permissions).
 
 You can import data from:
 
@@ -235,10 +235,13 @@ You can import Microsoft Dynamics 365 **Accounts**, **Contacts**, **Leads**, and
 
 **Before you start:** Connect a Dynamics 365 account to Clay. See [Microsoft Dynamics 365 CRM integration overview](microsoft-dynamics-365-crm-integration-overview.md) for connection steps.
 
+**Note:** A Dynamics 365 **All records** import needs change tracking turned on for that table in Dynamics 365. Clay checks for it before you can continue, and shows "Enable change tracking for this table in Dynamics 365 before importing." if it's off. Ask your Dynamics 365 admin to enable change tracking on each table you plan to import in full. Dynamics 365 view imports don't need change tracking.
+
 **To import Microsoft Dynamics 365 records into Audiences:**
 
 1.  Open **All People** or **All Companies** → **Sources** → **Add source**, select Microsoft Dynamics 365, and choose your connected Dynamics 365 account. The `Add records from Dynamics 365` wizard opens.
 2.  Choose the object type: Accounts, Contacts, Leads, or Opportunities.
+    -   Dynamics 365 Leads come into **All People** alongside your contacts. Dynamics 365 Opportunities are linked to the associated companies and people.
 3.  Under `Record selection`, choose one of the following:
     -   **All records** imports every record of the selected Dynamics 365 object type.
     -   **Microsoft Dynamics 365 View** ("Import one CRM view") imports only the records in one Dynamics 365 view. In the `Microsoft Dynamics 365 View` field, search your views by name and select the view you want. For example, if your sales team already has a Dynamics 365 view of Northeast target accounts, select that view to import and enrich just those accounts.
@@ -249,7 +252,14 @@ You can import Microsoft Dynamics 365 **Accounts**, **Contacts**, **Leads**, and
 
 **"All records are already added":** If an object already has an **All records** import, the All records option is disabled for that object. Clay shows a tooltip such as "All Account records are already added." You can still add Dynamics 365 view imports for that object.
 
-**Dynamics 365 sync timing:** Both All records and view imports sync automatically. After the initial full import finishes, Clay syncs the import on a recurring schedule, so new Dynamics 365 records, including records that newly match your view, come into Audiences without manual re-imports. How often the sync runs depends on your plan.
+**Dynamics 365 sync timing:** Both All records and view imports sync automatically. After the initial full import finishes, Clay syncs the import on a recurring schedule, so new Dynamics 365 records, including records that newly match your view, come into Audiences without manual re-imports. How often the sync runs depends on your plan and the import type:
+
+-   **All records imports:** every 15 minutes on Enterprise plans and every 24 hours on Growth and other paid plans. Each scheduled run imports only new or changed records, and a full re-import runs once a week.
+-   **View imports:** every 12 hours on Enterprise plans and every 24 hours on all other plans.
+
+**Changing the view on an import:** To point a Dynamics 365 view import at a different view, open it from your Dynamics 365 source settings and click **Edit view**. Replacing a view stops the old view's sync and removes its field mappings. Records already imported stay in your Audience, and the import starts syncing again once you map fields for the new view.
+
+**Note: Microsoft Dynamics 365 is import-only.** Clay imports Dynamics 365 records and enriches them in your Audience, but doesn't write enriched data or segment membership back to Dynamics 365. To send Audience data to Dynamics 365, see [How do I send audience records to another tool?](#how-do-i-send-audience-records-to-another-tool)
 
 To control how Dynamics 365 records combine with records from your other sources, see **Import record matching** under [Entity resolution and deduplication](#entity-resolution-and-deduplication).
 
