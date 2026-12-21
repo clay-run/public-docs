@@ -1,21 +1,21 @@
 ---
 title: G2 integration
 description: Find G2 products and pull their ratings, features, reviews, and competitors, and build lists of companies showing buyer intent on G2.
-last_synced: 2026-11-18T19:19:26.200Z
+last_synced: 2026-12-21T17:42:33.716Z
 ---
 
 # G2 integration
 
 Find software products on G2, pull their ratings, features, reviews, and competitors, and build lists of companies researching the categories you compete in.
 
-G2 is a software marketplace where buyers research, compare, and review business software. With this integration, you can build tables of companies showing buyer intent on G2, then enrich any product with the ratings, features, reviews, and competitor list behind its G2 profile.
+G2 is a software marketplace where buyers research, compare, and review business software. With this integration, you can build tables of companies showing buyer intent on G2, then enrich any product with the ratings, features, reviews, and competitor list behind its G2 profile. You can also find the G2 vendor behind a company domain and list every product that vendor sells.
 
 ## **Creating a table with G2**
 
 1.  In a workbook, click `+ Add` at the bottom.
 2.  Search for `G2` and select from the results.
 3.  In the modal, you will be asked to `Select G2 account`.
-    -   G2 runs on a Clay-provided account, so you don't need your own credentials for most actions. `Find companies with G2 Buyer Intent` is the exception — it requires your own G2 API key.
+    -   G2 runs on a Clay-provided account, so you don't need your own credentials for most actions. `Find companies with G2 Buyer Intent` and `Get product reviews (Data Solutions)` are the exceptions — both require your own G2 API key.
     -   To use your own key instead, click `+ Add account` and enter your G2 API key. You can then select that account on any G2 action. ([Learn more about managing integration accounts](https://university.clay.com/docs/managing-integration-accounts))
 
 ### Troubleshoot G2 API key errors
@@ -56,7 +56,7 @@ The source creates the following columns:
 
 Build a list of the companies researching your own G2 products, with the activity and visitor counts behind that research.
 
-**Note:** This is the one G2 action that requires your own G2 API key.  
+**Note:** This source requires your own G2 API key.  
 
 It reads the intent data G2 collects for the products your own company owns, which a Clay-provided account can't retrieve, so add your key under `+ Add account` before setting this source up.
 
@@ -134,6 +134,82 @@ Optional:
     -   **Description:** The product's detailed description on G2.
     -   **Write review URL:** The link G2 uses to collect a new review for the product.
     -   **Image URL:** The product's logo image.
+
+### `Action` Find vendor
+
+Find the G2 vendor behind a company domain. Use it when a domain is all you have and you want the vendor's ID for `Enrich vendor` or `Find vendor products`.
+
+**Inputs**
+
+Required:
+
+-   **Company domain:** The company's website domain, such as `hubspot.com`. A full URL also works; only the domain is used.
+
+Optional:
+
+-   **Maximum results:** How many vendors to return, from 1 to 25. Defaults to 1. A domain can match several vendors, such as consultants or partners whose website sits on it, and G2 doesn't rank the real company first, so raise this if you want to see every match.
+
+**Outputs**
+
+-   **Vendors found:** How many vendors matched.
+-   **Vendor names:** The matched vendor names in one comma-separated cell.
+-   **Vendors:** The full result list. Each vendor carries:
+    -   **Vendor ID:** The vendor's G2 ID.
+    -   **Vendor name:** The vendor's name on G2.
+    -   **Vendor slug:** The vendor's G2 slug.
+    -   **Description:** The vendor's description on G2.
+    -   **Company website:** The vendor's own site.
+    -   **Public product count:** How many products the vendor lists publicly on G2.
+    -   **Updated at:** When G2 last updated the vendor record.
+
+### `Action` Enrich vendor
+
+Get a G2 vendor's details from its vendor ID or slug. Use it when an earlier column already holds the vendor ID.
+
+**Inputs**
+
+Required:
+
+-   **Vendor ID or slug:** The G2 vendor ID or slug, such as `hubspot`. `Find vendor` returns it, so you can map it from that column.
+
+**Outputs**
+
+-   **Vendor:** The vendor's ID, name, slug, description, company website, public product count, and last update, the same fields a `Find vendor` result carries.
+
+### `Action` Find vendor products
+
+List every product a G2 vendor sells, most-reviewed first.
+
+**Inputs**
+
+Required:
+
+-   **Vendor ID or slug:** The G2 vendor ID or slug, such as `hubspot`. `Find vendor` returns it, so you can map it from that column.
+
+Optional:
+
+-   **Maximum results:** How many products to return, from 1 to 100. Defaults to 25.
+
+**Outputs**
+
+-   **Products found:** How many products came back.
+-   **Product names:** The product names in one comma-separated cell.
+-   **Vendor:** The vendor the products belong to, with the same fields as an `Enrich vendor` result.
+-   **Products:** The full list. Each product carries:
+    -   **Product ID:** The product's G2 ID.
+    -   **Product name:** The product's name on G2.
+    -   **Product slug:** The product's G2 slug, which you can pass to the other product actions.
+    -   **Domain:** The product's domain.
+    -   **Star rating:** The product's average star rating.
+    -   **Review count:** How many reviews the product has.
+    -   **Product type:** The kind of product G2 lists it as, such as `Software`.
+    -   **Description:** The product's description on G2.
+    -   **Product website:** The product's own site.
+    -   **Pricing tiers:** The pricing tiers G2 lists for the product, each with its name and price.
+    -   **Logo URL:** The product's logo image.
+    -   **G2 URL:** The product's G2 profile.
+    -   **Write review URL:** The link G2 uses to collect a new review for the product.
+    -   **Is validated:** Whether G2 has validated the product listing.
 
 ### `Action` Find product competitors
 
@@ -246,6 +322,45 @@ Optional:
     -   **Answers:** The reviewer's written responses — `What they like best`, `What they dislike`, `Benefits realized`, `Recommendations to others`, `Implementation cost`, and `ROI timeframe` — each with the question G2 asked and the reviewer's answer. Which ones come back depends on the questions that reviewer answered.
     -   Standard reviews also carry **Star rating**, **Published at**, **Submitted at**, **Regions**, **Source**, **Review incentive**, **Verified current user**, **Official response present**, **Comments present**, and **Slug**.
     -   Market intelligence reviews instead carry **Rating**, **Feature ratings**, **Company segment**, **Industry**, **Reviewer company**, **Country code**, **Region**, **Categories**, **Switched from products**, and **Switching reason**.
+-   **Reviewers:** The people behind the reviews, each with their reviewer ID, name, first and last name, title, company, industry, company segment, and image URL.
+
+### `Action` Get product reviews (Data Solutions)
+
+Pull the full G2 Data Solutions record behind each review of a product — cost, contract, implementation, adoption, and switching details alongside the written review.
+
+**Note:** This action requires your own G2 API key with Data Solutions access, which G2 enables on request.  
+
+The Clay-provided account can't retrieve Data Solutions reviews, and a key without that access fails with a message asking you to have G2 enable it.
+
+**Inputs**
+
+Required:
+
+-   **Product ID or slug:** The G2 product ID or slug to get reviews for, such as `hubspot-sales-hub`.
+
+Optional:
+
+-   **Number of reviews:** How many reviews to return, from 1 to 100. Defaults to 10.
+-   **Company size:** Only return reviews from reviewers at `Small business (50 or fewer employees)`, `Mid-market (51-1,000 employees)`, or `Enterprise (more than 1,000 employees)` companies, as selected.
+-   **Industry:** Only return reviews from reviewers in the G2 industries you select.
+-   **Reviewer country:** Only return reviews from reviewers in these countries, entered by full name, such as `United States` or `Germany`.
+-   **Star rating:** Only return reviews rated `1 star` through `5 stars`, as selected.
+-   **Reviewed after:** Only return reviews the reviewer last updated after this date.
+-   **Reviewed before:** Only return reviews the reviewer last updated before this date.
+
+**Outputs**
+
+-   **Reviews found:** How many reviews came back.
+-   **Review titles:** The review titles in one comma-separated cell.
+-   **Reviews:** The full list. Each review carries:
+    -   **The review:** Review ID, title, review URL, star rating, publish, submit, and update dates, product name and ID, and categories.
+    -   **Written answers:** `What they like`, `What they dislike`, `Problems solved`, and `Recommendations`.
+    -   **Scores:** The seven G2 rating categories plus `Price rating`, `Likelihood to recommend`, and `NPS`.
+    -   **Reviewer profile:** Country and region, company segment and size, industry, role, experience level, and frequency of use. The reviewer's name isn't included.
+    -   **Implementation:** Implementation method and year, time to go live, and estimated time to ROI.
+    -   **Purchase details:** Annual cost, setup cost, contract length, discount, users purchased, deployment, and adoption rate.
+    -   **Switching:** Whether the reviewer switched from another product, which products, the switch reason, and switch themes.
+    -   **Review source:** Whether the review was incentivized, organic, or from a verified current user, and whether it has comments or a vendor response.
 
 ### Run settings
 
