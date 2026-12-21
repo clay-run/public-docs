@@ -2,6 +2,7 @@
 title: Credit budgets
 description: Create and manage named credit budgets to organize spend, prevent
   overspend, and govern how Clay credits flow across your organization.
+last_synced: 2026-12-21T17:42:15.354Z
 ---
 
 # Credit budgets
@@ -73,7 +74,7 @@ You can assign a budget to a workflow in any of these ways:
 
 Use the **Budget** column and filter on the Workflows list to see which workflows use a budget.
 
-**What a workflow budget pays for:** A budget is assigned to the workflow as a whole. There is no per-trigger budget setting. If two triggers need separate budgets for workflow-billed runs, put them in separate workflows and assign each workflow its own budget. When the workflow pays for a run, its budget covers that run's own steps and the functions and workflows it calls. When a run starts from a Clay table, the originating workbook's budget applies. Runs with a [personal payer](#assigning-a-budget-to-mcp-usage) use that person's assigned budget, if they have one.
+**What a workflow budget pays for:** A budget is assigned to the workflow as a whole. There is no per-trigger budget setting. If two triggers need separate budgets for workflow-billed runs, put them in separate workflows and assign each workflow its own budget. When the workflow pays for a run, its budget covers that run's own steps and the functions and workflows it calls. When a run starts from a Clay table, the originating workbook's budget applies. When a user runs a workflow from Clay's global agent, MCP, the API, or the CLI, the workflow's budget still pays, and the run also counts toward that user's credit limit. See [Budgets and limits](#budgets-and-limits).
 
 **Audiences enrichment workflows:** These workflows use the workspace's Audiences budget and cannot hold a budget of their own.
 
@@ -86,13 +87,45 @@ The Clay CLI and Clay's Agent have the same workflow budget controls as the Clay
 -   **Create a workflow with a budget:** `clay workflows create --budget-id <budget-id>`
 -   **Change an existing workflow's budget:** `clay workflows update <workflow-id> --budget-id <budget-id>`
 
-## Assigning a budget to MCP usage
+## Budgets for agent, MCP, API, and CLI usage
 
-Workspace admins can route a member's MCP spend to a named budget from the [Agent users page](https://university.clay.com/docs/mcp-settings#assigning-an-agent-user-to-a-credit-budget). For usage charged to that member, the workspace balance, the assigned budget, and the member's personal credit limit can each cap spend independently. See [which credit limit blocked a request](mcp-settings.md#which-credit-limit-blocked-a-request).
+Each workspace member has an assigned budget that pays for the work they run directly through Clay's global agent and through tools outside the Clay app: AI tools such as ChatGPT or Claude connected over MCP (Model Context Protocol), the Clay API, and the `clay` command-line tool (CLI). That covers chatting with the global agent, along with any enrichment or Function that the global agent or another tool calls directly.
+
+Workspace admins can change a member's assigned budget in the `Budget` column on the [Agent users page](https://university.clay.com/docs/mcp-settings#assigning-an-agent-user-to-a-credit-budget). For usage charged to that member, the workspace balance, the assigned budget, and the member's personal credit limit can each cap spend independently. See [which credit limit blocked a request](mcp-settings.md#which-credit-limit-blocked-a-request).
+
+Workflows started from the global agent, MCP, the API, or the CLI still draw on the workflow's own budget, not the member's assigned budget. See [Budgets and limits](#budgets-and-limits).
 
 ## Choosing a budget when you connect an external tool
 
-When you authorize a workspace connection from an AI tool, the Clay CLI, or an OAuth application, Clay shows a budget picker if credit budgets are enabled and you have access to more than one budget in that workspace. Choose a budget for each workspace that shows the picker. The selection updates your budget assignment for that workspace and applies to usage billed to you.
+When you authorize a workspace connection from an AI tool, the Clay CLI (for example, with `clay login`), or an OAuth application, Clay shows a budget picker if credit budgets are enabled and you have access to more than one budget in that workspace. Choose a budget for each workspace that shows the picker. The selection updates your budget assignment for that workspace and applies to usage billed to you.
+
+## Budgets and limits
+
+Clay has two kinds of credit controls: budgets and credit limits. A budget is a shared pool of credits that a team or project spends from. A credit limit caps how much one user, workbook, or workflow can spend. Only one budget ever pays for a given credit, and that same credit counts toward every credit limit along the way.
+
+### User credit limits
+
+Workspace admins set each user's credit limit in the `Credit limit` column on the `Agent users` page. A user credit limit covers what that user spends through Clay's global agent, MCP, the API, and the CLI. Enrichments and workflow runs that a user starts elsewhere in the Clay app don't count toward their user credit limit.
+
+Credit limits count spend without paying for it, so a credit is only ever charged once. When a user runs a workflow through the global agent, the workflow's budget pays, and the credits count toward both the user's credit limit and the workflow's credit limit. Credits for chatting with the global agent count toward the user's credit limit only. Counting spend against every credit limit in the chain means no one can get around a cap by calling work through something else.
+
+### Example: a shared team budget with per-rep credit limits
+
+A sales team of 10 reps shares a 500-credit budget, and an admin gives each rep a 100-credit user credit limit. When a rep enriches a lead through the global agent or a connected AI tool, the credits come out of the team budget and count toward that rep's credit limit. The rep can keep going until they reach 100 credits or the team reaches 500 credits, whichever comes first.
+
+The user credit limits add up to 1,000 credits — more than the 500-credit budget — on purpose. Reps don't spend evenly: one runs a big list this week while another is on vacation, so an even 50-credit split leaves credits stuck with whoever doesn't need them. With 100-credit limits, a busy rep can use up to twice the even share, and the team still can't spend more than 500 credits. If a team needs a strict split, set each rep's credit limit to the even share instead (50 credits in this example).
+
+### Which budget pays, and which credit limits count
+
+The following table shows which budget pays for each kind of usage and which credit limits that spend counts toward.
+
+| What happens | Budget that pays | Credit limits it counts toward |
+|---|---|---|
+| Chatting with the global agent | User's assigned budget | User's credit limit |
+| A direct enrichment or Function call from the global agent, MCP, the API, or the CLI | User's assigned budget | User's credit limit |
+| A user runs a workflow from the global agent, MCP, the API, or the CLI | Workflow's budget | User's credit limit and workflow's credit limit |
+| A user runs a workflow in the Clay app | Workflow's budget | Workflow's credit limit |
+| A scheduled or webhook-triggered workflow run | Workflow's budget | Workflow's credit limit |
 
 ## Tracking spend by resource on the Budgets page
 
