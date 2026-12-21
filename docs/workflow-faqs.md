@@ -24,11 +24,11 @@ Access to Workflows itself is separate from your role, and every plan includes i
 
 ### Which plans include Workflows?
 
-Workflows is available on every plan, including free and trial plans, where each workflow can run up to 100 times in total. On the modern Enterprise, Growth, Launch, and Flex plans it's available indefinitely (the Flex plan is rolling out gradually, so it may not be available to your workspace yet), and legacy Enterprise customers keep it indefinitely as well — the time limit below applies only to the legacy self-serve plans.
+Workflows is available on every plan, including free and trial plans, where each workflow can run up to 100 times in total. On the modern Enterprise, Growth, Launch, and Flex plans it's available indefinitely (the Flex plan is rolling out gradually, so it may not be available to your workspace yet), and legacy Enterprise customers keep it indefinitely as well — the run allowance below applies only to the legacy self-serve plans.
 
 What varies by plan is which trigger sources you can use. `Webhook` and `Segment` need a paid plan, but they stay visible with an upgrade badge on their card rather than being hidden.
 
-Starter, Explorer, and Pro have full access for a limited time. After that, Workflows on those plans moves to a free-plan experience rather than switching off, with limits on runs and run history. The workflows you built and the data they've written back to Audiences stay either way, so moving to a modern plan is what restores full access. Your Growth Strategist or Clay support can tell you where your workspace stands.
+Starter, Explorer, and Pro include Workflows up to 15,000 runs per workspace, counted all-time rather than monthly. See [Modern features on legacy plans](https://university.clay.com/docs/legacy-plans#modern-features-on-legacy-plans) for the separate Audiences allowance. Your Growth Strategist or Clay support can tell you where your workspace stands.
 
 ### When should I use a workflow instead of a table or Bulk Enrich?
 

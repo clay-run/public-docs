@@ -424,7 +424,7 @@ Actions add up across steps and runs. For example, ten Snowflake `Update row` st
 
 Workflows is available on the Enterprise, Growth, Launch, and Flex plans indefinitely. The Flex plan is rolling out gradually, so it may not be available to your workspace yet. Free and trial plans include it too, and each workflow on those plans can run up to 100 times in total.
 
-Legacy plans differ by tier. Legacy Enterprise customers keep Workflows indefinitely, with no change to their access. The legacy self-serve plans — Starter, Explorer, and Pro — have access for a limited time, after which Workflows moves to a free-plan experience rather than switching off. See [Workflows FAQs](https://university.clay.com/docs/workflow-faqs) for what changes then.
+Legacy plans differ by tier. Legacy Enterprise customers keep Workflows indefinitely, with no change to their access. The legacy self-serve plans — Starter, Explorer, and Pro — include Workflows up to 15,000 runs per workspace, counted all-time. See [Workflows FAQs](https://university.clay.com/docs/workflow-faqs) for details.
 
 Most cost sits in the enrichment and Claygent steps, and a few habits keep it in proportion:
 
