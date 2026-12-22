@@ -457,6 +457,10 @@ Clay.getCellErrorMessagePreview({{Your Column}})
 
 This returns up to 300 characters of the error text from a failed cell — the same message visible in the Cell Details panel when you click a red cell. `Clay.getCellStatus()` tells you *that* a cell errored and which error code; `Clay.getCellErrorMessagePreview()` tells you *why* — the human-readable error text. For full details and limitations, see [Formulas](formula-generator.md).
 
+## Troubleshooting: cells showing “Ran too many times, retry in a few minutes”
+
+Clay can pause a cell that runs repeatedly in a short period. Wait a few minutes, then retry one affected cell. If the error returns, check whether changes in upstream columns or a loop between tables are triggering the same cell again. Review the column’s [auto-run settings](auto-run.md) and [run condition](conditional-runs.md). If the run is part of a cross-table loop, see [Infinite loops](infinite-loops.md).
+
 ## Troubleshooting: persistent error messages
 
 If an error message stays visible after the underlying issue has been resolved — for example, after reauthorizing a connection, correcting a run setting, or confirming that a run has completed — the cause is usually stale browser state. Clearing your browser cache and refreshing the page resolves this in most cases.

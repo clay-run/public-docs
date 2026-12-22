@@ -142,6 +142,14 @@ For a standard table import, the CSV can have up to your workspace’s [total co
 
 When the import dialog offers **Import First N Rows**, you can import that many rows and split the rest into another table if your workspace has room. If your workspace has reached its row limit, free up capacity before importing again. For larger datasets processed outside a standard table, see [Bulk enrichment](bulk-enrichment.md).
 
+**If you see “Not all selected columns assigned”:**
+
+In the column mapping step, assign each checked CSV field to a destination column. Pick an existing column or choose **New Column** if you need a new one. Uncheck CSV fields you want to leave out, and keep at least one mapped field before continuing.
+
+**If you see “Workspace limit reached”:**
+
+The import would exceed the [workspace’s combined row capacity](plans-and-billing.md#workspace-row-limit). The warning shows the projected row count and your workspace limit. If Clay offers **Import First N Rows**, import the portion that fits. To import more, remove rows you no longer need from the workspace before retrying. Creating a new table in the same workspace still uses the same capacity.
+
 **If your upload fails with an encoding error:**
 
 Clay requires **UTF-8 encoded** CSV files. Files saved with other encodings (such as Latin-1 or Windows-1252) will produce garbled output or fail to import. When exporting from a spreadsheet tool, look for a "UTF-8" or "CSV UTF-8" save option. If you are unsure of your file's encoding — or if the upload fails for no obvious reason — paste your data into a Google Sheet and download it as a CSV (`File → Download → Comma-separated values`). Google Sheets exports UTF-8 by default and also strips hidden formatting artifacts and inconsistent line endings that can cause upload failures. After downloading the cleaned file, try the import again.
