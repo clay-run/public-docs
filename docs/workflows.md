@@ -435,7 +435,7 @@ Most cost sits in the enrichment and Claygent steps, and a few habits keep it in
 Workflows is available on every plan.
 
 -   **Free and Trial:** Up to **100 total runs per workflow**. Successful and in-progress runs subject to the limit use the allowance. Failed and canceled runs release that capacity. Deleting runs or publishing a new version keeps the count. Duplicating a workflow creates a separate workflow with its own allowance.
--   **Legacy Starter, Explorer, and Pro:** Up to **15,000 all-time runs per workspace**, counted across all workflows.
+-   **Legacy Starter, Explorer, and Pro:** An allowance of **15,000 all-time runs per workspace**, counted across all workflows. Failed and canceled runs count toward this allowance.
 
 The [trigger](#triggers) determines how many runs are requested. For example, a scheduled pass over a segment of 500 records requests 500 runs. On the Free plan, run history shows activity from the last 30 days. The 100-run allowance still counts eligible older runs.
 

@@ -12,7 +12,7 @@ HubSpot is a customer relationship management (CRM) platform that helps business
 
 With this integration, you can import, create, update, and manage HubSpot objects directly in Clay.
 
-**Plan availability:** HubSpot sources and actions in Clay tables require Growth or higher. [HubSpot sync in Audiences](audiences.md#importing-from-hubspot) is available on Growth, Enterprise, and legacy Pro.
+**Plan availability:** HubSpot sources and actions in Clay tables and [HubSpot sync in Audiences](audiences.md#importing-from-hubspot) are available on Growth, Enterprise, and legacy Pro.
 
 ## Connect your HubSpot account in Settings
 

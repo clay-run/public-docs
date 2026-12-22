@@ -9,7 +9,7 @@ last_synced: 2026-12-21T17:42:39.334Z
 **Plan availability:** Audiences is included on all paid plans at no additional charge. You pay only for the Data Credits and Actions you use, according to your plan.
 
 -   Growth, Enterprise, and legacy Pro support CRM and data warehouse syncs.
--   Launch and Flex can import only from Clay's people and companies database and CSV files. Legacy Starter and Explorer get Launch-level Audiences access.
+-   Launch and Flex support Clay search, CSV uploads, and [Clay table imports](#sending-data-from-clay-table). They do not support CRM or data warehouse syncs. Legacy Starter and Explorer get Launch-level Audiences access.
 -   Free and Trial support Audiences without CRM or data warehouse syncs.
 
 See [workspace record limits](#how-does-the-audiences-record-limit-work-what-counts-toward-it) and [field limits](#is-there-a-limit-on-how-many-fields-i-can-add-in-audiences-can-the-field-limit-be-raised).
@@ -101,7 +101,7 @@ SOQL queries for Audiences must be valid SELECT statements and must include `Id`
 
 **Importing a Salesforce record subset with SOQL**
 
-Available on **Growth and Enterprise plans**. When setting up a Salesforce import in Audiences, each object type offers a **Record selection** step with two options:
+Available on **Growth, Enterprise, and legacy Pro**. When setting up a Salesforce import in Audiences, each object type offers a **Record selection** step with two options:
 
 -   **All records** — imports every record of the selected Salesforce object type.
 -   **Record subset** — uses a custom SOQL query to import only the records that match specific criteria.
@@ -155,7 +155,7 @@ Other Salesforce Task and Event fields — including the Task `Description` fiel
 
 #### Importing a record subset using SOQL
 
-**Available on Enterprise plans.** If you don't need to import your entire Salesforce org — or if privacy, compliance, or data-ownership requirements make an all-or-nothing CRM import a non-starter — you can use a SOQL query to bring only a specific subset of records into Audiences.
+**Available on Growth, Enterprise, and legacy Pro.** Use a SOQL query to import a specific subset of Salesforce records into Audiences.
 
 A record subset import works alongside any standard Salesforce import. You can add multiple named subsets for the same object type, each with its own SOQL query, and they sync independently.
 
@@ -374,7 +374,7 @@ Records saved from tables are automatically deduplicated and merged with your ex
 3.  Click `Next`, then map your columns on `Field mapping` — `Clay People` or `Clay Companies` against `Table columns`.
 4.  Click `Import`.
 
-**To add enriched data to existing Audience records:** If you enriched companies or people in a Clay table — for example, adding website traffic, technographic data, or any other enrichment — and want those values to appear on records already in your Audience, use `Create or update Audiences record` (available on Launch, Growth, and Enterprise plans) as an action column in the table instead. In the table, click `Add enrichment` and search for `Create or update Audiences record` — it creates a new record in Audiences if no match is found, or updates the matching record's fields if one is found. See [Using Audiences from a Clay table](#adding-enrichments) below for the full list of table ↔ Audience actions.
+**To add enriched data to existing Audience records:** In your table, click `Add enrichment` and select `Create or update Audiences record`. The action updates a matching record or creates a new one if it finds no match. It is available on Flex, Launch, Growth, Enterprise, and legacy Starter, Explorer, and Pro. See [Using Audiences from a Clay table](#adding-enrichments) for the other table actions.
 
 ### Understanding source import statuses
 
@@ -1288,7 +1288,7 @@ The formula field then becomes available as a filter in your Companies audiences
 
 ### What happens when I edit the SOQL query on an existing Salesforce record subset import?
 
-This applies to Salesforce **Record subset** (SOQL) imports in Audiences, available on Growth and Enterprise plans.
+This applies to Salesforce **Record subset** (SOQL) imports in Audiences on Growth, Enterprise, and legacy Pro.
 
 When you change the SOQL query on a record subset import that's already set up with field mappings and save, Clay shows a **Confirm your changes** dialog. Clicking **Confirm** does the following:
 
@@ -1304,7 +1304,7 @@ When you change the SOQL query on a record subset import that's already set up w
 
 ### How do I add a field to a Salesforce record subset import without resetting my field mappings?
 
-This applies to Salesforce **Record subset** (SOQL) imports in Audiences, available on Growth and Enterprise plans.
+This applies to Salesforce **Record subset** (SOQL) imports in Audiences on Growth, Enterprise, and legacy Pro.
 
 You can't add a field to the SOQL query of an existing record subset import without resetting it. **Edit SOQL** replaces the import and deletes its field mappings. To bring in one more Salesforce field and keep your current record subset import, its field mappings, and the segments built on it unchanged, add a second record subset for the same object that selects only the new field. Audiences supports multiple record subsets per Salesforce object. One example is the Account owner's role, `Owner.UserRole.Name`.
 
@@ -2271,7 +2271,7 @@ Two more things to know about **`doesn't contain`** in Audiences segment filters
 
 ### Can I create a segment from a Salesforce Campaign ID (Salesforce campaign members)?
 
-Yes, with a Salesforce **Record subset** (SOQL) import. Record subset imports are available on Growth plans and above. Audiences doesn't import Salesforce Campaigns or Campaign Members as their own records, so a People segment has no built-in filter for a Salesforce Campaign ID or campaign membership. Instead, import the contacts (and leads) that belong to the campaign as a named record subset, then filter your segment on that import.
+Yes, with a [Salesforce record subset import](#importing-a-record-subset-using-soql). Audiences doesn't import Salesforce Campaigns or Campaign Members as their own records, so a People segment has no built-in filter for a Salesforce Campaign ID or campaign membership. Import the contacts and leads that belong to the campaign as a named record subset, then filter your segment on that import.
 
 **Query from Contact or Lead, not from CampaignMember.** A record subset query must select from the object type you chose for the import: Contact, Lead, Account, or Opportunity. A query such as `SELECT ContactId FROM CampaignMember WHERE CampaignId = '701...'` is rejected, and a Contact import shows **"The query must select from Contact."** Filter on campaign membership with a sub-select in the `WHERE` clause instead.
 
@@ -2535,11 +2535,11 @@ This often looks like the upsert only works for some new people and fails for ot
 -   **CRM:** Accounts or companies, contacts, and leads synced from Salesforce, HubSpot, or Microsoft Dynamics 365. Activities, opportunities, and other objects do not count.
 -   **Data warehouse:** Account and contact records synced from Snowflake, BigQuery, Databricks, or Redshift.
 
-Each record counts once, regardless of how many segments it belongs to. CSV uploads, Clay people and company search results, and records sent from a Clay table (for example, with `Upsert Audiences Record`) do not count toward these limits.
+Segment membership does not affect the count. A record synced from more than one source counts once for each source. CSV uploads, Clay people and company search results, and records sent from a Clay table (for example, with `Upsert Audiences Record`) do not count toward these limits.
 
-**Legacy Starter, Explorer, and Pro.** Each workspace can hold up to **15,000 Audiences records** across all sources. Archived records do not count.
+**Legacy Starter, Explorer, and Pro.** Each workspace includes an allowance of **15,000 Audiences records** across all sources. Archived records do not count.
 
-**Free, Trial, and Flex.** All audience records count toward the **1,000,000-record workspace limit**.
+**Free, Trial, and Flex.** People and company records from all sources count toward the **1,000,000-record workspace limit**. Archived records do not count.
 
 **Launch.** Launch has no Audiences record limit.
 

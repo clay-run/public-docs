@@ -16,9 +16,9 @@ In March 2026, Clay introduced a new pricing model to give you more flexibility 
 
 Legacy Starter, Explorer, and Pro have separate workspace allowances for Audiences and Workflows.
 
--   **Audiences:** Starter and Explorer get Launch-level access. Pro gets Growth-level access, including daily CRM and data warehouse syncs. All three plans have a workspace cap of 15,000 Audiences records across all sources, excluding archived records.
--   **Sequencer:** All three plans support campaigns from Audiences. Explorer and Pro also support table-based campaigns.
--   **Workflows:** All three plans include 15,000 all-time runs per workspace across all workflows. See [how workflow run limits work](workflows.md#how-workflow-run-limits-work).
+-   **Audiences:** Starter and Explorer get Launch-level access. Pro gets Growth-level access, including daily CRM and data warehouse syncs. All three plans include an allowance of 15,000 Audiences records per workspace across all sources, excluding archived records.
+-   **Sequencer:** All three plans support segment-based and table-based sequences.
+-   **Workflows:** All three plans include an allowance of 15,000 all-time runs per workspace across all workflows. See [how workflow run limits work](workflows.md#how-workflow-run-limits-work).
 
 The [Clay API and CLI](clay-api-cli.md#plan-availability-and-limits) use the feature access of your workspace. For example, a workflow you run through the CLI depends on the same Workflows access as a run in the app.
 
@@ -48,7 +48,7 @@ The table below compares feature availability between legacy plans and modern pl
 | New Features (post-Feb 2026) | Selected features on [eligible legacy plans](#modern-features-on-legacy-plans) | Access varies by plan |
 | Ads (Clay Ads) | Unavailable on Starter, Explorer, and Pro | [Growth and Enterprise](clay-ads.md) |
 | New Integrations | ❌ Future integrations blocked | ✅ All new integrations |
-| Advanced Orchestration | [Workflows with a workspace run limit](#modern-features-on-legacy-plans) | ✅ New releases prioritized |
+| Advanced Orchestration | [Workflows with a workspace run allowance](#modern-features-on-legacy-plans) | ✅ New releases prioritized |
 | Functions (Repeatable Workflows) | ✅ Available | ✅ Available |
 | HTTP API | Explorer+ | Growth+ |
 | CRM Integrations | Pro+ | Growth+ |

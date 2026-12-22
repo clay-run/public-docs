@@ -50,7 +50,7 @@ Use segment-based sequences for new campaigns to get the latest features. See [T
 
 ### Which plans include segment-based sequences?
 
-Segment-based sequences are available on Flex, Launch, Growth, Enterprise, and legacy Starter, Explorer, and Pro. Table-based sequences are available on Launch, Growth, Enterprise, and legacy Explorer and Pro.
+Segment-based sequences are available on Flex, Launch, Growth, Enterprise, and legacy Starter, Explorer, and Pro. Table-based sequences are available on Launch, Growth, Enterprise, and legacy Starter, Explorer, and Pro.
 
 Buying email accounts in Clay is a step up from there: it needs Growth or Enterprise. On Launch and Flex, connect email accounts you already own and send your sequences from those.
 

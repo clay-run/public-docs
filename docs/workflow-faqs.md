@@ -22,9 +22,7 @@ A workflow's `Access permissions` section in workflow settings can also set `Edi
 
 ### Which plans include Workflows?
 
-Workflows is available on every plan. Free and Trial plans include **100 total runs per workflow**. Legacy Starter, Explorer, and Pro include **15,000 all-time runs per workspace** across all workflows. See [How workflow run limits work](workflows.md#how-workflow-run-limits-work).
-
-What varies by plan is which trigger sources you can use. `Webhook` and `Segment` need a paid plan, but they stay visible with an upgrade badge on their card rather than being hidden.
+Workflows is available on every plan. Free and Trial plans include **100 total runs per workflow**. Legacy Starter, Explorer, and Pro include an allowance of **15,000 all-time runs per workspace** across all workflows. See [How workflow run limits work](workflows.md#how-workflow-run-limits-work).
 
 ### When should I use a workflow instead of a table or Bulk Enrich?
 

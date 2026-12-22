@@ -508,7 +508,7 @@ If you've paused a campaign but the options to add or remove messages are still 
 
 ### Which plans include the Clay email sequencer?
 
-Table-based sequences are available on Launch, Growth, Enterprise, and legacy Explorer and Pro, and during the 14-day trial. See [Sequencer FAQs](sequencer-faqs-and-best-practices.md#which-plans-include-segment-based-sequences) for plans that support segment-based sequences.
+Table-based sequences are available on Launch, Growth, Enterprise, and legacy Starter, Explorer, and Pro, and during the 14-day trial. See [Sequencer FAQs](sequencer-faqs-and-best-practices.md#which-plans-include-segment-based-sequences) for plans that support segment-based sequences.
 
 ### Why do I see "upgrade your plan" when I open the Sequencer on the Free plan?
 
