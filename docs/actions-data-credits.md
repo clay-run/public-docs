@@ -201,7 +201,21 @@ For dashboard filters and breakdowns by workbook, table, and run, see [Credit us
 
 ### Workbook credit limits (Enterprise only)
 
-Workspace admins on Enterprise can set a Data Credit spend limit on a workbook. See [Credit spend limits](credit-spend-limits-faq.md#how-do-credit-limits-work) for setup, enforcement, and default limits for new workbooks.
+_This feature is for users on the Enterprise Plan._
+
+Admins can set **Data Credit spend limits** for individual workbooks to control and monitor Data Credit usage at the workbook level. Where available, admins can also [set a workspace default credit limit for new workbooks](credit-spend-limits-faq.md#how-do-credit-limits-work).
+
+**How to enable workbook credit limits:**
+
+1.  Open your workbook. In the settings panel, under `Workbook credit limit`, click `Manage`.
+2.  Toggle `Enable workbook credit limit` and add a number to `Workbook limit`.
+3.  Click `Save changes`.
+
+Once enabled, Data Credits spent on runs in the workbook count toward its limit. When the workbook reaches the limit, further credit-consuming runs are blocked and affected cells show **Workbook credit limit reached**.
+
+**Note:** Only workspace admins can modify workbook Data Credit limits. Editors and Viewers cannot manage Data Credit limits, even if they have editing access to the workbook.
+
+For complete documentation on credit spend limits—including default workspace limits, notifications, and behavior when limits are reached—see the [Credit spend limits FAQ](https://university.clay.com/docs/credit-spend-limits-faq).
 
 ### Workflow credit limits
 
