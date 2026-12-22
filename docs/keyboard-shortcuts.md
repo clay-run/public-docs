@@ -119,6 +119,8 @@ Workflow canvas shortcuts only work when the canvas has focus — they don't fir
 -   `Cmd/Ctrl` + `0` — Zoom the canvas to 100%
 -   `Shift` + `1` — Fit the whole workflow in view
 
+**`Cmd/Ctrl` + `+` or `Cmd/Ctrl` + `-` zooms your browser page, not the workflow canvas.** To zoom the Workflows canvas, press `+` or `-` on their own, without `Cmd/Ctrl`. Clay leaves `Cmd/Ctrl` + `+` and `Cmd/Ctrl` + `-` to your browser so you can still scale the whole page. If you press `Cmd/Ctrl` + `+` or `Cmd/Ctrl` + `-` twice within 60 seconds while working on the canvas, Clay shows a toast, **Want to zoom the canvas instead?**, that reminds you to press `+` or `-` to zoom the canvas. Clay shows this toast at most once per browser.
+
 ### Select and pan
 
 -   `V` — Switch the canvas to select mode
