@@ -20,8 +20,6 @@ A workflow's `Access permissions` section in workflow settings can also set `Edi
 
 `Integrations` in workflow settings is visible to everyone, but only workspace admins and editors can change what a workflow exposes there.
 
-If `Workflows` isn't in your left sidebar under `Orchestration`, your Growth Strategist or Clay support can help.
-
 ### Which plans include Workflows?
 
 Workflows is available on every plan. Free and Trial plans include **100 total runs per workflow**. Legacy Starter, Explorer, and Pro include **15,000 all-time runs per workspace** across all workflows. See [How workflow run limits work](workflows.md#how-workflow-run-limits-work).

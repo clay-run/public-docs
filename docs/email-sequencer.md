@@ -508,7 +508,7 @@ If you've paused a campaign but the options to add or remove messages are still 
 
 ### Which plans include the Clay email sequencer?
 
-Table-based campaigns are available on Launch, Growth, Enterprise, and legacy Explorer and Pro, and during the 14-day trial. See [Sequencer FAQs](sequencer-faqs-and-best-practices.md#which-plans-include-segment-based-sequences) for plans that support segment-based sequences.
+Table-based sequences are available on Launch, Growth, Enterprise, and legacy Explorer and Pro, and during the 14-day trial. See [Sequencer FAQs](sequencer-faqs-and-best-practices.md#which-plans-include-segment-based-sequences) for plans that support segment-based sequences.
 
 ### Why do I see "upgrade your plan" when I open the Sequencer on the Free plan?
 
@@ -520,9 +520,9 @@ To use Sequencer, [switch to a plan that supports the type of sequence you need]
 
 Each lead sequenced consumes 1 Action (platform orchestration work). If you use AI snippets in your messages, those consume 1 Action per run and Data Credits for AI generation in addition to the Action for sending the email.
 
-### What happens to my leads when I relaunch a paused campaign?
+### What happens to my leads when I relaunch a paused sequence?
 
-When you relaunch a paused campaign, leads resume from where they left off in the sequence. Leads whose wait period between emails has elapsed during the pause become eligible for their next email when the campaign is relaunched — they are not pushed back further. For example: if you paused after the 1st email was sent to two batches of leads on consecutive days, and both batches' follow-up delay has passed by the time you relaunch, both batches become eligible for the 2nd email at once. Clay sends them according to your campaign's daily sending limits and pacing, so they may not all go out on the same day.
+When you relaunch a paused sequence, leads resume where they left off. Leads whose wait period elapsed during the pause become eligible for their next email as soon as the sequence resumes. For example, if two batches of leads finish waiting during the pause, both become eligible at once. Your sequence's daily sending limits and pacing determine when Clay sends their emails.
 
 You will not be charged additional credits for leads that were already sequenced before the pause.
 

@@ -6,7 +6,13 @@ last_synced: 2026-12-21T17:42:39.334Z
 
 # Audiences
 
-**Plan availability:** Growth, Enterprise, and legacy Pro support CRM and data warehouse syncs. Launch, legacy Starter, and legacy Explorer support CSV uploads, Clay people and company search, and Clay table sends. Free, Trial, and Flex support Audiences without CRM or data warehouse syncs. See [Audiences record limits](#how-does-the-audiences-record-limit-work-what-counts-toward-it) for each plan's limit and which records count.
+**Plan availability:** Audiences is included on all paid plans at no additional charge. You pay only for the Data Credits and Actions you use, according to your plan.
+
+-   Growth, Enterprise, and legacy Pro support CRM and data warehouse syncs.
+-   Launch and Flex can import only from Clay's people and companies database and CSV files. Legacy Starter and Explorer get Launch-level Audiences access.
+-   Free and Trial support Audiences without CRM or data warehouse syncs.
+
+See [workspace record limits](#how-does-the-audiences-record-limit-work-what-counts-toward-it) and [field limits](#is-there-a-limit-on-how-many-fields-i-can-add-in-audiences-can-the-field-limit-be-raised).
 
 Clay Audiences is the unified data layer for your workspace.  It combines your CRM, data warehouse, and third-party enrichments into one persistent profile per contact and account, updated in real time.
 
@@ -14,7 +20,7 @@ Use Audiences to build dynamic segments. Workspaces with the required features c
 
 Setting up Audiences is four major steps:
 
-1.  **Import your data** — connect Salesforce, HubSpot, Microsoft Dynamics 365, Snowflake, or Google BigQuery and bring your records into Audiences.
+1.  **Import your data** from a source your plan supports, such as a CSV file, Clay search, a CRM, or a data warehouse.
 2.  **Create audiences** — build dynamic segments using filters to target the right contacts and accounts.
 3.  **Enrich and monitor** — run enrichment workflows and signals that write data permanently back to each record.
 4.  **Write back to your CRM** — sync enriched data and segment membership back to Salesforce.
@@ -45,7 +51,7 @@ If Audiences has no data yet, the **All People** or **All Companies** page opens
 
 Salesforce, HubSpot, and Microsoft Dynamics 365 ask you to connect an account before adding individual objects. Source setup controls are available to workspace Admins. See [Roles and permissions](#roles-and-permissions).
 
-You can import data from:
+Your plan determines which sources you can use.
 
 -   A new people or companies search
 -   CSV
@@ -1180,14 +1186,14 @@ You can populate a People or Companies Audience field directly from that field i
 
 ### Is there a limit on how many fields I can add in Audiences? Can the field limit be raised?
 
-Yes. Audiences limits how many fields each workspace can have. The Audiences field limit is counted separately for Companies and People, and within each record type it's counted separately for each field data type:
+People and Companies each have independent budgets for four field types.
 
 -   Text, email, and URL fields
 -   Number fields
 -   Date fields
 -   Checkbox (Boolean) fields
 
-The default Audiences field limit is **70 fields per data type** for each record type on non-Enterprise plans, and **135 fields per data type** on Enterprise plans. For example, on a non-Enterprise plan, Companies can have up to 70 text, email, and URL fields, plus up to 70 number fields, 70 date fields, and 70 checkbox fields. People has its own separate limits of the same size. Fields you map from a Salesforce, HubSpot, or data warehouse import count toward the same limits as custom fields you create in **Data Hub**.
+The default is about **70 fields per type** on non-Enterprise plans and **135 per type** on Enterprise. Fields mapped from a CRM or data warehouse import share these budgets with custom fields created in **Data Hub**.
 
 Reaching the field limit for one data type doesn't stop you from adding fields of other types. When you hit a limit, Clay shows a message like: "You've reached the 70-field limit for text, email, and URL fields on companies in Audiences. You can still add fields of other types."
 
@@ -2524,7 +2530,7 @@ This often looks like the upsert only works for some new people and fails for ot
 
 ### How does the Audiences record limit work? What counts toward it?
 
-**Growth and Enterprise.** Growth has a workspace limit of **250,000 synced records**. Enterprise has a workspace limit of **25,000,000 synced records**. These limits count records from actively syncing CRM and data warehouse sources:
+**Growth and Enterprise.** Growth can sync up to **250,000 records per workspace**, with a daily refresh. Enterprise can sync up to **25,000,000 records per workspace**, with a default incremental refresh every 15 minutes. Some sources use a different interval. Only records from actively syncing CRM and data warehouse sources count.
 
 -   **CRM:** Accounts or companies, contacts, and leads synced from Salesforce, HubSpot, or Microsoft Dynamics 365. Activities, opportunities, and other objects do not count.
 -   **Data warehouse:** Account and contact records synced from Snowflake, BigQuery, Databricks, or Redshift.
@@ -2533,7 +2539,7 @@ Each record counts once, regardless of how many segments it belongs to. CSV uplo
 
 **Legacy Starter, Explorer, and Pro.** Each workspace can hold up to **15,000 Audiences records** across all sources. Archived records do not count.
 
-**Free, Trial, and Flex.** All audience records, including those added through CSV uploads, Clay search, or Clay table sends, count toward the **1,000,000-record workspace limit**.
+**Free, Trial, and Flex.** All audience records count toward the **1,000,000-record workspace limit**.
 
 **Launch.** Launch has no Audiences record limit.
 
