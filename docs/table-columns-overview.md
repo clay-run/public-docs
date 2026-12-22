@@ -163,7 +163,7 @@ You can switch the data type of your column within your table. To do this:
 Each Clay table enforces two independent column limits — one for the total number of columns and one specifically for enrichment columns.
 
 -   Clay tables have a default column limit of **100** (all column types combined).
--   Clay tables have a default enrichment column limit of **40**. This is a separate, independent cap — your table's enrichment column count is tracked on its own, regardless of how high the total column limit is.
+-   The default enrichment column limit is **40**. Enrichment columns count toward both the enrichment limit and the total column limit.
 -   Eligible phone and email waterfall action columns automatically add one slot each to that table’s enrichment limit, up to 20 extra slots. This can bring the default limit of 40 to 60.
 -   Note: Enterprise Plans may have custom column limits. Each limit (total and enrichment) is set independently — a custom total column limit does not automatically raise the enrichment column limit.
 -   Columns that [Send table data](send-table-data.md) creates through **Auto-extract new columns** count toward the total column limit. The limit is checked against all the new columns one Send table data column needs to create at once: if they would put the table over its column limit, none of them are created. See [Send table data troubleshooting](send-table-data.md#best-practices--troubleshooting).

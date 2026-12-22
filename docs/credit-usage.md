@@ -82,8 +82,6 @@ The table credit dashboard offers three ways to analyze your credit spend:
 
 All views allow you to download the data as a CSV for further analysis.
 
-**Note:** Historical data for the table credit dashboard begins on November 5th, 2025. You'll see a warning about incomplete data if your selected time range begins before this date.
-
 ### Understanding workflow-specific credit usage
 
 On the **Workflows** tab, use **When**, **Integrations**, or **Owner**, then select **Apply filters** to narrow the workspace’s workflow spend.
@@ -132,7 +130,7 @@ Clay automatically monitors workspace credit spend and proactively notifies work
 
 **Elevated Credit Usage Alert email:** When a spike is detected, all workspace admins receive an **"Elevated Credit Usage Alert"** email with a direct link to your Usage dashboard (`Settings → Usage`). A 24-hour cooldown between alerts prevents repeated notifications for the same sustained spend period.
 
-**Spike markers on usage graphs:** Detected spikes appear as markers on the balance and spend breakdown graphs in your Usage dashboard. Click through from the alert email to see exactly when a spike occurred and drill into what drove it. You can also look back at past spike markers when auditing historical credit spend.
+**Spike markers on usage graphs:** Detected spikes appear as markers on the balance and spend breakdown graphs in your Usage dashboard. Click through from the alert email to see exactly when a spike occurred and drill into what drove it. Use the workbook, table, or integration breakdowns to identify what used the credits. You can also look back at past spike markers when auditing historical credit spend.
 
 ## **Credit usage breakdown**
 
@@ -189,17 +187,6 @@ The **Integrations** tab groups AI spend by API key, not by table. To find which
 2.  Filter by integration to show only spend from the **AI** integration.
 3.  Sort by `Credits used` to bring the highest-spending tables to the top.
 4.  Click the chart button next to a table's name to open its [table credit usage dashboard](#understanding-table-specific-credit-usage). Use the **Column view** to see which AI columns spent the credits, and the **Time view** to see which days the spend happened.
-
-## Credit spike alerts
-
-Available on Enterprise plans. Clay continuously monitors workspace credit spend and automatically sends an alert when it detects an unusually high short burst of credit consumption relative to your workspace's plan.
-
-**How credit spike alerts work:**
-
--   **Admin email alerts:** When a spike is detected, all workspace admins receive an "Elevated Credit Usage Alert" email with a direct link to the Usage dashboard (`Settings → Usage`). A 24-hour cooldown applies between alerts — once an alert fires, no additional alerts are sent for 24 hours, even if spend continues to spike.
--   **Spike markers on usage graphs:** Each detected spike appears as a marker on the balance and spend breakdown graphs in the Usage dashboard. You can click through from the email to see exactly when the spike occurred and drill into what drove it. Past spike markers remain visible on the graphs so you can audit historical spend.
-
-If you receive an "Elevated Credit Usage Alert" email, go to `Settings → Usage` to review the spike marker on the graphs and identify which workbook, table, or integration was responsible for the unusual spend.
 
 ## Reporting on credit usage
 

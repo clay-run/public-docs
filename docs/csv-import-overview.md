@@ -138,7 +138,9 @@ To confirm which separator your file uses, open it in a plain text editor. Once 
 
 **If your upload is blocked because the file is too large:**
 
-Clay's CSV import supports a maximum of **100 columns** and **50,000 rows** per file by default. Uploads that exceed either limit are rejected before the import can proceed. If your file exceeds the column limit, remove any columns you don't need before uploading; if it exceeds the row limit, split it into smaller batches. If your workspace has a lower column limit configured by Clay support, the error will appear at that threshold instead.
+For a standard table import, the CSV can have up to your workspace’s [total column limit](table-columns-overview.md#column-limits). Remove extra columns before uploading. The number of rows you can import depends on your [table capacity and workspace row limit](plans-and-billing.md#table-row-limits).
+
+When the import dialog offers **Import First N Rows**, you can import that many rows and split the rest into another table if your workspace has room. If your workspace has reached its row limit, free up capacity before importing again. For larger datasets processed outside a standard table, see [Bulk enrichment](bulk-enrichment.md).
 
 **If your upload fails with an encoding error:**
 
@@ -152,10 +154,7 @@ Make sure your CSV file name is short. Long file names can interfere with the up
 
 This error means the destination table has already reached its per-plan row capacity — there are no remaining rows available to add. It appears when importing into a table that is already at its row ceiling, not when the CSV file itself is larger than the plan limit (a CSV larger than the table's remaining space shows an **"Import First N Rows"** button instead).
 
-Per-table row limits by plan:
-
--   **Free plan:** 200 rows per table
--   **Launch, Growth, and Enterprise plans:** 50,000 rows per table
+See [Table row limits](plans-and-billing.md#table-row-limits) for the defaults by plan.
 
 To proceed: delete some rows from the destination table to free up capacity, switch the destination to **Create new table** to import into a fresh table, or upgrade your plan to increase the per-table row limit (click **Upgrade your plan** in the top right of your workspace).
 

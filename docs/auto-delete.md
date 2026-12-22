@@ -80,11 +80,11 @@ To have auto-delete remove contacts who are no longer in your HubSpot list:
 
 ## Keeping space for incoming records
 
-Clay checks the 50,000-row table limit before writing incoming records. Cleanup runs separately. A write that leaves a row with no actions in progress can queue a cleanup about a minute later. If records arrive faster than cleanup clears space, the table can reach the limit and reject new records.
+Clay checks the destination’s [table row limit](plans-and-billing.md#table-row-limits) before writing incoming records. Cleanup runs separately. A write that leaves a row with no actions in progress can queue a cleanup about a minute later. If records arrive faster than cleanup clears space, the table can reach the limit and reject new records.
 
-**The "Number of rows to keep" setting is not an insert barrier.** Setting it to, for example, 30,000 does not stop new rows from being created once the table contains 30,000 rows. New records continue to enter the table up to the 50,000-row hard ceiling. Auto-delete then trims completed rows back down to your keep-limit each time it runs. The table will temporarily hold more rows than the keep-limit between auto-delete runs — this is expected behavior, not a sign that something is broken.
+**The "Number of rows to keep" setting is not an insert barrier.** Setting it to, for example, 30,000 does not stop new rows from being created once the table contains 30,000 rows. New records can enter the table until it reaches its row limit. Auto-delete then trims completed rows back down to your keep-limit each time it runs. The table will temporarily hold more rows than the keep-limit between auto-delete runs — this is expected behavior, not a sign that something is broken.
 
-**Rejected records are not queued or retried.** If a record is turned away because the table is full, it is permanently lost — it will not be created once auto-delete runs and frees up space. For webhook sources, the sending system receives an error response (not a `200` status code), so you can detect the failure on the sending side and re-send if needed.
+**Retry from the sender after capacity is available.** Auto-delete clears space for new requests. For webhook sources, check the sender’s delivery log and resend missing events after the table has room. See [Monitor webhook responses](webhook-integration-guide.md#what-http-responses-does-a-monitor-webhook-return) to distinguish a rejection from an accepted delivery.
 
 **Best practice:** Set **Number of rows to keep** to a value well below 50,000. For example, setting it to 40,000 creates a 10,000-row buffer — auto-delete continually trims the table back to 40,000, leaving room for new records to arrive before the limit is reached. Keeping this value too close to 50,000 increases the risk of the table bursting past the limit during a high-volume burst.
 

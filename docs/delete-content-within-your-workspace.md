@@ -71,7 +71,7 @@ After that alert closes, there is no self-serve way to recover deleted rows. The
 -   Your table URL
 -   Approximately when the rows were deleted
 
-Note: rows cannot be restored if doing so would put your table over the 50,000-row limit.
+You can restore rows only when the table has room under its [row limit](plans-and-billing.md#table-row-limits).
 
 For rows removed by **Replace existing results in table** in a Find People or Find Companies search, see [Re-import records removed by Replace](sources.md#re-import-records-removed-by-replace).
 

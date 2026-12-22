@@ -355,31 +355,31 @@ To check or adjust your deduplication setting:
 
 For a full explanation of how auto-dedupe works — including column type requirements and simultaneous-insert limitations — see [Auto-dedupe](table-management-settings.md#auto-dedupe).
 
-A second common cause of fewer-than-expected rows is hitting the 50,000-row source limit — see [What are the row limits for Clay tables and sources?](#what-are-the-row-limits-for-clay-tables-and-sources) below.
+A second common cause of fewer-than-expected rows is reaching the table’s capacity or the source’s record limit — see [What are the row limits for Clay tables and sources?](#what-are-the-row-limits-for-clay-tables-and-sources) below.
 
 A third cause — specific to **CRM, database, and Google Sheets sources** (Salesforce, HubSpot, Snowflake, Google Sheets) that have been run at least once before — is **source record tracking**. Each CRM source definition remembers every record it has ever imported, including rows you've since deleted from the table. On subsequent runs, the source skips previously-seen records and only adds genuinely new ones. When all incoming records were previously imported by the same source definition, the run reports 0 rows added even though the source found records upstream. See [I deleted rows from my table and re-ran the source, but they didn't reappear](#i-deleted-rows-from-my-table-and-re-ran-the-source-but-they-didnt-reappear) for the fix.
 
 ### **What are the row limits for Clay tables and sources?**
 
-Clay tables have a **50,000-row limit** across all plans. This applies to all sources including CSV files, CRM systems, list builders, webhooks, and signals.
+Check the [table row limit for your plan](plans-and-billing.md#table-row-limits) and the [workspace row limit](plans-and-billing.md#workspace-row-limit). A source can reach its own limit while the table still has room. For example, a CRM source can count records you previously imported and since deleted.
 
 **Source-specific limits:**
 
 -   **Salesforce Reports**: 2,000 records (API restriction) — to import more than 2,000 records, use the [Salesforce SOQL source](salesforce-soql.md) instead (supports up to 50,000 records)
 -   **Salesforce List Views**: Up to 50,000 records for SOQL-compatible views; 2,000 records for views that are not SOQL-compatible — to import more than 2,000 records from a non-SOQL-compatible view, use the [Salesforce SOQL source](salesforce-soql.md) instead
 -   **Find Companies and Find People sources**: subject to a per-source cumulative limit that varies by billing plan (for example, 100 records on free workspaces, 25,000 on Explorer-tier plans, 50,000 on Pro plans and above). Unlike other source types, these display an explicit error message when the limit is reached — see [Finding companies and people in Clay](finding-companies-and-people-in-clay.md) for the workaround.
--   **All other sources**: 50,000 records
+-   **Many other sources**: 50,000 records by default. For table webhooks and supported passthrough tables, see [Webhook limits](webhook-integration-guide.md#limits) and [Auto-delete source compatibility](auto-delete.md#source-compatibility).
 
 **What happens when you hit the limit?**
 
-For standard source imports (CSV, CRM, list builders), Clay stops importing silently when the limit is reached — no error is displayed. **Find Companies and Find People sources** are an exception: they surface an explicit error — "Your source has exceeded your plan's limit of [N], so future runs will not add new records" — rather than failing silently. For **send table data** actions targeting a full table, a `"Record limit reached"` message appears in the source table's action column.
+A CRM or database source at capacity can return zero new records. A **Find Companies** or **Find People** source can show “Your source has exceeded your plan’s limit of [N], so future runs will not add new records.” For [CSV imports](csv-import-overview.md#troubleshooting-csv-field-issues), check the import dialog for the capacity warning. For [Send table data](send-table-data.md#best-practices--troubleshooting) and [table webhooks](webhook-integration-guide.md#what-http-responses-does-a-monitor-webhook-return), check the action cell or sender’s delivery log.
 
 **Solutions for large datasets:**
 
 -   Split your data using filters or date ranges into multiple tables
 -   Create a new import source — for Salesforce, HubSpot, Snowflake, and other CRM/database sources that have hit the limit, adding a new source definition starts at a fresh 0/50,000 record count (see [FAQ below](#my-salesforce-hubspot-snowflake-or-crm-import-is-returning-0-new-records))
 -   For larger Salesforce, HubSpot, or other CRM imports, check whether your plan supports Audiences syncs and review your [Audiences workspace limit](audiences.md#how-does-the-audiences-record-limit-work-what-counts-toward-it).
--   Use [auto-delete](https://university.clay.com/docs/table-management-settings#auto-delete-passthrough-tables) (Enterprise plan) for unlimited rows with compatible source types (webhooks, send table data, signals)
+-   Use [auto-delete](auto-delete.md#source-compatibility) (Enterprise plan) to process more records over time with compatible sources while keeping the table below its row capacity
 -   Use [Workflows](https://university.clay.com/docs/workflows) to process large datasets
 
 ### Does manually deleting rows free up space toward the 50,000-row limit?

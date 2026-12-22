@@ -288,9 +288,9 @@ If you want to process only a portion of your table — for example, to find ema
 Click the **rows** button in the table toolbar (it shows the count of currently visible rows out of the total, for example **6,236/6,236 rows**). A popover opens with two fields:
 
 -   **Starting row** — The row to start from. Leave blank to begin at row 1. Enter a number to skip ahead — for example, enter `1001` to start processing from row 1,001 onward.
--   **Row limit** — The maximum number of rows to include. Enter `1000` to cap the table at 1,000 rows. Leave blank (or click **Show all rows**) to remove the limit.
+-   **Row limit** — The maximum number of rows to include. Enter `1000` to show up to 1,000 rows in the current view. Leave blank (or click **Show all rows**) to remove the limit.
 
-Click **Save changes** to apply. The toolbar updates to show the new visible count (for example, **1,000/6,236 rows**), and enrichments will only run on those rows going forward.
+Click **Save changes** to apply. The toolbar updates to show the new visible count (for example, **1,000/6,236 rows**), and manual runs from a column header use the rows in that view. See [Auto-run](auto-run.md#table-level-auto-run-master-control) for how automatically triggered runs are scoped, and [Table row limits](plans-and-billing.md#table-row-limits) for how many rows the table can hold.
 
 To remove the limit and return to the full table, click **Show all rows** in the same popover.
 

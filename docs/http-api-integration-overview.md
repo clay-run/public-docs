@@ -775,7 +775,9 @@ Duration (ms): 1000
 
 See [Step 7: Custom rate limit](#step-7-custom-rate-limit) for full field details and constraints.
 
-**Tip:** Clay also retries 429 responses once by default (see [Step 9: Retry on failure](#step-9-retry-on-failure)). A custom rate limit can reduce 429s. If several columns or other clients call the same API, allow for their combined traffic.
+The HTTP API enrichment retries 429 responses once by default. See [Retry on failure](#step-9-retry-on-failure) for the available settings. Leave room for other columns or clients that share the provider’s limit.
+
+If the 429 came from Clay’s own API or a Monitor webhook URL, use [Public API retry guidance](clay-api-cli.md#what-to-do-when-clays-api-or-cli-is-rate-limited) or [Monitor webhook response guidance](webhook-integration-guide.md#what-http-responses-does-a-monitor-webhook-return).
 
 ### "Body parse error" or in-editor JSON syntax error
 
@@ -903,9 +905,7 @@ This error appears when you set the **Response timeout** field to a value above 
 
 ### Is the HTTP API integration the same as Clay's API?
 
-No. The HTTP API integration sends requests **from your Clay table to external services** — it's how Clay calls someone else's API. It is not an API for Clay itself, and it doesn't let outside systems read or write your Clay data.
-
-Use [Webhooks in Clay](webhook-integration-guide.md) to send records into a table. For searches and enrichments from your own code, see the [Clay developer docs](https://developers.clay.com/).
+See [which API to use](#http-api-is-not-clays-api) to call an external service, send records into a Clay table, or call Clay from your own code.
 
 ### Does using HTTP API consume Data Credits?
 

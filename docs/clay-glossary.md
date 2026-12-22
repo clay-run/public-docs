@@ -150,7 +150,7 @@ last_synced:
 
 **Navigator**: A Claygent capability that interacts with web pages—for example, applying filters, filling forms, and clicking through—to retrieve structured data.
 
-**Passthrough table**: Enterprise table feature that auto-deletes processed rows, bypassing the 50k row cap.
+**Passthrough table**: Enterprise table feature that [auto-deletes processed rows](auto-delete.md) so eligible sources can keep adding records over time. The table’s row capacity still applies.
 
 **Plan**: A subscription tier, such as Free, Flex, Launch, Growth, or Enterprise. Earlier plans are legacy.
 
