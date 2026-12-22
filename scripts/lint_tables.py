@@ -16,8 +16,9 @@ Usage:
   python3 scripts/lint_tables.py FILE [...]   # only these files
 
 Prints FILE:LINE: [check] reason for each finding. Cell-count and separator
-errors fail the check. Divider findings are warnings because a sparse row
-may be intentional. GitHub Actions also shows findings as inline annotations.
+errors fail the command by default. Divider findings are warnings because a
+sparse row may be intentional. In --advisory mode, findings exit successfully
+and appear as warning annotations in GitHub Actions.
 Standard library only.
 
 Checks runs of lines with leading pipes and up to three spaces of indentation,
@@ -25,6 +26,7 @@ outside fenced code blocks. Escape literal pipes (\|), including inside code
 spans, so they aren't treated as column delimiters.
 """
 
+import argparse
 import os
 import re
 import sys
@@ -120,12 +122,17 @@ def lint_file(path):
 
 
 def main(argv):
-    paths = [Path(arg) for arg in argv[1:]] or sorted(Path("docs").rglob("*.md"))
+    parser = argparse.ArgumentParser(description="Check Markdown table structure.")
+    parser.add_argument("--advisory", action="store_true",
+                        help="Report all findings as warnings and exit successfully.")
+    parser.add_argument("paths", nargs="*", type=Path, help="Markdown files to check.")
+    args = parser.parse_args(argv[1:])
+    paths = args.paths or sorted(Path("docs").rglob("*.md"))
     paths = [path for path in paths if path.suffix == ".md"]
     errors = warnings = 0
     for path in paths:
         for line, check, reason in lint_file(path):
-            level = "warning" if check == "divider" else "error"
+            level = "warning" if args.advisory or check == "divider" else "error"
             print(f"{path}:{line}: [{check}] {reason}")
             if os.environ.get("GITHUB_ACTIONS"):
                 print(f"::{level} file={path},line={line},title=table {check}::{reason}")

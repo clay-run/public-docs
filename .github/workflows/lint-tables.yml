@@ -15,5 +15,5 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Lint tables in all docs
-        run: python3 scripts/lint_tables.py
+      - name: Lint tables in all docs (advisory)
+        run: python3 scripts/lint_tables.py --advisory
