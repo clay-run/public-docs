@@ -48,7 +48,7 @@ A managed account below 20 sends per day shows `Warming`. Its `Update send limit
 
 ## **Managing your orders**
 
-In `Sequencer → Account orders`, each row tracks one domain's order. `Placing order` and `Pending fulfillment` mean that the inboxes are being set up. `Active` means the inboxes are ready in `Email accounts`. Expand a row to see its `Status history` and `Payment history`, including any failure details. The row shows `Next billing` when another charge is scheduled and `Lifetime payments` for charges so far.
+In `Sequencer → Account orders`, each row tracks one domain's order. `Placing order` and `Pending fulfillment` mean that the inboxes are being set up. `Active` means the inboxes are ready in `Email accounts`. Expand a row to see its `Status history` and `Payment history`, including any failure details. For an `Active` order, the expanded row also shows `Account admin`, the email address of the admin for the order's purchased domain. If Clay can't look up the admin, `Account admin` shows `—`. The row shows `Next billing` when another charge is scheduled and `Lifetime payments` for charges so far.
 
 If you have permission to manage the order, `Cancel order` in an active order's menu removes its email accounts and stops recurring charges. The order then shows `Canceled`. In workspaces with credit budgets enabled, use `Change budget` on an order with an upcoming charge to choose which budget will cover future payments.
 
