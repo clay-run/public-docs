@@ -122,7 +122,7 @@ New Classify columns use an 85% minimum probability. A row can still come back `
 
 Classify has usage limits. Each row Classify processes counts as one run, and runs in tables and workflows share one allowance per workspace. If Clay retries a run after an error, it still counts once.
 
--   **Paid workspaces:** up to 10,000 runs a day, resetting at midnight UTC, and 500,000 in total during the alpha.
+-   **Paid workspaces:** 500,000 runs in total during the alpha, with no daily limit.
 -   **Free and trial workspaces:** 100 runs in total. Upgrading to a paid plan raises the limit, and runs you've already used still count toward the total.
 
 When a workspace reaches a limit, the cell's details name the limit that was hit, and paid workspaces can contact Clay to request a higher one. Rows that failed on a limit don't run again on their own once it's raised, so rerun them.
