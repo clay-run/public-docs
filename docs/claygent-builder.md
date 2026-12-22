@@ -385,16 +385,16 @@ Yes. Switch models in the configuration panel and rerun tests to compare output 
 
 ### Do I need to remove and re-add a Claygent from a table after updating it?
 
-No — you do not need to remove and re-add a Claygent after making changes in Claygent builder. Updates are picked up automatically without any changes to the table column. New runs use the latest saved version of the agent. If a run is already in progress when you save an update, that run continues using the version it started with and completes normally before any new runs pick up the change.
-
-**Note:** The AI model is an exception — it stays with the table column. A Claygent column keeps the model selected on that column, so changing the model in Claygent builder does not change the model an existing column runs on. To change the model for an existing column, open the column settings (click the column name → **Edit column**) and update the **Model** picker there.
+Save the agent in Claygent Builder and rerun the cells you want to refresh. Already completed results stay in the table until you rerun them. See [Save and Deploy](#whats-the-difference-between-save-and-deploy-in-claygent-builder) for what the next run uses.
 
 ### What's the difference between Save and Deploy in Claygent builder?
 
 Claygent builder has two buttons at the top of the editor: **Save** and **Deploy**. They do different things, and you only need **Save** to update a Claygent that's already running in your tables.
 
--   **Save** stores your edits as a new version of the Claygent. There is no separate draft — the saved version immediately becomes the current version, and every table column already using this Claygent picks it up the next time a cell runs (the column keeps its own model selection — see the note above).
+-   **Save** stores your edits as the current version of the Claygent. New runs of linked columns pick up the saved version. A run already in progress can finish with the version it started with.
 -   **Deploy** adds the Claygent to a new place (for example, a table you haven't used it in yet). Deploying to a table always creates a new column — it does not update existing columns.
+
+For a linked Claygent that uses model settings saved on the agent, including Account Agents, change the **Model** or its connection in Claygent Builder and save. A Use AI column configured directly in the table has its own model settings. If you added a new required input or changed the input names, check the linked column's mappings before rerunning.
 
 When you open Claygent builder from a workflow step — to create or edit the Claygent that step uses — Claygent builder shows only **Save**. The **Deploy** button is hidden there, and clicking **Save** saves the Claygent and takes you back to the workflow step you came from.
 
@@ -406,11 +406,11 @@ To apply prompt or configuration changes to a Claygent column that's already in 
 2.  Click **Save** (not **Deploy**).
 3.  Go back to your table and re-run the existing Claygent column, or just the cells you want to refresh.
 
-You don't need to remap inputs or add the Claygent to the table again. If you clicked **Deploy** after each edit and now see duplicate columns such as "Company Researcher (2)" or "Company Researcher (3)", those are separate copies created by Deploy — your original column was already using your latest saved changes.
+If you clicked **Deploy** after an edit and now see columns such as "Company Researcher (2)" or "Company Researcher (3)", those are additional deployments. You can rerun the original linked column.
 
 ### I switched to a cheaper model in my Claygent column but new runs still charge the old price — why?
 
-When you change the model in a Claygent column's settings and close the panel, Clay prompts you with a **"Save changes?"** dialog. If you clicked **"Don't save"** in that dialog, the model selection was discarded and new runs continue using the previous model and its credit cost.
+First check where the model is configured. If the column uses a model saved on a linked agent, update it in Claygent Builder as described in [Save and Deploy](#whats-the-difference-between-save-and-deploy-in-claygent-builder). If the column has its own model settings, closing the panel after editing the model shows a **"Save changes?"** dialog. Choosing **"Don't save"** keeps the previous model.
 
 To apply the change:
 

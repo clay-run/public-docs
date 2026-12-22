@@ -396,14 +396,7 @@ The enrichment will now only fire for rows where the lookup returned at least on
 
 ### If "Run empty or out-of-date rows" appears to do nothing
 
-If clicking **\"Run [N] empty or out-of-date rows\"** from the column header appears to do nothing — no Confirm Run panel, no spinner, no progress — but opening an individual blank cell and clicking **\"Re-run this cell\"** works on those same rows, use **Force run all [N] rows** from the column dropdown instead:
-
-1. Right-click the column header to open the column menu.
-2. Select **Run column** → **Force run all [N] rows**.
-
-This queues every row in the column regardless of its current state — the same mode used by the individual **\"Re-run this cell\"** button in the cell details panel.
-
-**Note:** Force run will re-run rows that already have results, not just blank ones. Review the estimated credit cost before confirming.
+Check whether the blank cell has a completed **No data** result or whether its **Only run if** condition evaluates to false. Fix a condition that should have passed before rerunning. To retry a completed lookup, select the affected cells and choose **Run [N] cells**. Use **Force run all [N] rows** only when you intend to rerun the entire current view, including cells that already have results. See [Run progress](run-progress.md#running-enrichments-on-specific-rows) for the available run options and credit implications.
 
 ### Running a column can re-trigger dependent downstream columns
 

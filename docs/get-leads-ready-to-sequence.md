@@ -74,7 +74,7 @@ Pick deliberately, because this one can't be changed after the sequence is creat
 
 ### Attach a segment
 
-This is the default, and the right choice for most sequences. You attach a segment and Clay handles the pacing: while the sequence is `Active` it keeps checking the segment and enrolling the leads that are eligible, so people who newly qualify get picked up without you touching anything.
+Attach a segment to enroll eligible people automatically while the sequence is `Active`. See [when segment-based enrollment runs](launch-and-manage-a-campaign.md#when-a-segment-based-sequence-enrolls-new-leads) if new members have not enrolled yet.
 
 Eligibility is checked at each run rather than frozen at launch. A lead is enrolled when it:
 

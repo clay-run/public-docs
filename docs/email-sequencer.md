@@ -107,7 +107,7 @@ For the full list of permissions Clay requests when connecting a Microsoft accou
         -   `Update send limit`: Change the daily number of emails the account can send per day
         -   `Update sender variables`: Change the sender variable values for the account
     -   **Searching and bulk actions:** Use the **search bar** and **Filter** control in `Sender accounts` to quickly find accounts by email address or name. Filter by account type (Google OAuth, Outlook, or SMTP) or status (Ready, Warming, Not warming, or Auth error). Select multiple accounts to bulk-enable warmup or remove them from the campaign at once.
-    -   **Assign sender account field to lead (optional):** At the bottom of the `Sender accounts` tab, you can optionally map a column to assign a specific sending account to each lead. When this field is set, Clay uses the email address in that column as the sender for each lead — that address must match one of the sender accounts already configured in the campaign. If the mapped column contains an email that is not a configured sender account, that lead's row in the `Sync lead data to sequence` column will fail with a validation error when it runs. Leads where the column is blank (no value) are distributed evenly across all configured sender accounts. If you are not deliberately routing leads to specific senders, leave this field empty. Campaigns built from an Audience segment use the **Sender account assignment** setting instead — see [How do I assign each lead to a specific sender or rep in a campaign built from an Audience segment?](#how-do-i-assign-each-lead-to-a-specific-sender-or-rep-in-a-campaign-built-from-an-audience-segment)
+    -   **Assign sender account field to lead (optional):** To route each lead to a particular inbox, [map the sender email column](#why-was-my-campaign-email-sent-from-a-different-sender-account-than-i-expected) under `Sender accounts`. Audience segment campaigns use [Sender account assignment](#how-do-i-assign-each-lead-to-a-specific-sender-or-rep-in-a-campaign-built-from-an-audience-segment).
 6.  Adjust your `Schedule settings`:
     -   `Timezone`: Select the timezone to send from (we recommend matching your prospects').
     -   `Days of the week`: Choose which days emails are sent.
@@ -285,19 +285,7 @@ If all your sender accounts have hit their daily limit, the campaign resumes aut
 
 ### How often does a segment-based campaign enroll new segment members?
 
-A Sequencer campaign that uses an Audiences segment as its lead source does not enroll new segment members continuously. It enrolls them in the following ways:
-
--   **When you launch or resume the campaign:** Clay runs an enrollment pass right away and enrolls every eligible member currently in the segment.
--   **During the first hour after you launch or resume:** a one-time catch-up run enrolls members who join the segment in that hour, once Audiences next refreshes the segment.
--   **After that first hour:** the campaign runs its enrollment once every 24 hours. New segment members wait until that daily run to be enrolled.
-
-The 24-hour enrollment interval doesn't depend on your plan. There is no campaign setting to change it or to turn on continuous enrollment.
-
-**Pausing and resuming resets the daily run.** The daily enrollment run doesn't happen at a fixed time of day. Pausing a segment-based campaign cancels the scheduled run. Resuming the campaign starts a new enrollment pass right away, and the next daily run is scheduled about 24 hours after that pass. If you pause and resume a campaign often, the daily run keeps moving later.
-
-**Example:** a table adds one new person to your segment every morning at 07:00, and you resume the campaign at 09:40. That morning's person is enrolled at 09:40 by the enrollment pass that runs on resume. The next morning's person joins at 07:00 and is enrolled by the daily run at about 09:40, roughly 2 hours and 40 minutes later.
-
-**To enroll new members soon after they join the segment:** resume the campaign once, shortly after the time your new members usually land in the segment. Then leave the campaign running, without pausing it, so the daily run keeps landing at that time.
+See [when a segment-based sequence enrolls new leads](launch-and-manage-a-campaign.md#when-a-segment-based-sequence-enrolls-new-leads) for the launch, catch-up, and daily enrollment passes.
 
 ### What does "provider_rejected" mean when a lead fails to enroll?
 
@@ -678,14 +666,14 @@ Clay's email sequencer runs on shared Smartlead infrastructure, and Smartlead on
 
 ### Why was my campaign email sent from a different sender account than I expected?
 
-If your emails are going out from an unexpected account, the most likely cause is that the **Assign sender account field to lead** setting has not been configured in the campaign's **Sender accounts** tab. When this field is not set, Clay distributes leads evenly across all configured sender accounts — even if your source table has a column that specifies which sender each lead should use, that column has no effect on the campaign until you explicitly map it here.
+In a table-based campaign, a sender column in the source table only controls routing after you map it in **Sender accounts**. With the mapping unset, or with no value for a lead, the campaign uses its default sender rotation.
 
 **To route each lead to a specific sender:**
 
 1. Open the campaign's **Sender accounts** tab.
 2. Scroll to the bottom and find **Assign sender account field to lead (optional)**.
-3. Click the field and select the column in your source table that contains the sending account's email address for each lead. The values in that column must match one of the sender accounts already configured in the campaign.
-4. Click **Save settings**. Future sends will use each lead's designated sender account. Leads whose column value is blank are distributed evenly across all configured accounts.
+3. Click the field and select the column in your source table that contains the sending account's email address for each lead. Check that each address is a connected sender selected for the campaign.
+4. Click **Save settings**. Check the **Sync lead data to sequence** result for the affected leads before sending.
 
 ### How do I assign each lead to a specific sender or rep in a campaign built from an Audience segment?
 
@@ -707,23 +695,14 @@ Which email address the field should contain depends on the option you choose:
 **Leads without a matching sender:** The **Skip lead if sender is not present in selected email accounts** toggle controls what happens when a lead's field has a value that doesn't match a selected sender account (or a rep with selected inboxes):
 
 -   **On:** the lead is not enrolled in the campaign.
--   **Off:** the lead is assigned a random sender from the campaign's selected accounts.
+-   **Off:** Clay does not skip enrollment for this reason. The unmatched value does not select a specific sender account.
 
-Leads whose sender assignment field is empty use the campaign's default distribution across all selected sender accounts, whether the toggle is on or off. We recommend turning the toggle on and testing a few records before launch, so leads without a matching sender aren't sent from an unexpected inbox.
+An empty sender assignment value does not select a specific inbox. Fill in the sender or rep email for each lead and use the sequence preview to check the results before launch if sender identity matters.
 
 **Example:** Three SDRs each own 3–5 inboxes purchased through Clay. Assign each inbox to its SDR, select all the inboxes in the campaign, choose **Round robin rep assignment to lead**, and pick the segment field that holds each lead's owner email (the SDR's Clay login email). Each SDR's leads are then spread across that SDR's inboxes.
 ### Why was my campaign email sent from a different sender account than I expected?
 
-If your emails are going out from an unexpected account, the most likely cause is that the **Assign sender account field to lead** setting has not been configured in the campaign's **Sender accounts** tab. When this field is not set, Clay distributes leads evenly across all configured sender accounts — even if your source table has a column that specifies which sender each lead should use, that column has no effect on the campaign until you explicitly map it here.
-
-**To route each lead to a specific sender:**
-
-1. Open the campaign's **Sender accounts** tab.
-2. Scroll to the bottom and find **Assign sender account field to lead (optional)**.
-3. Click the field and select the column in your source table that contains the sending account's email address for each lead. The values in that column must match one of the sender accounts already configured in the campaign.
-4. Click **Save settings**. Future sends will use each lead's designated sender account. Leads whose column value is blank are distributed evenly across all configured accounts.
-
-**If the Assign sender account field is already mapped and emails are still going out from an unexpected account**, the assigned sender may have had a connection or authentication problem at the time the email was scheduled. When an assigned sender account has an auth issue, Smartlead may use another active account from the campaign rather than holding the email. Check `Campaigns → Email Accounts` for any account showing an **Auth error** status — the campaign builder also shows a generic **Email auth error** badge when at least one account in the campaign has an authentication failure, but does not identify which specific account is affected. Reconnect any accounts showing **Auth error** to restore correct sender routing for future emails in the sequence.
+After checking the [table-based sender mapping](#why-was-my-campaign-email-sent-from-a-different-sender-account-than-i-expected), look for **Auth error** in `Sequencer → Email accounts`. The campaign's **Email auth error** badge can flag a connection problem without identifying the inbox. Use [Reconnect a disconnected account](connect-your-own-email-accounts.md#reconnecting-a-disconnected-account) for the affected inbox.
 
 ### Why are some leads failing with "Sender email address is not a configured sender account in this campaign"?
 
@@ -732,13 +711,13 @@ This error fires in the `Sync lead data to sequence` column when the **Assign se
 Two common causes:
 
 -   **Wrong column mapped:** The field is mapped to a column that contains your leads' own email addresses (such as a "Personal Email" column) rather than a column that holds one of your configured sender email addresses.
--   **Case mismatch:** The column contains the correct sender address but with different capitalization — for example, `John.Smith@example.com` in your table vs. `john.smith@example.com` as the registered account. Matching is case-sensitive, so even a single capital letter causes this error.
+-   **Sender account unavailable:** The mapped address belongs to a sender that is disconnected or is missing from the campaign's selected accounts.
 
 **To fix it:**
 
 -   **If you do not intend to route specific leads to specific senders:** Remove the field mapping — open the `Sender accounts` tab, scroll to the `Assign sender account field to lead` section, and clear the selection. Leads will then be distributed evenly across all your configured sender accounts. After clearing it, re-run the `Sync lead data to sequence` column for the affected rows to re-enroll them.
 -   **If you are using the wrong column:** Make sure the column you selected contains one of your configured sending account email addresses — not the lead's own email. Add those sender accounts to the campaign first if they are not already there, then re-run the `Sync lead data to sequence` column.
--   **If the issue is a case mismatch:** Add a formula column in your source table — enter `{{Your Sender Email Column}}.toLowerCase()` — and select that column in **Assign sender account field to lead** instead. Re-run the `Sync lead data to sequence` column for the affected rows.
+-   **If the sender is unavailable:** Check the account in `Sequencer → Email accounts`, reconnect it if needed, and confirm it is selected in the campaign before rerunning the affected **Sync lead data to sequence** cells.
 
 ### Can I connect a third-party email provider (such as LiteMail) as a sender account?
 
