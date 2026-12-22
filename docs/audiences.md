@@ -1,20 +1,26 @@
 ---
 title: Audiences
-description: "Clay Audiences is available on Growth and Enterprise plans. Launch workspaces can import via CSV, people/company search, and Clay table sends; connecting a CRM or data warehouse requires Growth or above. Trial workspaces do not have access to Audiences."
+description: "Learn which Clay plans support Audiences, which sources you can connect, and how record limits apply to modern and legacy workspaces."
 last_synced: 2026-12-21T17:42:39.334Z
 ---
 
 # Audiences
 
-**Plan availability:** Growth and Enterprise (including legacy Enterprise) support CRM and data warehouse sources. Launch supports CSV, people and company search, and Clay table sends. Flex supports CSV and people and company search. Free, Trial, and legacy non-Enterprise plans do not have access. See [Audiences record limits](#how-does-the-audiences-record-limit-work-what-counts-toward-it) for caps and which records count.
+**Plan availability:** Audiences is included on all paid plans at no additional charge. You pay only for the Data Credits and Actions you use, according to your plan.
+
+-   Growth, Enterprise, and legacy Pro support CRM and data warehouse syncs.
+-   Launch and Flex support Clay search, CSV uploads, and [Clay table imports](#sending-data-from-clay-table). They do not support CRM or data warehouse syncs. Legacy Starter and Explorer get Launch-level Audiences access.
+-   Free and Trial support Audiences without CRM or data warehouse syncs.
+
+See [workspace record limits](#how-does-the-audiences-record-limit-work-what-counts-toward-it) and [field limits](#is-there-a-limit-on-how-many-fields-i-can-add-in-audiences-can-the-field-limit-be-raised).
 
 Clay Audiences is the unified data layer for your workspace.  It combines your CRM, data warehouse, and third-party enrichments into one persistent profile per contact and account, updated in real time.
 
-Use it to build dynamic segments across millions of records, run automated enrichment and signal workflows at scale, and sync results back to Salesforce without managing dozens of separate tables.
+Use Audiences to build dynamic segments. Workspaces with the required features can also run automated enrichments and signals or sync results back to Salesforce.
 
 Setting up Audiences is four major steps:
 
-1.  **Import your data** — connect Salesforce, HubSpot, Microsoft Dynamics 365, Snowflake, or Google BigQuery and bring your records into Audiences.
+1.  **Import your data** from a source your plan supports, such as a CSV file, Clay search, a CRM, or a data warehouse.
 2.  **Create audiences** — build dynamic segments using filters to target the right contacts and accounts.
 3.  **Enrich and monitor** — run enrichment workflows and signals that write data permanently back to each record.
 4.  **Write back to your CRM** — sync enriched data and segment membership back to Salesforce.
@@ -45,7 +51,7 @@ If Audiences has no data yet, the **All People** or **All Companies** page opens
 
 Salesforce, HubSpot, and Microsoft Dynamics 365 ask you to connect an account before adding individual objects. Source setup controls are available to workspace Admins. See [Roles and permissions](#roles-and-permissions).
 
-You can import data from:
+Your plan determines which sources you can use.
 
 -   A new people or companies search
 -   CSV
@@ -95,7 +101,7 @@ SOQL queries for Audiences must be valid SELECT statements and must include `Id`
 
 **Importing a Salesforce record subset with SOQL**
 
-Available on **Growth and Enterprise plans**. When setting up a Salesforce import in Audiences, each object type offers a **Record selection** step with two options:
+Available on **Growth, Enterprise, and legacy Pro**. When setting up a Salesforce import in Audiences, each object type offers a **Record selection** step with two options:
 
 -   **All records** — imports every record of the selected Salesforce object type.
 -   **Record subset** — uses a custom SOQL query to import only the records that match specific criteria.
@@ -149,7 +155,7 @@ Other Salesforce Task and Event fields — including the Task `Description` fiel
 
 #### Importing a record subset using SOQL
 
-**Available on Enterprise plans.** If you don't need to import your entire Salesforce org — or if privacy, compliance, or data-ownership requirements make an all-or-nothing CRM import a non-starter — you can use a SOQL query to bring only a specific subset of records into Audiences.
+**Available on Growth, Enterprise, and legacy Pro.** Use a SOQL query to import a specific subset of Salesforce records into Audiences.
 
 A record subset import works alongside any standard Salesforce import. You can add multiple named subsets for the same object type, each with its own SOQL query, and they sync independently.
 
@@ -210,8 +216,6 @@ To clean up records marked **Deleted in source**, see [How do I handle deleted o
 **Write-back to HubSpot:** Unlike Salesforce, the HubSpot source in Audiences does not include per-field export rules or a scheduled export toggle — there is no write-back configuration in the HubSpot source settings panel. To push enriched data from Audiences to HubSpot, use a workflow with a HubSpot action — see [How do I write enriched data back to HubSpot from Audiences?](#how-do-i-write-enriched-data-back-to-hubspot-from-audiences) in the FAQs below.
 
 #### Importing a HubSpot list
-
-**Plan availability:** Importing a HubSpot list into Audiences is available on **Growth** and **Enterprise** plans. Other plans can't connect HubSpot or other integrations as an Audiences source.
 
 Instead of importing every record for an object type, you can import a single HubSpot list — the contacts, companies, or deals you've already grouped in HubSpot. Only the members of that HubSpot list are brought into Audiences, and Clay keeps the HubSpot list import up to date with recurring automatic syncs. You can pick any HubSpot list, including static lists and active (dynamic) lists.
 
@@ -370,7 +374,7 @@ Records saved from tables are automatically deduplicated and merged with your ex
 3.  Click `Next`, then map your columns on `Field mapping` — `Clay People` or `Clay Companies` against `Table columns`.
 4.  Click `Import`.
 
-**To add enriched data to existing Audience records:** If you enriched companies or people in a Clay table — for example, adding website traffic, technographic data, or any other enrichment — and want those values to appear on records already in your Audience, use `Create or update Audiences record` (available on Launch, Growth, and Enterprise plans) as an action column in the table instead. In the table, click `Add enrichment` and search for `Create or update Audiences record` — it creates a new record in Audiences if no match is found, or updates the matching record's fields if one is found. See [Using Audiences from a Clay table](#adding-enrichments) below for the full list of table ↔ Audience actions.
+**To add enriched data to existing Audience records:** In your table, click `Add enrichment` and select `Create or update Audiences record`. The action updates a matching record or creates a new one if it finds no match. It is available on Flex, Launch, Growth, Enterprise, and legacy Starter, Explorer, and Pro. See [Using Audiences from a Clay table](#adding-enrichments) for the other table actions.
 
 ### Understanding source import statuses
 
@@ -627,7 +631,7 @@ To keep only the people who came from Source 2 and not Source 1:
 
 The segment now excludes anyone who also appears in Source 1, so it contains only records unique to Source 2.
 
-**Note: Why Audiences filters use text-based matching instead of structured categories.** If you are accustomed to filtering by Industry in Find Companies — which offers a dropdown of structured industry categories and subindustries to select from — the text-based filter in Audiences segments may feel limited. The two tools serve different purposes: Find Companies is built for prospecting discovery and uses a curated taxonomy of industry categories; Audiences segment filters are designed to quickly filter over data you have already imported (from your CRM, data warehouse, or saved searches) and must scale to millions of records, so they use text-based operators (`contains`, `does not contain`, `equals`, `starts with`) rather than enumerated category pickers. To build a company list using structured industry categories, use Find Companies first, then [save those results to your Audiences](#importing-from-people-and-companies-search). You can then use Audiences segment filters for ongoing segmentation based on CRM fields, enrichment data, and signals.
+**Note: Why Audiences filters use text-based matching instead of structured categories.** If you are accustomed to filtering by Industry in Find Companies — which offers a dropdown of structured industry categories and subindustries to select from — the text-based filter in Audiences segments may feel limited. The two tools serve different purposes: Find Companies is built for prospecting discovery and uses a curated taxonomy of industry categories; Audiences segment filters are designed to quickly filter over data you have already imported (from your CRM, data warehouse, or saved searches) and use text-based operators (`contains`, `does not contain`, `equals`, `starts with`) rather than enumerated category pickers. To build a company list using structured industry categories, use Find Companies first, then [save those results to your Audiences](#importing-from-people-and-companies-search). You can then use Audiences segment filters for ongoing segmentation based on CRM fields, enrichment data, and signals.
 
 ## Finding people from a Companies Audience
 
@@ -928,7 +932,7 @@ There is no single button to make an entire workflow "not live." To stop a workf
 -   `Send to workflow` — connects the segment to a new or existing workflow. See [Connecting a workflow to a segment](#connecting-a-workflow-to-a-segment).
 -   `Add to workbook` — sends the segment to a Clay table. This option isn't available in every workspace.
 -   `Sync to ad platforms` — syncs the segment to an ad platform, described below.
--   `Export to email sequence` — People segments only. Creates a new campaign in Sequencer, Clay's cold email tool, with the segment as its leads, and opens the campaign. Available on Launch, Growth, and Enterprise plans.
+-   `Export to email sequence` — People segments only. Creates and opens a new campaign in Sequencer with the segment as its leads. See [plans that support segment-based sequences](sequencer-faqs-and-best-practices.md#which-plans-include-segment-based-sequences).
 
 When you have a segment ready, you can sync it to an ad platform to run account-based advertising across your highest-fit contacts and companies.
 
@@ -987,7 +991,7 @@ When setting up an Audiences → Ads sync, the **Map** step includes an Enhanced
 | **Standard** | 1 credit/row | 2 credits/row | Professional network ≤ 80%, Meta ≤ 50% |
 | **None** | 0 credits | 0 credits | Professional network < 60%, Meta < 30% |
 
-Modern plans include Launch, Growth, and post-2026-pricing-change Enterprise. Legacy Enterprise (EnterpriseApril2023) plans are charged the legacy rates above.
+Use the rates for your workspace's pricing model. See [Legacy plans](legacy-plans.md#pricing-mechanics-comparison) for how the pricing models differ.
 
 With **Premium** or **Standard**, Clay queries its provider network to find and hash personal emails for each contact automatically. With **None**, you manually map up to three existing hashed email columns from your Audience under **Include emails**.
 
@@ -1071,8 +1075,8 @@ The simplest framing: Tables are how you _work on_ data. Audiences is where your
 | Best for | One-off, one-time workflows | "Always-on" workflows that keep running |
 | Role | How you work on data | Where your data lives |
 | Scope | A specific working set you build and run | A slice across your entire dataset |
-| Connections | Built per workflow | Continuously synced to your CRM, warehouse, and other sources |
-| Scale | Up to 50,000 rows | Millions of records |
+| Connections | Built per workflow | CRM and warehouse syncs on supported plans |
+| Scale | Up to 50,000 rows | [Workspace limit varies by plan](#how-does-the-audiences-record-limit-work-what-counts-toward-it) |
 
 **Start with Audiences when:**
 
@@ -1182,14 +1186,14 @@ You can populate a People or Companies Audience field directly from that field i
 
 ### Is there a limit on how many fields I can add in Audiences? Can the field limit be raised?
 
-Yes. Audiences limits how many fields each workspace can have. The Audiences field limit is counted separately for Companies and People, and within each record type it's counted separately for each field data type:
+People and Companies each have independent budgets for four field types.
 
 -   Text, email, and URL fields
 -   Number fields
 -   Date fields
 -   Checkbox (Boolean) fields
 
-The default Audiences field limit is **70 fields per data type** for each record type on non-Enterprise plans, and **135 fields per data type** on Enterprise plans. For example, on a non-Enterprise plan, Companies can have up to 70 text, email, and URL fields, plus up to 70 number fields, 70 date fields, and 70 checkbox fields. People has its own separate limits of the same size. Fields you map from a Salesforce, HubSpot, or data warehouse import count toward the same limits as custom fields you create in **Data Hub**.
+The default is about **70 fields per type** on non-Enterprise plans and **135 per type** on Enterprise. Fields mapped from a CRM or data warehouse import share these budgets with custom fields created in **Data Hub**.
 
 Reaching the field limit for one data type doesn't stop you from adding fields of other types. When you hit a limit, Clay shows a message like: "You've reached the 70-field limit for text, email, and URL fields on companies in Audiences. You can still add fields of other types."
 
@@ -1284,7 +1288,7 @@ The formula field then becomes available as a filter in your Companies audiences
 
 ### What happens when I edit the SOQL query on an existing Salesforce record subset import?
 
-This applies to Salesforce **Record subset** (SOQL) imports in Audiences, available on Growth and Enterprise plans.
+This applies to Salesforce **Record subset** (SOQL) imports in Audiences on Growth, Enterprise, and legacy Pro.
 
 When you change the SOQL query on a record subset import that's already set up with field mappings and save, Clay shows a **Confirm your changes** dialog. Clicking **Confirm** does the following:
 
@@ -1300,7 +1304,7 @@ When you change the SOQL query on a record subset import that's already set up w
 
 ### How do I add a field to a Salesforce record subset import without resetting my field mappings?
 
-This applies to Salesforce **Record subset** (SOQL) imports in Audiences, available on Growth and Enterprise plans.
+This applies to Salesforce **Record subset** (SOQL) imports in Audiences on Growth, Enterprise, and legacy Pro.
 
 You can't add a field to the SOQL query of an existing record subset import without resetting it. **Edit SOQL** replaces the import and deletes its field mappings. To bring in one more Salesforce field and keep your current record subset import, its field mappings, and the segments built on it unchanged, add a second record subset for the same object that selects only the new field. Audiences supports multiple record subsets per Salesforce object. One example is the Account owner's role, `Owner.UserRole.Name`.
 
@@ -1980,9 +1984,7 @@ Test on a small set of records and confirm the results in HubSpot before publish
 
 ### My HubSpot has more records than my plan limit — how do I limit what gets imported into Audiences?
 
-Import a HubSpot list instead of all records. When you set up a HubSpot import in Audiences, choose **HubSpot list** instead of **All records** under record selection and pick the list that holds the contacts, companies, or deals you want. Only that HubSpot list's members are imported into Audiences. See [Importing a HubSpot list](#importing-a-hubspot-list) for setup steps.
-
-Choosing **All records** pulls every record for that object type. Filtering in Audiences after an **All records** import won't reduce your record count against the plan limit (250,000 for Growth) — the records have already been imported.
+[Import a HubSpot list](#importing-a-hubspot-list) to limit which records sync. Filtering a segment after an **All records** import leaves the workspace's record count unchanged.
 
 **Alternative — import through a Clay table:** if you also want to transform or format fields before they reach Audiences:
 
@@ -2187,7 +2189,7 @@ This gives you company context directly alongside each person in the table witho
 
 ### Why aren't my people linked to companies when my Salesforce org uses Person Accounts?
 
-This applies to Salesforce Contacts imports in Audiences, available on Growth and Enterprise plans.
+This applies to Salesforce Contacts imports in Audiences on Growth, Enterprise, and legacy Pro.
 
 Clay links each Salesforce Contact in your People audience to a Company record using only the Contact's standard `AccountId` field: the person is linked to the Company record imported from the Salesforce Account with that ID. If your Salesforce org uses Person Accounts, a Contact's `AccountId` points to that person's own Person Account, not to the business account you imported into your Companies audience. Clay doesn't link the person to the business account's Company record, so the **Company** column on that People record stays blank.
 
@@ -2269,7 +2271,7 @@ Two more things to know about **`doesn't contain`** in Audiences segment filters
 
 ### Can I create a segment from a Salesforce Campaign ID (Salesforce campaign members)?
 
-Yes, with a Salesforce **Record subset** (SOQL) import. Record subset imports are available on Growth plans and above. Audiences doesn't import Salesforce Campaigns or Campaign Members as their own records, so a People segment has no built-in filter for a Salesforce Campaign ID or campaign membership. Instead, import the contacts (and leads) that belong to the campaign as a named record subset, then filter your segment on that import.
+Yes, with a [Salesforce record subset import](#importing-a-record-subset-using-soql). Audiences doesn't import Salesforce Campaigns or Campaign Members as their own records, so a People segment has no built-in filter for a Salesforce Campaign ID or campaign membership. Import the contacts and leads that belong to the campaign as a named record subset, then filter your segment on that import.
 
 **Query from Contact or Lead, not from CampaignMember.** A record subset query must select from the object type you chose for the import: Contact, Lead, Account, or Opportunity. A query such as `SELECT ContactId FROM CampaignMember WHERE CampaignId = '701...'` is rejected, and a Contact import shows **"The query must select from Contact."** Filter on campaign membership with a sub-select in the `WHERE` clause instead.
 
@@ -2528,30 +2530,18 @@ This often looks like the upsert only works for some new people and fails for ot
 
 ### How does the Audiences record limit work? What counts toward it?
 
-The Audiences record limit is a cap on the number of records your workspace imports into Audiences from CRM and data warehouse sources. Growth plans cap at 250,000 CRM/DWH records; Enterprise plans cap at 25,000,000.
+**Growth and Enterprise.** Growth can sync up to **250,000 records per workspace**, with a daily refresh. Enterprise can sync up to **25,000,000 records per workspace**, with a default incremental refresh every 15 minutes. Some sources use a different interval. Only records from actively syncing CRM and data warehouse sources count.
 
-The Audiences record limit is a running total of the records currently imported, not a monthly or yearly allowance. It does not reset at the start of a billing period.
+-   **CRM:** Accounts or companies, contacts, and leads synced from Salesforce, HubSpot, or Microsoft Dynamics 365. Activities, opportunities, and other objects do not count.
+-   **Data warehouse:** Account and contact records synced from Snowflake, BigQuery, Databricks, or Redshift.
 
-Records that count toward the Audiences record limit:
+Segment membership does not affect the count. A record synced from more than one source counts once for each source. CSV uploads, Clay people and company search results, and records sent from a Clay table (for example, with `Upsert Audiences Record`) do not count toward these limits.
 
--   Records imported from a CRM: Salesforce Accounts, Contacts, and Leads; HubSpot Companies and Contacts
--   Account and Contact records imported from a data warehouse (Snowflake, Google BigQuery, Databricks, or Amazon Redshift)
+**Legacy Starter, Explorer, and Pro.** Each workspace includes an allowance of **15,000 Audiences records** across all sources. Archived records do not count.
 
-Records that do **not** count toward the Audiences record limit:
+**Free, Trial, and Flex.** People and company records from all sources count toward the **1,000,000-record workspace limit**. Archived records do not count.
 
--   Records added by CSV upload
--   Records added from Clay People or Company search
--   Records sent from a Clay table (including `Upsert Audiences Record`)
--   Segment memberships (a record in 10 different segments still counts as one record)
--   [Salesforce Activities and Opportunities](#do-activities-or-opportunities-count-toward-my-plans-record-limit)
-
-**Flex plan:** Flex workspaces can hold up to **1,000,000** people and company records across all sources. Archived records do not count. Imports that would exceed the cap are blocked with a prompt to delete records or upgrade.
-
-**Launch plan:** Launch workspaces have no Audiences record limit. Launch doesn't include CRM or data warehouse sources, and records added by CSV upload, Clay search, or Clay table sends are not capped.
-
-**When your workspace reaches the Audiences record limit:** Clay blocks the CRM or data warehouse import instead of skipping records, and shows: `This import would exceed your plan's Audience record limit. Disable sync or narrow the query/source to import fewer records.` To import fewer records, narrow the source's query or object selection, or disable a sync you no longer need. To raise the limit, upgrade your plan.
-
-Growth plans have a hard cap — there is no add-on to increase the limit without upgrading to Enterprise.
+**Launch.** Launch has no Audiences record limit.
 
 ### Can I add a "notes" or "memo" field to an Audience record?
 

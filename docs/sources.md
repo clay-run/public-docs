@@ -378,7 +378,7 @@ For standard source imports (CSV, CRM, list builders), Clay stops importing sile
 
 -   Split your data using filters or date ranges into multiple tables
 -   Create a new import source — for Salesforce, HubSpot, Snowflake, and other CRM/database sources that have hit the limit, adding a new source definition starts at a fresh 0/50,000 record count (see [FAQ below](#my-salesforce-hubspot-snowflake-or-crm-import-is-returning-0-new-records))
--   Use [Audiences](audiences.md) for large Salesforce, HubSpot, or other CRM imports that regularly exceed 50,000 records — Audiences are not subject to the per-source 50,000 record cap and scale to millions of records
+-   For larger Salesforce, HubSpot, or other CRM imports, check whether your plan supports Audiences syncs and review your [Audiences workspace limit](audiences.md#how-does-the-audiences-record-limit-work-what-counts-toward-it).
 -   Use [auto-delete](https://university.clay.com/docs/table-management-settings#auto-delete-passthrough-tables) (Enterprise plan) for unlimited rows with compatible source types (webhooks, send table data, signals)
 -   Use [Workflows](https://university.clay.com/docs/workflows) to process large datasets
 
@@ -402,8 +402,6 @@ Auto-delete can make space in the table while the CRM or database source keeps i
 2.  **Add a new import source.** If the old source column has a **+** button, use it to add a fresh source to that column. A new source starts with its own count. Narrow the query or date range to avoid importing records the old source already brought in, since records re-imported by the new source can count toward its limit. [Auto-dedupe](table-management-settings.md#auto-dedupe) can help manage duplicate rows in the table.
 
 Check the new source's record count to monitor its import limit. [Table alerts](table-alerts.md) can warn you as the table fills up. Their default threshold is 45,000 table rows.
-
-For large ongoing Salesforce, HubSpot, Snowflake, or other CRM/database imports that regularly approach or exceed 50,000 records, consider [Audiences](audiences.md) instead of a standard table. Audiences scale to millions of records without the per-source limit.
 
 ### Why is Edit inputs disabled for my source?
 

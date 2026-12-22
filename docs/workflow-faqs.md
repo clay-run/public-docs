@@ -20,15 +20,9 @@ A workflow's `Access permissions` section in workflow settings can also set `Edi
 
 `Integrations` in workflow settings is visible to everyone, but only workspace admins and editors can change what a workflow exposes there.
 
-Access to Workflows itself is separate from your role, and every plan includes it. If `Workflows` isn't in your left sidebar under `Orchestration` at all, your Growth Strategist or Clay support can help.
-
 ### Which plans include Workflows?
 
-Workflows is available on every plan, including free and trial plans, where each workflow can run up to 100 times in total. On the modern Enterprise, Growth, Launch, and Flex plans it's available indefinitely (the Flex plan is rolling out gradually, so it may not be available to your workspace yet), and legacy Enterprise customers keep it indefinitely as well — the run allowance below applies only to the legacy self-serve plans.
-
-What varies by plan is which trigger sources you can use. `Webhook` and `Segment` need a paid plan, but they stay visible with an upgrade badge on their card rather than being hidden.
-
-Starter, Explorer, and Pro include Workflows up to 15,000 runs per workspace, counted all-time rather than monthly. See [Modern features on legacy plans](https://university.clay.com/docs/legacy-plans#modern-features-on-legacy-plans) for the separate Audiences allowance. Your Growth Strategist or Clay support can tell you where your workspace stands.
+Workflows is available on every plan. Free and Trial plans include **100 total runs per workflow**. Legacy Starter, Explorer, and Pro include an allowance of **15,000 all-time runs per workspace** across all workflows. See [How workflow run limits work](workflows.md#how-workflow-run-limits-work).
 
 ### When should I use a workflow instead of a table or Bulk Enrich?
 

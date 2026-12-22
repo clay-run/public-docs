@@ -49,7 +49,7 @@ Clay Audiences doesn't have an "add to table" or "send to table" action on a Peo
 
 If you run the search outside an existing table, the save menu offers `Save to new table` (when you're in a workbook) or `Save to new workbook and table` instead.
 
-**Note:** A Clay table holds up to 50,000 rows, while Audiences holds millions of records. For large or ongoing lists, keep the people in Audiences and use **Send** → **Send to workflow** to run your steps on them — see [Connecting a workflow to a segment](audiences.md#connecting-a-workflow-to-a-segment).
+**Note:** A Clay table holds up to 50,000 rows. If you save a large or ongoing list to Audiences, check your [plan's record limit](audiences.md#how-does-the-audiences-record-limit-work-what-counts-toward-it). Use **Send** → **Send to workflow** to [run a workflow on a segment](audiences.md#connecting-a-workflow-to-a-segment).
 
 ### Who can see my saved searches?
 

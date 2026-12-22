@@ -86,7 +86,7 @@ For domain strategy, monitoring, and what to do when a domain's reputation slips
 
 ## Costs, plans, and limits
 
-Segment-based sequences are available on Launch, Growth, Enterprise, and Flex plans; buying email accounts in Clay needs Growth or Enterprise. Each lead enrolled in a sequence costs 1 action credit, plus variable data credits for any AI snippets in your copy — the sequence editor shows an estimate before you launch.
+Segment-based sequences are available on Flex, Launch, Growth, Enterprise, and legacy Starter, Explorer, and Pro. Each lead enrolled in a sequence costs 1 action credit, plus variable data credits for any AI snippets in your copy — the sequence editor shows an estimate before you launch.
 
 The hard limits, in one place:
 
