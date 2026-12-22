@@ -191,7 +191,7 @@ If your webhook isn't creating rows — even on a brand-new webhook that has nev
    -H "Content-Type: application/vnd.api+json"
    ```
 
-2. **Incorrect URL** — Confirm you copied the full webhook endpoint URL from the **Monitor webhook** section in your table source settings (not a partial URL or the cURL command itself).
+2. **Incorrect URL** — If the response reports **Invalid webhook URL**, see the [404 response guidance](#what-http-responses-does-a-monitor-webhook-return).
 
 3. **Missing or wrong authentication token** — If the webhook source requires a token, Clay returns `401 Unauthorized` when the request omits the `x-clay-webhook-auth` header or sends the wrong token. To replace a lost token, use **Refresh auth token** in the webhook source settings and update the sending system.
 
@@ -216,6 +216,7 @@ If a row appears for the simple test but not for your real payload, the issue is
 | `400 Bad Request` | The body is invalid or a request header value is invalid. | Send valid JSON with a supported `Content-Type` and check any idempotency key you included. |
 | `401 Unauthorized` | The source requires a token and the request is missing it or uses the wrong one. | Check the `x-clay-webhook-auth` header. |
 | `403 Forbidden` | If the message is `Record limit reached for webhook`, the source is full. | Restore capacity before resending. See [Limits](#limits). |
+| `404 Not Found` | Clay could not find a webhook source matching the URL. | Copy the full URL from the intended table’s **Monitor webhook** source settings and update the sender. If you duplicated the table, check [which webhook URL to use](#what-happens-to-my-webhook-url-if-i-duplicate-a-table). |
 | `413 Payload Too Large` | The request exceeds the HTTP body size limit. | Reduce the payload size before resending. |
 | `429 Too Many Requests` | The webhook throughput budget is exhausted. | Wait at least as long as `Retry-After` indicates, then retry that delivery with exponential backoff. Pace traffic across senders that share the workspace limit. |
 | `500 Internal Server Error` | A server failed while handling the delivery. | Check the failed request’s destination and see [Troubleshooting webhook failures](#troubleshooting-webhook-failures-500-and-525) before resending. |

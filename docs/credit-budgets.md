@@ -26,6 +26,8 @@ A **budget** is a named credit pool with:
 
 Credit budgets cap Data Credits only. Actions do not count against the balance. When a workbook or other resource is assigned to a budget, Data Credits spent by that resource count against the budget's balance. When a budget runs out of credits, credit-consuming runs that draw from it are blocked. Workbooks and workflows remain editable. To run the blocked work again, wait for a scheduled reset if configured, ask an admin to raise the limit or reset usage, or reassign the resource to a budget with available credits if you have access. Rerun blocked enrichments once credits are available.
 
+When a run shows **Budget credit limit reached**, check the budget assigned to the resource that started the run. You can see spend by resource on the [Budgets page](#tracking-spend-by-resource-on-the-budgets-page). The message refers to that spending pool. The workspace can still have Data Credits available.
+
 **Function calls and budget attribution:** When a workbook assigned to a budget calls a Function, the credits consumed by that Function run count against the **calling workbook's budget** — not against the Function itself or the Function creator's workbook. For example, if a marketing team's workbook calls a Function built by RevOps, those credits count against the marketing workbook's budget. This means that assigning a user's workbook to a budget automatically captures all spend from that workbook, including any Function calls it makes. If a Function calls another Function, both runs still draw from the originating workbook's budget.
 
 ## Creating a budget
@@ -39,6 +41,10 @@ Credit budgets cap Data Credits only. Actions do not count against the balance. 
 5.  Optionally, add specific **users** or **user groups** who should have access.
 6.  If **Reset frequency** is available in your workspace, choose when the budget resets. The default is **Never**.
 7.  Click **Create budget**.
+
+### A budget with this name already exists
+
+If the **Name** field says a budget with that name already exists, choose a different name in this workspace. If the existing budget is the one you meant to change, open it from **Settings → Budgets** and edit it there.
 
 ## Assigning resources to a budget
 
