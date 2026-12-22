@@ -168,13 +168,17 @@ Each Clay table enforces two independent column limits — one for the total num
 -   Note: Enterprise Plans may have custom column limits. Each limit (total and enrichment) is set independently — a custom total column limit does not automatically raise the enrichment column limit.
 -   Columns that [Send table data](send-table-data.md) creates through **Auto-extract new columns** count toward the total column limit. The limit is checked against all the new columns one Send table data column needs to create at once: if they would put the table over its column limit, none of them are created. See [Send table data troubleshooting](send-table-data.md#best-practices--troubleshooting).
 
+### “This table has reached its column limit”
+
+The table has reached its total column limit. Check the total in the **Columns** toolbar button, including hidden columns. Delete unneeded columns or split the work across tables. Hiding a column keeps it in the total.
+
 ### "Cannot create new computable field due to table size limit"
 
 If you see the error **"Table cannot create new computable field due to table size limit"** — whether you're adding a new enrichment column, connecting a new data source, or saving a workflow as a Function ("Replace columns with function") — your table has reached its enrichment column limit (40 by default). Despite the phrase "table size," this error is about column count — not row count or data volume. It can appear even on a table that has very few or no rows.
 
 The error message includes the ID of the affected table. If that table ID does not match the table you are currently editing, the enrichment limit has been reached on a different table in your workbook — for example, a company table or reference table that your current table reads from via a Lookup Rows or Company Lookup action. Open your workbook, navigate to the table shown in the error message, and resolve the enrichment column count there (delete or consolidate columns on that table, not the one you started from). If you cannot identify the table by its ID, contact support and share the table ID from the error message.
 
-If your table has a higher enrichment limit and you hit that cap, the in-product error instead reads **"This table has reached the [N] enrichment columns limit"** — where [N] is your table's current limit. The cause and resolutions are identical.
+You may also see **“You have reached the limit for enrichment columns in this table”** or **“This table has reached the [N] enrichment columns limit”**, where [N] is your table’s current limit. These messages refer to the enrichment cap. Removing a plain input column can free total capacity, while removing an eligible enrichment or source column frees room under the enrichment cap.
 
 Enrichment (action) columns include columns that run integrations, waterfalls, AI enrichments, lookups, or other data actions. Source columns also take up slots under this limit. A custom total column limit leaves the enrichment limit unchanged.
 
@@ -270,6 +274,10 @@ To get separate street address, city, state, country, and zip code columns from 
 6.  Click any result cell in the Use AI column to open the **Cell details** panel. For each field, hover over it, click `Add to column`, and click `Create column`.
 
 Each address part, such as city or zip code, now appears in its own column and fills in for every row the Use AI column has run on. See [Use AI](use-ai-integration-overview.md) for more on prompts, models, and output fields.
+
+### “Cannot duplicate this column type”
+
+Clay could not copy the selected column’s configuration as an enrichment. To reuse an enrichment, start from its original action column. To reuse a source or a plain input column’s setup, add the appropriate source or column directly. If the error is **“Source column not found”**, refresh the table and check that the column you selected still exists.
 
 ### Duplicate an enrichment with child output columns
 

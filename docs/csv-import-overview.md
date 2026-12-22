@@ -136,11 +136,23 @@ Fields can end up in the wrong columns when:
 
 To confirm which separator your file uses, open it in a plain text editor. Once you've identified it, check that no data values contain that same character without surrounding double quotes.
 
-**If your upload is blocked because the file is too large:**
+### File upload and parsing errors
 
-For a standard table import, the CSV can have up to your workspace’s [total column limit](table-columns-overview.md#column-limits). Remove extra columns before uploading. The number of rows you can import depends on your [table capacity and workspace row limit](plans-and-billing.md#table-row-limits).
+| Message | What to check |
+| --- | --- |
+| **This file is too large** | The upload exceeds the file size limit of 1,073,741,824 bytes (1 GiB). Export a smaller file or split it into multiple CSVs. Each import still has to fit within the table and workspace limits below. |
+| **This file is not a CSV** | Export the data as a `.csv` file from your spreadsheet or CRM. Renaming a file from another format leaves its contents unchanged. |
+| **This file is empty**, **No rows to insert**, or **There appears to be no data in this CSV. Please upload another file.** | Open the file and check that it contains at least one data row. If you selected the header option, the header itself does not count as a data row. |
+| **This file could not be parsed** | Read the detail beneath the message, then check the encoding and separator. Exporting again as UTF-8 CSV can fix files with unsupported encoding. |
+| **We couldn’t upload this file** | Check your connection and retry the upload. If it keeps failing, try another CSV to see whether the issue affects one file or all uploads. |
 
-When the import dialog offers **Import First N Rows**, you can import that many rows and split the rest into another table if your workspace has room. If your workspace has reached its row limit, free up capacity before importing again. For larger datasets processed outside a standard table, see [Bulk enrichment](bulk-enrichment.md).
+**If you see “Column limit exceeded” or “The number of columns in the file exceeds the limit for this workspace”:**
+
+For a standard table import, the CSV can have up to your workspace’s [total column limit](table-columns-overview.md#column-limits). Remove extra columns before uploading.
+
+**If you see “The number of rows in the file exceeds the limit for this workspace”:**
+
+The upload exceeds the row capacity available for the import. Check the [table and workspace row limits](plans-and-billing.md#table-row-limits). If the wizard offers **Import First N Rows**, import the portion that fits. Free workspace capacity before importing more if the workspace is full. For larger datasets processed outside a standard table, see [Bulk enrichment](bulk-enrichment.md).
 
 **If you see “Not all selected columns assigned”:**
 
@@ -158,9 +170,11 @@ Clay requires **UTF-8 encoded** CSV files. Files saved with other encodings (suc
 
 Make sure your CSV file name is short. Long file names can interfere with the upload process. Rename the file to a brief descriptive name and try again.
 
-**If the CSV import dialog shows "Row limit exceeded.":**
+**If the CSV import dialog shows “Table limit exceeded” or “Row limit exceeded.”:**
 
-This error means the destination table has already reached its per-plan row capacity — there are no remaining rows available to add. It appears when importing into a table that is already at its row ceiling, not when the CSV file itself is larger than the plan limit (a CSV larger than the table's remaining space shows an **"Import First N Rows"** button instead).
+**Table limit exceeded** means the file would put the destination above its row limit. Import the portion that fits if Clay offers **Import First N Rows**, or choose another destination with room.
+
+**Row limit exceeded.** means there are no rows available for the import under the table or workspace limit.
 
 See [Table row limits](plans-and-billing.md#table-row-limits) for the defaults by plan.
 

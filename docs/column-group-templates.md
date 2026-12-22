@@ -47,3 +47,5 @@ Once grouped, click the arrow on the group header to collapse or expand the colu
 To add a new column to an existing group, open the dropdown menu for any column already inside the group and choose **Insert right** or **Insert left**. The new column is added to the same group, adjacent to the column you selected. If the group is collapsed when you insert, the new column is placed outside the group instead.
 
 To save a group of columns so you can reuse it in other tables, save it as a [function](functions.md#creating-a-function).
+
+If Clay says **“[Column name] is a source column and cannot be grouped”**, leave that source column outside the group and select supported columns, such as enrichment and formula columns, for the group. The source can still supply inputs to the grouped columns.

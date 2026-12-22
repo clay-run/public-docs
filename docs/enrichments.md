@@ -121,6 +121,7 @@ The request limit and duration together must average at least 1 request per seco
 The Save button stays disabled until all required configuration is in place. The most common causes:
 
 -   **Required input fields are not yet mapped.** Each enrichment has at least one required input field — for example, a company domain enrichment requires a company name input. If a required field hasn't been mapped to a column in your table, the Save button remains disabled. Look for any empty input fields in the enrichment panel and map each one to a column using the column picker (type `/` to open it).
+-   **“Your plan doesn’t include this integration.”** The selected integration is unavailable on your current plan. Check [Plans & billing](plans-and-billing.md) for access, or ask a workspace admin to confirm which plan the table’s workspace uses.
 -   **Enrichment column limit reached.** If your table has hit its enrichment column limit, the Save button is disabled for both new and existing enrichment columns. See [Column limits](table-columns-overview.md#column-limits) for how to check your count and free up space.
 -   **Integration account not connected.** Some enrichments require an API key or account connection before you can save. Click **+ Add account** in the enrichment panel if no account is connected yet.
 

@@ -427,6 +427,15 @@ After enabling table-level auto-run, column-level settings take effect: columns 
 
 For the full auto-run decision tree and advanced options (conditional runs, "Keep existing results"), see [Auto-run](auto-run.md).
 
+## Troubleshooting: “The integration failed to run” or “Error running integration”
+
+These are general messages in the cell details panel. Use the detail beneath the title to identify the cause. For **Invalid input**, inspect the named field and compare the value with what the action expects, such as a domain or a supported URL. For **Missing input**, check [Some inputs missing](#troubleshooting-cells-showing-some-inputs-missing). If the cell reports a credit or Action limit, use the [Credit and Action error guide](credit-usage.md#credit-and-action-errors).
+
+-   **Empty response** means the action did not return usable output. Check the connected provider’s response for the affected input and verify any configured response paths. See [Credit refunds](credit-refunds.md#run-outcomes-that-refund) before assuming the run was refunded.
+-   **The result of this run exceeded the cell size limit** means Clay could not store the result in the cell. Reduce the result size before retrying. For HTTP API, return the [field paths you need](http-api-integration-overview.md#step-6-field-paths-to-return). For other actions, use a provider-supported filter or smaller result limit where available.
+-   **Terms and conditions not accepted** means the integration requires your workspace to accept terms before the action can run. Choose **Accept terms in settings**, or ask a workspace admin to review the requirement.
+-   **Action disabled** means the action is disabled for your workspace. Ask an admin to review [workspace enrichment controls](workspace-administration-documentation.md#disable-an-enrichment-provider-or-action) before retrying.
+
 ## Troubleshooting: diagnosing column errors with Troubleshoot with AI
 
 When a cell shows a 🔴 Failed status, clicking the cell opens the **Cell Details** panel, which displays the specific error message for that row. Reading the error message is the fastest way to understand what went wrong — for example, a missing required input, an invalid configuration, or an upstream column that hasn't run yet.

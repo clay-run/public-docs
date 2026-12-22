@@ -242,6 +242,25 @@ When you import data to existing tables (via Copy Paste from URLs, adding a sour
 
 This prevents unexpected credit usage when you add new data to tables with existing enrichment workflows.
 
+## Credit and Action errors
+
+Use the full message in the cell or run details to identify which balance or limit was reached.
+
+| Message | What to do |
+| --- | --- |
+| **Not enough Clay credits 😢** | Check the workspace’s Data Credit balance. Once credits are available, [rerun affected cells](actions-data-credits.md#what-happens-to-my-table-if-i-run-out-of-data-credits-in-the-middle-of-a-run). |
+| **Not enough API credits 😢** | The external provider account connected with your own API key has insufficient provider credits. Check billing with that provider. If you have a different authorized connection with available credits, select it in the action and test one row. |
+| **This integration couldn’t complete the request. Contact Clay support.** or **Error! Please contact Clay support** | The Clay-managed connection could not complete the request. Contact Clay Support with the integration name, time, and affected cell or run. |
+| **Action execution limit reached** | Check your Actions allowance and renewal date in **Settings → Plan & billing**. A workspace admin can [change the Action tier](actions-data-credits.md#what-happens-if-i-run-out-of-actions-but-not-data-credits), or you can retry after the allowance renews. A Data Credit top-up does not add Actions. |
+| **Workflow credit limit reached** or **The workflow paying for this run has reached its credit limit** | Ask a workspace admin to review **Workflow settings → Credit limit** for the workflow paying for the run. See [Workflow credit limits](actions-data-credits.md#workflow-credit-limits). |
+| **Workbook credit limit reached** or **Oh no! It looks like your workbook has reached its credit limit** | Review the [workbook’s Data Credit spend limit](credit-spend-limits-faq.md#what-happens-when-limits-are-reached). Users without access can ask a workspace admin to change it. |
+| **Budget credit limit reached**, **Your budget has hit its credit limit**, or **The budget paying for this run has hit its credit limit** | Check the budget assigned to the resource that started the run. See [How credit budgets work](credit-budgets.md#how-credit-budgets-work) for reset, limit, and reassignment options. |
+| **Audience bulk enrichment table credit limit reached** or **Oh no! It looks like your table has reached its credit limit** | If the run started from an Audiences bulk enrichment table, an admin can review that table’s cap using **Manage credit limit** in the failed cell. |
+| **Monthly user credit limit reached** | Ask a workspace admin to check the initiating user’s [monthly limit in Agent users](mcp-settings.md#setting-credit-limits). |
+| **Platform credit limit reached** | This can appear on older runs that used a previous platform credit limit. If you see it on a new run, contact Clay Support with the run link and timestamp. |
+
+A **Plan limit reached** error can also refer to a feature allowance, such as the number of Classify runs. Read the details for the limit that was reached. See [Classify usage limits](workflows.md#classify).
+
 ## Troubleshooting unexpected credit usage
 
 ### Enrichments ran on all rows when setting up a new table
