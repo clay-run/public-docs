@@ -39,20 +39,18 @@ Because every lead in a segment-based sequence is an Audiences record, sequence 
 | Scale | Bounded by the size of the source table | Up to 500,000 leads per sequence |
 | Activity tracking | Not available | Every event written back to the person and company in Audiences |
 | Lead-level detail | The Leads tab | The Activity tab |
-| Plans | Launch, Growth, Enterprise, legacy Explorer and Pro | Launch, Growth, Enterprise, and Flex |
-| Development | New development goes into segment-based sequences | Where new features ship |
 
-On the `Sequencer` page, table-based sequences are labeled `Table` and segment-based sequences are labeled `People`.
+On the `Sequencer` page, table-based sequences are labeled `Table` and segment-based sequences are labeled `People`. See [plan availability](#which-plans-include-segment-based-sequences) for both types.
 
 ### What happens to my existing table-based sequences?
 
-They keep running on Launch, Growth, and Enterprise plans, and on legacy Explorer and Pro plans. On a plan that doesn't include table-based sequences, existing sequences stop sending and editing is turned off. Your leads, messages, and sequence history stay where they are. Table-based sequences stay supported, and new development is going into segment-based sequences.
+Existing table-based sequences keep running on [plans that support them](#which-plans-include-segment-based-sequences). On other plans, sending and editing stop. Your leads, messages, and sequence history stay available.
 
-If you're starting something new, build it as a segment-based sequence. [Table-based campaigns](https://university.clay.com/docs/email-sequencer) covers the table-based flow.
+Use segment-based sequences for new campaigns to get the latest features. See [Table-based campaigns](https://university.clay.com/docs/email-sequencer) for the table-based flow.
 
 ### Which plans include segment-based sequences?
 
-Launch, Growth, Enterprise, and Flex. Table-based sequences stay available on Launch, Growth, and Enterprise plans, and on legacy Explorer and Pro plans. Table-based sequences aren't available on the Flex plan, so Flex workspaces send with segment-based sequences only.
+Segment-based sequences are available on Flex, Launch, Growth, Enterprise, and legacy Starter, Explorer, and Pro. Table-based sequences are available on Launch, Growth, Enterprise, and legacy Explorer and Pro.
 
 Buying email accounts in Clay is a step up from there: it needs Growth or Enterprise. On Launch and Flex, connect email accounts you already own and send your sequences from those.
 

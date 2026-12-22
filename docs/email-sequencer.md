@@ -508,17 +508,18 @@ If you've paused a campaign but the options to add or remove messages are still 
 
 ### Which plans include the Clay email sequencer?
 
-The Clay email sequencer (Sequencer) is available on the Launch plan or higher, including Growth and Enterprise. It's also available during the 14-day free trial. The Clay email sequencer is **not** included on the Free plan.
+Table-based campaigns are available on Launch, Growth, Enterprise, and legacy Explorer and Pro, and during the 14-day trial. See [Sequencer FAQs](sequencer-faqs-and-best-practices.md#which-plans-include-segment-based-sequences) for plans that support segment-based sequences.
 
 ### Why do I see "upgrade your plan" when I open the Sequencer on the Free plan?
 
 If your workspace is on the Free plan, clicking **Sequencer** in the left sidebar (or choosing **Create Clay email sequence** from a table's export options) opens an upgrade prompt instead of the Sequencer. This is expected — the Clay email sequencer isn't included on the Free plan, so the prompt doesn't mean something is wrong with your account. This also applies if your 14-day trial has ended and your workspace has moved to the Free plan.
 
-To use the Clay email sequencer, upgrade to the Launch plan or higher: click your profile picture in the top-right corner, select `Settings`, go to `Plans & billing`, and click `Switch plan`. See [Plans & billing](plans-and-billing.md#upgrade-your-plan) for details.
+To use Sequencer, [switch to a plan that supports the type of sequence you need](sequencer-faqs-and-best-practices.md#which-plans-include-segment-based-sequences). From your profile picture, select `Settings` → `Plans & billing` → `Switch plan`.
 
 ### How much does the sequencer cost?
 
-The Clay email sequencer is available on the Launch plan or higher (not on the Free plan). Each lead sequenced consumes 1 Action (platform orchestration work). If you use AI snippets in your messages, those consume 1 Action per run and Data Credits for AI generation in addition to the Action for sending the email.
+Each lead sequenced consumes 1 Action (platform orchestration work). If you use AI snippets in your messages, those consume 1 Action per run and Data Credits for AI generation in addition to the Action for sending the email.
+
 ### What happens to my leads when I relaunch a paused campaign?
 
 When you relaunch a paused campaign, leads resume from where they left off in the sequence. Leads whose wait period between emails has elapsed during the pause become eligible for their next email when the campaign is relaunched — they are not pushed back further. For example: if you paused after the 1st email was sent to two batches of leads on consecutive days, and both batches' follow-up delay has passed by the time you relaunch, both batches become eligible for the 2nd email at once. Clay sends them according to your campaign's daily sending limits and pacing, so they may not all go out on the same day.
@@ -526,12 +527,6 @@ When you relaunch a paused campaign, leads resume from where they left off in th
 You will not be charged additional credits for leads that were already sequenced before the pause.
 
 **Note:** Emails that were already queued in the underlying delivery system immediately before you paused may still go out. If a batch was in transit when the pause took effect, those sends may complete regardless.
-
-### How much does the sequencer cost?
-
-Table-based campaigns are available on Launch, Growth, and Enterprise plans, and on legacy Explorer and Pro plans.
-
-Each lead sequenced consumes 1 Action (platform orchestration work). If you use AI snippets in your messages, those consume 1 Action per run and Data Credits for AI generation in addition to the Action for sending the email.
 
 ### Can I send multiple sequences to the same email address?
 

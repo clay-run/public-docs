@@ -58,13 +58,13 @@ To upgrade your Clay workspace plan:
     -   Scheduled source runs are not available
     -   Phone number enrichments are not available (see [Trials](#trials) for details)
     -   CRM integrations (e.g., HubSpot, Salesforce, Pipedrive) require Growth plan or higher
-    -   The Clay email sequencer (Sequencer) and email sequencing tools (e.g., Outreach, Salesloft) require Launch plan or higher — on the Free plan, opening the Sequencer shows an upgrade prompt
+    -   The Free plan does not include Sequencer or email sequencing tools such as Outreach and Salesloft. See [plans that include Sequencer](sequencer-faqs-and-best-practices.md#which-plans-include-segment-based-sequences).
     -   HTTP API and webhooks require Growth plan or higher
     -   Custom API keys for certain third-party providers require a paid plan; the Free plan uses Clay-managed accounts for those providers
 
 When your 14-day trial ends, your workspace automatically moves to the Free plan — you won't be charged unless you upgrade. See [Trials](#trials) for what happens to your trial data credits at that point.
 
-Looking for Starter, Explorer, or Pro? These are [legacy plans](legacy-plans.md#faqs) that existing subscribers can keep. For plans available to new subscribers, see [current pricing](https://www.clay.com/pricing).
+Existing Starter, Explorer, and Pro subscribers can keep their plans. See [Modern features on legacy plans](legacy-plans.md#modern-features-on-legacy-plans) for Audiences, Sequencer, and Workflows access and limits. For plans available to new subscribers, see [current pricing](https://www.clay.com/pricing).
 ### Flex plan
 
 -   **Best for:** Individuals and small teams doing search and enrich, or small campaigns under 1,000 records

@@ -1,16 +1,16 @@
 ---
 title: Audiences
-description: "Clay Audiences is available on Growth and Enterprise plans. Launch workspaces can import via CSV, people/company search, and Clay table sends; connecting a CRM or data warehouse requires Growth or above. Trial workspaces do not have access to Audiences."
+description: "Learn which Clay plans support Audiences, which sources you can connect, and how record limits apply to modern and legacy workspaces."
 last_synced: 2026-12-21T17:42:39.334Z
 ---
 
 # Audiences
 
-**Plan availability:** Growth and Enterprise (including legacy Enterprise) support CRM and data warehouse sources. Launch supports CSV, people and company search, and Clay table sends. Flex supports CSV and people and company search. Free, Trial, and legacy non-Enterprise plans do not have access. See [Audiences record limits](#how-does-the-audiences-record-limit-work-what-counts-toward-it) for caps and which records count.
+**Plan availability:** Growth, Enterprise, and legacy Pro support CRM and data warehouse syncs. Launch, legacy Starter, and legacy Explorer support CSV uploads, Clay people and company search, and Clay table sends. Free, Trial, and Flex support Audiences without CRM or data warehouse syncs. See [Audiences record limits](#how-does-the-audiences-record-limit-work-what-counts-toward-it) for each plan's limit and which records count.
 
 Clay Audiences is the unified data layer for your workspace.  It combines your CRM, data warehouse, and third-party enrichments into one persistent profile per contact and account, updated in real time.
 
-Use it to build dynamic segments across millions of records, run automated enrichment and signal workflows at scale, and sync results back to Salesforce without managing dozens of separate tables.
+Use Audiences to build dynamic segments. Workspaces with the required features can also run automated enrichments and signals or sync results back to Salesforce.
 
 Setting up Audiences is four major steps:
 
@@ -210,8 +210,6 @@ To clean up records marked **Deleted in source**, see [How do I handle deleted o
 **Write-back to HubSpot:** Unlike Salesforce, the HubSpot source in Audiences does not include per-field export rules or a scheduled export toggle — there is no write-back configuration in the HubSpot source settings panel. To push enriched data from Audiences to HubSpot, use a workflow with a HubSpot action — see [How do I write enriched data back to HubSpot from Audiences?](#how-do-i-write-enriched-data-back-to-hubspot-from-audiences) in the FAQs below.
 
 #### Importing a HubSpot list
-
-**Plan availability:** Importing a HubSpot list into Audiences is available on **Growth** and **Enterprise** plans. Other plans can't connect HubSpot or other integrations as an Audiences source.
 
 Instead of importing every record for an object type, you can import a single HubSpot list — the contacts, companies, or deals you've already grouped in HubSpot. Only the members of that HubSpot list are brought into Audiences, and Clay keeps the HubSpot list import up to date with recurring automatic syncs. You can pick any HubSpot list, including static lists and active (dynamic) lists.
 
@@ -627,7 +625,7 @@ To keep only the people who came from Source 2 and not Source 1:
 
 The segment now excludes anyone who also appears in Source 1, so it contains only records unique to Source 2.
 
-**Note: Why Audiences filters use text-based matching instead of structured categories.** If you are accustomed to filtering by Industry in Find Companies — which offers a dropdown of structured industry categories and subindustries to select from — the text-based filter in Audiences segments may feel limited. The two tools serve different purposes: Find Companies is built for prospecting discovery and uses a curated taxonomy of industry categories; Audiences segment filters are designed to quickly filter over data you have already imported (from your CRM, data warehouse, or saved searches) and must scale to millions of records, so they use text-based operators (`contains`, `does not contain`, `equals`, `starts with`) rather than enumerated category pickers. To build a company list using structured industry categories, use Find Companies first, then [save those results to your Audiences](#importing-from-people-and-companies-search). You can then use Audiences segment filters for ongoing segmentation based on CRM fields, enrichment data, and signals.
+**Note: Why Audiences filters use text-based matching instead of structured categories.** If you are accustomed to filtering by Industry in Find Companies — which offers a dropdown of structured industry categories and subindustries to select from — the text-based filter in Audiences segments may feel limited. The two tools serve different purposes: Find Companies is built for prospecting discovery and uses a curated taxonomy of industry categories; Audiences segment filters are designed to quickly filter over data you have already imported (from your CRM, data warehouse, or saved searches) and use text-based operators (`contains`, `does not contain`, `equals`, `starts with`) rather than enumerated category pickers. To build a company list using structured industry categories, use Find Companies first, then [save those results to your Audiences](#importing-from-people-and-companies-search). You can then use Audiences segment filters for ongoing segmentation based on CRM fields, enrichment data, and signals.
 
 ## Finding people from a Companies Audience
 
@@ -928,7 +926,7 @@ There is no single button to make an entire workflow "not live." To stop a workf
 -   `Send to workflow` — connects the segment to a new or existing workflow. See [Connecting a workflow to a segment](#connecting-a-workflow-to-a-segment).
 -   `Add to workbook` — sends the segment to a Clay table. This option isn't available in every workspace.
 -   `Sync to ad platforms` — syncs the segment to an ad platform, described below.
--   `Export to email sequence` — People segments only. Creates a new campaign in Sequencer, Clay's cold email tool, with the segment as its leads, and opens the campaign. Available on Launch, Growth, and Enterprise plans.
+-   `Export to email sequence` — People segments only. Creates and opens a new campaign in Sequencer with the segment as its leads. See [plans that support segment-based sequences](sequencer-faqs-and-best-practices.md#which-plans-include-segment-based-sequences).
 
 When you have a segment ready, you can sync it to an ad platform to run account-based advertising across your highest-fit contacts and companies.
 
@@ -987,7 +985,7 @@ When setting up an Audiences → Ads sync, the **Map** step includes an Enhanced
 | **Standard** | 1 credit/row | 2 credits/row | Professional network ≤ 80%, Meta ≤ 50% |
 | **None** | 0 credits | 0 credits | Professional network < 60%, Meta < 30% |
 
-Modern plans include Launch, Growth, and post-2026-pricing-change Enterprise. Legacy Enterprise (EnterpriseApril2023) plans are charged the legacy rates above.
+Use the rates for your workspace's pricing model. See [Legacy plans](legacy-plans.md#pricing-mechanics-comparison) for how the pricing models differ.
 
 With **Premium** or **Standard**, Clay queries its provider network to find and hash personal emails for each contact automatically. With **None**, you manually map up to three existing hashed email columns from your Audience under **Include emails**.
 
@@ -1071,8 +1069,8 @@ The simplest framing: Tables are how you _work on_ data. Audiences is where your
 | Best for | One-off, one-time workflows | "Always-on" workflows that keep running |
 | Role | How you work on data | Where your data lives |
 | Scope | A specific working set you build and run | A slice across your entire dataset |
-| Connections | Built per workflow | Continuously synced to your CRM, warehouse, and other sources |
-| Scale | Up to 50,000 rows | Millions of records |
+| Connections | Built per workflow | CRM and warehouse syncs on supported plans |
+| Scale | Up to 50,000 rows | [Workspace limit varies by plan](#how-does-the-audiences-record-limit-work-what-counts-toward-it) |
 
 **Start with Audiences when:**
 
@@ -1980,9 +1978,7 @@ Test on a small set of records and confirm the results in HubSpot before publish
 
 ### My HubSpot has more records than my plan limit — how do I limit what gets imported into Audiences?
 
-Import a HubSpot list instead of all records. When you set up a HubSpot import in Audiences, choose **HubSpot list** instead of **All records** under record selection and pick the list that holds the contacts, companies, or deals you want. Only that HubSpot list's members are imported into Audiences. See [Importing a HubSpot list](#importing-a-hubspot-list) for setup steps.
-
-Choosing **All records** pulls every record for that object type. Filtering in Audiences after an **All records** import won't reduce your record count against the plan limit (250,000 for Growth) — the records have already been imported.
+[Import a HubSpot list](#importing-a-hubspot-list) to limit which records sync. Filtering a segment after an **All records** import leaves the workspace's record count unchanged.
 
 **Alternative — import through a Clay table:** if you also want to transform or format fields before they reach Audiences:
 
@@ -2187,7 +2183,7 @@ This gives you company context directly alongside each person in the table witho
 
 ### Why aren't my people linked to companies when my Salesforce org uses Person Accounts?
 
-This applies to Salesforce Contacts imports in Audiences, available on Growth and Enterprise plans.
+This applies to Salesforce Contacts imports in Audiences on Growth, Enterprise, and legacy Pro.
 
 Clay links each Salesforce Contact in your People audience to a Company record using only the Contact's standard `AccountId` field: the person is linked to the Company record imported from the Salesforce Account with that ID. If your Salesforce org uses Person Accounts, a Contact's `AccountId` points to that person's own Person Account, not to the business account you imported into your Companies audience. Clay doesn't link the person to the business account's Company record, so the **Company** column on that People record stays blank.
 
@@ -2528,30 +2524,18 @@ This often looks like the upsert only works for some new people and fails for ot
 
 ### How does the Audiences record limit work? What counts toward it?
 
-The Audiences record limit is a cap on the number of records your workspace imports into Audiences from CRM and data warehouse sources. Growth plans cap at 250,000 CRM/DWH records; Enterprise plans cap at 25,000,000.
+**Growth and Enterprise.** Growth has a workspace limit of **250,000 synced records**. Enterprise has a workspace limit of **25,000,000 synced records**. These limits count records from actively syncing CRM and data warehouse sources:
 
-The Audiences record limit is a running total of the records currently imported, not a monthly or yearly allowance. It does not reset at the start of a billing period.
+-   **CRM:** Accounts or companies, contacts, and leads synced from Salesforce, HubSpot, or Microsoft Dynamics 365. Activities, opportunities, and other objects do not count.
+-   **Data warehouse:** Account and contact records synced from Snowflake, BigQuery, Databricks, or Redshift.
 
-Records that count toward the Audiences record limit:
+Each record counts once, regardless of how many segments it belongs to. CSV uploads, Clay people and company search results, and records sent from a Clay table (for example, with `Upsert Audiences Record`) do not count toward these limits.
 
--   Records imported from a CRM: Salesforce Accounts, Contacts, and Leads; HubSpot Companies and Contacts
--   Account and Contact records imported from a data warehouse (Snowflake, Google BigQuery, Databricks, or Amazon Redshift)
+**Legacy Starter, Explorer, and Pro.** Each workspace can hold up to **15,000 Audiences records** across all sources. Archived records do not count.
 
-Records that do **not** count toward the Audiences record limit:
+**Free, Trial, and Flex.** All audience records, including those added through CSV uploads, Clay search, or Clay table sends, count toward the **1,000,000-record workspace limit**.
 
--   Records added by CSV upload
--   Records added from Clay People or Company search
--   Records sent from a Clay table (including `Upsert Audiences Record`)
--   Segment memberships (a record in 10 different segments still counts as one record)
--   [Salesforce Activities and Opportunities](#do-activities-or-opportunities-count-toward-my-plans-record-limit)
-
-**Flex plan:** Flex workspaces can hold up to **1,000,000** people and company records across all sources. Archived records do not count. Imports that would exceed the cap are blocked with a prompt to delete records or upgrade.
-
-**Launch plan:** Launch workspaces have no Audiences record limit. Launch doesn't include CRM or data warehouse sources, and records added by CSV upload, Clay search, or Clay table sends are not capped.
-
-**When your workspace reaches the Audiences record limit:** Clay blocks the CRM or data warehouse import instead of skipping records, and shows: `This import would exceed your plan's Audience record limit. Disable sync or narrow the query/source to import fewer records.` To import fewer records, narrow the source's query or object selection, or disable a sync you no longer need. To raise the limit, upgrade your plan.
-
-Growth plans have a hard cap — there is no add-on to increase the limit without upgrading to Enterprise.
+**Launch.** Launch has no Audiences record limit.
 
 ### Can I add a "notes" or "memo" field to an Audience record?
 

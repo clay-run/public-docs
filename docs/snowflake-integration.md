@@ -17,7 +17,7 @@ With this integration, you can connect to your Snowflake data warehouse and impo
 -   **Table source imports** (*Import from Snowflake* in a workbook): Clay queries your warehouse directly with a `SELECT` statement — no staging step involved.
 -   **Audience imports**: Clay uses Snowflake's `COPY INTO` command to export data to Snowflake's internal user stage, then streams those staged files into Clay for processing. You don't need to configure an external S3 bucket or manage an UNLOAD process.
 
-**Plan availability:** Snowflake enrichment actions and sources in Clay tables require an Enterprise plan. Importing Snowflake data into Audiences requires a Growth or Enterprise plan.
+**Plan availability:** Snowflake enrichment actions and sources in Clay tables require Enterprise. Snowflake imports into Audiences are available on Growth, Enterprise, and legacy Pro, subject to your [Audiences record limit](audiences.md#how-does-the-audiences-record-limit-work-what-counts-toward-it).
 
 ## Connecting to Snowflake
 

@@ -12,11 +12,11 @@ HubSpot is a customer relationship management (CRM) platform that helps business
 
 With this integration, you can import, create, update, and manage HubSpot objects directly in Clay.
 
-**Heads up!** The HubSpot integration requires a **Growth plan** or higher. See [Plans & billing](plans-and-billing.md) for details.
+**Plan availability:** HubSpot sources and actions in Clay tables require Growth or higher. [HubSpot sync in Audiences](audiences.md#importing-from-hubspot) is available on Growth, Enterprise, and legacy Pro.
 
 ## Connect your HubSpot account in Settings
 
-The HubSpot integration requires a **Growth plan** or higher. You can connect your HubSpot account from **Settings → Connections** before you build anything in a table.
+You can connect your HubSpot account from **Settings → Connections** before you build anything in a table.
 
 The `Connections` list only shows accounts your workspace has already added. If you've never connected HubSpot, you won't see HubSpot in that list — you add it with the `Create` button instead:
 
@@ -26,7 +26,7 @@ The `Connections` list only shows accounts your workspace has already added. If 
 4.  Click `Sign in with HubSpot` and complete the authorization in HubSpot. See [OAuth scopes](#oauth-scopes) for the permissions Clay requests.
 5.  Your HubSpot account now appears in the `Connections` list and can be selected in any HubSpot source or action.
 
-**If the `Sign in with HubSpot` button is disabled:** HubSpot still appears in the `Connect an account` modal on plans below Growth, but the modal shows an upgrade banner and the `Sign in with HubSpot` button can't be clicked. Upgrade your workspace to the Growth plan or higher to connect HubSpot.
+**If the `Sign in with HubSpot` button is disabled and you see an upgrade banner:** Switch to a plan that supports the HubSpot table integration.
 
 ## Enriching data with HubSpot
 
@@ -255,7 +255,7 @@ The HubSpot source can find records upstream that it has already added to your t
 
 For more on additive source behavior across all source types, see [Will rows already in my table be removed if they no longer match the source filter?](https://www.clay.com/university/guide/sources#will-rows-already-in-my-table-be-removed-if-they-no-longer-match-the-source-filter) in the Sources guide.
 
-**If you need companies to exit automatically when they leave the HubSpot list** — for example, to keep a Signal running only on current list members — use [Clay Audiences](audiences.md) instead (currently in beta on Growth and Enterprise plans — contact your Growth Strategist to enable). With Audiences, you connect HubSpot directly as a live, continuously-syncing source and build a segment using the same criteria as your HubSpot list. When a company is no longer returned by that source, it is automatically removed from the segment — so any Signal on that segment evaluates only companies that are currently in the list. See [Importing from HubSpot](audiences.md#importing-from-hubspot) for setup.
+To run a Signal on current list members only, [sync the HubSpot list to Audiences](audiences.md#importing-a-hubspot-list) and build a segment using the same criteria as your list.
 
 ### My HubSpot list has more than 50,000 records — how do I process all of them?
 

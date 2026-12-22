@@ -422,10 +422,6 @@ Workflows bills on the same two meters as the rest of Clay. If a node consumes a
 
 Actions add up across steps and runs. For example, ten Snowflake `Update row` steps that each execute once for every record use ten Actions per record. If the steps update the same rows, mapping all ten fields in one update uses one Action per record. A scheduled run that picks up the same record again is charged for each billable action it executes again. Check the step in the run trace or the `Actions used` column in `Settings` → `Usage` → `Workflows`. [Credit budgets](https://university.clay.com/docs/credit-budgets) cap Data Credits only.
 
-Workflows is available on the Enterprise, Growth, Launch, and Flex plans indefinitely. The Flex plan is rolling out gradually, so it may not be available to your workspace yet. Free and trial plans include it too, and each workflow on those plans can run up to 100 times in total.
-
-Legacy plans differ by tier. Legacy Enterprise customers keep Workflows indefinitely, with no change to their access. The legacy self-serve plans — Starter, Explorer, and Pro — include Workflows up to 15,000 runs per workspace, counted all-time. See [Workflows FAQs](https://university.clay.com/docs/workflow-faqs) for details.
-
 Most cost sits in the enrichment and Claygent steps, and a few habits keep it in proportion:
 
 -   Do transforms, routing, and formatting in `Code` steps rather than asking a model to do them.
@@ -436,7 +432,10 @@ Most cost sits in the enrichment and Claygent steps, and a few habits keep it in
 
 ### How workflow run limits work
 
-The 100-run allowance is a lifetime total for each workflow. Successful and in-progress runs subject to the limit use the allowance. Failed and canceled runs release that capacity. Deleting runs or publishing a new version keeps the count. Duplicating a workflow creates a separate workflow with its own allowance.
+Workflows is available on every plan.
+
+-   **Free and Trial:** Up to **100 total runs per workflow**. Successful and in-progress runs subject to the limit use the allowance. Failed and canceled runs release that capacity. Deleting runs or publishing a new version keeps the count. Duplicating a workflow creates a separate workflow with its own allowance.
+-   **Legacy Starter, Explorer, and Pro:** Up to **15,000 all-time runs per workspace**, counted across all workflows.
 
 The [trigger](#triggers) determines how many runs are requested. For example, a scheduled pass over a segment of 500 records requests 500 runs. On the Free plan, run history shows activity from the last 30 days. The 100-run allowance still counts eligible older runs.
 
@@ -454,9 +453,7 @@ Large batches with Claygent or Account Agent steps can take longer because their
 
 ### Scale
 
-Workflows is built for scale. Unlimited records and unlimited steps.
-
-In practice that means you point a workflow at an entire audience rather than a slice of it. Where a table caps the rows you can work with and the columns you can add, a workflow caps neither, so a long play keeps its whole sequence in one graph instead of being split across several tables.
+A workflow can contain any number of steps. Before processing an entire Audiences segment, check your [plan's workflow run limit](#how-workflow-run-limits-work).
 
 A single step also isn't the place to load a very large result set — each node handles up to 5MB of data per record, so a warehouse query returning a hundred thousand rows into one node will hit that ceiling. Land the data in [Audiences](https://university.clay.com/docs/audiences) and read it off the record instead — that's the pattern to reach for, since the result stays reusable in every other segment and workflow rather than trapped in one run. If you do need it inside the step, page through with limit and offset.
 

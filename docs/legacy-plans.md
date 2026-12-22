@@ -14,18 +14,11 @@ In March 2026, Clay introduced a new pricing model to give you more flexibility 
 
 ## Modern features on legacy plans
 
-Feature access on legacy Starter, Explorer, and Pro depends on your plan and workspace. Legacy Enterprise has separate plan terms.
+Legacy Starter, Explorer, and Pro have separate workspace allowances for Audiences and Workflows.
 
-Legacy Starter, Explorer, and Pro workspaces have two usage allowances for these features, counted separately:
-
--   **Workflows:** up to 15,000 workflow runs per workspace, counted all-time rather than monthly.
--   **Audiences:** up to 15,000 records across all your audiences. Archived records don't count toward the allowance.
-
-Modern plans aren't subject to these legacy allowances. Their own plan limits apply instead.
-
--   **Audiences:** With legacy access enabled, Starter and Explorer get Launch-level Audiences access. Pro gets Growth-level Audiences access, including daily CRM and data warehouse syncs for up to 250,000 synced records.
--   **Sequencer:** Workspaces with legacy Audiences access can run campaigns from Audiences. Table-based campaigns follow the workspace's underlying legacy plan.
--   **Workflows:** See [which plans include Workflows](workflow-faqs.md#which-plans-include-workflows) for access and plan limits.
+-   **Audiences:** Starter and Explorer get Launch-level access. Pro gets Growth-level access, including daily CRM and data warehouse syncs. All three plans have a workspace cap of 15,000 Audiences records across all sources, excluding archived records.
+-   **Sequencer:** All three plans support campaigns from Audiences. Explorer and Pro also support table-based campaigns.
+-   **Workflows:** All three plans include 15,000 all-time runs per workspace across all workflows. See [how workflow run limits work](workflows.md#how-workflow-run-limits-work).
 
 The [Clay API and CLI](clay-api-cli.md#plan-availability-and-limits) use the feature access of your workspace. For example, a workflow you run through the CLI depends on the same Workflows access as a run in the app.
 
@@ -53,9 +46,9 @@ The table below compares feature availability between legacy plans and modern pl
 | Feature Category | Legacy Plans | Modern Plans |
 | --- | --- | --- |
 | New Features (post-Feb 2026) | Selected features on [eligible legacy plans](#modern-features-on-legacy-plans) | Access varies by plan |
-| Ads (Clay Ads) | Legacy Enterprise only, per plan terms | ✅ Growth and Enterprise (unlimited segment-based ad syncs) |
+| Ads (Clay Ads) | Unavailable on Starter, Explorer, and Pro | [Growth and Enterprise](clay-ads.md) |
 | New Integrations | ❌ Future integrations blocked | ✅ All new integrations |
-| Advanced Orchestration | [Workflows access varies by plan and workspace](workflow-faqs.md#which-plans-include-workflows) | ✅ New releases prioritized |
+| Advanced Orchestration | [Workflows with a workspace run limit](#modern-features-on-legacy-plans) | ✅ New releases prioritized |
 | Functions (Repeatable Workflows) | ✅ Available | ✅ Available |
 | HTTP API | Explorer+ | Growth+ |
 | CRM Integrations | Pro+ | Growth+ |
@@ -73,10 +66,10 @@ These features are available on Growth but not on Starter (Legacy):
 -   **Exclude company/people from search** — filter out known contacts when building lists
 -   **Web intent signals** — website visitor intelligence data
 -   **Automate any signal via webhook** — trigger Clay workflows from external systems
--   **Email campaign integrations** — Clay Sequencer and supported sending tools (Customer.io, LaGrowthMachine, Heyreach, Instantly, Reply.io, Lemlist, Smartlead, Salesloft, Za-zu)
+-   **Email campaign integrations** — supported sending tools such as Customer.io, LaGrowthMachine, Heyreach, Instantly, Reply.io, Lemlist, Smartlead, Salesloft, and Za-zu
 -   **HTTP API integrations**
 -   **CRM integrations** — Salesforce, HubSpot, Dynamics 365, Pipedrive, Close, Loxo
--   **Clay Ads** — unlimited segment-based ad syncs
+-   **[Clay Ads](clay-ads.md)** — segment-based ad syncs
 -   **SSO** — available as a paid add-on on annual Growth plans
 
 ### No features are removed
@@ -142,13 +135,13 @@ Here is a breakdown of what you gain, lose, and what changes when migrating from
 
 **Features you will gain:**
 
-- **Audiences and Sequencer:** Launch includes Audiences and campaigns from Audiences. If your workspace already has [legacy access](#modern-features-on-legacy-plans), compare the features available on each plan before switching.
 - **~50% cheaper enrichments:** Data from 70+ providers costs approximately 50% less on modern plans, so your credits go further.
 - **Better credit top-up pricing:** One-time credit top-ups cost a 30% premium on modern plans, compared to 50% on your current Explorer (Legacy) plan.
 - **Better annual discount:** Annual plans on modern plans carry a 20% discount, compared to 10% on Explorer (Legacy).
 
 **What changes:**
 
+- **Audiences and Workflows:** Moving to Launch removes the [legacy workspace allowances](#modern-features-on-legacy-plans). See [Audiences record limits](audiences.md#how-does-the-audiences-record-limit-work-what-counts-toward-it) for the Launch plan.
 - **You are now charged for Actions:** Modern plans introduce action charges — each enrichment, AI run, or GTM export counts as one Action. Explorer (Legacy) does not charge for actions. The Launch plan starts at 15,000 actions per month.
 - **Credit volume:** The Launch plan starts at 2,500 credits per month. Because enrichment costs are ~50% lower on modern plans, your credits typically cover more records than the same nominal credit count on a legacy plan.
 - **Credit rollover:** On a monthly Launch plan, unused Data Credits roll over up to a total balance of 2× your monthly credit limit at renewal (for example, a 2,500/mo plan can carry up to 5,000 credits). On an annual Launch plan, unused credits can carry over up to 15% of the annual allotment at an eligible renewal on the same or a higher tier. The percentage is a cap based on the allotment, not a percentage of the unused balance.
@@ -186,10 +179,9 @@ If you're on Explorer (Legacy) and considering a move to Enterprise, here is a s
 -   **Web intent signals** — access website visitor activity data
 -   **CRM integrations** — connect to Salesforce, HubSpot, Marketo, and other CRMs
 -   **Data warehouse connections** — sync with Snowflake and other data warehouses
--   **Audiences** — Enterprise adds CRM and data warehouse syncs and lets you send segments to ad platforms. Explorer can build segments when [legacy Audiences access](#modern-features-on-legacy-plans) is enabled.
+-   **Audiences** — sync CRM and warehouse records and [send segments to ad platforms](clay-ads.md).
 -   **SSO and advanced user group controls (RBAC)**
 -   **Workbook-level credit budgets**
--   **Ads platform syncs**
 -   **Dedicated Growth Strategist, managed onboarding, and bi-annual business reviews**
 -   **Dedicated Slack support channel**
 
