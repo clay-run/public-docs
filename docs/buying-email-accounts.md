@@ -157,7 +157,7 @@ Files that leads attach to their replies (for example, photos or PDFs) can't be 
 
 1.  Go to `Sequencer → Email Accounts`.
 2.  Click the **⋯** menu next to the purchased email account and select **Get authentication info**.
-3.  A window titled with the account's email address shows the account's **Password** and a **Security code**. The security code is one-time and expires at the time shown below it (**Expires** followed by a date and time), so use it right away.
+3.  A window titled with the account's email address shows the account's **Password** and a **Security code**. The security code is one-time and expires at the time shown below it (**Expires** followed by a date and time), so use it right away. If the email account is the admin mailbox for its domain's active order, a **Domain admin** badge appears next to the email address at the top of the window. Hover over the badge to see "This mailbox is the admin for the domain." The badge doesn't appear for other email accounts, and the password and security code show either way.
 4.  Sign in to the mailbox with the account's email address, the password, and the security code. Purchased email accounts are Google Workspace or Microsoft 365 mailboxes, so sign in through Gmail or Outlook on the web, depending on the account's provider.
 5.  Open the lead's reply in the mailbox to view, download, or forward its attachments.
 
