@@ -75,6 +75,12 @@ Search results returned through the CLI and Public API count toward a shared wor
 
 To see how much of your search limit you've used, open the `API and CLI` page in the left sidebar. The `Search usage` card shows the results your workspace has used out of its limit for the current period. A rolling 30-day period shows `Counts the last 30 days`, and a fixed period shows `Resets on` followed by the date it resets.
 
+### What to do when Clay’s API or CLI is rate limited
+
+If the Public API returns `429 Too Many Requests`, wait at least the number of seconds in `Retry-After` before trying again. Spread requests across the workspace’s callers and back off progressively if the limit persists. The CLI reports a rate limit with exit code `4` and can provide the wait in `details.retryAfter`.
+
+See [Public API rate limits](https://developers.clay.com/public-api/rate-limits) for current limits and retry guidance. If a third-party API returns 429 inside a Clay table, use the [HTTP API integration’s troubleshooting steps](http-api-integration-overview.md#clay-received-a-429-error-from-the-api-too-many-requests). If Clay returns 429 to a sender posting into a table, see [Monitor webhook responses](webhook-integration-guide.md#what-http-responses-does-a-monitor-webhook-return).
+
 ### When the CLI reports an annual search limit
 
 Legacy paid workspaces on Starter, Explorer, and Pro can have an annual result quota that resets January 1 UTC. This quota is measured separately from Data Credits. When the CLI returns `quota_exceeded`, check **API and CLI → Search usage** to see whether the request would exceed that allowance. If you still have results left, request a page small enough to fit the remaining quota. See [Search result limits](https://developers.clay.com/searches#result-limits).

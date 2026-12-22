@@ -657,7 +657,7 @@ The per-source limit for Find People and Find Companies sources varies by plan a
 -   **Create a new source.** Add a new Find Companies or Find People source with the same (or adjusted) filters. The new source starts with a fresh record count. Use the **Exclude companies** or **Exclude people** filter to avoid re-importing records already in your table.
 -   **Upgrade your plan** to access a higher per-source limit.
 
-**Note:** this limit is separate from the 50,000-row table limit. A source can hit its plan-based record limit even when the table shows fewer visible rows — the source tracks every record it has ever introduced, including rows you've since deleted from the table.
+**Note:** this limit is separate from the [table row limit](plans-and-billing.md#table-row-limits). A source can hit its plan-based record limit even when the table shows fewer visible rows — the source tracks every record it has ever introduced, including rows you've since deleted from the table.
 
 ### "Too many concurrent requests in your workspace" error
 

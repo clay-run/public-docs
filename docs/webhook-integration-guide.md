@@ -56,7 +56,7 @@ Eligible tables can display the warning **This table is receiving data continuou
 
 ## Request body format
 
-**One record per POST:** Each HTTP POST to Clay's webhook endpoint creates exactly one new row in your table — Clay does not split array payloads. If you send a JSON array (`[{...}, {...}]`), the entire array becomes the data for a single row rather than one row per element.
+**One record per POST:** Each POST to a table webhook submits one record. A delivery with a previously used idempotency key can update the existing record. Clay submits an array as a single record. If you send a JSON array (`[{...}, {...}]`), the entire array becomes the data for a single row rather than one row per element.
 
 **JSON shape:** Clay stores flat or nested JSON fields in the webhook cell. Use [field mapping](#map-webhook-fields-to-columns) to put individual fields into their own columns:
 
@@ -99,7 +99,7 @@ To check progress without sending a notification, inspect the enrichment cells i
 
 For a complete example using Zapier, see [Send Clay data to Zapier](https://www.clay.com/university/guide/clay-to-zapier).
 
-**Rate limits and retry for outbound calls:** Clay applies a default rate limit of **100 requests per second per workspace** on outbound HTTP API enrichment calls. If the receiving service enforces a stricter limit, configure the **Custom rate limit** setting inside your HTTP API column settings to match it. By default, the HTTP API enrichment **retries failed requests automatically** when the receiving service returns a `408`, `413`, or `429` status code, or a network-level connection error — up to 1 retry by default, configurable up to 5. For details on both settings, see the [HTTP API guide](https://www.clay.com/university/guide/http-api-integration-overview).
+**Rate limits and retries for outbound calls:** For calls from Clay to another service, see [HTTP API rate limits and retries](http-api-integration-overview.md#clay-received-a-429-error-from-the-api-too-many-requests). The Monitor webhook limits on this page apply when another service posts to Clay.
 
 **Note:** The [Monitor webhook throughput limit](#limits) applies to requests your sender makes to Clay. The HTTP API enrichment has its own outbound limit.
 
@@ -135,7 +135,7 @@ Clay does not have a built-in webhook log UI. The two places to check webhook ac
 
 - **Your sending system's delivery logs:** For delivery history, retry records, or to investigate failed attempts, check the logs in the tool sending the webhook (for example, Zapier, Make, HubSpot, Salesforce, or a custom script). These systems typically maintain a delivery history where you can see each request's status code and optionally replay events that failed.
 
-**Note:** Clay does not queue or retry incoming webhook requests. If a payload was rejected (for example, because of a `429` rate limit error or a `400` bad request), it is not stored and no row appears in the table. See [Why aren't any rows arriving in my webhook table?](#why-arent-any-rows-arriving-in-my-webhook-table) for troubleshooting.
+**Note:** Clay does not retry deliveries it rejects. A payload rejected with `429` or `400` won’t create a row. Use the sender’s delivery log to identify the rejected request. A `202` response means Clay queued an accepted request for processing. See [Why aren't any rows arriving in my webhook table?](#why-arent-any-rows-arriving-in-my-webhook-table) for troubleshooting.
 
 ### Why does my webhook source show a higher row count than my table?
 
@@ -217,9 +217,17 @@ If a row appears for the simple test but not for your real payload, the issue is
 | `401 Unauthorized` | The source requires a token and the request is missing it or uses the wrong one. | Check the `x-clay-webhook-auth` header. |
 | `403 Forbidden` | If the message is `Record limit reached for webhook`, the source is full. | Restore capacity before resending. See [Limits](#limits). |
 | `413 Payload Too Large` | The request exceeds the HTTP body size limit. | Reduce the payload size before resending. |
-| `429 Too Many Requests` | The webhook throughput budget is exhausted. | Wait at least as long as the `Retry-After` header indicates, then retry with exponential backoff. |
+| `429 Too Many Requests` | The webhook throughput budget is exhausted. | Wait at least as long as `Retry-After` indicates, then retry that delivery with exponential backoff. Pace traffic across senders that share the workspace limit. |
+| `500 Internal Server Error` | A server failed while handling the delivery. | Check the failed request’s destination and see [Troubleshooting webhook failures](#troubleshooting-webhook-failures-500-and-525) before resending. |
+| `525 SSL handshake failed` | Cloudflare could not establish a TLS connection to the destination’s origin. | Check which hostname returned the error and contact the team that operates it if the error persists. |
 
 A `2xx` response acknowledges the request. Check the table to confirm what was stored and which enrichments ran.
+
+### Troubleshooting webhook failures (500 and 525)
+
+1. Open the sender’s delivery log and check the failed request’s hostname, status, and timestamp. If it was sent to a Clay webhook, check [Clay Status](https://status.clay.com/) for an incident. If the failed request went to an endpoint you operate, check that endpoint’s server logs. For a [Cloudflare 525](https://developers.cloudflare.com/support/troubleshooting/http-status-codes/cloudflare-5xx-errors/error-525/), check the origin’s TLS logs at the time of the request or contact the endpoint owner.
+2. Check whether the event already appears in the destination table before resending. Retry only failed or missing events from the sender, after a delay. Where supported, reuse the original [idempotency key](#use-an-idempotency-key-to-stop-retries-from-creating-duplicate-rows) to prevent a duplicate. On tables with auto-delete, check delivery and downstream results before retrying because webhook idempotency keys are unavailable.
+3. If a Clay endpoint keeps returning 500 or 525, share the status, timestamp with time zone, and any request ID or Cloudflare Ray ID with Clay Support. Keep webhook URLs, auth tokens, and payloads out of the report.
 
 ### Can I restrict a Monitor webhook to specific IP addresses?
 

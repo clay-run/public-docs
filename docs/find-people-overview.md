@@ -377,7 +377,7 @@ To build a table of people who liked, commented on, or shared a specific post, u
 -   **One row per person per post** (`post-interactor`): a given person appears at most once per post, but can appear across multiple posts.
 -   **Include all interactions** (`no-dedupe`): every interaction is returned as its own row, so the same person can appear in many rows.
 
-**Get interactions with professional posts is not limited to 50 reactions:** Unlike the **Get reactions on a professional post** enrichment, which returns at most 50 reactions per post, the **Get interactions with professional posts** source pages through all interactions on each post — comments, reactions, and shares, depending on which interaction types you select. The source can return up to 50,000 rows, the Clay table row limit. Because each interaction becomes its own row rather than one row per post, getting a reaction count per post requires additional processing after import.
+**Get interactions with professional posts is not limited to 50 reactions:** Unlike the **Get reactions on a professional post** enrichment, which returns at most 50 reactions per post, the **Get interactions with professional posts** source pages through all interactions on each post — comments, reactions, and shares, depending on which interaction types you select. The source can return up to 50,000 rows, subject to the destination’s [table row limit](plans-and-billing.md#table-row-limits). Because each interaction becomes its own row rather than one row per post, getting a reaction count per post requires additional processing after import.
 
 **To set up this source:**
 

@@ -141,9 +141,19 @@ To cancel your Clay subscription:
 
 To request a refund for a recent charge, contact [Clay support](https://app.clay.com). For refund timing, see the FAQs section below.
 
+## Table row limits
+
+| Plan | Default rows per table |
+| --- | ---: |
+| Free | 200 |
+| Standard free trial | 1,000 |
+| Paid plans | 50,000 |
+
+A table’s capacity counts all rows in the table. Filters and the [Row limit setting](run-progress.md#setting-a-row-limit) change which rows a view includes. An import can also stop at its own [source record limit](sources.md#what-are-the-row-limits-for-clay-tables-and-sources). For column capacity and waterfall allowances, see [Column limits](table-columns-overview.md#column-limits).
+
 ## Workspace row limit
 
-All workspaces have a global row limit of **10 million rows** across all tables. This cap counts rows in every table in your workspace, regardless of plan. If you reach this limit, you may see the error **"Your Subscription Does Not Allow Any More Records."**
+Clay workspaces have a default limit of **10 million rows** across all tables. If you reach your workspace limit, adding rows can fail even when the destination table has room. You may see **Your plan does not allow any more records**.
 
 Deleting a table removes its rows from your workspace row count immediately — rows are freed as soon as the table is moved to Trash, without requiring permanent deletion from Trash.
 
