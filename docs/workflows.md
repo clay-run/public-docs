@@ -207,7 +207,7 @@ To branch on the result, add a `Conditional` after the node and compare `categor
 
 Classify has usage limits. Each record Classify processes counts as one run, and runs in workflows and tables share one allowance per workspace. If Clay retries the step after an error, it still counts once.
 
--   Paid workspaces: up to 10,000 runs a day, resetting at midnight UTC, and 500,000 in total during the alpha.
+-   Paid workspaces: 500,000 runs in total during the alpha, with no daily limit.
 -   Free and trial workspaces: 100 runs in total. Upgrading to a paid plan raises the limit, and runs you've already used still count toward the total.
 
 When a workspace reaches a limit, the step fails and the run's details show `Plan limit reached`, with a message naming which limit was hit. Runs that failed this way don't retry on their own once the limit is raised, so re-run them.
