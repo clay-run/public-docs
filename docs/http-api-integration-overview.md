@@ -569,6 +569,17 @@ HTTP API as source supports automatic pagination for up to 50,000 rows. To enabl
 -   **Stop when this path is empty**: Enter a dot-path into the response (e.g. `has_more`). Pagination stops when the value at that path is falsy.
 -   **Total pages path**: Enter a dot-path that resolves to the total page count (e.g. `pagination.totalPages`). Pagination stops once that many pages have been fetched.
 
+If pagination stops before requests begin, match the validation message to the selected mode:
+
+| Message | What to change |
+| --- | --- |
+| **Please choose a valid pagination mode.** | Select one of the available modes in **Pagination**, or turn pagination off for a single request. |
+| **Please configure at least one next page query parameter.** | Add a parameter name and value under **Update query parameter(s)**. |
+| **Please configure at least one next page body parameter.** | Add a parameter name and value under **Update body parameter(s)**. |
+| **Please include a next URL path.** | Under **Response contains next URL**, enter the path in the API response that contains the next page URL, such as `links.next`. |
+| **Pagination parameter names and values must be non-empty.** | Complete each configured name and value or remove the empty entry. |
+| **Unknown pagination token** | Use one of the tokens listed in the error, or enter the path to a field in the previous response. |
+
 Pagination always stops at 50,000 rows regardless of other settings.
 
 **Availability:** HTTP API as source (including pagination) is available on Explorer and above plans.
@@ -577,7 +588,8 @@ Pagination always stops at 50,000 rows regardless of other settings.
 
 **⚠️ Important considerations:**
 
--   **Array output required**: Make sure the results path points to an array in the API response.
+-   **“The response is not an array.”** If the endpoint wraps records in a JSON object, set the **Results path** to the field containing the list, such as `items`. Leave it empty if the response is already a top-level array.
+-   **“The specified result path ‘…’ was not found in the response or was not an array.”** Inspect a successful response, confirm the exact path and capitalization, and select the array itself. A path pointing to one object or value will not import records.
 -   **Results path matters**: Take time to examine your API response structure. Some APIs nest data several levels deep (e.g., `data.results.items`).
 -   **Account security**: Your API credentials are stored securely and won't be exposed in the table configuration.
 
@@ -779,6 +791,18 @@ The HTTP API enrichment retries 429 responses once by default. See [Retry on fai
 
 If the 429 came from Clay’s own API or a Monitor webhook URL, use [Public API retry guidance](clay-api-cli.md#what-to-do-when-clays-api-or-cli-is-rate-limited) or [Monitor webhook response guidance](webhook-integration-guide.md#what-http-responses-does-a-monitor-webhook-return).
 
+### “Clay received a … error from the API”
+
+This message in an HTTP API column or source includes the status and response details from the destination. Use those details to decide whether to edit the request or retry.
+
+| Message | What to check |
+| --- | --- |
+| **Clay received a 403 error from the API** | Check which account the column uses and whether it has permission to perform that operation on the target resource. Ask the provider or the account owner to confirm the required access. |
+| **Clay received a 404 error from the API** | Confirm the method and endpoint URL, then check that any path parameter, record ID, or URL from the current row points to the intended resource. |
+| **Clay received a 500 error from the API** or **Clay received a 525 error from the API** | Check the receiving service’s status or contact its owner. For a write request, check whether it took effect before retrying. For a 525, see [Cloudflare’s TLS handshake guidance](https://developers.cloudflare.com/support/troubleshooting/http-status-codes/cloudflare-5xx-errors/error-525/). |
+
+If the message has no HTTP status, inspect the error detail for a connection or timeout problem. See [Retry on failure](#step-9-retry-on-failure) for retry settings and [429 troubleshooting](#clay-received-a-429-error-from-the-api-too-many-requests) for provider rate limits.
+
 ### "Body parse error" or in-editor JSON syntax error
 
 This error indicates a formatting issue in your JSON body. It can appear in two forms:
@@ -892,6 +916,19 @@ If you encounter errors, use Sculptor to help:
 -   Paste error messages for suggested fixes.
 -   Share API docs to verify configuration.
 -   Get help interpreting unexpected responses.
+
+### Invalid HTTP API request settings
+
+These errors come from Clay’s validation of the request settings. Update the indicated field before testing again.
+
+| Message | What to change |
+| --- | --- |
+| **The method provided is not within the allowed methods** | Select a supported **HTTP method** from the action and check that the provider’s endpoint accepts it. |
+| **Please include a valid number for max redirects** | Open **Follow redirects** and enter a valid redirect count, or turn off **Follow redirects** if the endpoint does not use them. |
+| **Invalid Status codes to retry. At least 1 status code is required.** | Use the default list or enter at least one failure status code, such as `429`, under **Status codes to retry**. |
+| **Status codes to retry can't include …** | Remove successful status codes, such as `200`, from the list. For the format and supported codes, see [Retry on failure](#step-9-retry-on-failure). |
+| **Invalid Error codes to retry. At least 1 error code is required.** | Use the default list or enter a network error code, such as `ETIMEDOUT`, under **Error codes to retry**. Put numeric HTTP statuses in **Status codes to retry**. |
+| **Response timeout must be at least 1000ms.** | Set **Response timeout** to at least 1,000 milliseconds. |
 
 ### "Response timeout must be less than 100000ms" error
 

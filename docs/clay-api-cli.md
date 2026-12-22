@@ -79,7 +79,19 @@ To see how much of your search limit you've used, open the `API and CLI` page in
 
 If the Public API returns `429 Too Many Requests`, wait at least the number of seconds in `Retry-After` before trying again. Spread requests across the workspace’s callers and back off progressively if the limit persists. The CLI reports a rate limit with exit code `4` and can provide the wait in `details.retryAfter`.
 
+The response may say **Rate limit exceeded. Please try again later.**, **Workspace rate limit exceeded**, **Actor rate limit exceeded**, or **Workspace and actor rate limits exceeded**. An actor limit applies to the identity making requests. For a workspace limit, pace requests across callers that share the workspace.
+
 See [Public API rate limits](https://developers.clay.com/public-api/rate-limits) for current limits and retry guidance. If a third-party API returns 429 inside a Clay table, use the [HTTP API integration’s troubleshooting steps](http-api-integration-overview.md#clay-received-a-429-error-from-the-api-too-many-requests). If Clay returns 429 to a sender posting into a table, see [Monitor webhook responses](webhook-integration-guide.md#what-http-responses-does-a-monitor-webhook-return).
+
+### “Authentication failed,” “You do not have access to this endpoint,” or “Workspace scope mismatch”
+
+Check the HTTP status and confirm the request is going to Clay’s Public API.
+
+-   **Authentication failed** or a **401** response: verify that the request carries a valid Clay Public API key in the `clay-api-key` header. Use a key created under [API and CLI → API keys](guide-find-clay-api-key.md).
+-   **You do not have access to this endpoint** with **401** or **404**: confirm the endpoint and workspace are available to the caller. Ask the workspace admin to check the caller’s access and the key’s scopes.
+-   **Workspace scope mismatch** with **403**: use the workspace for which the credential was issued, or obtain a credential authorized for the intended workspace.
+
+For the response format and other status codes, see the [Public API error reference](https://developers.clay.com/public-api/errors).
 
 ### When the CLI reports an annual search limit
 

@@ -107,7 +107,7 @@ For a complete example using Zapier, see [Send Clay data to Zapier](https://www.
 
 In Clay's Workflows feature, a webhook can be used as the trigger that starts a workflow run. This behaves differently from the **Monitor webhook** table source described above.
 
-**Response behavior — fire and forget:** When your external system POSTs to a Workflow's webhook URL, Clay immediately returns a `202 Accepted` response before the workflow begins executing. The response body is always:
+**Response behavior — fire and forget:** When your external system POSTs to a Workflow's webhook URL, Clay immediately returns a `202 Accepted` response before the workflow begins executing. An accepted request returns this response body:
 
 ```json
 {"success": true, "workflowRunId": "<id>", "message": "Webhook request accepted and queued for processing"}
@@ -120,6 +120,8 @@ There is no way to wait for the workflow to finish or return a custom response b
 **If you need results delivered back to your system:** Build an outbound step into the workflow itself — for example, an HTTP API call or a CRM update action — to push the processed results back to your external system once the run completes.
 
 For throughput and retry guidance for Workflow triggers, see [Webhook trigger limits](workflows.md#webhook-trigger-limits).
+
+If the sender receives **Webhook workflow trigger is a draft** or **This webhook’s workflow isn’t published**, publish the workflow before resending. For **Webhook workflow trigger is paused** or **This webhook’s workflow is paused**, open the trigger and click **Resume**. These messages can appear with `409 Conflict` when a workflow uses a webhook connected to a table. Retry rejected deliveries from the sender after the trigger is live. See [Pausing a trigger](workflows.md#pausing-a-trigger).
 
 ### Receive results from an asynchronous provider
 
@@ -213,13 +215,13 @@ If a row appears for the simple test but not for your real payload, the issue is
 | --- | --- | --- |
 | `200 OK` | Clay acknowledged the payload. | Check the table for the row or enrichment results. |
 | `202 Accepted` | Clay queued the payload for validation and processing. | Check the table after processing. If the row still doesn’t appear, use the [missing-row troubleshooting steps](#my-webhook-is-sending-data-successfully-but-new-rows-arent-visible-in-my-table). |
-| `400 Bad Request` | The body is invalid or a request header value is invalid. | Send valid JSON with a supported `Content-Type` and check any idempotency key you included. |
-| `401 Unauthorized` | The source requires a token and the request is missing it or uses the wrong one. | Check the `x-clay-webhook-auth` header. |
+| `400 Bad Request` | **Invalid webhook data** means the body was not a JSON object or array. **Webhook data size limit exceeded** means the JSON payload exceeds the webhook’s data limit. Clay can also reject an invalid idempotency key. | Send a JSON object or array with a supported `Content-Type`. For a size error, trim unused fields. For a header error, check the [idempotency key format](#use-an-idempotency-key-to-stop-retries-from-creating-duplicate-rows). |
+| `401 Unauthorized` | **Missing auth token** or **Invalid auth token** means the webhook requires a token and the request omitted it or used the wrong one. | Check the `x-clay-webhook-auth` header against the token for that source. If the token was lost, refresh it in Clay and update the sender. |
 | `403 Forbidden` | If the message is `Record limit reached for webhook`, the source is full. | Restore capacity before resending. See [Limits](#limits). |
 | `404 Not Found` | Clay could not find a webhook source matching the URL. | Copy the full URL from the intended table’s **Monitor webhook** source settings and update the sender. If you duplicated the table, check [which webhook URL to use](#what-happens-to-my-webhook-url-if-i-duplicate-a-table). |
 | `413 Payload Too Large` | The request exceeds the HTTP body size limit. | Reduce the payload size before resending. |
-| `429 Too Many Requests` | The webhook throughput budget is exhausted. | Wait at least as long as `Retry-After` indicates, then retry that delivery with exponential backoff. Pace traffic across senders that share the workspace limit. |
-| `500 Internal Server Error` | A server failed while handling the delivery. | Check the failed request’s destination and see [Troubleshooting webhook failures](#troubleshooting-webhook-failures-500-and-525) before resending. |
+| `429 Too Many Requests` | **Too many requests. Wait a bit and retry.** means the webhook throughput budget is exhausted. | Wait at least as long as `Retry-After` indicates, then retry that delivery with exponential backoff. Pace traffic across senders that share the workspace limit. |
+| `500 Internal Server Error` | A server failed while handling the delivery. Clay can report **Unable to process data for webhook**. | Check the failed request’s destination and see [Troubleshooting webhook failures](#troubleshooting-webhook-failures-500-and-525) before resending. |
 | `525 SSL handshake failed` | Cloudflare could not establish a TLS connection to the destination’s origin. | Check which hostname returned the error and contact the team that operates it if the error persists. |
 
 A `2xx` response acknowledges the request. Check the table to confirm what was stored and which enrichments ran.
