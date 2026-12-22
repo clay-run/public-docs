@@ -14,7 +14,17 @@ Clay Audiences is the unified data layer in Clay — one always-current home for
 
 ### **When should I use Audiences vs. a table?**
 
-Use Audiences for reusable segments and tables for one-off work or integrations that Audiences doesn't support. See [Audiences vs. tables](audiences.md#when-should-i-use-audiences-vs-a-table) for a comparison of source access and record limits.
+Use Audiences by default for anything you want to reuse, segment on, or build automations on top of. Use tables for one-off workflows, integrations Audiences doesn't yet support natively, or cases where data doesn't need to persist beyond a single run.
+
+The simplest framing: Tables are how you _work on_ data. Audiences is where your data _lives_. They work together — you still build and run workflows in Tables, they just pull from a cleaner, richer, always-current foundation.
+
+|  | Clay Tables | Audiences |
+| --- | --- | --- |
+| Best for | One-off, one-time workflows | "Always-on" workflows that keep running |
+| Role | How you work on data | Where your data lives |
+| Scope | A specific working set you build and run | A slice across your entire dataset |
+| Connections | Built per workflow | Continuously synced to your CRM, warehouse, and other sources |
+| Scale | Up to 50,000 rows | Millions of records |
 
 ### **What if my integration isn't supported yet?**
 
@@ -108,7 +118,7 @@ Define your audience filters before running Bulk Enrich. Credits are charged per
 
 ### **Test enrichments on 10 rows before running at scale**
 
-Before running across your full segment, click `Run 10 rows` and verify the output and field mapping. This helps avoid spending credits on a misconfigured enrichment.
+Before running across your full segment, click `Run 10 rows` and confirm the output is correct and field mapping is configured as intended. Given the credit implications of a misconfigured enrichment across millions of records, treat this as a standard step every time.
 
 ### **Check your field mapping intent before hitting `Finish setup and run`**
 
