@@ -276,7 +276,7 @@ If you want only one posting per company, apply **Auto-dedupe** to the imported 
 
 ### What happens to my existing Find Jobs tables now that Find Jobs is retired?
 
-Clay has retired the **Find Jobs** source, so you can no longer start a new Find Jobs search. Existing Find Jobs sources stop finding new results on January 5, 2027. Rows already in your tables stay there.
+Clay has retired the **Find Jobs** source, so you can no longer start a new Find Jobs search. Existing Find Jobs sources are also retiring and will stop finding new results. Rows already in your tables stay there.
 
 To keep getting results from an existing Find Jobs table, switch it to a company search with the same job filters:
 
@@ -290,7 +290,7 @@ Your original Find Jobs source isn't changed. After Find Jobs sources stop findi
 
 ### Why does my New Hire signal say "Job functions are retiring"?
 
-**Job functions** filters are retiring from people search. New Hire signals, and table columns that search for people, stop returning results on January 5, 2027 if they still use job functions. Job Posting signals aren't affected.
+**Job functions** filters are retiring from people search. New Hire signals, and table columns that search for people, will stop returning results if they still use job functions. Job Posting signals aren't affected.
 
 To keep the signal or column running:
 

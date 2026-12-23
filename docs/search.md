@@ -47,7 +47,7 @@ Find People and Find Companies table sources that you created in the old form mo
 
 - **Most sources convert automatically the next time they run.** To convert one sooner, open the source and click `Convert to upgraded search` in the notice.
 - **Some sources need you to convert them.** This happens when a filter has no direct match in upgraded search, such as **Job functions**, **Certifications**, or some older seniority levels. Click `Convert to upgraded search`, then replace the filters that didn't carry over. Use job title filters instead of job functions.
-- **Sources that aren't converted stop finding new results on January 5, 2027.** Rows already in your table stay there.
+- **The old search is retiring, so sources that aren't converted will stop finding new results.** Rows already in your table stay there.
 
 Find Jobs sources don't convert automatically. See [What happens to my existing Find Jobs tables now that Find Jobs is retired?](signals.md#what-happens-to-my-existing-find-jobs-tables-now-that-find-jobs-is-retired)
 

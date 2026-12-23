@@ -129,7 +129,7 @@ Each subsequent run appends newly matched entries to your table without removing
 
 **Note:** Scheduled sources are not available on the Free plan.
 
-**If your table uses a Find Jobs source:** Clay has retired Find Jobs, and existing Find Jobs sources stop finding new results on January 5, 2027. See [What happens to my existing Find Jobs tables now that Find Jobs is retired?](signals.md#what-happens-to-my-existing-find-jobs-tables-now-that-find-jobs-is-retired)
+**If your table uses a Find Jobs source:** Find Jobs is retiring, and existing Find Jobs sources will stop finding new results. See [What happens to my existing Find Jobs tables now that Find Jobs is retired?](signals.md#what-happens-to-my-existing-find-jobs-tables-now-that-find-jobs-is-retired)
 
 ### Why does my source column show "Updating..."? Is the source stuck, and can I stop it?
 
