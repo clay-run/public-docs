@@ -16,7 +16,7 @@ Deliverability is about landing in the primary inbox rather than Spam or Promoti
 
 Providers answer both questions using the reputation of the domain and the mailbox you send from. Reputation is built from history — how much you send, how steadily you send it, and how recipients respond. Replies and other positive engagement build reputation up. Bounces, spam complaints, and sudden jumps in volume pull it down.
 
-**Note:** The `Spam check` grade in the sequence editor is a lightweight heuristic that catches common flags in your copy. It is a useful last look before you launch, not a prediction of where your email will land.
+**Note:** The spam check Clay runs when you click `Launch sequence` is a lightweight heuristic that catches common flags in your generated emails. It is a useful last look before you launch, not a prediction of where your email will land.
 
 Two related topics live in their own docs. Compliance for the EEA and the UK is covered in [Best practices for B2B email direct marketing](https://university.clay.com/docs/direct-marketing-best-practices), and [Za-zu's Cold Email Handbook](https://za-zu.com/docs/handbook/intro) is a thorough deep dive on the craft of cold email itself.
 

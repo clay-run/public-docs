@@ -189,11 +189,11 @@ When a field's coverage is thinner than you'd like, you have two good options:
 
 ## Spam check and test sends
 
-`Spam check` in the left sidebar grades your copy out of 100 and labels it `Looks good`, `Needs work`, or `High risk`. Expand it and you get the specific signals it found — flagged phrases, formatting patterns, and so on — each marked with how serious it is, so you know which one to look at first.
+Clay runs the spam check when you click `Launch sequence`, not in the sequence editor. It checks the emails your sequence generates for up to 3 sample leads in each variant that receives leads, and grades them out of 100. A score of 80 or higher passes. Below 80, Clay shows the score and the top issues it found before you launch. See [Spam check at launch](https://university.clay.com/docs/launch-and-manage-a-campaign#spam-check-at-launch).
 
 Treat the score as a first pass. The spam check is a lightweight heuristic to catch common flags, not a guarantee of deliverability — a clean score is a good sign, not a promise about the inbox.
 
-A `Needs work` or `High risk` grade blocks launch. If you accept the risk, tick `Launch without a passing score` at the top of the `Spam check` panel to launch anyway — see [Launch and manage a campaign](https://university.clay.com/docs/launch-and-manage-a-campaign#launching-with-a-low-spam-check-score).
+A low spam check score doesn't block launch. Select `Continue to launch` to launch anyway, or go back to the `Sequence` tab and revise the copy first.
 
 ### Test sends
 
