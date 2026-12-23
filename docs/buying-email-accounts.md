@@ -170,7 +170,7 @@ For email accounts you connected yourself through Google OAuth, Microsoft Outloo
 Workspace admins can get the sign-in details for a purchased domain's admin account from `Account orders`.
 
 1.  Go to `Sequencer → Account orders`.
-2.  Click the **⋯** menu on the domain's order and select **Get admin authentication info**. The option is disabled for orders that aren't `Active`.
+2.  Click the **⋯** menu on the domain's order and select **Get admin authentication info**. The option is disabled for orders that aren't `Active`. Admin sign-in from `Account orders` is currently available for Google Workspace domains only: for an `Active` order on a Microsoft Outlook domain, the option is disabled, and hovering over it shows `Coming soon for Outlook domains`.
 3.  A window titled with the domain name, with a **Domain admin** badge, shows the admin account's **Email**, **Password**, and **Security code**. The security code expires at the time shown below it (**Expires** followed by a date and time), so use it right away. If the code shows `Code expired`, click **Get new code**.
 4.  Sign in to the admin account with the email, password, and security code.
 
