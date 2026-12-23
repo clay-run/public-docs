@@ -42,6 +42,8 @@ Beta program members can hear about new beta launches and share feedback in the 
 
 Leaving the program turns off beta features for your workspace, so existing tables that use beta features may no longer work as expected.
 
+Leaving the program doesn't restore the older Find People and Find Companies search. See [Can I go back to the old search?](search.md#can-i-go-back-to-the-old-search)
+
 ## FAQs
 
 ### Does joining apply to my whole workspace?

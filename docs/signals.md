@@ -276,7 +276,7 @@ If you want only one posting per company, apply **Auto-dedupe** to the imported 
 
 ### What happens to my existing Find Jobs tables now that Find Jobs is retired?
 
-Clay has retired the **Find Jobs** source, so you can no longer start a new Find Jobs search. Your existing Find Jobs tables keep finding new results for now, but Find Jobs sources will stop finding new results in the future. If you rely on a Find Jobs source, contact support.
+Clay has retired the **Find Jobs** source, so you can no longer start a new Find Jobs search. Existing Find Jobs sources stop finding new results on January 5, 2027. Rows already in your tables stay there.
 
 To keep getting results from an existing Find Jobs table, switch it to a company search with the same job filters:
 
@@ -284,7 +284,20 @@ To keep getting results from an existing Find Jobs table, switch it to a company
 2.  In the **Find jobs is retiring** notice, click **Find companies with matching jobs**.
 3.  Clay opens a new **Find Companies** search with your Find Jobs filters carried over. Any filters that couldn't be carried over are listed on the search page — for example, excluded jobs can't be carried over.
 
-The Find Companies search returns companies that are hiring for matching roles, not individual job postings. Your original Find Jobs source isn't changed. After Find Jobs sources stop finding new results, the notice title reads **Find jobs has retired**.
+The Find Companies search returns companies that are hiring for matching roles, not individual job postings. If you run it on a schedule, each company is added only once, so a new job posting at a company already in your table doesn't add a row. To keep getting individual postings, add the **Find Active Job Openings** enrichment or set up a Job Posting signal. See [How do I check for job openings at each company in my table?](#how-do-i-check-for-job-openings-at-each-company-in-my-table)
+
+Your original Find Jobs source isn't changed. After Find Jobs sources stop finding new results, the notice title reads **Find jobs has retired**.
+
+### Why does my New Hire signal say "Job functions are retiring"?
+
+**Job functions** filters are retiring from people search. New Hire signals, and table columns that search for people, stop returning results on January 5, 2027 if they still use job functions. Job Posting signals aren't affected.
+
+To keep the signal or column running:
+
+1.  Open its settings and find the **Job functions are retiring** notice, which lists the job functions in use.
+2.  Click **Remove job functions**.
+3.  Add job title filters that cover the same roles. Without them, your results may broaden.
+4.  Save your changes.
 
 ### Why did my signal use far more credits than I expected?
 

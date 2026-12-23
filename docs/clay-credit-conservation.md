@@ -152,7 +152,7 @@ When using Find People as a source, broad searches can return thousands of resul
 
 **How do you implement this?**
 
-In your Find People column settings, use **Limit results** to cap the total number of contacts imported per search. Use **Limit per company** to set a maximum number of people per employer—especially important when your search covers large parent companies or investment portfolio companies that could expand results far beyond your intent. Add company-level filters such as company size or industry to narrow the match universe before rows are created.
+In your Find People column settings, use **Limit results** to cap the total number of contacts imported per search. Use **People per company** to set a maximum number of people per employer—especially important when your search covers large parent companies or investment portfolio companies that could expand results far beyond your intent. Add company-level filters such as company size or industry to narrow the match universe before rows are created.
 
 See [Find People in Clay](find-people-overview.md) for the full list of filter and limit options.
 
