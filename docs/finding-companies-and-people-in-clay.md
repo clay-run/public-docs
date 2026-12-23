@@ -22,7 +22,7 @@ To discover new prospects in Clay's database, use **Find leads**:
 
 The workbook's **+ Add** control is inside a workbook; on the home page, start from **Find leads** instead. The deprecated **Find AI** integration is a separate third-party source and is not the entry point for Clay's built-in search.
 
-Choose one result type at a time: **People**, **Companies**, or **Jobs**. A people search can use company criteria to find people at matching employers; it still returns people, not a combined people, companies, and jobs list. Some advanced filters depend on your workspace's access.
+Choose one result type at a time: **People** or **Companies**. A people search can use company criteria to find people at matching employers; it still returns people, not a combined people, companies, and jobs list. Some advanced filters depend on your workspace's access.
 
 **Already in Audiences?** The **People** and **Companies** lists there contain records already in your workspace. Segment filters organize those records. To discover additional prospects, start a **Find leads** search and import its results. See [Creating an audience](audiences.md#creating-an-audience).
 
@@ -38,7 +38,7 @@ Standard people and company table searches do not have a per-search Data Credit 
 
 ### Anchor on description keywords
 
-Industry categories map to the categories companies self-select on LinkedIn — which can be too broad for most use cases. The **Description keywords to include** field lets you narrow by what a company actually does, not just how it's categorized. Use it heavily as your primary filter, and layer industry categories on top only when needed.
+Industry categories map to the categories companies self-select on LinkedIn — which can be too broad for most use cases. A **Description** filter set to **contains** lets you narrow by what a company actually does, not just how it's categorized. Use it heavily as your primary filter, and layer industry categories on top only when needed.
 
 ### Use AI filters to avoid paying for data you won't use
 
@@ -84,9 +84,11 @@ If you don't have a company list, use **People search as a source** — a standa
 
 **Mobile phone:** In your people table, click `Add enrichment`, search for `Phone number`, and select the waterfall option under **Waterfalls**. The phone waterfall cascades through multiple providers — providers that return no result are skipped at no credit cost. It requires the person's LinkedIn URL, which is included in the people table from the search. For provider recommendations by region, see [[Data test] Mobile phone providers by region](data-test-methodology-mobile-phone-region.md).
 
-### Build job title lists instead of relying on the function dropdown
+<a id="build-job-title-lists-instead-of-relying-on-the-function-dropdown"></a>
 
-The **Job functions** and **Seniority** dropdowns can be too broad or too exclusionary. Instead, paste a comma-separated keyword list directly into the **Job title keywords** field. Use Claude or ChatGPT to generate an exhaustive list of title variations — for example, every way someone might write "VP of Sales" — and paste it in as a single string.
+### Build job title lists to target a function
+
+People search has no job function filter, and the **Seniority** filter can be too broad or too exclusionary on its own. To target a function, paste a comma-separated keyword list directly into the **Job title keywords** field. Use Claude or ChatGPT to generate an exhaustive list of title variations — for example, every way someone might write "VP of Sales" — and paste it in as a single string.
 
 Always pair this with a **Job title keywords to exclude** list to filter out common false positives before they reach your table.
 
@@ -238,7 +240,7 @@ To find out how long people on an existing list have been in their current posit
 
 The enrichment returns a `start_date` for each active role. The AI column converts that date into a tenure figure you can sort, filter, or use in downstream formulas.
 
-**Note:** If you want to filter contacts at the search stage rather than enriching afterward, use the **Months in current role** filter in **Find People** — it returns only people whose current role duration falls within a range you set. See [Find People in Clay](find-people-overview.md) for details.
+**Note:** If you want to filter contacts at the search stage rather than enriching afterward, use a **Start date** filter on the current role in **Find People**. It returns only people whose current role started in the period you set. See [Find People in Clay](find-people-overview.md) for details.
 
 ### Find people who previously worked at a specific company
 
@@ -303,19 +305,16 @@ If you already have a populated Find People table and want to suppress contacts 
 2.  In your people table, add a **Lookup single row in other table** column. Set `Table to search` to your customers table, `Target column` to the customer domain column, and `Row value` to the person's current company domain.
 3.  Add a **view filter** showing only rows where the lookup returned no match (the lookup column is empty). Contacts at customer companies are hidden from view without being deleted — your enrichment data is preserved.
 
-### Excluding companies from a Find Jobs search
+<a id="excluding-companies-from-a-find-jobs-search"></a>
 
-The **Exclude jobs** filter in a Find Jobs source is for **deduplication only** — it removes job postings that already exist in another Find Jobs table in your workspace. It does not accept a company list, CSV of domains, or any other company-based input. If you select a company table as the exclusion source, Clay shows the error: *"This table does not contain a jobs search."*
+### Excluding companies when you look for job openings
 
-To suppress job postings from specific companies (such as existing customers, partners, or competitors), use one of these approaches instead:
+Clay has retired the **Find Jobs** source. To leave specific companies (such as existing customers, partners, or competitors) out of your job openings, exclude them from the company list first:
 
-**Option 1 — Exclude companies upfront using Find Companies**
+1.  Create a **Find Companies** search and add your list to its **Exclude companies** filter. This filter accepts any Clay table, CSV, or comma-separated list of domains or company profile URLs.
+2.  In the resulting company table, add the **Find Active Job Openings** enrichment to pull open postings for each company.
 
-Use a **Find Companies** source with its **Exclude companies** filter to build a pre-filtered company list first — this filter accepts any Clay table, CSV, or comma-separated list of domains or company profile URLs. Once you have a clean list of target companies, use the **Find Active Job Openings** enrichment column to pull open postings for each company individually. Companies you excluded from the Find Companies table are never in your list to begin with.
-
-**Option 2 — Filter your Find Jobs results with a lookup column**
-
-After running your Find Jobs search, add a **Lookup single row in other table** column. Set `Table to search` to your exclusion list (a Clay table with a company domain column) and match on the company domain from your Find Jobs results. Then add a **view filter** showing only rows where the lookup returned no match. Job postings from your excluded companies are hidden from view without being deleted.
+See [Why can't I find the Find Jobs source when creating a new table?](signals.md#why-cant-i-find-the-find-jobs-source-when-creating-a-new-table) for other alternatives.
 
 ## Limitations
 
@@ -389,9 +388,9 @@ If Find People or Find Companies shows this error, simplify the criteria or spli
 
 ### Preview count is much higher than the number of rows actually imported
 
-The **preview count** shown before you run a search reflects the total number of matching people across all companies — it does not account for the **Limit per company** setting. Once you run the search, the per-company cap is applied and the actual row count will be substantially lower.
+The **preview count** shown before you run a search reflects the total number of matching people across all companies — it does not account for the **People per company** setting. Once you run the search, the per-company cap is applied and the actual row count will be substantially lower.
 
-When searching across a large company table with **Limit per company** enabled, results may only cover a portion of your companies rather than all of them. The search prioritizes returning the full per-company allotment for companies it processes first; if that fills the search's capacity before all companies are reached, the remaining companies return zero results for that run.
+When searching across a large company table with **People per company** enabled, results may only cover a portion of your companies rather than all of them. The search prioritizes returning the full per-company allotment for companies it processes first; if that fills the search's capacity before all companies are reached, the remaining companies return zero results for that run.
 
 To improve coverage across all your companies:
 
@@ -667,7 +666,7 @@ If several Find People or Find Companies table sources run together, they can re
 
 If a Find People or Find Companies search shows the message **"Your workspace has reached its 30-day limit for search results."** or an alert such as **"Your workspace has reached its search result limit"** or **"This workspace has reached its search results limit"**, your workspace has used its allowance of search results for the last 30 days. Some workspaces have a cap on how many people and company results Clay searches can return over a rolling 30-day window. Workspaces without a cap never see this error.
 
--   **What counts toward the 30-day search results limit:** people and company results returned to you, including results added to tables, scheduled searches, exports, and results returned through workflows, the API, and MCP. Search previews in the app don't count toward the 30-day search results limit. Checking how many records match your filters doesn't count.
+-   **What counts toward the 30-day search results limit:** people and company results returned to you, including results added to tables, scheduled searches, exports, and results returned through workflows, the API, and MCP. Search previews in the app don't count toward the 30-day search results limit, but some workspaces have a separate 30-day limit for previews. Reaching the preview limit shows the same error. Checking how many records match your filters doesn't count.
 -   **How the 30-day search results limit resets:** the limit counts results returned over the last 30 days (720 hours) on a rolling basis. The rolling window continues across calendar months. The [MCP user credit limit](mcp-settings.md#when-do-credits-reset) has its own reset schedule. Results stop counting exactly 30 days after they were returned. For example, results returned on October 20 at 14:00 UTC stop counting on November 19 at 14:00 UTC. Searches work again once enough older results have aged out of the window to bring your workspace back under its limit.
 -   **Warning before you reach the limit:** once your workspace has used 80% or more of its 30-day search results limit, Find People and Find Companies setup shows the alert **"Your workspace is approaching its search result limit"** with your remaining and total results, for example **"1,200 of 10,000 search results left on a 30-day rolling basis."** Some other screens show a shorter alert such as **"[N] search results left for this workspace"**. The "search results left" count doesn't include search previews.
 -   **Imports are capped at your remaining 30-day search results:** when you choose where to save search results, such as a table or Audiences, the **Max available** and **Custom** options are limited to the smaller of two numbers: the search results your workspace has left in its 30-day limit, and the destination's own limit. When your remaining search results set the cap, the option reads **"Up to [N] results within the workspace limit"**, and entering a larger custom number shows **"Enter a number up to [N]"**. For example, if your workspace has 2,000 search results left and the table destination allows 5,000, you can save up to 2,000 results. If your workspace has no search results left, you can't save the search until older results age out of the 30-day window. Table imports, initial Audiences imports, and workflow searches check your remaining search results again when they run and return no more than what's left.
@@ -698,13 +697,13 @@ First, check that you're filtering on **Job title keywords** (not just function 
 
 No. A single Find People search (using filters or the query editor) can't rank one job title above another. For example, you can't tell it to return Head of People or Head of HR first and CEO or COO only after that. The query editor doesn't support `order by` either.
 
-**Why CEOs and founders fill the slots first:** When you set **Limit per company** (or `limit N by clay_company_id` in a query), the search ranks every matching person at each company by their estimated audience size, largest first. How closely their job title matches your list doesn't change the order. CEOs and founders often have large audiences, so with a low limit such as 3 per company they tend to take every slot.
+**Why CEOs and founders fill the slots first:** When you set **People per company** (or `limit N by clay_company_id` in a query), the search ranks every matching person at each company by their estimated audience size, largest first. How closely their job title matches your list doesn't change the order. CEOs and founders often have large audiences, so with a low limit such as 3 per company they tend to take every slot.
 
 **Workarounds for getting the titles you want first:**
 
--   **Run one search per title tier.** Create one search that includes only your top-priority titles (for example, HR and People titles) with **Limit per company** set to 3. Then create a second search for the next tier (for example, CEO and COO). Use a formula or **Use AI** column to keep the first-tier results and fill any remaining slots from the second tier.
+-   **Run one search per title tier.** Create one search that includes only your top-priority titles (for example, HR and People titles) with **People per company** set to 3. Then create a second search for the next tier (for example, CEO and COO). Use a formula or **Use AI** column to keep the first-tier results and fill any remaining slots from the second tier.
 -   **Exclude the titles you never want.** Add titles such as CEO, Founder, and Co-founder to **Job title keywords to exclude**. People whose current title contains those keywords are filtered out before the per-company limit is applied, so they can't take the slots.
--   **Return more people, then rank them yourself.** Raise **Limit per company** (for example, to 10; the maximum is 100), then use a formula or **Use AI** column to rank the results by title and keep the top 3. This uses more credits on any enrichments you run, because more people are returned.
+-   **Return more people, then rank them yourself.** Raise **People per company** (for example, to 10), then use a formula or **Use AI** column to rank the results by title and keep the top 3. This uses more credits on any enrichments you run, because more people are returned.
 -   **Search title by title with a fallback.** Add **Find Contacts at Company** columns to your company table and use run conditions so each lower-priority title search only runs when the higher-priority one found nobody. See [Target ICP contacts first with a senior fallback](#target-icp-contacts-first-with-a-senior-fallback).
 
 ### Why do I still see people with excluded job titles when they hold multiple current roles?

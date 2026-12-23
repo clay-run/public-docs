@@ -220,7 +220,6 @@ Sculptor works with these sources:
 
 -   **Find Companies**
 -   **Find People**
--   **Find Jobs**
 -   **Google** **Maps**
 -   **CSV Import**
 -   **Web Search**

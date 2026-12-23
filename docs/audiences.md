@@ -1693,7 +1693,7 @@ The limit also doesn't cap how many people are added per day overall. Each run c
 
 To keep at most your **People per company** limit from each company, turn live search off after the first import: open the segment, click the **⋯** menu next to the segment name, and select **Turn live search off**. People already imported stay in your audience. When live search is on, a pulsing dot appears in the segment header.
 
-**Note:** This differs from a Find People source in a Clay table. A table source counts the people it has already imported from each company, and stops importing from a company once that company reaches the **Limit per company** cap. See [Find People](find-people-overview.md).
+**Note:** This differs from a Find People source in a Clay table. A table source counts the people it has already imported from each company, and stops importing from a company once that company reaches the **People per company** cap. See [Find People](find-people-overview.md).
 
 ### How do I see the original criteria of a search I saved to Audiences?
 

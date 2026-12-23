@@ -37,7 +37,7 @@ For advanced query syntax, open the [query editor](finding-companies-and-people-
     -   **Annual revenue ranges** — Filter by revenue brackets from $0–$500K up to $100B+.
     -   **Funding raised** — Filter by total funding raised across all known rounds, in pre-set ranges (for example, $1M–$5M, $5M–$10M). This reflects cumulative funding across all rounds, not the most recent round alone. To target companies that raised recently, use a signal (such as **Monitor for news & fundraising**) or enrich for the latest funding round with an integration like Crunchbase.
     -   **Company types** — Privately Held, Public Company, Partnership, Self Employed, Non Profit, Educational, Self Owned, or Government Agency. These values reflect how companies self-classify on their profiles.
-    -   **Description keywords to include** and **Description keywords to exclude** — Filter companies by keywords that appear in their description.
+    -   **Description** — Filter companies by keywords that appear in their description. In the filter, choose **contains** to include a keyword or **doesn’t contain** to exclude it. These options replace the older **Description keywords to include** and **Description keywords to exclude** fields.
         -   **Exact phrase matching:** Wrap multi-word terms in double quotes to match that exact phrase. For example, `"Google Cloud"` finds companies with that phrase in their description — not just companies that mention Google and cloud separately. Note: Special characters (#, +, !) and stopwords ('a', 'an', 'of', 'the') are stripped out even with quoted phrases.
     -   **Semantic company description** — Enter a free-text description to help rank results based on how closely they match your ideal company profile (e.g., "B2B fintech company selling to mid-market banks").
     -   **Location** — Use the dropdown in the Location group to choose which offices count. New groups default to **HQ**. Choose **Office** to match any office or **Non-HQ** to match a branch or satellite office. Narrow the location by **Country**, **City**, **State or province**, **Region** (EMEA, NAM, APAC, or LATAM), or **Postal code**.
@@ -107,9 +107,9 @@ Find Companies results include each company's professional network URL — once 
 
 ### Can I filter by job title or role in company search?
 
-No — `Find Companies` only filters by company-level attributes (industry, size, location, revenue, etc.). There is no job title filter in company search. Job title is a person-level attribute available only in People search.
+Yes, on paid plans. In a `Find Companies` search, you can add filters for the people who work at a company or for its job openings, including job title. For example, you can find companies that employ a Head of RevOps, or companies that are hiring for a role. The results are still companies, not the people or the job postings.
 
-**To find people with specific roles (e.g., CEO, Founder, Owner) at companies in your list, you have two options:**
+**To get the people themselves (e.g., CEO, Founder, Owner), you have two options:**
 
 -   **From your company table** — Click **Tools** → **Find People at These Companies**. Under **Job title keywords**, enter your target titles comma-separated (e.g., `CEO, Founder, Owner, Co-founder`). This returns only those roles at the companies already in your table.
 -   **Start a fresh People search** — Click `+ Add` at the bottom of your workbook, search for `Find People`, and use the **Job title** filter alongside company attributes (industry, size, location).
@@ -143,7 +143,7 @@ None of Clay's native location fields return a verified street-level headquarter
 
 The **Industries** filter only accepts values from a fixed list of 457 industries (see [What are all the industries in the Industries filter?](#what-are-all-the-industries-in-the-industries-filter)), so niche subcategories may not have their own entry. If you can't find your specific industry, select the closest available broader category and use the **Description keywords to include** field to narrow results to companies that operate in your specific niche.
 
-For example, if you're targeting a specialized type of event company that doesn't have its own industry entry, select **Events Services** as the industry and enter keywords describing your target company type in **Description keywords to include**. The combination returns companies that fall under the broader industry AND mention those terms in their profile description.
+For example, if you're targeting a specialized type of event company that doesn't have its own industry entry, select **Events Services** as the industry and enter keywords describing your target company type in a **Description** filter set to **contains**. The combination returns companies that fall under the broader industry AND mention those terms in their profile description.
 
 For more guidance on balancing industry and keyword filters, see [Guide: Finding companies and people in Clay](finding-companies-and-people-in-clay.md).
 

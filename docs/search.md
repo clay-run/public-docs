@@ -37,6 +37,24 @@ Search is available across all Clay plans. Cross-entity filters — combining co
 
 Yes — both People and Companies searches can be saved as an Audience for always-on sourcing. Job criteria are available as filters in both People and Companies searches.
 
+### Can I go back to the old search?
+
+No. Upgraded search has replaced the older Find People and Find Companies filter form, and you can't start a new search in the old form. Leaving the [Beta program](beta-program.md) doesn't bring it back.
+
+### What happens to my existing searches?
+
+Find People and Find Companies table sources that you created in the old form move to upgraded search as follows:
+
+- **Most sources convert automatically the next time they run.** To convert one sooner, open the source and click `Convert to upgraded search` in the notice.
+- **Some sources need you to convert them.** This happens when a filter has no direct match in upgraded search, such as **Job functions**, **Certifications**, or some older seniority levels. Click `Convert to upgraded search`, then replace the filters that didn't carry over. Use job title filters instead of job functions.
+- **The old search is retiring, so sources that aren't converted will stop finding new results.** Rows already in your table stay there.
+
+Find Jobs sources don't convert automatically. See [What happens to my existing Find Jobs tables now that Find Jobs is retired?](signals.md#what-happens-to-my-existing-find-jobs-tables-now-that-find-jobs-is-retired)
+
+### Can I get a list of job postings from Search?
+
+No. Search returns people or companies. You can use job criteria as filters, for example to find companies that are hiring for a role, but the results are not individual job postings. To get job postings, use the **Find Active Job Openings** enrichment or a Job Posting signal. See [the alternatives to the Find Jobs source](signals.md#why-cant-i-find-the-find-jobs-source-when-creating-a-new-table).
+
 ### Can I filter by a company's place in a corporate hierarchy?
 
 Yes. Add the `Hierarchy status` filter to a Companies search and set it to `Ultimate parent` to return only top-level parents, or `Subsidiary` to return only companies that sit beneath one. You can select both.
