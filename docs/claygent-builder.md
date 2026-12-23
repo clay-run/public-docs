@@ -475,6 +475,8 @@ The **Custom MCP Server** connection supports a bearer token or an unauthenticat
 
 This message appears when you have a Clay parallel model (Neon, Argon, Helium, or similar) selected. These models don't support tool calling — including custom MCP servers, the "Find contacts and jobs" tool, and other tool-based features.
 
+If a run shows **Model does not support MCP connections**, the saved agent has MCP connections configured and the model used for the run can't use them. Open **Configuration** and choose a model that supports the connected tools. If the agent no longer needs those MCP tools, remove them from its configuration, save, and run again.
+
 To use tools with your Claygent:
 
 1.  Open the **Configuration** panel and click the model picker.

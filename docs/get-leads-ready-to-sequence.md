@@ -155,6 +155,10 @@ When it does decline a lead, the reason is specific:
 -   The contact was enrolled in a related sequence too recently
 -   The workspace was short on credits
 
+If the error says **The campaign snippets could not be generated**, review the sequence's AI snippets and the fields they use. [Preview the copy with sample values](build-your-sequence.md#sample-data) so you can spot missing inputs or an instruction that needs revision before retrying.
+
+If the error says **The campaign provider result could not be confirmed** or **The enrollment result could not be confirmed**, check the lead in the sequence's **Activity** tab before trying again. These messages mean Clay couldn't confirm the outcome. If the lead already shows as enrolled, it can continue on the sequence's sending schedule.
+
 On the sequence side, `Lead setup` reads `No lead list` until an `Enroll in sequence` node enrolls someone, then switches to `1 workflow node` or `N workflow nodes` and lists each node with the number of contacts it has enrolled and an info tooltip explaining what that count covers.
 
 ## Setting up exclusions before your first send

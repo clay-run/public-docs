@@ -89,6 +89,8 @@ To configure a delay:
 1.  Select `Run after delay`.
 2.  Enter the number of seconds to wait (up to 600 seconds/10 minutes), or use a formula (for example, `{{Delay Seconds}}`) to set a different delay per row.
 
+If **Cell details** shows **Delay error** with **Delay must be a valid integer**, **Delay must be a non-negative integer**, or **Delay must be less than 600 seconds**, check the value the delay formula returns for that row. Use a whole number of seconds from 0 through 600. Blank values, decimals, and text such as `5 minutes` won't run as a delay. Save the correction and rerun the affected cells.
+
 **If some rows are still blank after the delay:** Check the cell details first, then [choose a rerun for that status](#my-enrichment-result-is-missing-or-wrong).
 
 **To retry a lookup on a schedule:** After allowing time for the external record to become available, you can [schedule the lookup column](scheduled-columns.md#retry-a-lookup-on-a-schedule). Each scheduled run considers every row in the table, including rows that already matched.

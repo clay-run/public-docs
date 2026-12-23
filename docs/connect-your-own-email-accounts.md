@@ -171,7 +171,9 @@ An account in `Auth error` can't send or fetch replies until it's reconnected. R
 
 If you see **`You’re reconnecting [email address], but you signed in as [other email address].`**, the sign-in used a different mailbox. Start `Reconnect` from the original inbox's menu again and choose the email address shown for that inbox in `Email accounts`.
 
-For an account added through `Manual SMTP setup` or `Bulk CSV upload`, delete it and add it again with current credentials — that's the reliable fix. For accounts purchased through Clay, contact Clay support and they'll resolve it on their side.
+If **Reconnect** is available for a manually connected SMTP inbox, open it from the account menu and enter the current credentials and mail server settings. If you see **“Couldn’t reconnect this mailbox. Check the address and server settings and try again.”**, confirm that the address belongs to an SMTP inbox previously connected to this workspace and check its [SMTP and IMAP settings](#connect-via-smtp) before submitting again.
+
+For an account added through `Manual SMTP setup` or `Bulk CSV upload` without a reconnect option, delete it and add it again with current credentials. For accounts purchased through Clay, contact Clay support and they'll resolve it on their side.
 
 ### Delete many accounts with auth errors at once
 

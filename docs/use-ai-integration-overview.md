@@ -395,9 +395,23 @@ If a Use AI or Claygent column completes without error — and the cell shows a 
 
 **To fix:** Open the column settings (click the column header → **Edit column**), go to the **Configure** tab, and check the **Outputs** section. Add any fields you want to populate with the correct name and data type. For example, if you set up a column to identify a CEO's name and want it in a field called `ceo_name`, that field must be listed in **Outputs** — otherwise the value won't be captured. See [Claygent builder](claygent-builder.md) for output schema details and common configuration errors.
 
+### Use AI reports missing output fields
+
+If **The AI response is missing these output fields** lists field names, the run didn't return every required field in **Outputs**. Compare those names and types with what your prompt asks the model to return. Specify what to return when a value is unknown, using a value allowed by the schema. If a field is optional for your task, make it optional in the schema. Save and test on a few affected cells before rerunning the view.
+
+### Use AI reports a prompt or token limit error
+
+| Message | What to check |
+| --- | --- |
+| **Use text for the prompt** or **Use text for the system prompt** | The prompt resolved to a value that isn't text. Edit the named prompt field and write text, or reference the specific text field you need from the mapped input. |
+| **Prompt is too long to use with this model. Please shorten your prompt.** | The input is over the model's prompt limit. Inspect the affected row's mapped values for large transcripts, website text, or repeated inputs. Pass only the parts the task needs. |
+| **The model hit the maximum number of tokens in output.** | The response reached the output limit. Ask for a shorter response or increase the maximum output length if the model and connection allow it. See [AI tokens](ai-tokens.md) for managed-key limits. |
+
 ### Cells showing "This request exceeds your budget limit" (Clay Credit Budget)
 
 For Use AI columns using variable-priced models with Clay's managed account, a **Clay Credit Budget** setting appears in the column configuration. The Clay Credit Budget sets the maximum number of Clay credits that a single row can spend.
+
+If the cell instead says **“Your budget is too low to use this model. Please increase your budget or contact support.”**, the configured budget is below the model's minimum. Increase **Clay Credit Budget** in the column settings or pick a lower-cost model before retrying.
 
 Before running each row, Clay estimates the row's cost from the length of your prompt, including the column values you insert into it. If the estimated cost is higher than the Clay Credit Budget, the row does not run and the cell shows an error like this one:
 

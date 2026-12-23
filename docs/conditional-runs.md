@@ -343,6 +343,15 @@ Alternatively, restructure so the condition-determining step happens fully upstr
 
 If the column header shows `Settings contains deleted column for "Conditional Run" input`, open **Edit column** and find **Only run if** under **Run settings**. Remove the invalid reference from the formula, or type `/` and select the replacement column. Check that the remaining condition still matches the rows you want to run, then save.
 
+### Run condition formula warnings
+
+Hover over the column header warning for details. Open **Edit column → Run settings → Only run if** to update the condition.
+
+| Message | What to check |
+| --- | --- |
+| **Failed to parse formula for "Conditional Run" with error:** | Clay couldn't read the condition as a formula. Check for unmatched parentheses or quotes and incomplete comparisons. Reinsert any suspect column tokens using `/`, then save and test the condition on a row. |
+| **Formula contains Updated At input field for "Conditional Run"** | The system **Updated At** column can't be used in this formula. Use an upstream source field that records when the relevant event happened, such as a timestamp from your CRM. |
+
 If you need the name of the deleted column, look for the deletion in **History → Change log**, where available. See [View table history](table-management-settings.md#view-table-history) for access and retention by plan.
 
 ### "Only run if" re-evaluates each time an upstream column changes

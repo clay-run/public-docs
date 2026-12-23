@@ -203,8 +203,7 @@ Events reach Clay within five minutes for 99% of sends on accounts purchased in 
 
 ### A test send failed
 
--   Retry it first — a failed test send is usually transient.
--   If it fails repeatedly, the account you picked in `Send test email` is most likely disconnected, so reconnect it and try again.
+Check the error message and which account you picked under **Send from**. See [Test sends](build-your-sequence.md#test-sends) for sender selection and connection errors.
 
 ### An error appeared and the action didn't complete
 

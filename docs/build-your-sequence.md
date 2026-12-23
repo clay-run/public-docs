@@ -203,4 +203,6 @@ A test send is the only way to see the finished article: variables resolved, sni
 2.  Open a message's 3-dot `Message actions` menu and choose `Send test email`.
 3.  Pick a sender under `Send from`, which lists the accounts this sequence sends from, put your own address in `Send to`, and choose `Send test email`.
 
-If a test send fails, it's usually transient, so try once more; if it keeps failing, check that the sender account is still connected.
+If you see **“No sender accounts are configured for this sequence. Add one in settings.”**, add an account under **Sender accounts** and save the sequence before reopening the test-send dialog.
+
+If you see **“Send test emails from one of this campaign’s sender accounts.”**, reopen the dialog and choose an account currently selected for the sequence under **Send from**. If the send still fails, check **Email accounts** for an authentication error. See [Reconnecting a disconnected account](connect-your-own-email-accounts.md#reconnecting-a-disconnected-account).
