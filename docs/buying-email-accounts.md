@@ -161,9 +161,20 @@ Files that leads attach to their replies (for example, photos or PDFs) can't be 
 4.  Sign in to the mailbox with the account's email address, the password, and the security code. Purchased email accounts are Google Workspace or Microsoft 365 mailboxes, so sign in through Gmail or Outlook on the web, depending on the account's provider.
 5.  Open the lead's reply in the mailbox to view, download, or forward its attachments.
 
-If you're signed out of the mailbox later, select **Get authentication info** again to get a new security code.
+To get a fresh security code while the window is open, click **Get new code**. Once a code expires, the field shows `Code expired`. If you're signed out of the mailbox later, select **Get authentication info** again to get a new security code.
 
 For email accounts you connected yourself through Google OAuth, Microsoft Outlook OAuth, or SMTP, open the lead's reply in that mailbox as usual to access its attachments.
+
+### **How do I sign in to the admin account for a domain I bought through Clay?**
+
+Workspace admins can get the sign-in details for a purchased domain's admin account from `Account orders`.
+
+1.  Go to `Sequencer → Account orders`.
+2.  Click the **⋯** menu on the domain's order and select **Get admin authentication info**. The option is disabled for orders that aren't `Active`.
+3.  A window titled with the domain name, with a **Domain admin** badge, shows the admin account's **Email**, **Password**, and **Security code**. The security code expires at the time shown below it (**Expires** followed by a date and time), so use it right away. If the code shows `Code expired`, click **Get new code**.
+4.  Sign in to the admin account with the email, password, and security code.
+
+If the window shows `Admin login isn't available for this domain.`, Clay couldn't find an admin login for that domain's order.
 
 ### **Why does my sender's name appear with extra characters in Outlook?**
 

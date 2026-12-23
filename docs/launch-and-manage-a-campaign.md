@@ -43,8 +43,9 @@ One setting does shape how that capacity gets spent. `Follow-up percentage`, fur
 When the sequence is ready, click `Launch sequence` at the top of the sequence page.
 
 1.  Clay checks the sequence. If anything's missing, it takes you to the tab that needs attention with the field flagged.
-2.  The `Launch sequence` modal opens. It confirms how many leads the sequence includes and shows the `Estimated total cost` in action credits and data credits. A sequence fed by a workflow has no lead total to price against, so it shows `Estimated cost per lead` in place of a total.
-3.  Click `Confirm and launch` to start sending.
+2.  Clay saves any unsaved edits and runs a spam check on the emails your sequence generates. If the score is below 80/100, a warning opens first. See [Spam check at launch](#spam-check-at-launch).
+3.  The `Launch sequence` modal opens. It confirms how many leads the sequence includes and shows the `Estimated total cost` in action credits and data credits. A sequence fed by a workflow has no lead total to price against, so it shows `Estimated cost per lead` in place of a total.
+4.  Click `Confirm and launch` to start sending.
 
 The checks that have to pass are:
 
@@ -54,19 +55,25 @@ The checks that have to pass are:
 -   `Message body is required`, and `Subject is required for new threads`, for every step in every variant.
 -   `Add at least one sender account`.
 -   `Select a sender field or set assignment to none` — only when you've set up per-lead sender assignment.
--   `Improve your spam check score` — every variant that has copy and a share of leads needs a `Spam check` grade of `Looks good`. A variant graded `Needs work` or `High risk` blocks launch: Clay takes you to the `Sequence` tab and names the variant in the error (for example, `Variant B: Improve your spam check score`). Variants set to receive no leads aren't checked. To launch anyway, see [Launching with a low spam check score](#launching-with-a-low-spam-check-score).
 
-### Launching with a low spam check score
+### Spam check at launch
 
-If you accept the deliverability risk, you can launch a sequence even when a variant's `Spam check` grade is `Needs work` or `High risk`. Available to anyone launching a sequence from the sequence page.
+When you click `Launch sequence` and the other launch checks pass, Clay checks the emails your sequence generates for sample leads. The check runs for anyone who can launch the sequence.
 
-1.  Open the `Sequence` tab and expand `Spam check` in the left sidebar.
-2.  Tick `Launch without a passing score` at the top of the panel. The checkbox only appears while a spam check grade is blocking launch, and it's unchecked by default.
-3.  Click `Launch sequence`, then `Confirm and launch` in the `Launch sequence` modal.
+1.  Clay saves any unsaved edits to the sequence.
+2.  For each variant that receives leads, Clay previews the generated emails for up to 3 sample leads and checks them for spam triggers and repeated copy. Variants set to receive no leads aren't checked.
+3.  If the score is 80/100 or higher, the `Launch sequence` modal opens as usual.
+4.  If the score is below 80/100, the `Your emails may land in spam` window opens instead. It shows the score and up to 3 of the issues Clay found.
 
-The checkbox skips only the spam check. All other applicable launch checks still have to pass. Emails with a low score are more likely to land in spam.
+A low spam check score doesn't block launch. In the `Your emails may land in spam` window, choose one of these options:
 
-**Note:** `Launch without a passing score` isn't saved on the sequence. It resets to unchecked when you reload the page, so tick it again if you reload before launching.
+-   `Continue to launch` — opens the `Launch sequence` modal so you can launch anyway. Emails with a low score are more likely to land in spam.
+-   `Improve sequence with agent` — takes you to the `Sequence` tab and opens the global agent to help you revise the copy. This option appears when the global agent is available to you.
+-   `Review sequence` — takes you to the `Sequence` tab so you can revise the copy yourself. This option appears when the global agent isn't available.
+
+If Clay can't generate the preview emails, the `Spam check unavailable` window opens. Select `Try again` to rerun the spam check, or `Continue to launch` to launch without a spam score. If the sequence has no sample leads to preview, the same window offers `Continue to launch` and `Review sequence`.
+
+If the sequence changes while the spam check runs or while you review the result, Clay shows `The sequence changed. Review it before launching.` Click `Launch sequence` again to run a fresh spam check.
 
 ### When a segment-based sequence enrolls new leads
 

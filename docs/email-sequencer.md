@@ -145,11 +145,9 @@ At any point, you can pause or end a campaign:
 
 ### Spam check
 
-The **Spam check** panel in the sequence editor's right sidebar scores your message copy on a 0–100 scale and highlights phrases or patterns that commonly trigger spam filters. The panel label shows your score as a badge — green for `good`, yellow for `fair`, and red for `poor` — and expands automatically when your score is `fair` or `poor`. Before launching, open the panel to review any flagged issues and revise your copy to improve deliverability.
+Clay runs the spam check when you click `Launch sequence`, not while you edit, so the sequence editor has no `Spam check` panel. Clay generates preview emails for up to 3 sample leads in each variant that receives leads, then checks those generated emails for spam triggers and repeated copy. A score of 80/100 or higher passes.
 
-When you click **Launch**, Clay shows a pre-launch warning for any sequence scoring `fair` or `poor`, prompting you to review the flagged issues before proceeding.
-
-For A/B test campaigns, each variant is scored independently. The sidebar shows a separate score badge for each variant (labeled A, B, etc.), and the pre-launch warning identifies which variant needs attention — for example, "Variant A is likely to be flagged as spam."
+If the score is below 80/100, Clay shows `Your emails may land in spam` with the score and the top issues it found before the launch confirmation. A low score doesn't block launch: select `Continue to launch` to launch anyway. For every option in that window, see [Spam check at launch](https://university.clay.com/docs/launch-and-manage-a-campaign#spam-check-at-launch).
 
 ### Campaign events table
 
