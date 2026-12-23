@@ -274,6 +274,12 @@ To inspect any version, click its row to expand it — you can review the prompt
 
 To restore a previous version, click the **revert** icon next to any non-current version. That version immediately becomes the current one.
 
+### A Claygent changed before I could save
+
+Claygent Builder can show **“This agent changed in another tab. Your edits are still here. Open the latest version in another tab before saving.”** In the workflow editor, you may see **“This Claygent has changed. Reload it before saving your changes.”** Clay uses this check to prevent an older edit from overwriting the saved version.
+
+Keep the current editor open to reference your unsaved changes. Open the latest version of the agent in a new tab, review what changed, and apply your edits to that version before saving. If you need to reload the current tab, copy any unsaved prompt text first.
+
 ## FAQs
 
 ### What kinds of work are Claygents best for?
@@ -523,6 +529,12 @@ To change an input mapping the AI suggested:
 3.  Save the column.
 
 **Note:** Clicking **Suggest input mappings with AI** replaces your current input mappings — including manual changes you haven't saved — with new AI suggestions. Only click it when you want Clay to re-suggest your inputs.
+
+### Why does my column show “Map the required Claygent input”?
+
+If the column header shows **`Map the required Claygent input "[input name]" in the column configuration.`**, open **Edit column** and find the named input under **Map agent inputs**. Choose the table column that should supply it, then save and rerun the affected cells. This can happen when a saved Claygent gains a required input after it was added to the table. If the input is already mapped and only some rows are affected, check for [blank row inputs](#why-is-my-claygent-column-showing-some-inputs-missing).
+
+If the header shows **“The linked Claygent is unavailable in this workspace. Select another agent in the column configuration.”**, open **Edit column**, select an agent available in the current workspace, and check its input mappings before saving.
 
 ### How do I mark a Claygent input as optional?
 

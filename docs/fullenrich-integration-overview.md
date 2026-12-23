@@ -43,3 +43,9 @@ Find a person's mobile phone number based on their name, company domain, or soci
 
 -   **Auto-update**
 -   **Only run if:** The enrichment will only run if conditions are met. ([Learn more about conditional formulas here!](https://101))
+
+## Troubleshooting blocked results
+
+If a FullEnrich cell shows **❌ Email blocked** or **❌ Phone number blocked**, Clay received a result but withheld it after a blocklist check. The cell's status is **Blocked data**. A lookup that returns no match shows **❌ No email found** or **❌ No phone found** instead.
+
+Leave a blocked value out of downstream outreach. If you think the result was blocked in error, contact Clay support with the table link and affected row.

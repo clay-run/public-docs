@@ -167,7 +167,9 @@ An account in `Auth error` can't send or fetch replies until it's reconnected. R
 3.  Sign in again with the same mailbox. The flow only accepts the address that's already connected, which keeps you from re-authenticating into a different inbox by accident.
 4.  You'll see an `Email account reconnected` confirmation when it lands.
 
-`Reconnect` only appears on an account connected through OAuth, and only while that account is in `Auth error` — a healthy account doesn't show the option. It opens in a pop-up window, so if nothing appears, allow pop-ups for Clay and try again.
+`Reconnect` appears on OAuth accounts in `Auth error`. If Clay shows **“Could not open the reconnect window. Allow pop-ups and try again.”**, allow pop-ups for Clay and click `Reconnect` again.
+
+If you see **`You’re reconnecting [email address], but you signed in as [other email address].`**, the sign-in used a different mailbox. Start `Reconnect` from the original inbox's menu again and choose the email address shown for that inbox in `Email accounts`.
 
 For an account added through `Manual SMTP setup` or `Bulk CSV upload`, delete it and add it again with current credentials — that's the reliable fix. For accounts purchased through Clay, contact Clay support and they'll resolve it on their side.
 

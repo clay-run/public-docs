@@ -102,6 +102,17 @@ By default, the `Add person to sequence` node maps the workflow's enriched data 
 
 The `Add person to sequence` node returns its outcome to the workflow, including `Result`, `New person` (whether the person was newly created in Audiences), `Missing required fields`, and `Error message`, so you can branch on what happened.
 
+#### Troubleshooting `Add person to sequence` results
+
+| Message | What to check |
+| --- | --- |
+| **A valid email address is required.** The run preview may show **Not added:** before it. | The mapped `Email address` is blank or invalid for this person. Check the upstream value or select a different field, then rerun with a valid email address. The node can show a successful run status even when this person's `Result` is `not_added`. |
+| **Added to lead list, missing fields:** followed by field names. | Clay added the person to the lead list. Check `Missing required fields` and fill in the named fields on the person or their primary company in Audiences. For fields on the person that should come from the workflow, check the [Audiences mapping](#edit-the-audiences-field-mapping-in-the-add-person-to-sequence-node). |
+| **This sequence takes its leads from another lead list.** | The sequence already has a different lead list. In the node's `Sequence` picker, choose a draft with no lead list or use `Create sequence` to make one for this node. |
+| **This sequence has no lead list, and its lead list can only be set while it's a draft.** | The sequence is past draft and the node can't attach a new lead list. Point the node at an eligible draft sequence. |
+| **This sequence has finished.** | The selected sequence is completed. To add people from this workflow, choose an eligible draft or create a new sequence from the node. |
+| **The sequence's lead list changed while the person was being added.** | Open `Lead setup` in the selected sequence and check its lead list. Confirm the sequence in the workflow node before retrying the affected step. |
+
 ### Edit the Audiences field mapping in the `Add person to sequence` node
 
 You can see and change which workflow outputs the `Add person to sequence` node saves to which Audiences fields:
