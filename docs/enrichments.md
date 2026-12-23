@@ -89,7 +89,7 @@ To configure a delay:
 1.  Select `Run after delay`.
 2.  Enter the number of seconds to wait (up to 600 seconds/10 minutes), or use a formula (for example, `{{Delay Seconds}}`) to set a different delay per row.
 
-**If some rows still come back empty or out-of-date after the delay:** Right-click the column header → **Run column** → **Run N empty or out-of-date rows**. This re-runs only the rows that returned empty or errored results without re-charging rows that already matched.
+**If some rows are still blank after the delay:** Check the cell details first, then [choose a rerun for that status](#my-enrichment-result-is-missing-or-wrong).
 
 **To retry a lookup on a schedule:** After allowing time for the external record to become available, you can [schedule the lookup column](scheduled-columns.md#retry-a-lookup-on-a-schedule). Each scheduled run considers every row in the table, including rows that already matched.
 
@@ -115,6 +115,19 @@ The request limit and duration together must average at least 1 request per seco
 **Note:** Custom rate limit is not available for Clay's built-in AI enrichments (Use AI, Claygent, etc.). It only appears for enrichments that support custom rate limiting, such as HTTP API and Apollo OAuth enrichments.
 
 ## Troubleshooting
+
+### My enrichment result is missing or wrong
+
+Open the enrichment cell to check its status, mapped inputs, and returned data before rerunning it.
+
+| What you see | What to check |
+| --- | --- |
+| The cell has never run, or it is out of date | Check [Auto-run](auto-run.md) and the upstream columns, then [run the eligible cells in the current view](run-progress.md#manually-running-unrun-cells). |
+| **Some inputs missing** or **Run condition not met** | Check whether the mapped input has a value for that row and whether **Only run if** evaluates to true. Review [Conditional runs](conditional-runs.md) if an upstream column was skipped. |
+| **No data** after a completed run | Check the input identifiers and provider coverage. In a waterfall, expand the provider columns and review the validation settings. A current **No data** result counts as a completed run. Select the affected cells and choose **Run [N] cells** to try them again. |
+| A value belongs to the wrong person or company, or looks outdated | Check the mapped identifiers and the provider that returned the value. If the enrichment offers [Reuse saved data from Audiences](reusing-saved-enrichment-data.md#reusing-saved-data-on-an-enrichment), check whether reuse is enabled for that provider before testing a fresh lookup. |
+
+Test on a few affected cells first. **Run [N] cells** can rerun cells that already have results and may use credits. For email-specific cases, see [Work Email waterfall](work-email-waterfall.md#what-does-it-mean-if-no-email-is-found).
 
 ### "The Save button is greyed out when I set up or edit an enrichment"
 

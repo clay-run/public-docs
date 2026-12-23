@@ -32,7 +32,7 @@ After generating a setup, you can easily edit your original description and rege
 
 1.  While in a Clay table, click `Add column` and click `Use AI`.
 2.  In the `Generate` tab, describe what you want to accomplish in plain English.
-    -   For example: "Find the CEO's email address" or "Summarize this company's product offering from their website."
+    -   For example: "Summarize this company's product offering from its website" or "Turn these call notes into three follow-up tasks."
 3.  Click `Generate` and Clay will automatically:
     -   Create an optimized prompt
     -   Recommend the best AI model for your task
@@ -44,9 +44,11 @@ After generating a setup, you can easily edit your original description and rege
 
 1.  While in a Clay table, click `Add column` and click `Use AI`.
 2.  Switch to the `Configure` tab.
-3.  Select the `Use case`. Choose either web research or content creation.
-    1.  **Web research (Claygent):** Scrape and analyze websites. Provide a website URL in your prompt and Use AI will fetch the page content for the model to analyze.
-    2.  **Create or modify content:** Create and manipulate data in your table. **This mode does not access the web** — if your prompt references a website URL, the model will not visit it; it only processes data that is already in your table columns.
+3.  Select the `Use case` that fits your task.
+    1.  **Web research (Claygent):** Research information from the web. Tell Claygent what to look for and which sources to check. When you have a URL for each row, insert it as a column reference in the prompt.
+    2.  **Create or modify content:** Draft, rewrite, or transform the data and context you provide. This mode does not browse the web, even when the prompt includes a URL.
+    3.  **Classify**, when available: Sort each row into a category you define.
+    4.  **Image generation:** Generate an image from a text prompt.
 
     **Note:** If you want to analyze website content using a **Create or modify content** column, first add a **Scrape Website** column (click **Add column**, search for "Scrape Website", and select it) to pull the page text into a table column, then reference that column in your AI prompt. The scraped content lives in that column only — it is not globally available to other AI columns unless you explicitly reference it. For more complex web research — visiting multiple pages, following links, or multi-step browsing — a **Claygent** agent column (accessible via **Add column → [AI section]**) is the most reliable option; it has web browsing built in and supports a range of models including Clay's parallel models, Claude, GPT, Gemini, Grok, Mistral, and others.
 4.  Select a `Model` from the dropdown.
@@ -155,7 +157,7 @@ To learn more about each model's capabilities and prompting best practices, refe
 
 ### Using Auto for web research
 
-For `Web research (Claygent)`, `Auto` picks a model for each row based on the task. Switching to a specific model changes only that column. Existing columns keep their saved model unless you change it.
+For `Web research (Claygent)`, `Auto` picks a model for each row based on the task. For a Use AI column you configure directly, switching to a specific model changes only that column. If the column is linked to an agent, see [Save and Deploy in Claygent Builder](claygent-builder.md#whats-the-difference-between-save-and-deploy-in-claygent-builder) for where to change its model.
 
 Individual rows can cost different amounts because each is billed at the rate of the model that ran it. See [How AI is priced](ai-pricing.md) for details.
 
@@ -250,9 +252,9 @@ You can update an AI column's prompt at any time without losing the existing res
     -   **Save and don't run** — keeps existing row results unchanged; new rows will use the updated prompt if auto-run is enabled.
     -   **Save and run _N_ rows** — queues all rows to re-run with the updated prompt.
 
-To test the updated prompt on a small sample before committing to a full re-run, select a few rows, right-click, and choose **Run [N] rows**. This lets you validate the new output before spending credits on every row.
+To test the updated prompt on a small sample, select the cells in that AI column, right-click, and choose **Run [N] cells**. This also reruns selected cells that already have results. See [Run progress](run-progress.md#running-enrichments-on-specific-rows) for which runs can use credits again.
 
-**Why existing AI results don't change after you edit the prompt:** Saving a new prompt does not mark existing results as out of date. Cells that already have a result keep their old value until you re-run them, so an AI column can keep showing the same answer for a row no matter how many times you edit the prompt. **Run column → Run [N] empty or out-of-date rows** skips cells that already have a result. To apply the edited prompt to those rows, right-click the column header and select **Run column → Force run all [N] rows**. Force run re-runs every row, including rows that already have results, and uses credits again. The estimated cost is shown before you confirm.
+**Why existing AI results can stay the same after you edit the prompt:** Saving settings without running the column keeps the existing output. **Run column → Run [N] empty or out-of-date rows** skips current completed results. To update those results, run the affected cells or choose **Run column → Force run all [N] rows** if you intend to rerun the entire view. Check the estimated cost before confirming.
 
 **If the Prompt field appears read-only:** the column is linked to a standalone agent managed in Claygent Builder. Click the **Edit** button in the settings panel to open the agent in Claygent Builder, update the prompt there, and save. The change applies to all tables using that agent. See [Claygent Builder](claygent-builder.md) for details.
 
@@ -305,12 +307,12 @@ This error blocks the column from running entirely. No rows will process until t
 
 If an AI column runs without errors but produces output that doesn't match what you expected — for example, a name-normalization column returning a value from the wrong source, or any column that seems to ignore the data you're looking at — the most likely cause is that the prompt's `{{Column Name}}` references point to a different column than you intended.
 
-**The AI only receives data from the columns explicitly referenced in its prompt.** It does not automatically read all columns in a row — it sees only the values you inject via `{{Column Name}}` tokens. If a reference points to the wrong column, the AI processes that column's data and returns a result that is correct for *that* data, even though it's not what you expected.
+**Row data comes from the column references in your prompt.** The model also receives any examples or document context you configure for that column. If a reference points to the wrong column, the model uses the value from that column.
 
 **To verify which column the AI is reading:**
 
 1.  Open the column settings (click the column name → **Edit column**).
-2.  In the **Prompt** field, look at each `{{Column Name}}` token — these are the only columns the AI reads per row.
+2.  In the **Prompt** field, check each `{{Column Name}}` token against the values in the affected row.
 3.  Confirm each reference points to the column containing the data you want processed. For example, if your goal is to normalize raw names like "Eng. Sami" and strip the honorific, the reference must point to the column that contains the full raw name — not a separate column (such as "First Name") that may already hold a clean value.
 4.  To fix a reference, delete the incorrect `{{Column Name}}` token and re-insert the correct column by typing `/` in the prompt and selecting it from the menu.
 5.  Save the updated column and re-run the affected rows.

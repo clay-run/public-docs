@@ -42,7 +42,7 @@ Return only one of the following as a plain string: customer success, data or fi
 
 ### Keep `{{variable}}` references in the INPUTS section only
 
-**The `{{variable}}` syntax must appear only in the INPUTS section — never duplicated in CONTEXT, OBJECTIVE, or STEPS.** Clay substitutes the column value at run time, and if the same variable appears in multiple sections, the column's full content is injected multiple times. For columns with large values (like transcripts, scraped pages, or long text), this significantly increases token cost and can hit limits.
+Keep each reference in the **INPUTS** section when you use this prompt structure. In a Use AI column, type `/` and choose the column to insert a reference. The `{{Column Name}}` notation in these examples represents that inserted reference. Repeating a reference can repeat the full column value, which matters for long inputs such as transcripts or scraped pages. See [Use AI configuration](use-ai-integration-overview.md#using-the-configure-tab-advanced) for how to map inputs and make them optional.
 
 Instead, *describe* your inputs by name in the earlier sections, and reserve `{{variable}}` references exclusively for the INPUTS block:
 

@@ -28,14 +28,14 @@ Five habits do most of the work here.
 
 ### What's the difference between table-based and segment-based sequences?
 
-The main difference is where leads come from. A table-based sequence syncs rows from a Clay table in a workbook; a segment-based sequence attaches a segment of People in [Audiences](https://university.clay.com/docs/audiences) and enrolls leads continuously as they enter it.
+The main difference is where leads come from. A table-based sequence syncs rows from a Clay table in a workbook. A segment-based sequence uses a segment of People in [Audiences](https://university.clay.com/docs/audiences) and enrolls eligible people on [enrollment passes](launch-and-manage-a-campaign.md#when-a-segment-based-sequence-enrolls-new-leads).
 
 Because every lead in a segment-based sequence is an Audiences record, sequence activity writes back onto that person — and rolls up to their company — so replies and bounces become data you can segment and act on later.
 
 |  | `Table` sequences | `People` sequences |
 | --- | --- | --- |
 | Lead source | Rows synced from a Clay table in a workbook | A segment of People in Audiences |
-| Enrollment | Rows you sync into the sequence | Continuous, as leads enter the segment |
+| Enrollment | Rows you sync into the sequence | At launch or resume, on the daily schedule, and on eligible catch-up passes |
 | Scale | Bounded by the size of the source table | Up to 500,000 leads per sequence |
 | Activity tracking | Not available | Every event written back to the person and company in Audiences |
 | Lead-level detail | The Leads tab | The Activity tab |
@@ -166,7 +166,7 @@ A re-engagement sequence in Sequencer is a separate segment-based sequence that 
 1.  In Audiences, build the People segment for your re-engagement sequence. To surface leads who haven't been in a sequence recently, add the `Campaign statuses activity` filter with `not in the last` and set it to `30` days.
 2.  Create a new sequence and attach that segment.
 3.  In `Lead setup`, click the pencil on the `Exclusions` row to open `Configure exclusions`, and check that `Cooldown window` is set to `30 days`, the default for a new sequence (or choose `Custom`, for any number of days up to 365). The cooldown skips anyone enrolled in another of your workspace's sequences within that window.
-4.  Launch the sequence. Clay checks the attached segment for leads to enroll when you launch it and then once a day, so leads are enrolled automatically as their rest period ends and they qualify.
+4.  Launch the sequence. Clay checks the attached segment on [enrollment passes](launch-and-manage-a-campaign.md#when-a-segment-based-sequence-enrolls-new-leads), so people who qualify after the cooldown can enroll automatically.
 
 Neither setting looks at individual email sends. The `Cooldown window` counts from when a lead was last enrolled in a sequence, and the `Campaign statuses activity` filter looks for any campaign status event (such as enrolled, paused, or stopped) within the window. A new sequence starts with `Cooldown window` set to `30 days`, so check it matches your rest period before you launch.
 
@@ -176,17 +176,13 @@ Neither setting looks at individual email sends. The `Cooldown window` counts fr
 
 ### Emails aren't going out
 
-Work through the most common causes first:
+Check the lead's status in **Activity** before changing the sending settings.
 
--   The lead's address is on the workspace `Blocklist`.
--   The lead is missing data the sequence needs — the email column itself, or a field a variable or an AI snippet reads. Those leads wait outside the sequence until the data lands, then enroll on a later run.
--   The lead is held out by the sequence's own filters: an exclusion segment, or a `Cooldown window` that an enrollment in another sequence put them inside.
--   The same address appears more than once in the sequence — a duplicate is only sequenced once.
--   A sender account is disconnected, or has hit its daily send limit.
--   The sequence's schedule window hasn't opened yet.
--   A lead is assigned to a specific sender account that's no longer selected on the sequence.
+-   **The lead has not enrolled.** Check that the lead is in the segment, its email and required fields are present, and it passes [exclusions and cooldown rules](get-leads-ready-to-sequence.md#setting-up-exclusions-before-your-first-send). Check the workspace **Blocklist**, duplicate addresses, and any per-lead sender assignment. If the details are correct, check [when the next enrollment pass can run](launch-and-manage-a-campaign.md#when-a-segment-based-sequence-enrolls-new-leads).
+-   **Activity shows Enrollment failed.** Open the lead's entry and fix the **Failure reason**. Then [retry the enrollment](launch-and-manage-a-campaign.md#retrying-a-failed-enrollment). If the lead enrolls through a workflow, check the enrollment action in that workflow instead.
+-   **The lead is enrolled but has no send yet.** Check that the sequence is active and its sending window is open. Check the selected [sender accounts' daily limits](launch-and-manage-a-campaign.md#daily-sending-capacity) and look for an **Auth error** in **Email accounts** or **Deliverability**.
 
-The `Activity` tab shows status per lead, including `Enrollment failed`, which usually points straight at the cause. Auth errors live elsewhere: on `Email accounts`, and on the account and domain tables in a sequence's `Deliverability` section.
+For a table-based campaign, see [queued emails in table-based campaigns](email-sequencer.md#why-are-my-emails-queued-up-but-not-sending-yet).
 
 ### A sender account disconnected
 

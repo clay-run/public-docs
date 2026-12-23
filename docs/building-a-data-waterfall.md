@@ -161,13 +161,13 @@ When Auto-run is enabled (the default), each enrichment column fires as soon as 
 
 ## Running a waterfall on specific rows
 
-To run your waterfall on a specific set of rows — for example, to test it on a small sample before running the full table — select those rows by clicking a row number and dragging (or **Shift+clicking**) to extend the selection, then right-click and choose **Run [N] rows**. This runs all enrichment and waterfall columns on only those rows.
+To test one waterfall on a small sample, select the cells in its merged output column, right-click, and choose **Run [N] cells**. Selecting whole rows and choosing **Run [N] rows** can also run other enrichment columns on those rows. See [Run progress](run-progress.md#running-enrichments-on-specific-rows) for how each option treats existing results.
 
 For more manual run options, see [Run progress](run-progress.md).
 
 ## Running a specific provider vs. re-running the full waterfall
 
-When a waterfall is in its **collapsed** view (only the merged output column is visible), clicking the run ▶ button triggers **all enabled providers** in the waterfall sequence — not just one. **Run empty or out-of-date rows** fires every enabled provider for rows that are empty, errored, or out-of-date. **Force run all rows** (available from the column header dropdown) re-runs every enabled provider on every row and overwrites all previously found results.
+Run the merged output column to run the waterfall for the selected rows. The waterfall evaluates its configured providers and validation in order. Later providers can be skipped when an earlier provider returns a result the waterfall accepts. **Run [N] empty or out-of-date rows** targets eligible cells in the view. **Force run all [N] rows** reruns the waterfall across the entire current view and can change existing results.
 
 **To run only a specific provider** — for example, after adding a new provider to extend coverage on rows that didn't get a result yet:
 
@@ -176,7 +176,7 @@ When a waterfall is in its **collapsed** view (only the merged output column is 
 
 Running an individual sub-column triggers only that provider. Other providers and their existing results are not affected.
 
-**Note:** Editing the waterfall configuration — such as adding a new provider or changing provider toggles — can mark existing rows as out-of-date. Running the collapsed output on out-of-date rows re-runs all currently enabled providers for those rows, which may produce different results if your provider selection has changed since the last run.
+**Note:** Editing the waterfall configuration can mark existing rows as out of date. Rerunning those rows uses the current provider and validation settings, so you can get a different result.
 
 ## Avoiding unintended credit usage
 

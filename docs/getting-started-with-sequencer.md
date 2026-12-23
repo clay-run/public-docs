@@ -14,7 +14,7 @@ Sequencer is Clay's cold email tool: you point a sequence at a set of leads, wri
 
 There are two ways to build one, and the difference is where the leads come from:
 
--   A segment-based sequence — labeled `People` on the `Sequencer` page — draws from a segment of People in Audiences and enrolls leads continuously as they enter it.
+-   A segment-based sequence — labeled `People` on the `Sequencer` page — draws from a segment of People in Audiences and enrolls eligible leads in [scheduled and catch-up passes](launch-and-manage-a-campaign.md#when-a-segment-based-sequence-enrolls-new-leads).
 -   A table-based sequence — labeled `Table` — syncs rows from a Clay table in a workbook. Segment-based is the better starting point for anything new, and [Table-based campaigns](https://university.clay.com/docs/email-sequencer) covers the other path.
 
 This page is the map. Each section below covers one stage of getting a sequence out the door, and links to the doc that walks through it.

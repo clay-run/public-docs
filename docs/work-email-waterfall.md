@@ -112,13 +112,13 @@ Make sure the contact's row has the required input data (full name and company d
 To run the waterfall on multiple contacts at once — without running the full table — you have two options:
 
 - **Select and run specific cells:** Click the Work Email cell for the first row you want to run, then drag (or **Shift+click**) to extend the selection across additional rows in that column. Right-click the selection and choose **Run [N] cells**. The waterfall runs only on the selected rows.
-- **Run all empty or out-of-date rows:** Click the ▶ button in the Work Email waterfall column header and select **Run empty or out-of-date rows**. This processes every row in the column that hasn't yet returned a result or is marked as out-of-date.
+- **Run all empty or out-of-date rows:** Right-click the Work Email waterfall column header and choose **Run column → Run [N] empty or out-of-date rows**. This runs eligible cells in the current view. For a completed lookup with no match, select the affected cells and use **Run [N] cells**.
 
 For a full reference on run options — including a row limit and starting row — see [Run progress](run-progress.md).
 
 ### What does it mean if no email is found?
 
-An empty Work Email cell after the waterfall has run is **expected behavior** — it means the waterfall completed but could not find a valid email for that person. This is different from a **"Missing input"** error, which appears only when the required inputs (such as a full name or company domain) were missing before the waterfall could attempt to run at all.
+Start with the cell details. If the waterfall completed and the output is blank, it did not find an email that met your validation settings. If the cell shows **Missing input**, check the required inputs before retrying. For other statuses, see [My enrichment result is missing or wrong](enrichments.md#my-enrichment-result-is-missing-or-wrong).
 
 If the cell shows no result, click into it to see which providers were tried and what each returned. Common reasons no email surfaces:
 

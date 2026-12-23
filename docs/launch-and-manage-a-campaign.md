@@ -8,7 +8,7 @@ last_synced: 2026-12-01T06:43:20.371Z
 
 Set a sequence's schedule, launch it, and manage sending as leads move through its steps.
 
-A sequence is ready to launch once it has a lead list, at least one step, and at least one sender account. Launching starts sending on the schedule you've set and enrolls new leads as they arrive in your segment.
+A segment-based sequence needs a lead list, at least one step, and at least one sender account. A sequence fed by a workflow does not need a lead list. Launching enables sending on the schedule you set. For a segment-based sequence, it also starts [an enrollment pass](#when-a-segment-based-sequence-enrolls-new-leads).
 
 From there, managing a sequence comes down to three controls: pause it to make changes, resume when you're ready, and end it once you've got what you need. For the reporting side once it's live, see [Campaign analytics and replies](https://university.clay.com/docs/campaign-analytics-and-replies).
 
@@ -64,9 +64,17 @@ If you accept the deliverability risk, you can launch a sequence even when a var
 2.  Tick `Launch without a passing score` at the top of the panel. The checkbox only appears while a spam check grade is blocking launch, and it's unchecked by default.
 3.  Click `Launch sequence`, then `Confirm and launch` in the `Launch sequence` modal.
 
-The checkbox skips only the spam check. Every other launch check — lead list, sender accounts, empty steps, and the rest — still has to pass. Emails with a low score are more likely to land in spam.
+The checkbox skips only the spam check. All other applicable launch checks still have to pass. Emails with a low score are more likely to land in spam.
 
 **Note:** `Launch without a passing score` isn't saved on the sequence. It resets to unchecked when you reload the page, so tick it again if you reload before launching.
+
+### When a segment-based sequence enrolls new leads
+
+-   **At launch or resume:** Clay starts an enrollment pass for eligible people in the attached segment.
+-   **During the first 24 hours after launch or resume:** A segment refresh that adds members can trigger a catch-up pass. If more people join on a later refresh within that window, another catch-up pass can run.
+-   **On the daily schedule:** Active segment-based sequences also check for eligible leads about every 24 hours. Pausing cancels the scheduled pass. Resuming starts a new pass and restarts that schedule, so the check does not run at a fixed time of day.
+
+First check whether the person is in the segment. If they are, check [lead readiness](get-leads-ready-to-sequence.md#readiness-warnings) and the sequence's [Activity tab](#following-a-leads-status). Enrollment adds the lead to the sequence. The sending window and sender account limits control when emails go out.
 
 ### What launch locks
 

@@ -33,7 +33,7 @@ Clay is committed to transparent and responsible AI use. Here's what you need to
 
 -   AI generates email copy based on your business context and prospect information.
 -   AI snippets within messages automatically create personalized content using lead data.
--   Content generation happens in real-time when you create campaigns.
+-   For segment-based sequences, Clay generates each lead's message copy at [enrollment](launch-and-manage-a-campaign.md#what-happens-to-an-enrolled-lead).
 
 **Data privacy**:
 
