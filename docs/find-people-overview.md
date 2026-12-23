@@ -108,7 +108,7 @@ After importing Find People results, use Clay's enrichments to add contact infor
 
 ### Does importing from Find People cost credits?
 
-**No.** Importing people from Clay's database using the Find People source consumes no Data Credits. The same applies to the Find Companies and Find Jobs sources — pulling records from Clay's dataset is free.
+**No.** Importing people from Clay's database using the Find People source consumes no Data Credits. The same applies to the Find Companies source — pulling records from Clay's dataset is free.
 
 Any enrichments you add afterward (work email, phone number, profile enrichment) consume their own Data Credits as usual. Each Find People source also has a cumulative profile limit that varies by billing plan — see [your source has exceeded your plan's limit](finding-companies-and-people-in-clay.md#your-source-has-exceeded-your-plans-limit-error-on-find-companies-or-find-people) for troubleshooting.
 
