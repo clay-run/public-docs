@@ -8,7 +8,7 @@ last_synced: 2026-10-07T01:52:12.763Z
 
 Automatically refresh data from sources on a set schedule.
 
-Schedule sources let you automatically refresh data from any source (like Find People, Find Jobs, Salesforce or HubSpot) on a recurring basis.
+Schedule sources let you automatically refresh data from any source (like Find People, Salesforce or HubSpot) on a recurring basis.
 
 This keeps your data current without manual updates by pulling in new information at the frequency you set.
 
