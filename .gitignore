@@ -30,3 +30,7 @@ Desktop.ini
 *.log
 *.tmp
 *.bak
+
+# Vale: packages downloaded by `vale sync` (keep our own vocabulary)
+/styles/*
+!/styles/config/
