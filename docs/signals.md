@@ -274,6 +274,18 @@ This is expected behavior. **Find Jobs returns one row per job posting**, not on
 
 If you want only one posting per company, apply **Auto-dedupe** to the imported table. In Table Settings (⛭ → **Edit table settings**), enable **Auto-dedupe rows**, select the company name or domain column as the deduplication key, and choose whether to keep the oldest or newest row. Clay will reduce the results to one row per unique company. See [Table management settings](table-management-settings.md) for details.
 
+### What happens to my existing Find Jobs tables now that Find Jobs is retired?
+
+Clay has retired the **Find Jobs** source, so you can no longer start a new Find Jobs search. Your existing Find Jobs tables keep finding new results for now, but Find Jobs sources will stop finding new results in the future. If you rely on a Find Jobs source, contact support.
+
+To keep getting results from an existing Find Jobs table, switch it to a company search with the same job filters:
+
+1.  Open the table that uses the Find Jobs source, then open the Find Jobs source.
+2.  In the **Find jobs is retiring** notice, click **Find companies with matching jobs**.
+3.  Clay opens a new **Find Companies** search with your Find Jobs filters carried over. Any filters that couldn't be carried over are listed on the search page — for example, excluded jobs can't be carried over.
+
+The Find Companies search returns companies that are hiring for matching roles, not individual job postings. Your original Find Jobs source isn't changed. After Find Jobs sources stop finding new results, the notice title reads **Find jobs has retired**.
+
 ### Why did my signal use far more credits than I expected?
 
 The credit rate shown in a signal's settings covers only the **signal monitoring** itself — checking your tracked contacts or companies for new matches. It does not include any enrichment columns in your results table.
