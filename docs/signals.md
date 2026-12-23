@@ -223,11 +223,21 @@ No — deleting a View that a Signal references will break the Signal. Each Sign
 
 No. Signals monitor changes at companies or contacts already in your data source (new hires joining, contacts getting promoted, contacts changing jobs, etc.). They are not a way to search for job postings from scratch.
 
-To search for open job postings by location, job title, or other criteria, use the **Find Jobs** source when creating a new table. You can also [schedule it to run on a recurring basis](https://www.clay.com/university/guide/scheduled-sources) (daily, weekly, etc.) so your table stays up to date with the latest postings.
+Clay has retired the **Find Jobs** source, which was the way to search job postings from scratch when creating a new table. To find companies that are hiring for a role, use a **Find Companies** search with job filters, or use the **Find Active Job Openings** enrichment on a company table. See [Why can't I find the Find Jobs source when creating a new table?](#why-cant-i-find-the-find-jobs-source-when-creating-a-new-table) for details.
+
+### Why can't I find the Find Jobs source when creating a new table?
+
+Clay has retired the **Find Jobs** source. You can no longer create a new Find Jobs source, so it doesn't appear when you search for "Find jobs" while creating a new table. Nothing is wrong with your workspace or settings.
+
+Use one of these alternatives instead of the Find Jobs source:
+
+-   **Find companies that are hiring for a role:** start a **Find Companies** search and add job filters such as **Job title**. This returns the companies hiring for those roles, not a list of individual job postings.
+-   **Pull open job postings for companies already in your table:** add the **Find Active Job Openings** enrichment to your company table. See [How do I check for job openings at each company in my table?](#how-do-i-check-for-job-openings-at-each-company-in-my-table).
+-   **Track new job postings at companies you monitor:** set up a Job Posting signal. Job Posting signals are not affected by the Find Jobs retirement.
 
 ### What data does the Find Jobs source pull from?
 
-The Find Jobs source draws from a dataset of job postings that can normally be found on the professional network. When you search by job title, location, seniority, posting date, or other filters in the Find Jobs panel, you are searching across that dataset — results reflect jobs that were publicly listed on the professional network at the time the data was indexed. The **Find Active Job Openings** enrichment column uses the same data source, so its results draw from the same professional network dataset.
+The Find Jobs source (now retired) draws from a dataset of job postings that can normally be found on the professional network. When you search by job title, location, seniority, posting date, or other filters in the Find Jobs panel, you are searching across that dataset — results reflect jobs that were publicly listed on the professional network at the time the data was indexed. The **Find Active Job Openings** enrichment column uses the same data source, so its results draw from the same professional network dataset.
 
 To pull job postings sourced from company career pages or other job boards, use one of these enrichment integrations in your company table instead:
 
