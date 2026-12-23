@@ -133,6 +133,8 @@ To cancel your Clay subscription:
 2.  Navigate to `Plan & billing`.
 3.  Click the `Plan options` dropdown and select `Cancel plan`.
 
+**If your plan is billed by invoice:** An invoice-billed plan can't be canceled from `Plan & billing`. When you select `Cancel plan`, a **Cancel your plan** dialog appears with the message "Your workspace is billed by invoice. To cancel your plan, please contact our support team." Click `Contact support` to open a chat with Clay support and request the cancellation, or click `Go back` to close the dialog without making changes. Plans paid by automatic payment continue to the usual cancellation confirmation.
+
 **How cancellation billing works:** Cancellation takes effect at the end of your current billing cycle. Your plan remains active — with full feature access and credit allocation — until the cycle ends. At that point, your workspace moves to the free plan.
 
 **What happens to your Data Credits:** Your credit balance is capped at the free plan's rollover limit — 200 credits. Any credits above 200 are forfeited. If you have a large balance, spend it down before the cancellation takes effect.
@@ -292,6 +294,8 @@ There is no minimum contract commitment — you can cancel at any time. To cance
 1.  Click your profile picture in the bottom-left corner of the sidebar and select `Settings`.
 2.  Navigate to `Plan & billing`.
 3.  Click `Cancel plan` and follow the prompts to confirm.
+
+If your plan is billed by invoice, `Cancel plan` asks you to contact Clay support instead — see [Cancel your plan](#cancel-your-plan).
 
 Cancellations take effect at the end of your current billing cycle. Until then, you retain access to your paid plan's features and credit allocation. At the end of the cycle, your workspace moves to the Free plan and your Data Credit balance is reduced to the Free plan's rollover cap (200 credits — see [Do credits roll over?](#do-credits-roll-over) for how the credit cap works). Any credits above that cap are forfeited.
 
