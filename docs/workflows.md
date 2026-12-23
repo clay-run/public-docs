@@ -166,6 +166,14 @@ Branches the graph. Each branch gets its own outgoing connection point, and you 
 
 Reach for the cheapest mode that expresses the decision. When a rule checks a field that may be missing, a positive content check like _email contains @_ holds up better than a not-empty check, which can pass on an absent value. Switching modes clears the step's existing connections, so Clay warns you first.
 
+#### Troubleshooting conditional steps
+
+| Message in the workflow run | What to check |
+| --- | --- |
+| **No rule matched, and nothing is connected to “Otherwise”, so the run stopped.** | Connect the **Otherwise** branch to a fallback step. If unmatched records should end the run successfully, turn on **End run when no rule matches** instead. |
+| **Rule [number] matched, but no step is connected to it, so the run stopped.** | Connect the branch named or numbered in the message to its next step. Clay follows the first matching rule. |
+| **The AI couldn’t choose which path to take, so the run stopped.** | Review the instructions and the data supplied to that run. Clarify when each named path applies, check that each path connects to the intended step, then run again. |
+
 ### Routing to several branches in code
 
 A `Code` conditional takes its branches from the code itself: Clay reads the `context.transition_to()` calls in your handler and turns each distinct one into its own outgoing connection point on the node.

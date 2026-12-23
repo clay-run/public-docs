@@ -133,6 +133,12 @@ Each lead that Clay reopens for enrollment gets a `Retry requested` entry in its
 
 Retry controls only appear for people who can manage the sequence. They aren't shown on `Completed` sequences, or on sequences that receive their leads from a workflow, since those leads enroll through the workflow.
 
+If a retry fails, use the message to check the current lead status or lead source.
+
+-   **This lead is not permanently failed, so it can’t be retried.** Refresh **Activity** and check the current lead status. A retry only reopens a lead still marked **Enrollment failed**.
+-   **This campaign is completed, so its leads can’t be retried.** A completed sequence can't accept new enrollments.
+-   **Workflow campaigns enroll leads from their workflow, so their leads can’t be retried here.** Check the enrollment step in the workflow and fix the cause there.
+
 ## Pause, resume, and end
 
 The controls for a launched sequence sit in the same place as `Launch sequence` did, at the top of the sequence page. Which ones you see depends on where the sequence is in its lifecycle, shown as a badge next to its name.

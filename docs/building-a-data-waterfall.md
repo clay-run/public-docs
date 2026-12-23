@@ -73,6 +73,20 @@ A waterfall in Clay Workflows picks up the **All waterfall steps** output when t
 
 In the waterfall node's raw `result` output, `status` describes how the waterfall finished. `accepted` means the waterfall found a result it could use. `exhausted` means it reached the end without an accepted value. When a result is accepted, `outputProvider` gives the winning provider's display name. Existing mappings to the legacy `attempts` field can still resolve. Use **All waterfall steps** for new provider-level mappings.
 
+### Troubleshooting a workflow waterfall that found no result
+
+In **Runs**, open the waterfall result cell and check **Outputs** for each provider's outcome. The overall result can say **No result** even when individual providers ran.
+
+| Provider outcome | What to check |
+| --- | --- |
+| **Invalid inputs** or **Missing required inputs** | Inspect the inputs for the affected record. Check that the upstream step returned the field you mapped and that its value is in the format the provider expects. |
+| **Invalid credentials** | Check the connection selected for that provider in the **Enrich** node before rerunning. |
+| **Provider credits exhausted** | Check the detail in **Outputs**. If it names your provider API credits, check the balance on the connected provider account. If it says Clay is out of provider API credits, contact Clay support. |
+| **Provider error** | Read the detail in **Outputs**. If it says **The provider request timed out** or **Provider rate limit reached**, retry later. For other errors, use the detail to identify the failing provider or input. |
+| **Validation rejected** or **Previously invalidated** | A provider returned a value the validator rejected, or returned the same value an earlier step rejected. Check the candidate and validator output before changing the lookup inputs or validation rules. |
+
+**Accepted despite validation failure** can appear when **Require validation success** is off and the validator returned an error or no data. Turn on **Require validation success** if the workflow should use only confirmed results.
+
 ## Editing an existing waterfall
 
 To add, remove, or reorder providers in a waterfall you've already saved:
@@ -108,6 +122,19 @@ Use this when you want to chain multiple enrichment providers for the same data 
 3.  Set the **Data Type** to match what you want the waterfall to output — for example, **Text** for a company name or description, **URL** for a website, or **Number** for revenue or headcount.
 4.  In the **Waterfall sequence** section, click **Add provider** to add enrichment providers as steps. You can add as many as you need and reorder them by dragging.
 5.  Click **Save**.
+
+### Troubleshooting a waterfall that won't save
+
+Check the message near **Save** in the table's waterfall editor. Some messages are about a provider step's configuration, before any rows run.
+
+| Message | What to check |
+| --- | --- |
+| **Required inputs missing** | Open the steps under **Waterfall sequence** and map each provider's required inputs to the appropriate table columns. |
+| **Missing API key** | Open the provider step that requires a key and select or connect an account for that provider. |
+| **Waterfall step missing attribute path** | Open the provider step, select the field to use under **Waterfall output**, then choose **Save waterfall step**. For an HTTP action, supply the path to the value in its JSON output. |
+| **Waterfall outputs can’t be pre-populated for this provider** | If the step has no selectable output, use [standalone columns with run conditions](#building-a-provider-cascade-with-run-conditions) to run the provider as a fallback. |
+| **The selected validation provider is not available in this workspace** | In **Validation**, choose an available validator. Remove validation only if the waterfall can return unvalidated results for your use case. |
+| **This waterfall contains actions that require accepting terms and conditions before use** | Choose **Accept terms in settings**, or ask a workspace admin to review the required terms. |
 
 ## Creating a waterfall template
 
