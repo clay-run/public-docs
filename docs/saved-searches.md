@@ -1,21 +1,21 @@
 ---
 title: Saved searches
-description: Save and reuse your filter criteria for Find companies, Find
-  people, and Find jobs sources in Clay.
+description: Save and reuse your filter criteria for Find companies and Find
+  people sources in Clay.
 last_synced: 2026-04-26T01:40:36.947Z
 ---
 
 # Saved searches
 
-Save and reuse your filter criteria for Find companies, Find people, and Find jobs sources in Clay.
+Save and reuse your filter criteria for Find companies and Find people sources in Clay.
 
-Saved searches let you save and reuse your filter criteria for `Find companies`, `Find people`, and `Find jobs` sources in Clay, so you don't have to retype the same search parameters repeatedly.
+Saved searches let you save and reuse your filter criteria for `Find companies` and `Find people` sources in Clay, so you don't have to retype the same search parameters repeatedly.
 
 This feature is especially useful when you're building lists with similar criteria across multiple tables or workbooks, or when you want to quickly recreate a search you've run before.
 
 ## Save a search
 
-1.  When creating a `Find companies`, `Find people`, or `Find jobs` source, configure your search filters (industry, headcount, location, job titles, etc.).
+1.  When creating a `Find companies` or `Find people` source, configure your search filters (industry, headcount, location, job titles, etc.).
 2.  Click `Save search` before importing.
 3.  Add a name and description for your search to help you remember what the search is for.
 4.  Your saved search will now be available to reuse in future tables.
@@ -24,7 +24,7 @@ This feature is especially useful when you're building lists with similar criter
 
 ## Use a saved search
 
-1.  When setting up a new `Find companies`, `Find people`, or `Find jobs` source, click `Browse past searches` in the modal.
+1.  When setting up a new `Find companies` or `Find people` source, click `Browse past searches` in the modal.
 2.  Click `Saved by you` to find your saved searches (ones you explicitly saved), `Recent` to find your last 5-10 searches, or `Workspace` to find searches saved by anyone.
 3.  Select a saved search to load its filter criteria.
 4.  Make any adjustments if needed, or use it as-is.
