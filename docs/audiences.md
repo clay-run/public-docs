@@ -74,7 +74,7 @@ The Salesforce import flow in Audiences has been redesigned. You can import **al
 
 1.  On the `Sources` tab, click `Add source` → [**Salesforce**](https://university.clay.com/docs/salesforce-integration-overview).
     -   If you don't see a Salesforce integration listed, contact your Growth Strategist.
-2.  If no Salesforce account is connected yet, select an account from the dropdown or click `+ Add account` to authenticate one. If your workspace already has a Salesforce account connected in Audiences, the panel shows it as a read-only **Connected Salesforce account** field with **Add records** and **View settings** buttons — **Audiences uses one connected Salesforce account at a time**. You can add multiple imports (different object types or SOQL subsets) from that one connected org, but you cannot add a second Salesforce account alongside it. To use a different Salesforce account instead, disconnect the current one first — see [How do I switch the Salesforce account connected to Audiences?](#how-do-i-switch-the-salesforce-account-connected-to-audiences-for-example-from-a-sandbox-to-production).
+2.  In the **Select Salesforce account** dropdown, choose the Salesforce account to import from, or select **Add account** to authenticate a new one. If the selected account isn't connected to Audiences yet, click **Connect**. If it's already connected, the panel shows **Add records** and **View settings** buttons instead. **You can connect multiple Salesforce accounts (orgs) to Audiences in the same Clay workspace** — each connected org has its own imports and its own Salesforce source settings page. See [Can I connect multiple Salesforce accounts to Audiences?](#can-i-connect-multiple-salesforce-accounts-to-audiences).
 3.  Once connected, you land on the Salesforce source settings page.
 
 **Step 2: Add a Salesforce import**
@@ -1213,33 +1213,38 @@ To keep title and location data in one set of fields, map the HubSpot properties
 
 ### Can I connect multiple Salesforce accounts to Audiences?
 
-No. Audiences uses one connected Salesforce account at a time. Once a Salesforce account is connected, the Salesforce source panel shows that account as a read-only **Connected Salesforce account** field — there is no dropdown or `+ Add account` option to add a second Salesforce org alongside it.
+Yes. You can connect multiple Salesforce accounts (orgs) to Audiences within a single Clay workspace — for example, separate orgs for different business units, an org from an acquisition, or a sandbox org alongside your production org. Each connected Salesforce org has its own independent imports and record matching settings, managed from that org's Salesforce source settings page.
 
-**Note:** Changing your workspace's default Salesforce connector in **Settings → Connections** does not affect which Salesforce account Audiences uses. Audiences stores a direct reference to the account that was originally connected — the Add Source panel will continue to show that account as read-only regardless of which connector is set as the workspace default.
+**Who can do this:** Adding Audiences sources requires the **Admin** workspace role.
 
-You can still add multiple imports from the same connected Salesforce account — for example, separate imports for Contacts, Accounts, and SOQL-filtered subsets — but all imports come from the same Salesforce org.
+**To connect another Salesforce org to Audiences:**
 
-**To switch to a different Salesforce account** (for example, moving from a UAT or sandbox org to a production org): disconnect the current Salesforce account from Audiences, then add Salesforce again and select the new account. See [How do I switch the Salesforce account connected to Audiences?](#how-do-i-switch-the-salesforce-account-connected-to-audiences-for-example-from-a-sandbox-to-production) for step-by-step instructions.
+1.  In Audiences, open **All People** or **All Companies** and click the **Sources** tab.
+2.  Click **Add source** and select **Salesforce**.
+3.  In the **Select Salesforce account** dropdown, choose the Salesforce account you want to add, or select **Add account** to authenticate a new one.
+4.  Click **Connect**. Clay connects that Salesforce org to Audiences and opens its Salesforce source settings, where you choose the records to import from the new org.
 
-If you need data from a second Salesforce org in Audiences without removing the existing connection, the available workaround is: connect the second org under **Settings → Connections**, bring its records into a Clay table using Salesforce actions, then push those records into Audiences using `Create or update Audiences record`. Note that Clay table row limits apply in this path.
+**Writing updates back to Salesforce when you have multiple orgs:** If your workspace has the native Salesforce export (**Export sync**), updates to existing Salesforce records are written back only to the Salesforce org the record was originally imported from.
+
+**To move from one Salesforce org to another** (for example, from a sandbox to production): connect the new org alongside the existing one, then disconnect the old org if you no longer want it to sync. An existing import can't be moved to a different Salesforce org, so set up imports and field mappings again on the new org. See [How do I switch the Salesforce account connected to Audiences?](#how-do-i-switch-the-salesforce-account-connected-to-audiences-for-example-from-a-sandbox-to-production).
 
 **If you need to keep each Salesforce org's audiences completely separate — with no cross-org record merging — use a separate Clay workspace for each Salesforce org.** Records in a shared workspace go through the same entity resolution pool, so contacts or companies from one org may be merged with records from the other if they share a matching identifier (professional network URL, email, or domain). Separate workspaces keep each org's Audience data fully independent.
 
 ### How do I switch the Salesforce account connected to Audiences (for example, from a sandbox to production)?
 
-If you open Salesforce under **Add source** in Audiences and see your sandbox (or another wrong org) in the read-only **Connected Salesforce account** field with no way to pick your production org, Audiences is still linked to that first Salesforce account. Audiences uses one connected Salesforce account at a time, so to switch accounts you disconnect the current one from Audiences and then connect the new one. Adding a second Salesforce connection under **Settings → Connections** does not change which account Audiences uses.
+You don't need to disconnect your sandbox (or another org) to connect your production org — Audiences supports multiple connected Salesforce orgs in the same workspace. To add your production org alongside the sandbox, follow [Can I connect multiple Salesforce accounts to Audiences?](#can-i-connect-multiple-salesforce-accounts-to-audiences). To stop syncing the old org entirely, disconnect it from Audiences as described below. Disconnecting a Salesforce account removes only that account's imports; imports from your other connected Salesforce orgs are not affected.
 
 **Who can do this:** Disconnecting and adding Audiences sources requires the **Admin** workspace role. Editors and Viewers don't see these controls.
 
 **Audiences settings have moved.** Audiences no longer has a separate Settings page. Audiences sources are managed from the **Sources** tab on the **All People** and **All Companies** pages.
 
-**To switch the Salesforce account connected to Audiences:**
+**To disconnect a Salesforce account from Audiences and connect a different one:**
 
 1.  In Audiences, open **All People** or **All Companies** and click the **Sources** tab.
-2.  Open the Salesforce source settings page. Either click **Add source**, select **Salesforce** in the **Browse sources** panel, and click **View settings**, or click the **⋮** menu next to any Salesforce import row on the Sources tab and select **Settings**.
+2.  Open the Salesforce source settings page. Either click **Add source**, select **Salesforce** in the **Browse sources** panel, choose the account in the **Select Salesforce account** dropdown, and click **View settings**, or click the **⋮** menu next to any Salesforce import row on the Sources tab and select **Settings**.
 3.  In the header of the Salesforce settings page, click **Manage** and select **Disconnect**.
 4.  Review the disconnect dialog, then click **Disconnect Salesforce**. If the Salesforce account has imports, the dialog title shows how many imports will stop syncing (for example, **2 imports will stop syncing**) and lists the name of every import from that account that will disconnect. If the account has no imports, the dialog title reads **Disconnect Salesforce account from Audiences?**.
-5.  Back on the **Sources** tab, click **Add source** and select **Salesforce**. Now that no Salesforce account is linked, the **Select Salesforce account** dropdown appears. Choose the account you want to use, for example your production org.
+5.  Back on the **Sources** tab, click **Add source** and select **Salesforce**. In the **Select Salesforce account** dropdown, choose the account you want to use, for example your production org, and click **Connect**.
 6.  Set up your Salesforce imports and field mappings again on the new account.
 
 **What happens when you disconnect a Salesforce account from Audiences:**
