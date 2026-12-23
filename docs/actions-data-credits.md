@@ -418,7 +418,7 @@ To check what a single cell cost, click the cell and look at **Charged** at the 
 
 ### What happens if I run out of Actions but not Data Credits?
 
-You must upgrade to a higher action tier. Actions cannot be topped up separately because they're tied to your action tier's capacity.
+Clay stops runs at your Action limit only on the Free, Trial, and Flex plans. On those plans, runs fail with **Action execution limit reached**, and you must upgrade to a higher action tier to continue. Actions cannot be topped up separately because they're tied to your action tier's capacity.
 
 If your billing cycle resets soon, waiting is also an option — your full Actions allotment replenishes automatically at your next renewal. You can check your exact renewal date in `Settings` → `Plan & billing`.
 
