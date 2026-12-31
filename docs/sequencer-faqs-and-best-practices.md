@@ -89,11 +89,11 @@ Yes. Smartlead is the sending infrastructure behind sequences, and Clay provides
 
 You can't connect your own Smartlead API key to a sequence. If you have a key, you can still use it with Clay's table enrichments.
 
-### Can I sequence channels other than email, like LinkedIn?
+### Can I sequence channels other than email, like professional network outreach?
 
-Sequencer is a cold email product today — a sequence sends email, and everything in it is built around that. Sequencer can't send LinkedIn connection requests or LinkedIn messages, and it doesn't run multichannel outreach on its own. It isn't a sales engagement platform: there's no dialer, and no assignment of manual tasks to reps.
+Sequencer is a cold email product today — a sequence sends email, and everything in it is built around that. Sequencer can't send professional network connection requests or messages, and it doesn't run multichannel outreach on its own. It isn't a sales engagement platform: there's no dialer, and no assignment of manual tasks to reps.
 
-For LinkedIn outreach and follow-ups, use Clay to find and enrich your leads, then add them to a LinkedIn outreach tool with one of Clay's integrations and run the LinkedIn steps in that tool:
+For professional network outreach and follow-ups, use Clay to find and enrich your leads, then add them to a professional network outreach tool with one of Clay's integrations and run those steps in that tool:
 
 -   **HeyReach:** the `Add lead to campaign` action adds a lead to an existing HeyReach campaign from the lead's profile URL. You need your own HeyReach account and API key, and you create the campaign in HeyReach first. See [HeyReach integration](https://university.clay.com/docs/heyreach-integration-overview).
 -   **La Growth Machine:** the `Create or update lead` action adds a lead to an existing La Growth Machine audience. See [La Growth Machine integration overview](https://university.clay.com/docs/la-growth-machine-integration-overview).
